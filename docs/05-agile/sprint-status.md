@@ -3,7 +3,8 @@
 Ngày cập nhật: 21/11/2026.
 
 - Chưa khởi động sprint.
-- Chưa xác nhận quỹ giờ hoặc ngày bắt đầu.
+- Sơn không cố định thời gian phát triển; chưa có hạn hoàn thành. Quỹ giờ và nhịp làm việc vẫn chưa xác nhận.
+- Đã làm rõ các mục tiêu: nhà tuyển dụng IT tìm hiểu Sơn; bài viết/video; dự án đã làm/đang làm; chia sẻ bản thân.
 - Các backlog item trong kế hoạch vẫn là đề xuất; chưa tự tạo issue hoặc đánh dấu Done.
 - Sơn đã cung cấp repository private quangson2809/son-space; bộ nguồn được nhập vào main. PW-02 còn cần preview và thử khôi phục theo tiêu chí của story, chưa tự đánh dấu Done.
 
@@ -13,7 +14,9 @@ Cấu trúc repository, bản nguồn phục hồi, README chạy local, nghiên
 
 ## Trước khi chọn Sprint 1
 
-Đối chiếu hiện trạng, xác nhận mục tiêu và sức chứa, chọn story đủ nhỏ, kiểm tra nguồn chuẩn có thể truy cập và tạo preview. Tiêu chí story S1-A/S1-B/S1-C ở [kế hoạch](agile-plan.md).
+Làm rõ vị trí/cấp độ tuyển dụng và bằng chứng muốn thể hiện; chọn kết quả gần nhất trong các mục tiêu đã nêu; xác nhận sức chứa và nhịp làm việc trước khi chọn story. Kiểm tra nguồn chuẩn có thể truy cập và tạo preview. Tiêu chí story S1-A/S1-B/S1-C ở [kế hoạch](agile-plan.md).
+
+Các sprint và timebox trong kế hoạch vẫn là phương án tham khảo, chưa thành lịch thực hiện. Việc chưa có hạn hoàn thành không tự xác định phải dùng sprint hay Kanban.
 
 ## Mẫu cập nhật
 

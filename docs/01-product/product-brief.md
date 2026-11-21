@@ -1,39 +1,57 @@
 # Tầm nhìn phạm vi và đối tượng
 
-## Mục tiêu đã được Sơn nêu
+Cập nhật ngày 21/11/2026 từ câu trả lời trực tiếp của Sơn.
 
-Xây website cá nhân để người lạ, đối tác, bạn bè và khách hàng tìm đến, hiểu Sơn, đánh giá công việc và bắt đầu kết nối. Dự án đang sơ khai và cần phát triển lâu dài theo Agile.
+## Mục tiêu đã được Sơn xác nhận
+
+1. Để nhà tuyển dụng IT biết đến và đọc những thông tin về Sơn.
+2. Chia sẻ trải nghiệm cá nhân và kiến thức với mọi người qua bài viết và video.
+3. Chia sẻ, trình bày các dự án đã làm và đang làm.
+4. Chia sẻ về bản thân.
+
+Nhà tuyển dụng IT là nhóm mục tiêu đã được xác nhận. Thứ tự đầu tư giữa bốn mục tiêu và vị trí tuyển dụng cụ thể còn cần làm rõ. Giả định cũ ưu tiên khách hàng/đối tác chưa được Sơn chọn làm trọng tâm.
 
 ## Nhóm người dùng
 
 | Nhóm | Nhu cầu cần phục vụ |
 |---|---|
-| Người mới/người đọc | Hiểu Sơn và tìm nội dung có ích |
-| Khách hàng | Đánh giá năng lực, mức phù hợp và cách liên hệ |
-| Đối tác | Hiểu đóng góp, cách suy nghĩ và khả năng cộng tác |
-| Bạn bè/người quen | Theo dõi những điều Sơn đang làm và quan tâm |
-| Sơn | Xuất bản, sửa và duy trì nội dung |
+| Nhà tuyển dụng IT | Tìm hiểu Sơn, công việc và những nội dung thể hiện năng lực/cách suy nghĩ |
+| Người đọc/người xem | Đọc bài, xem video về kiến thức, trải nghiệm và góc nhìn của Sơn |
+| Bạn bè/người quen | Biết Sơn đang làm, quan tâm và chia sẻ điều gì |
+| Đối tác/khách hàng | Nhóm đã xuất hiện trong bối cảnh ban đầu; chưa chốt phạm vi phục vụ ở giai đoạn gần |
+| Sơn | Trình bày dự án và duy trì nội dung về nghề nghiệp lẫn cá nhân |
 
-Thứ tự ưu tiên khách hàng/đối tác trước là giả định trong kế hoạch Agile, cần Sơn xác nhận.
+## Chất liệu cá nhân đã nêu
+
+Ngoài lập trình, bạn bè thường tìm đến Sơn về kiến thức xã hội, trải nghiệm, góc nhìn cuộc sống, bảo hiểm, tài chính và những chủ đề khác.
+
+Đây là các chất liệu nội dung do Sơn nêu, chưa xác định thành danh mục cố định, chuyên môn được chứng nhận hoặc dịch vụ tư vấn.
 
 ## Phạm vi gần được đề xuất
 
-Lời giới thiệu đúng, một case study có bằng chứng, nội dung đọc hoàn chỉnh, một đường liên hệ hoạt động, khả năng dùng trên thiết bị phù hợp và nguồn có thể tái tạo.
+Lời giới thiệu đúng, dự án có vai trò và bằng chứng, nội dung thật dễ đọc/xem, một đường liên hệ được chọn, khả năng dùng trên thiết bị phù hợp và nguồn có thể tái tạo.
 
-Đăng nhập, database nghiệp vụ, thanh toán, CMS, newsletter và cộng đồng riêng chỉ xem xét khi nhu cầu và vận hành được làm rõ.
+Cách tổ chức bài viết/video, mức chi tiết cho dự án đang làm và vị trí thông tin cá nhân là các lựa chọn cần khai thác tiếp. Chưa quyết định tự lưu video, nền tảng video, CMS hoặc API mới.
 
 ## Bốn vai trò tham chiếu
 
-Wecommit: niềm tin và hợp tác. Dennis: trình bày công việc. Lynn: cá tính và thử nghiệm. Code Dạo: nội dung và đường đọc tiếp.
+Wecommit: niềm tin và cách hợp tác. Dennis: trình bày công việc. Lynn: cá tính và thử nghiệm. Code Dạo: nội dung và đường đọc tiếp.
 
 Đây là định hướng chuyển hóa, không phải yêu cầu sao chép thiết kế hoặc chức năng của các nguồn.
 
+## Thời gian và cách phát triển
+
+Sơn không cố định thời gian phát triển dự án này. Chưa có hạn hoàn thành. Quỹ giờ mỗi tuần và nhịp làm việc vẫn chưa xác nhận; không suy ra phải bỏ timebox hoặc tự chuyển sang một phương pháp khác.
+
+Các mốc phát triển cần được hiểu theo kết quả và khả năng làm thực tế.
+
 ## Điều còn mở
 
-- Chuyên môn và loại công việc muốn thu hút.
-- Tiểu sử, hình và thành tích được phép công khai.
+- Vị trí IT và cấp độ muốn được tuyển dụng; bằng chứng phù hợp để thể hiện.
+- Thứ tự ưu tiên triển khai giữa mục tiêu nghề nghiệp, nội dung và cá nhân.
+- Tiểu sử, ảnh, video, vai trò dự án và thông tin được phép công khai.
 - Kênh liên hệ thật.
-- Quỹ giờ, ngân sách, người cộng tác và người thử.
-- Ngày ra mắt và quyết định mở index.
+- Cách xuất bản, nguồn video, quỹ giờ, ngân sách và người thử.
+- Điều kiện ra mắt và quyết định mở index.
 
-Nguồn: [kế hoạch Agile](../05-agile/agile-plan.md), [nghiên cứu](../02-research/reference-study.md).
+Nguồn: [kế hoạch Agile](../05-agile/agile-plan.md), [nghiên cứu](../02-research/reference-study.md), [nhật ký quyết định](../06-decisions/decision-log.md).

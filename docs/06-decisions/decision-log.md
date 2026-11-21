@@ -6,10 +6,14 @@
 | D-09 | 21/11/2026 | Giữ tên hiển thị Son's Space, dùng repository son-space | Tên thực tế trong liên kết do Sơn cung cấp |
 | D-10 | 21/11/2026 | Repository private | Đã đối chiếu metadata repository; giữ quyền truy cập hiện tại |
 | D-11 | 21/11/2026 | Phục hồi baseline static, giữ noindex | Phù hợp phạm vi nhập nguồn; không đổi production |
+| D-01 | 21/11/2026 | Nhà tuyển dụng IT và người đọc/người xem là các nhóm mục tiêu được Sơn nêu | Đã xác nhận các mục tiêu; vị trí tuyển dụng và thứ tự đầu tư còn mở |
+| D-13 | 21/11/2026 | Chia sẻ bằng bài viết/video, trình bày dự án đã làm/đang làm và bản thân | Sơn trực tiếp nêu; phương thức kỹ thuật chưa quyết định |
+| D-14 | 21/11/2026 | Không cố định thời gian phát triển dự án | Chưa đặt hạn hoàn thành; sức chứa và nhịp làm việc vẫn mở |
+| D-15 | 21/11/2026 | Có chất liệu về xã hội, trải nghiệm, cuộc sống, bảo hiểm, tài chính | Là chủ đề cá nhân Sơn nêu; chưa suy ra dịch vụ hoặc chứng chỉ |
 | D-12 | 21/11/2026 | Git là nguồn cập nhật mã và tài liệu hiện hành | Nhập bộ nguồn vào repository do Sơn cung cấp |
 
-Các quyết định còn mở từ kế hoạch: D-01 ưu tiên nhóm người dùng; D-02 sức chứa/ngày bắt đầu; D-04 thông tin công khai; D-05 kênh liên hệ/provider; D-06 cách xuất bản; D-07 public launch/index; D-08 ngân sách.
+Các quyết định còn mở từ kế hoạch: D-01 vị trí tuyển dụng và thứ tự đầu tư giữa các mục tiêu; D-02 sức chứa/nhịp làm việc; D-04 thông tin công khai; D-05 kênh liên hệ/provider; D-06 cách xuất bản; D-07 public launch/index; D-08 ngân sách.
 
-Nhật ký này cập nhật trạng thái lựa chọn repository so với mốc lịch sử trong kế hoạch 20/11. Không suy ra các quyết định còn mở đã được chốt.
+Nhật ký này cập nhật lựa chọn repository và mục tiêu sản phẩm so với mốc kế hoạch 20/11. Không suy ra các quyết định còn mở đã được chốt.
 
 Mỗi dòng mới cần: câu hỏi, người quyết định, căn cứ, trạng thái, tài liệu/story chịu ảnh hưởng và điều kiện xem lại khi có.

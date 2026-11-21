@@ -18,3 +18,11 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Kiểm tra lại nguồn trên môi trường Linux trước khi nhập main.
 - Git trở thành nơi cập nhật mã và tài liệu hiện hành; các bản ChatGPT giữ vai trò truy nguồn lịch sử.
 - Giữ sprint, nội dung mẫu và các quyết định chưa xác nhận đúng trạng thái. Chưa kết nối Vercel hoặc thay đổi production.
+
+## 21/11/2026 Làm rõ mục tiêu từ trao đổi với Sơn
+
+- Ghi nhận nhà tuyển dụng IT là nhóm mục tiêu đã được nêu; vị trí và cấp độ còn mở.
+- Xác nhận mục tiêu chia sẻ kiến thức/trải nghiệm bằng bài viết, video; dự án đã làm và đang làm; nội dung về bản thân.
+- Ghi nhận chất liệu ngoài lập trình: xã hội, trải nghiệm, góc nhìn cuộc sống, bảo hiểm, tài chính và các chủ đề khác.
+- Ghi nhận dự án không có hạn hoàn thành cố định; chưa suy ra sức chứa hoặc chọn lại phương pháp làm việc.
+- Đồng bộ brief, yêu cầu, ghi chú kế hoạch, roadmap, trạng thái sprint và decision log. Chưa khởi động sprint hoặc triển khai tính năng.

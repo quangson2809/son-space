@@ -1,10 +1,12 @@
 # KẾ HOẠCH PHÁT TRIỂN AGILE — WEBSITE CÁ NHÂN SƠN
 
-**Phiên bản:** 1.0 — lập ngày 20/11/2026  
+**Phiên bản:** 1.1 — lập ngày 20/11/2026, cập nhật mục tiêu ngày 21/11/2026  
 **Sản phẩm:** https://son-personal-web.vercel.app/  
 **Phạm vi:** từ phác thảo 01 đến website cá nhân có thể sử dụng, xuất bản và vận hành lâu dài.  
-**Chân trời:** khoảng 6 tháng để định hướng; 12 sprint, mỗi sprint 2 tuần. Tháng 7–12 là hướng khám phá tiếp theo.  
+**Chân trời:** Sơn không cố định thời gian phát triển. Khung 12 sprint hai tuần trong bản đầu chỉ dùng làm minh họa; chưa xác nhận lịch, sức chứa hoặc hạn hoàn thành.  
 **Tính chất:** đề xuất kế hoạch, chưa phải cam kết ngày giao. Chưa có xác nhận quỹ giờ, ngân sách dịch vụ hoặc người cộng tác. Chỉ chi tiết hóa công việc gần; dự báo phải được cập nhật theo năng lực và phản hồi.
+
+> **Cập nhật 21/11/2026:** Sơn nêu bốn mục tiêu: nhà tuyển dụng IT tìm hiểu mình; chia sẻ kiến thức/trải nghiệm bằng bài viết và video; trình bày dự án đã làm/đang làm; chia sẻ bản thân. Chủ đề ngoài lập trình có xã hội, cuộc sống, bảo hiểm và tài chính. Nhóm khách hàng/đối tác trước đây là giả định, không phải trọng tâm đã được chọn. [Product brief](../01-product/product-brief.md) và [decision log](../06-decisions/decision-log.md) ghi phần đã xác nhận và điều còn mở. Chưa khởi động sprint; các mốc thời gian và sprint ứng viên bên dưới cần refinement theo thông tin này.
 
 ---
 
@@ -49,14 +51,17 @@ Những số liệu về liên kết và trang là thông tin trong báo cáo b�
 
 Một địa chỉ riêng giúp người khác hiểu Sơn là ai, đánh giá công việc có cơ sở, đọc những chia sẻ hữu ích và bắt đầu kết nối.
 
-Ba nguồn cảm hứng giữ các vai trò riêng:
+Bốn nguồn cảm hứng giữ các vai trò riêng:
+- Wecommit: cách trình bày bằng chứng và xây dựng niềm tin.
 - Dennis Snellenberg: công việc và khả năng hợp tác được trình bày rõ.
 - Lynn Fisher: cá tính, sự tò mò và thử nghiệm có câu chuyện.
 - Tôi đi code dạo: giọng viết tiếng Việt gần gũi, nội dung có chiều sâu.
 
 ### 3.2. Mục tiêu sản phẩm đang theo đuổi
 
-**Tạo một phiên bản mà khách mục tiêu có thể hiểu đúng chuyên môn của Sơn, xem một công việc có bằng chứng và thực hiện liên hệ mà không gặp lỗi cản trở.**
+**Đề xuất mục tiêu gần sau khi làm rõ định hướng: tạo một phiên bản mà nhà tuyển dụng IT có thể hiểu Sơn, xem công việc có bằng chứng và tìm được thông tin tiếp theo phù hợp.**
+
+Sơn đã nêu nhu cầu chia sẻ qua bài viết/video, dự án và bản thân. Vị trí tuyển dụng, thứ tự triển khai và tiêu chí cụ thể cho nội dung/video còn cần khai thác; chưa lấy đề xuất trên làm Sprint Goal đã duyệt.
 
 Chưa lấy số người truy cập hoặc số khách hàng có được làm cam kết vì chưa có baseline và nguồn phân phối xác nhận.
 
@@ -73,13 +78,14 @@ Sau khi đạt hoặc quyết định thay mục tiêu này, chọn mục tiêu 
 
 | Nhóm | Nhu cầu chính | Hành trình cần kiểm chứng | Bằng chứng kết quả |
 |---|---|---|---|
+| Nhà tuyển dụng IT | Tìm hiểu hồ sơ, vai trò và năng lực qua nội dung thật | Giới thiệu → dự án đã làm/đang làm → bài viết/video liên quan → thông tin liên hệ nếu cần | Hiểu đúng vai trò và điểm còn muốn tìm hiểu |
 | Khách hàng tiềm năng | Hiểu năng lực và mức độ phù hợp | Trang chủ/nguồn giới thiệu → dự án → liên hệ | Hiểu đúng vai trò; gửi được yêu cầu qua kênh thật |
 | Đối tác | Hiểu cách suy nghĩ và phạm vi cộng tác | Dự án → bài học → giới thiệu → kết nối | Nêu được điểm có thể hợp tác |
 | Người đọc mới | Tìm câu trả lời hoặc góc nhìn hữu ích | Bài viết → chủ đề/bài liên quan → quay lại | Đọc tiếp hoặc tìm được nội dung phù hợp |
 | Bạn bè/người quen | Biết Sơn đang làm và quan tâm gì | Góc riêng → cập nhật → câu chuyện | Tìm được cập nhật thật và đường kết nối |
 | Chủ website | Xuất bản và duy trì thuận tiện | Viết nháp → xem trước → duyệt → xuất bản → sửa | Tự hoàn thành một lần xuất bản bằng quy trình đã chọn |
 
-Trong mục tiêu đầu tiên, ưu tiên khách hàng/đối tác và luồng đọc cơ bản. Các nhóm còn lại vẫn được phục vụ ở phạm vi nhỏ. Thứ tự này là giả định cần Sơn xác nhận, không phải kết luận nghiên cứu thị trường.
+Nhà tuyển dụng IT, người đọc/người xem và chia sẻ cá nhân đã được Sơn nêu. Giả định cũ ưu tiên khách hàng/đối tác chưa được xác nhận. Thứ tự triển khai cần được làm rõ theo vị trí tuyển dụng, chất liệu và khả năng duy trì; không suy ra từ thứ tự liệt kê.
 
 ## 5. Mô hình làm việc và quyền quyết định
 
