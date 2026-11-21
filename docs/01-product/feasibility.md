@@ -1,12 +1,14 @@
 # Khả thi, chi phí và lý do đầu tư
 
-Đánh giá sơ bộ ngày 21/11/2026 từ mục tiêu, source và tài liệu đã có; chưa phải nghiên cứu thị trường định lượng.
+Đánh giá sơ bộ lập ngày 21/11/2026; cập nhật cho Review G0 ngày 22/11/2026 từ Product brief, hồ sơ hiện hành và bằng chứng PW-15. Chưa phải nghiên cứu thị trường định lượng. [Bản rà soát R1](r1-review.md) là đầu ra review phạm vi, chưa là quyết định Sơn đã chọn toàn bộ scope.
 
 ## Kết luận có điều kiện
 
-Khả thi về kỹ thuật: các nhu cầu hồ sơ, dự án, bài/video và biên tập có thể được giải quyết bằng framework/CMS hiện có. Source prototype chứng minh đã có chất liệu giao diện, chưa chứng minh khả năng vận hành CMS. Rủi ro chính là chọn cơ chế biên tập không hợp Sơn, dữ liệu không bền, scope trải rộng và không duy trì được nội dung.
+Có cơ sở tiếp tục về kỹ thuật cho lát bài chữ: [E-PW15-01](../05-agile/delivery-register.md) đã kiểm luồng editor/lưu/mở lại/preview/publish, quyền, restart và export/restore nội dung trong local. Prototype vẫn chỉ là chất liệu giao diện; thử local không chứng minh toàn R1 hoặc CMS production đã vận hành. Stack còn Proposed, có patch editor tạm và Sơn chưa thử thao tác. Rủi ro chính còn là độ phù hợp editor, công sức bảo trì, scope trải rộng và khả năng duy trì nội dung.
 
 Khả thi về thời gian/ngân sách chưa được xác nhận: không có hạn giao nhưng vẫn cần sức chứa cho từng kỳ và chi phí vận hành thực tế. Chưa có căn cứ kết luận product–market fit hay doanh thu. Website là tài sản hỗ trợ hồ sơ và phân phối nội dung; không mặc định là sản phẩm bán thuê bao.
+
+Chưa có người thực hiện/capacity/ngày Sprint được xác nhận; AI hỗ trợ trong phạm vi được giao, không tự thay cho một đội ngũ hay quỹ giờ của Sơn. D-02 được giải tại Planning trước Active. D-08 về ngân sách/provider production chỉ chặn phần thuê tài nguyên/vận hành tương ứng; không chặn Review G0, phân tích, thiết kế hoặc thử nghiệm local. Chưa tự gọi R1 là vừa sức cho một Sprint.
 
 ## Các phương án
 
@@ -15,7 +17,7 @@ Khả thi về thời gian/ngân sách chưa được xác nhận: không có h�
 | Chỉ GitHub + mạng xã hội/video | Tận dụng kênh có sẵn | Ít kiểm soát trải nghiệm và cấu trúc tổng thể | Kênh bổ sung và phương án đối chiếu |
 | Tiếp tục thêm HTML từng bài | Giữ prototype đơn giản | Sửa tay nhiều nơi, trái nhu cầu biên tập đã xác nhận | Không phù hợp làm nền nội dung |
 | Trình tạo web/CMS quản lý sẵn | Có thể xuất bản nhanh | Phụ thuộc gói, tùy biến, export và quyền | Ứng viên so sánh ở PW-15 |
-| Framework + CMS tích hợp | Kiểm soát UX/source, tái dùng auth/editor | Cần vận hành database, media và cập nhật | Phương án kiến trúc được khuyến nghị để thử |
+| Framework + CMS tích hợp | Kiểm soát UX/source, tái dùng auth/editor | Cần vận hành database, media, cập nhật và patch của phiên bản thử | Đã có spike local cho bài chữ; D-06/ADR còn Proposed, chưa chốt cho toàn R1 |
 | Backend/editor/auth tự xây | Kiểm soát cao | Khối lượng lớn, thêm trách nhiệm bảo mật | Chưa có nghiệp vụ biện minh cho R1 |
 
 ## Mô hình chi phí cần điền trước khi thuê dịch vụ
@@ -28,10 +30,12 @@ Chi phí tháng = hosting + database/backup + storage/băng thông media + email
 | Database | Dung lượng, kết nối, backup, môi trường preview | Chưa chọn provider/tài nguyên |
 | Media | Ảnh/video, dung lượng, lượt đọc, thời gian giữ | Ưu tiên video ở nguồn có sẵn; chưa chọn nền tảng |
 | Domain/email | Tên miền và kênh liên hệ được Sơn chọn | Chưa xác nhận |
-| Công sức | Buổi/giờ thực tế ở Planning và một lần xuất bản mẫu | Chưa đo |
+| Công sức | Buổi/giờ thực tế ở Planning và một lần Sơn tự xuất bản mẫu | Chưa xác nhận capacity hoặc đo công sức thao tác thực của Sơn |
 | Giới hạn chi tiêu | Mức tối đa và cách cảnh báo/đình chỉ khi vượt | D-08 chưa chốt |
 
-Không tạo tài khoản trả phí để hoàn tất một bảng ước lượng. PW-15 ghi báo giá/giới hạn có ngày và điều kiện; Sơn chọn trước khi kích hoạt tài nguyên.
+Không tạo tài khoản trả phí để hoàn tất một bảng ước lượng. Báo giá/giới hạn có ngày và điều kiện cần được đối chiếu trước khi chọn/kích hoạt tài nguyên tương ứng; bảng ngân sách production còn trống không chặn PW-15 local.
+
+PW-15 hiện có bằng chứng kỹ thuật và giới hạn local; chưa chọn provider hay có dự toán production được duyệt. Khi cần thuê tài nguyên, mới đối chiếu báo giá/giới hạn hiện hành cho cấu hình được chọn; không tự điền mức giá hoặc coi miễn phí là cam kết lâu dài.
 
 ## Thử nhu cầu và marketing
 

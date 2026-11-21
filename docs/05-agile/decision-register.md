@@ -6,8 +6,9 @@
 
 | ID | Cần quyết định | Căn cứ/đầu mối | Hạn theo công việc | Có thể tiếp tục trước đó |
 |---|---|---|---|---|
+| D-01 | Ưu tiên giữa các hành trình và phạm vi ra mắt R1; cấp độ/chuyên hướng tuyển dụng khi ảnh hưởng nội dung | Sơn theo Product brief, nhật ký D-01/D-16 và bản review G0; chưa mặc định nhóm nào ưu tiên hơn | Trước khóa phạm vi/commitment R1; chuyên hướng chỉ khi nội dung được chọn cần đến | Review, phân tích nhu cầu chung, phương án và thử local |
 | D-06 | Cơ chế editor/CMS/lưu/preview/publish | E-PW15-01 đã thử kỹ thuật local; Sơn cần đánh giá demo; ADR 0003 còn Proposed, có patch editor tạm | Trước tích hợp nền PW-16 | Audit, thiết kế, so sánh và spike cô lập |
-| D-02 | Capacity, nhịp và ngày Sprint thực tế | Sơn/người làm ở Planning; hai tuần chỉ là đề xuất | Trước Active | Chuẩn bị tài liệu và task độc lập |
+| D-02 | Người thực hiện, capacity, nhịp và ngày Sprint thực tế | Sơn/người làm ở Planning; hai tuần chỉ là đề xuất | Trước Active | Chuẩn bị tài liệu và task độc lập |
 | D-04 | Nội dung cá nhân/dự án được công khai | Sơn; vai trò, nguồn/credit và quyền sử dụng | Trước công khai dữ liệu thật | Template/fixture có nhãn |
 | D-05 | Kênh kết nối, có cần form máy chủ | Sơn chọn kênh, người phát triển thử kết quả | Trước PW-05/12 | Các luồng bài và hồ sơ mẫu |
 | D-08 | Chi phí tối đa, provider, tài nguyên và cách backup | Sơn dựa trên báo giá/giới hạn có ngày | Trước tạo dịch vụ phát sinh phí và production | Kiến trúc, local/test và mô hình chi phí |
@@ -18,6 +19,8 @@
 | D-07 | Ra mắt, index và chuyển production | Sơn sau release gate | Trước PW-06 | Preview noindex có quyền phù hợp |
 
 Cấp độ/chuyên hướng tuyển dụng chưa rõ nhưng không chặn spike editor. Chưa có quyết định trả phí không chặn việc viết contract hoặc thử local bằng dữ liệu thử.
+
+[Review G0/R1](../01-product/r1-review.md) nối các quyết định trên với tác động và cổng cần giải. Chưa có D-08 không chặn Review G0/nghiên cứu/local; chưa có D-02 chỉ chặn Sprint commitment/Active. Sơn giữ quyết định giá trị/phạm vi/chi phí, người thực hiện tự rà soát nguồn, tính nhất quán và kỹ thuật. Một test kỹ thuật không tự chốt D-01 hoặc thay đánh giá thao tác của Sơn ở D-06.
 
 ## Rủi ro và biện pháp
 

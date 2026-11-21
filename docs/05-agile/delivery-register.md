@@ -114,3 +114,15 @@ Bản upstream richtext-lexical 3.94.1 đã làm regression gõ→lưu ngay th�
 Bộ phiên bản, lệnh tái hiện, bản vá và demo tại [README spike](../../spikes/pw15/README.md). Quyết định tại ADR/decision register; story status chỉ ở backlog.
 
 Kiểm tra cuối bộ bàn giao: root `npm run check` PASS (13 HTML, 220 liên kết source, 232 liên kết tài liệu); `npm run check:plan` PASS (7 nhu cầu, 20 FR/NFR, 8 UC, 7 UI, 13 test intent, 42 backlog item). Typecheck bản sao sạch không có output Next/generated env cũng PASS. So diff/whitespace không có lỗi, kiểm credential không thấy secret thử trong bộ commit; source prototype, AGENTS và root package/Vercel config giữ nguyên. Đây là check local, chưa phải CI.
+
+## E-G0-01 — Review phạm vi R1 theo Product brief và feasibility
+
+Ngày 22/11/2026. Đầu vào: PR #1, nhánh `feature/pw15-authoring-spike`, commit `4b9d51c847e4f9a64da3bcb44679196d621ae76b`; main còn tại `6d0aa0f3e1e8d6c2857b93fed5e311d10e4baf65`. Đã đọc AGENTS/rules hiện hành; sáu tệp chịu tác động đã được so SHA blob với PR head trước sửa, không ghi đè thay đổi local không rõ nguồn.
+
+Đầu ra là [Review G0/R1](../01-product/r1-review.md): mục tiêu có căn cứ REQ/D, người dùng và giả thuyết; scope ra mắt/phần sau; phép kiểm tính hữu ích; kết luận khả thi có điều kiện; nguồn lực/rủi ro; tác động, thời điểm và phần việc vẫn tiếp tục được khi quyết định còn mở. Phạm vi R1 phân biệt với S01 và vẫn ở đề xuất.
+
+Cập nhật feasibility theo bằng chứng PW-15 đã có, bổ sung D-01 đang mở vào decision register, làm rõ người/capacity của D-02 và thứ tự Review G0 → yêu cầu → thiết kế/kiểm kỹ thuật → Planning trong SDLC. Không suy kiểm kỹ thuật thành UAT/giá trị thị trường. Ngân sách production chưa chốt không chặn review/nghiên cứu/local.
+
+Đây là rà soát hồ sơ, không phải lần chạy lại PW-15 hoặc nghiệm thu sản phẩm. Sơn chưa được ghi là đã duyệt ưu tiên/scope/editor/chi phí; S01 vẫn Forecast. Kết quả E-PW15-01 giữ nguyên là bằng chứng lịch sử, không thay bằng một lần kiểm tài liệu.
+
+Kiểm cuối: `npm run check` PASS (13 HTML, 220 liên kết source, 242 liên kết tài liệu); `npm run check:plan` PASS (7 nhu cầu, 20 FR/NFR, 8 use case, 7 màn hình, 13 test intent, 42 backlog item). Diff chỉ sáu tệp tài liệu, không có lỗi whitespace; không đổi requirement IDs, schema/API, runtime hoặc trạng thái story/Sprint. Không chạy lại build/browser/DB vì thay đổi này chỉ rà soát hồ sơ; không ghi đây là CI hoặc UAT.

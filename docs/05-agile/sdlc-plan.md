@@ -26,21 +26,22 @@ Tài liệu được dẫn trực tiếp từ [mục lục](../README.md). Mỗi
 
 | Gate | Khi nào | Bằng chứng tối thiểu | Nếu chưa đạt |
 |---|---|---|---|
-| G0 — Đủ cơ sở đầu tư lát đầu | Sau chuẩn bị baseline | Mục tiêu/phạm vi, audit, phương án, rủi ro, quyết định còn mở được nêu đúng | Bổ sung phần thiếu, vẫn làm task độc lập |
+| G0 — Đủ cơ sở đầu tư lát đầu | Sau chuẩn bị baseline | Mục tiêu/người dùng/phạm vi, feasibility/audit, phương án/nguồn lực/rủi ro, quyết định còn mở và tác động được nêu đúng | Bổ sung phần thiếu, vẫn làm task độc lập |
 | G1 — Sẵn sàng triển khai lát | Trước chọn/tích hợp story | Use case/AC, UI/data liên quan, test intent, phụ thuộc và lựa chọn kỹ thuật của lát đã rõ | Không code giả theo phỏng đoán; spike/refine đúng điểm chưa rõ |
 | G2 — Increment dùng được | Cuối lát/Sprint | Source tích hợp + AC/DoD + kết quả theo commit; preview/demo hoạt động | Chưa Done; ghi việc còn thiếu và không nâng chất lượng xuống |
 | G3 — Có thể phát hành | Trước public launch | Nội dung/quyền, luồng chính, DB/media/backup/rollback, cấu hình và chủ vận hành đạt release gate | Giữ preview và noindex |
 | G4 — Duy trì được sau phát hành | Trong vận hành/Review | Dấu hiệu lỗi, chi phí, restore và phản hồi thực tế | Ưu tiên sửa/vận hành trước mở scope |
 
-Đợt tái lập này tạo hồ sơ G0/G1 dạng đề xuất để review. Chưa có bằng chứng spike, UI/UAT hay R1 để tự ghi các gate đã Passed.
+Đợt tái lập ban đầu tạo hồ sơ G0/G1 dạng đề xuất. Cập nhật 22/11/2026: [Review G0/R1](../01-product/r1-review.md) đối chiếu mục tiêu, phạm vi, giá trị, nguồn lực/rủi ro và quyết định mở; đã có kiểm kỹ thuật local E-PW15-01, chưa có UAT của Sơn hoặc nghiệm thu R1. Không tự ghi các gate đã Passed. Quyết định ngân sách production chỉ chặn phần phụ thuộc, không chặn review/nghiên cứu/thử local.
 
 ## Trình tự công việc từ hiện trạng
 
-1. PW-33/34/35/36 hợp nhất phân tích, thiết kế, công nghệ và vận hành thành baseline; kiểm tính nhất quán.
-2. PW-15 kiểm chứng đề xuất editor/CMS/persistence/quyền bằng một bài; Sơn đánh giá thao tác, D-08 chỉ chặn phần thuê tài nguyên.
-3. Planning chọn một lát đủ nhỏ từ S01 với sức chứa thực; nếu chưa có lịch, công việc chuẩn bị được ghi đúng là chuẩn bị, không tạo Sprint giả.
-4. S01 chứng minh nháp riêng tư; S02 đưa nội dung đến public; sau đó hoàn thiện hồ sơ/dự án/video và vận hành theo roadmap.
-5. Mỗi lát cập nhật thiết kế/source/test cùng nhau; mỗi Review điều chỉnh phần sau, không viết lại cả kế hoạch vì một câu chat.
+1. Review G0: đối chiếu Product brief/feasibility với mục tiêu, người dùng, phạm vi R1, phương án, nguồn lực và rủi ro. Bàn giao bản rà soát R1; Sơn quyết định ưu tiên giá trị/phạm vi/chi phí ở đúng công việc phụ thuộc.
+2. Phân tích yêu cầu gần: thao tác, dữ liệu, kết quả, lỗi/quyền và AC đủ để thiết kế; dùng lại requirements/use cases đã có, bổ sung khoảng trống cần thiết.
+3. Review thiết kế/kiểm kỹ thuật: UX/UI, data/API đối chiếu hành vi; dùng kết quả PW-15 đã có, bổ sung phép thử còn thiếu khi ảnh hưởng lựa chọn. Sơn đánh giá editor trước tích hợp; không chạy lại spike chỉ để làm lại thứ tự trên giấy.
+4. Planning S01: chọn lát đủ nhỏ, người thực hiện, capacity/ngày, Goal/task và cách kiểm chứng. Thiếu lịch/nguồn lực thì giữ Forecast và tiếp tục việc chuẩn bị độc lập.
+5. S01 chứng minh nháp riêng tư; S02 đưa nội dung đến public; sau đó hoàn thiện hồ sơ/dự án/video và vận hành theo roadmap. R1 không đồng nghĩa một Sprint.
+6. Mỗi lát cập nhật thiết kế/source/test cùng nhau; mỗi Review điều chỉnh phần sau theo bằng chứng. Các PW-33/34/35/36 giữ phần baseline tương ứng, không tự được nghiệm thu bằng việc viết thêm tài liệu.
 
 ## Trách nhiệm và giới hạn thực tế
 

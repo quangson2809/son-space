@@ -76,3 +76,7 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 ## 21/11/2026 — Rà soát R1 và PW-15 có phần mềm thử
 
 Làm rõ phạm vi xác nhận/đề xuất và từng thao tác tạo→định dạng→lưu→mở lại→preview→publish→sửa. Thêm spike riêng Next/Payload/Lexical/PostgreSQL, kiểm DB/REST/browser/restart/content restore. Sửa lỗi lưu nhanh bằng patch có regression, khóa phiên bản/overrides. Cập nhật ADR theo bằng chứng, giữ Proposed; chuẩn bị S01 một lát private và decision còn mở. Không Active Sprint, thay nền prototype, CI hoặc production. Kết quả chi tiết tại E-PW15-01; trạng thái ở Product Backlog.
+
+## 22/11/2026 — Bàn giao Review G0/phạm vi R1
+
+Đối chiếu Product brief/feasibility thành bản review R1 có mục tiêu đã xác nhận, người dùng, phạm vi ra mắt/phần sau, bằng chứng tính hữu ích, nguồn lực/rủi ro và quyết định theo đúng thời điểm phụ thuộc. Tách ưu tiên giá trị khỏi thứ tự kỹ thuật và R1 khỏi S01. Cập nhật feasibility theo PW-15, D-01/D-02 và trình tự SDLC; giữ quyền chọn ưu tiên/phạm vi/chi phí ở Sơn. Ngân sách production chưa biết không chặn nghiên cứu hoặc local. Đợt này chỉ đổi hồ sơ; kiểm chứng ở E-G0-01.
