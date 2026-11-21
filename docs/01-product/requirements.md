@@ -1,44 +1,67 @@
-# Baseline yêu cầu sản phẩm
+# Đặc tả yêu cầu sản phẩm
 
-Phiên bản điều hành 2.0, ngày 21/11/2026. Đây là phần đã được Sơn nêu và cơ sở để lập kế hoạch; giải pháp và tiêu chí thực thi được quản lý ở backlog/ADR.
+Baseline SDLC 3.0 — 21/11/2026. **REQ** là nhu cầu Sơn đã nêu; **FR/NFR** là đặc tả thực thi được đề xuất từ nhu cầu đó, cần kiểm chứng trên lát đầu trước khi coi là thiết kế đã chốt. Không chuyển một chức năng của CMS thành yêu cầu chỉ vì công cụ hỗ trợ.
 
-## Yêu cầu đã xác nhận
+## Nhu cầu được xác nhận
 
-| ID | Nhu cầu | Truy vết công việc |
+| ID | Nhu cầu | Giới hạn thông tin |
 |---|---|---|
-| REQ-01 | Nhà tuyển dụng IT biết và tìm hiểu Sơn cho hướng phát triển phần mềm | PW-13, PW-04, PW-03, PW-05 |
-| REQ-02 | Chia sẻ kiến thức/trải nghiệm qua bài viết | PW-15, PW-16A/B/C, PW-07, PW-11 |
-| REQ-03 | Chia sẻ nội dung video | PW-31 |
-| REQ-04 | Trình bày dự án đã làm và đang làm | PW-04 |
-| REQ-05 | Chia sẻ bản thân; chủ đề có tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm, trải nghiệm và góc nhìn cuộc sống | PW-13, nội dung bài viết, PW-14 khi cần |
-| REQ-06 | Có cơ chế tạo và định dạng bài viết, không sửa trực tiếp HTML/CSS từng bài | PW-15, PW-16A/B/C, PW-07 |
+| REQ-01 | Nhà tuyển dụng IT biết và đọc về Sơn, hướng phát triển phần mềm | Chưa chốt cấp độ/chuyên hướng |
+| REQ-02 | Chia sẻ kiến thức và trải nghiệm qua bài viết | Chủ đề đa dạng; chưa cố định danh mục |
+| REQ-03 | Chia sẻ video | Chưa chọn nguồn lưu/nhúng |
+| REQ-04 | Trình bày dự án đã làm và đang làm | Vai trò, kết quả và quyền công khai cần đối chiếu |
+| REQ-05 | Chia sẻ bản thân/góc nhìn; tâm lý học, bán hàng, hoạch định tài chính–bảo hiểm | Không suy ra chứng nhận hoặc dịch vụ |
+| REQ-06 | Có cơ chế tạo và định dạng bài, không sửa HTML/CSS mỗi bài | Editor trực quan/Markdown chưa được Sơn chọn |
+| REQ-07 | Phát triển dài hạn, không cố định hạn hoàn thành | Sức chứa và ngày Sprint chưa biết |
 
-Các chủ đề không tự xác định thành danh mục bắt buộc, dịch vụ tư vấn hoặc chứng chỉ của Sơn.
+## Actor và ranh giới
 
-## Ràng buộc dự án đã nêu
+Người vãng lai đọc nội dung công khai. Sơn là chủ nội dung; thiết kế R1 khuyến nghị một quyền quản trị được cấp riêng. Chưa có yêu cầu nhiều tác giả, kiểm duyệt nhiều cấp, tài khoản người đọc, tài chính cá nhân hoặc tư vấn trực tuyến.
 
-- Dùng repository quangson2809/son-space để cả Sơn và người hỗ trợ đọc/cập nhật source, tài liệu.
-- docs chia sáu nhóm; src chứa mã ứng dụng; README là điểm bắt đầu.
-- Có nghiên cứu bốn website tham chiếu, chọn nguyên lý phù hợp thay vì sao chép tài sản.
-- Phát triển dài hạn, chưa có hạn hoàn thành cố định.
-- Làm theo một bộ kế hoạch Agile Scrum và quy trình thay đổi có kiểm soát.
+## Yêu cầu chức năng đề xuất
 
-## Phạm vi triển khai R1
+| ID | Hành vi có thể nghiệm thu | Căn cứ |
+|---|---|---|
+| FR-01 | Trang chủ/giới thiệu dẫn đến vai trò, dự án, nội dung và kênh kết nối đã duyệt | REQ-01/05 |
+| FR-02 | Danh sách và chi tiết dự án thể hiện trạng thái, bối cảnh, đóng góp, bằng chứng và giới hạn đúng nguồn | REQ-01/04 |
+| FR-03 | Chủ nội dung tạo/sửa văn bản có cấu trúc qua editor; dùng template chung, không sửa HTML | REQ-02/06 |
+| FR-04 | Lưu nháp ở kho nội dung, rời phiên và mở lại giữ nội dung/định dạng; lỗi lưu không báo thành công | REQ-06 |
+| FR-05 | Chủ nội dung xem trước bản đã lưu; người ngoài không xem được nháp | REQ-06 và nhu cầu bảo vệ nội dung chưa công khai |
+| FR-06 | Thao tác xuất bản/cập nhật có chủ đích; trang đọc và danh sách hiển thị phiên bản đã công khai | REQ-02/06 |
+| FR-07 | Người đọc mở URL bài trực tiếp, đọc cấu trúc được hỗ trợ và tìm nội dung liên quan | REQ-02 |
+| FR-08 | Tìm/lọc nội dung công khai; nháp không lọt qua tìm kiếm, metadata hoặc API | REQ-02, prototype tìm kiếm hiện có |
+| FR-09 | Trình bày video bằng phương án đã chọn, có tiêu đề/ngữ cảnh và đường dự phòng | REQ-03 |
+| FR-10 | Người quan tâm mở được kênh kết nối Sơn chọn; trạng thái phản ánh thao tác thật | Tầm nhìn kết nối, REQ-01/05 |
+| FR-11 | Chỉ chủ thể được cấp quyền tạo/sửa/xuất bản; không có đăng ký quản trị công khai | FR-03/04/05/06 cần ranh giới ghi |
+| FR-12 | Nội dung/media có cách sao lưu và phục hồi kiểm chứng được | Khả năng duy trì REQ-02/06 |
 
-[Kế hoạch 2.0](../05-agile/agile-plan.md) chuyển các nhu cầu trên thành hành trình vận hành: biên tập → lưu → xuất bản/đọc, cùng hồ sơ/dự án/video.
+FR-05/06/11/12 là yêu cầu an toàn và khả năng sử dụng của giải pháp được đề xuất, không phải tuyên bố Sơn đã mô tả đầy đủ quy trình nháp/duyệt.
 
-[Product Backlog](../05-agile/product-backlog.md) chứa thứ tự, trạng thái và tiêu chí thực thi. Các bước nháp/xem trước/quyền/backup là cách tổ chức triển khai cần kiểm chứng; không được mô tả là các chức năng đã tồn tại.
+## Bộ định dạng để thử ở PW-15
 
-## Những lựa chọn còn mở
+Đề xuất tối thiểu: đoạn văn, H2/H3, đậm/nghiêng, liên kết, danh sách và trích dẫn. Với nội dung lập trình, thử thêm code có ngôn ngữ; thử ảnh có alt/chú thích và video liên kết trước khi quyết định hỗ trợ upload/nhúng.
 
-Bộ định dạng tối thiểu, editor/công cụ quản lý, nơi lưu dữ liệu, cách dùng video, kênh liên hệ, nội dung công khai, ngân sách, sức chứa và ngày bắt đầu kỳ.
+Bảng phức tạp, HTML tùy ý, đổi font/màu từng đoạn, autosave, hẹn giờ và lịch sử khôi phục nâng cao chưa được chọn. [ADR 0003](../04-architecture/adr/0003-content-authoring.md) quy định cách chốt sau thao tác thử.
 
-Không cần tất cả lựa chọn để làm mọi task. [Decision register](../05-agile/decision-register.md) ghi rõ ai chốt, thời điểm và phần phụ thuộc.
+## Yêu cầu phi chức năng đề xuất
 
-## Quy tắc làm rõ và thay đổi
+| ID | Yêu cầu/điều kiện kiểm chứng | Cách xác minh |
+|---|---|---|
+| NFR-01 | Luồng chính dùng được ở 360 px, 768 px và desktop; không mất thao tác vì hover | Kiểm tra trực tiếp bàn phím/chạm, không tràn ngang ngoài khối code có chủ đích |
+| NFR-02 | Nhãn, focus, thứ tự đọc, thông báo lỗi rõ; giảm chuyển động được tôn trọng | Kiểm tra manual + công cụ hỗ trợ; không tự công bố chứng nhận WCAG |
+| NFR-03 | Quyền được kiểm ở server; đầu vào không thực thi script; nháp không lộ qua public | Test API/renderer/preview và dữ liệu đáp ứng |
+| NFR-04 | Không báo lưu trước khi kho nội dung xác nhận; dữ liệu còn sau restart; thử phục hồi | Tích hợp lưu/đọc và restore; localStorage đơn lẻ không đáp ứng |
+| NFR-05 | Trang đọc ưu tiên HTML có nội dung, media đúng kích thước và tải theo nhu cầu | Build/preview + đo trước/sau; chưa áp một điểm Lighthouse làm KPI sản phẩm |
+| NFR-06 | URL trực tiếp, metadata và chia sẻ tương ứng với bản công khai; preview noindex | HTTP/HTML và kiểm tra không lộ nháp; noindex không thay auth |
+| NFR-07 | Code/nội dung/tài nguyên phân định nơi lưu; tạo lại môi trường và export được | Lockfile/migration khi triển khai, hướng dẫn setup và thử trên môi trường sạch |
+| NFR-08 | Có log lỗi có ngữ cảnh nhưng không ghi secret/body nháp không cần thiết | Thử lỗi, kiểm tra log và thông tin người dùng nhìn thấy |
 
-Tiêu chí chi tiết phải quan sát được, gắn với mục tiêu và điều kiện thực tế. Không tự thêm giới hạn ký tự, quy tắc nghiệp vụ, endpoint, schema, KPI hoặc lịch giao chưa có căn cứ.
+Thông số về tải đồng thời, SLA, RPO/RTO và chi tiêu chưa có căn cứ. Chốt trước public launch bằng nhu cầu và phép đo, không tự hứa con số.
 
-Thông tin mới đi qua [change control](../05-agile/change-control.md), được đánh giá tác động và cập nhật baseline theo đợt có ý nghĩa.
+## Ngoài phạm vi R1 đề xuất
 
-Xem thêm [product brief](product-brief.md), [yêu cầu biên tập](content-authoring.md) và [nghiên cứu](../02-research/reference-study.md).
+Tài khoản người đọc, cộng đồng/bình luận, newsletter, thương mại, thanh toán, đặt lịch, streaming tự xây, nhiều cấp phê duyệt, đa ngôn ngữ, 3D/WebGL và mọi hiệu ứng từ website tham khảo.
+
+## Quản lý thay đổi
+
+[Use cases](use-cases.md) mô tả hành vi/lỗi; [data/API](../04-architecture/api-and-data.md) là hợp đồng thiết kế dự kiến, chưa là API đang chạy. [Traceability](../05-agile/traceability.json) nối yêu cầu → luồng → màn hình → story → test. Thay đổi material được xử lý tại [decision register](../05-agile/decision-register.md); không chặn các task độc lập.

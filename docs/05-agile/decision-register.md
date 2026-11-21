@@ -1,40 +1,36 @@
-# Quyết định rủi ro và phụ thuộc cần điều hành
+# Quyết định, rủi ro và phụ thuộc
 
-Đây là danh sách cần xử lý để thực hiện công việc, không phải lý do chờ chốt toàn bộ trước khi bắt đầu.
+Điểm chưa rõ chỉ chặn phần phụ thuộc. Tài liệu/thiết kế được phép đề xuất phương án; không coi đề xuất, sự im lặng hoặc khả năng của công cụ là quyết định đã chốt.
 
-## Điểm quyết định
+## Quyết định cần xử lý
 
-| Mã | Cần chốt | Người chịu trách nhiệm | Hạn theo công việc | Công việc phụ thuộc | Việc vẫn làm được |
-|---|---|---|---|---|---|
-| D-06 | Cách soạn, lưu, render, xuất bản và phương án quyền ghi | Người phát triển đề xuất qua PW-15; Sơn xác nhận thao tác và chi phí | Trước khi tích hợp PW-16A/B và PW-32 | Cơ chế nội dung thật | Đọc source, dựng spike riêng, so sánh phương án, chuẩn bị kiểm tra |
-| D-02 | Sức chứa và ngày Sprint | Sơn và người thực hiện | Kết thúc Planning | Kích hoạt Sprint và dự báo phạm vi | Chuẩn bị backlog, repo và spike giới hạn |
-| D-04 | Nội dung cá nhân/dự án được phép công khai | Sơn | Trước xuất bản thông tin thật | PW-04, PW-13 và release công khai | Xây template bằng fixture có nhãn |
-| D-05 | Kênh liên hệ và có cần form máy chủ | Sơn chọn kênh; người phát triển xác định giải pháp | Trước PW-05/PW-12 | Liên hệ thật | Luồng biên tập, đọc và hồ sơ mẫu |
-| D-08 | Ngân sách, tài nguyên bên ngoài và quyền vận hành | Sơn | Trước kích hoạt dịch vụ phát sinh chi phí | Provider lưu nội dung/media/email nếu cần | So sánh chi phí, giới hạn và khả năng xuất dữ liệu |
-| D-19 | Cách chia sẻ video | Sơn xác nhận nguồn nội dung; người phát triển đề xuất cách hiển thị | Trước PW-31 | Video trong bài/trang | Luồng bài chữ, fixture video công khai được phép dùng |
-| D-07 | Public launch và mở index | Sơn | Trước PW-06 | Công khai bản R1 | Preview có noindex |
+| ID | Cần quyết định | Căn cứ/đầu mối | Hạn theo công việc | Có thể tiếp tục trước đó |
+|---|---|---|---|---|
+| D-06 | Cơ chế editor/CMS/lưu/preview/publish | Người phát triển thử PW-15; Sơn đánh giá thao tác; ADR 0003 Proposed | Trước tích hợp nền PW-16 | Audit, thiết kế, so sánh và spike cô lập |
+| D-02 | Capacity, nhịp và ngày Sprint thực tế | Sơn/người làm ở Planning; hai tuần chỉ là đề xuất | Trước Active | Chuẩn bị tài liệu và task độc lập |
+| D-04 | Nội dung cá nhân/dự án được công khai | Sơn; vai trò, nguồn/credit và quyền sử dụng | Trước công khai dữ liệu thật | Template/fixture có nhãn |
+| D-05 | Kênh kết nối, có cần form máy chủ | Sơn chọn kênh, người phát triển thử kết quả | Trước PW-05/12 | Các luồng bài và hồ sơ mẫu |
+| D-08 | Chi phí tối đa, provider, tài nguyên và cách backup | Sơn dựa trên báo giá/giới hạn có ngày | Trước tạo dịch vụ phát sinh phí và production | Kiến trúc, local/test và mô hình chi phí |
+| D-19 | Link hoặc nhúng video, nguồn và quyền nội dung | Sơn xác nhận nguồn; người phát triển đánh giá fallback/privacy | Trước PW-31 | Bài chữ và vùng video mô tả |
+| D-21 | Chính sách file: nháp riêng tư, public khi nào, kho/export | Người phát triển đưa phương án; Sơn chọn mức riêng tư/chi phí | Trước upload media thực | Lát bài chữ, media public được phép dùng |
+| D-22 | Ẩn/xóa bài, đổi URL, thời gian giữ phiên bản | Sơn chọn hành vi; người phát triển đánh giá mất dữ liệu/redirect | Trước chức năng phá hủy hoặc retention | Tạo/lưu/preview/publish và giữ slug |
+| D-23 | Khôi phục tài khoản, owner vận hành, backup/RPO/RTO | Sơn/người vận hành, căn cứ thử restore và cơ chế auth chọn | Trước public launch | Test recovery với tài khoản/dữ liệu thử |
+| D-07 | Ra mắt, index và chuyển production | Sơn sau release gate | Trước PW-06 | Preview noindex có quyền phù hợp |
 
-Không cần chốt cấp độ tuyển dụng, toàn bộ tiểu sử hoặc mọi chủ đề cá nhân trước khi xây luồng nội dung.
+Cấp độ/chuyên hướng tuyển dụng chưa rõ nhưng không chặn spike editor. Chưa có quyết định trả phí không chặn việc viết contract hoặc thử local bằng dữ liệu thử.
 
-## Tiêu chí cho PW-15
+## Rủi ro và biện pháp
 
-So sánh phương án bằng: thao tác soạn/định dạng thực tế; lưu bền; quyền ghi/nháp; tích hợp trang đọc và URL; preview; export/backup; chi phí/vận hành; khả năng đổi công cụ.
-
-Không chọn vì tên công nghệ phổ biến. Không yêu cầu viết CMS riêng nếu một giải pháp sẵn hoặc cách tổ chức đơn giản đáp ứng đúng nhu cầu.
-
-Đầu ra: ADR 0003 được cập nhật bằng bằng chứng, một phương án chọn và lý do, kế hoạch tích hợp/kiểm tra, điều kiện xem lại. Nếu chưa chốt một quyết định vật chất, chỉ chặn task tích hợp tương ứng.
-
-## Rủi ro hiện có
-
-| Rủi ro | Dấu hiệu/ảnh hưởng | Cách xử lý | Đầu mối |
+| ID | Rủi ro/ảnh hưởng | Giảm thiểu gắn công việc | Người xử lý |
 |---|---|---|---|
-| Scope thay theo chat | Nhiều mục tiêu chen vào kỳ, không có Increment | Dùng CR và backlog, giữ một Sprint Goal | Sơn/người điều hành |
-| Chưa rõ sức chứa | Sprint quá tải hoặc không có người Verify | Chọn ít việc và dự báo theo thời gian thật | Sơn/người thực hiện |
-| Chọn editor nhưng chưa có đường lưu/xuất bản | Demo đẹp nhưng nội dung mất hoặc phải sửa HTML | PW-15 thử trọn một lát đến lưu/đọc | Người phát triển |
-| Lưu dữ liệu ngoài Git không có phục hồi | Rollback code không cứu được bài | Kiểm tra export/backup/restore trong PW-21 | Người phát triển |
-| Môi trường làm việc gián đoạn | Source/tài liệu chỉ còn trong phiên chat | Git là nguồn chuẩn, bàn giao có commit và bằng chứng | Người thực hiện |
-| Thiếu nội dung thật | Template bị hiểu là hồ sơ đã duyệt | Dùng fixture có nhãn, tách cổng nội dung khỏi việc code | Sơn |
-| Chưa có kiểm tra UI | HTTP xanh nhưng luồng không dùng được | Verify bằng trình duyệt, ghi môi trường thật | Người thực hiện |
-| Phát sinh phí/phụ thuộc provider | Giải pháp không duy trì được | D-08 trước kích hoạt; có phương án export | Sơn/người phát triển |
+| RISK-01 | Chat làm scope đổi liên tục | Change control, một Product Goal/Sprint Goal, cập nhật theo đợt | Sơn/người điều hành |
+| RISK-02 | Đẹp nhưng không viết/lưu được | PW-15 thử trọn lát; S01 kiểm mất dữ liệu/lỗi lưu | Người phát triển |
+| RISK-03 | Lộ nháp qua REST, server query, bundle hoặc URL file | PW-32, T-03/05/08; D-21 trước upload | Người phát triển |
+| RISK-04 | Rollback code không cứu được nội dung | PW-21, T-10, DB/media restore tách khỏi deployment | Người vận hành |
+| RISK-05 | Phí/provider hoặc cập nhật stack không duy trì được | So sánh/export/lockfile, chốt D-08 trước thuê, review dependency | Sơn/người phát triển |
+| RISK-06 | Sprint quá tải hoặc chờ duyệt mọi việc | Capacity thật, chia lát; unknown chỉ chặn phụ thuộc | Sơn/người làm |
+| RISK-07 | Nội dung mẫu/thành tích sai được public | Fixture có nhãn, D-04, kiểm candidate trước launch | Sơn |
+| RISK-08 | HTTP xanh nhưng thao tác lỗi | Browser/mobile/phím theo test strategy, ghi giới hạn thật | Người thực hiện |
+| RISK-09 | Thất lạc môi trường/tài liệu | Git source chuẩn, checkpoint và bàn giao có commit | Người thực hiện |
 
-Mỗi Review cập nhật rủi ro còn thực tế, tránh giữ một checklist cảnh báo cố định không gắn công việc.
+Không duy trì cảnh báo chung không có công việc xử lý. Tại Review, ghi rủi ro nào đã được thử hoặc còn thực tế; chưa có bằng chứng thì không đóng.

@@ -1,0 +1,54 @@
+# Chiến lược kiểm thử theo rủi ro
+
+Baseline 3.0. Đây là **kế hoạch test**, không phải kết quả đã chạy. Nguồn hiện hành mới có npm run check cho prototype và npm run check:plan cho hồ sơ.
+
+## Mức và môi trường
+
+Kiểm tĩnh/type/build cho thay đổi source/config; test logic cho renderer/validation/search; tích hợp DB thật cùng loại với production để kiểm persistence/quyền/draft; E2E/browser cho hành trình biên tập/đọc; UAT để Sơn đánh giá thao tác và nội dung.
+
+Không chạy full suite một cách máy móc. Mở rộng khi đổi schema/auth/access/renderer hoặc test thất bại có nguy cơ ảnh hưởng nhiều luồng. Test UI phải dùng trình duyệt; HTTP 200 không thay được thao tác, focus hoặc trải nghiệm mobile.
+
+## Kịch bản kiểm thử có mã
+
+| ID | Kịch bản và oracle | Mức / dữ liệu / story |
+|---|---|---|
+| T-01 | Tạo bài có bộ định dạng đã chọn, lưu, rời phiên/restart phù hợp, mở lại đúng cấu trúc | Integration + E2E; fixture có nhãn; PW-16A/B |
+| T-02 | Lỗi DB/mạng/hết phiên: không báo lưu thành công, không đổi public, giữ bản nhập khi còn trang và thử lại | Integration + browser; PW-16B |
+| T-03 | Khách gọi tạo/sửa/publish/read draft/version/preview; không nhận dữ liệu hoặc quyền; bootstrap public bị đóng | API/server integration; cả REST/Local API và file nếu có; PW-32 |
+| T-04 | Public URL bài hoạt động, 404 rõ, preview có quyền, body/metadata dùng bản đúng | HTTP + browser; PW-07/22 |
+| T-05 | Paste/link/node nguy hiểm không chạy script; code/ảnh/link render an toàn; unsupported block có xử lý | Logic + integration + browser; PW-07/32 |
+| T-06 | Luồng chính tại 360/768/desktop, keyboard/focus và reduced motion; toolbar không chặn nhập | Browser/manual; PW-18/19 và mọi UI story |
+| T-07 | Publish rồi lưu nháp mới: khách vẫn thấy public cũ; publish cập nhật đổi đúng; slug trùng/field thiếu/lỗi đồng bộ xử lý đúng | Integration + E2E; PW-16C/22 |
+| T-08 | List/search/metadata/index chỉ public; truy vấn tiếng Việt có/không dấu, rỗng/không kết quả/lỗi nguồn | Logic + API/browser; PW-11/32 |
+| T-09 | Nhà tuyển dụng thử tìm vai trò/đóng góp; người xem mở video/fallback và kênh kết nối; ghi phản hồi thật | UAT/manual; PW-13/04/31/05/23 |
+| T-10 | Backup/export và restore sang môi trường khác; nội dung/quan hệ/file/quyền đúng; rollback code kiểm riêng | Operations integration; PW-21 |
+| T-11 | Build/preview từ commit sạch, URL/asset/noindex và migration tương ứng; kết quả CI gắn commit | CI + HTTP/operations; PW-02B |
+| T-12 | Đo trang đọc/dự án trên preview, media/bundle/layout; ghi môi trường, kết quả và vấn đề cần sửa | Performance/browser; PW-20 |
+| T-13 | Kiểm thông tin public/credit/link, cấu hình môi trường, recovery, owner vận hành và quyết định index | Release review; PW-06 |
+
+Oracle cụ thể chốt khi stack/schema được chọn: trường public bắt buộc, shape lỗi của CMS, cách phục hồi chưa lưu và media policy. Không bịa một endpoint đang chạy để điền test.
+
+## Test data và ranh giới
+
+Dùng bài tiếng Việt ngắn/dài có heading, link, danh sách và code; thêm ảnh/video khi scope được chốt. Có bài mới chưa public và bài public có nháp sửa. Có slug trùng và payload không hợp lệ. Không cần dữ liệu cá nhân thật để chứng minh kỹ thuật.
+
+DB test tách production; dùng credential thử. Không đưa mật khẩu/token vào Git/log. Nhãn fixture giữ ở dữ liệu thử, không làm public giả hồ sơ thật.
+
+## Chọn test theo thay đổi
+
+| Thay đổi | Kiểm tra tối thiểu phù hợp |
+|---|---|
+| Chỉ hồ sơ/plan | Link/ID/phụ thuộc/truy vết, diff và tính nhất quán thuật ngữ |
+| Editor/lưu/DB | T-01/02/03, build/type, migration và T-06 phần ảnh hưởng |
+| Access/auth/preview | T-03/04/05, kiểm public metadata/search/media có liên quan |
+| Publish/list/search | T-03/04/07/08, UI của phần đổi |
+| Template/visual/motion | T-04/06 và T-12 khi ảnh hưởng media/layout/bundle |
+| Deploy/schema/backup | T-10/11/13 và regression luồng đọc/ghi bị ảnh hưởng |
+
+Không dùng test giả mô phỏng đúng một hàm rồi coi đã chứng minh DB bền hoặc quyền CMS. Chức năng chịu rủi ro mất dữ liệu/lộ nháp cần tích hợp thực.
+
+## Kết quả và nghiệm thu
+
+Ghi commit, môi trường, dữ liệu, thao tác/lệnh, expected/actual và PASS/FAIL/BLOCKED/NOT_RUN. Liên kết log/ảnh/URL khi có. Lỗi có bước tái hiện và tác động; không xóa test chỉ để xanh.
+
+Sơn xác nhận thao tác và nội dung; nếu chưa thử thì ghi chưa UAT. Không lấy một lần test định tính làm tỷ lệ chuyển đổi thị trường. Kết quả nằm trong delivery register; traceability chỉ chỉ ra **cần test gì**.

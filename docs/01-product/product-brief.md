@@ -1,66 +1,41 @@
-# Tầm nhìn phạm vi và đối tượng
+# Tầm nhìn và phạm vi sản phẩm
 
-Cập nhật ngày 21/11/2026 từ câu trả lời trực tiếp của Sơn.
+## Mục tiêu đã xác nhận
 
-## Mục tiêu đã được Sơn xác nhận
+Son's Space là nơi Sơn giới thiệu bản thân và công việc, chia sẻ tri thức/trải nghiệm bằng bài viết và video. Nhà tuyển dụng IT có thể đọc và đánh giá Sơn cho công việc phát triển phần mềm. Website trình bày dự án đã làm và đang làm.
 
-1. Để nhà tuyển dụng IT biết đến và đọc những thông tin về Sơn.
-2. Chia sẻ trải nghiệm cá nhân và kiến thức với mọi người qua bài viết và video.
-3. Chia sẻ, trình bày các dự án đã làm và đang làm.
-4. Chia sẻ về bản thân.
+Sơn muốn có cơ chế tạo và định dạng bài, không sửa HTML/CSS cho từng nội dung. Dự án phát triển dài hạn, không có hạn hoàn thành cố định. Chưa xác nhận sức chứa mỗi tuần.
 
-Nhà tuyển dụng IT là nhóm mục tiêu đã được xác nhận. Hướng vị trí Sơn muốn được tuyển dụng là phát triển phần mềm. Cấp độ và chuyên hướng cụ thể còn cần làm rõ, cùng thứ tự đầu tư giữa bốn mục tiêu. Giả định cũ ưu tiên khách hàng/đối tác chưa được Sơn chọn làm trọng tâm.
+## Người dùng và việc họ cần làm
 
-## Nhóm người dùng
+| Nhóm | Nhu cầu đã nêu hoặc giả thuyết để thử | Giá trị website cần thể hiện |
+|---|---|---|
+| Nhà tuyển dụng IT | Đã xác nhận: biết và đọc về Sơn | Vai trò, dự án, tư duy và bằng chứng dễ tìm |
+| Người đọc/người xem | Đã xác nhận: tiếp cận trải nghiệm, kiến thức, bài/video | Nội dung rõ, dễ đọc/xem và khám phá tiếp |
+| Bạn bè/người quan tâm | Đã xác nhận: hiểu thêm về Sơn | Câu chuyện, góc nhìn và cách kết nối |
+| Đối tác/khách hàng | Được nhắc ở tầm nhìn ban đầu; chưa rõ dịch vụ | Giả thuyết: đánh giá khả năng cộng tác; chưa dựng quy trình bán hàng |
+| Sơn, chủ nội dung | Đã xác nhận: tạo, định dạng và chia sẻ | Biên tập tách khỏi mã giao diện, có khả năng duy trì |
 
-| Nhóm | Nhu cầu cần phục vụ |
-|---|---|
-| Nhà tuyển dụng IT | Tìm hiểu Sơn, công việc và những nội dung thể hiện năng lực/cách suy nghĩ |
-| Người đọc/người xem | Đọc bài, xem video về kiến thức, trải nghiệm và góc nhìn của Sơn |
-| Bạn bè/người quen | Biết Sơn đang làm, quan tâm và chia sẻ điều gì |
-| Đối tác/khách hàng | Nhóm đã xuất hiện trong bối cảnh ban đầu; chưa chốt phạm vi phục vụ ở giai đoạn gần |
-| Sơn | Trình bày dự án và duy trì nội dung về nghề nghiệp lẫn cá nhân |
+Không tự gán Sơn là senior, chuyên gia tư vấn, nhà hoạch định tài chính được chứng nhận hoặc một công ty dịch vụ.
 
-## Chất liệu cá nhân đã nêu
+## Chất liệu cá nhân
 
-Sơn vừa làm rõ các chủ đề ngoài lập trình:
-- Tâm lý học.
-- Bán hàng.
-- Hoạch định tài chính – bảo hiểm.
+Hướng nghề nghiệp: phát triển phần mềm. Chủ đề ngoài lập trình Sơn nêu gồm tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm; các trao đổi trước có kiến thức xã hội, trải nghiệm và góc nhìn cuộc sống.
 
-Trong trao đổi trước đó, Sơn cũng nêu kiến thức xã hội, trải nghiệm và góc nhìn cuộc sống. Vai trò và kinh nghiệm trong từng lĩnh vực, cũng như dạng bài viết/video muốn chia sẻ, còn cần khai thác.
+Đây là nguồn đề tài, chưa phải taxonomy cố định, danh mục dịch vụ hoặc chứng nhận chuyên môn.
 
-Đây là các chất liệu nội dung do Sơn nêu, chưa xác định thành danh mục cố định, chuyên môn được chứng nhận hoặc dịch vụ tư vấn.
+## R1 đề xuất để kiểm chứng
 
-## Phạm vi được tổ chức trong kế hoạch 2.0
+Một hệ thống thống nhất cho hồ sơ, dự án, nội dung bài/video và kết nối. Nền cần kiểm chứng trước là một lát viết → lưu → mở lại → xem trước → công khai → đọc. Hồ sơ/dự án được xây bằng template và nội dung được phép dùng.
 
-Luồng biên tập đến người đọc là nền của R1: tạo, định dạng, lưu, xuất bản và cập nhật nội dung. Hồ sơ/dự án/video và phần kết nối hoàn thiện hình hài sản phẩm theo [roadmap](../05-agile/roadmap.md).
+R1 không bao gồm mặc định tài khoản độc giả, bình luận, newsletter, thương mại, thanh toán, đặt lịch, đa ngôn ngữ hay máy chủ streaming. Những ý tưởng này ở Later và cần yêu cầu mới trước khi đầu tư.
 
-Nguồn yêu cầu hiện hành là [baseline yêu cầu](requirements.md); công việc và tiêu chí thực thi ở [Product Backlog](../05-agile/product-backlog.md).
+## Chuyển hóa bốn nguồn
 
-Sơn đã xác nhận cần cơ chế tạo và định dạng bài viết mà không sửa HTML/CSS từng bài. Đây là yêu cầu nền tảng cho hoạt động chia sẻ nội dung. Xem [cơ chế biên tập](content-authoring.md).
+Wecommit gợi ý bằng chứng và sự rõ ràng khi hợp tác; Dennis gợi ý trình bày dự án; Lynn gợi ý cá tính; Code Dạo gợi ý tổ chức và liên kết nội dung. [Nghiên cứu](../02-research/reference-study.md) là đầu vào, không phải danh sách chức năng phải sao chép.
 
-Cách tổ chức bài viết/video, trình soạn thảo, nơi lưu/xuất bản, mức chi tiết cho dự án đang làm và vị trí thông tin cá nhân còn cần lựa chọn. Chưa chọn nền tảng video, CMS, API hoặc database cụ thể.
+## Thành công cần kiểm chứng
 
-## Bốn vai trò tham chiếu
+Sơn thao tác được cơ chế biên tập; nhà tuyển dụng tìm đúng dự án và nêu đúng đóng góp; người đọc hiểu nội dung và có đường tiếp tục phù hợp. Chưa có kết quả thử, traffic, tỷ lệ chuyển đổi hoặc lợi nhuận để tuyên bố đạt các mục tiêu này.
 
-Wecommit: niềm tin và cách hợp tác. Dennis: trình bày công việc. Lynn: cá tính và thử nghiệm. Code Dạo: nội dung và đường đọc tiếp.
-
-Đây là định hướng chuyển hóa, không phải yêu cầu sao chép thiết kế hoặc chức năng của các nguồn.
-
-## Thời gian và cách phát triển
-
-Sơn không cố định thời gian phát triển dự án này. Chưa có hạn hoàn thành. Quỹ giờ mỗi tuần và nhịp làm việc vẫn chưa xác nhận; không suy ra phải bỏ timebox hoặc tự chuyển sang một phương pháp khác.
-
-Các mốc phát triển đo bằng kết quả. Bộ kế hoạch 2.0 chọn chu kỳ chuẩn hai tuần khi vận hành Sprint; ngày và sức chứa được xác nhận ở Planning, không tự gắn hạn hoàn thành toàn dự án.
-
-## Điều còn mở
-
-- Cấp độ và chuyên hướng trong phát triển phần mềm; bằng chứng phù hợp để thể hiện.
-- Thứ tự ưu tiên triển khai giữa mục tiêu nghề nghiệp, nội dung và cá nhân.
-- Tiểu sử, ảnh, video, vai trò dự án và thông tin được phép công khai.
-- Kênh liên hệ thật.
-- Cách xuất bản, nguồn video, quỹ giờ, ngân sách và người thử.
-- Điều kiện ra mắt và quyết định mở index.
-
-Nguồn: [kế hoạch Agile](../05-agile/agile-plan.md), [nghiên cứu](../02-research/reference-study.md), [nhật ký quyết định](../06-decisions/decision-log.md).
+Xem [kế hoạch khả thi](feasibility.md), [yêu cầu](requirements.md) và [roadmap](../05-agile/roadmap.md).

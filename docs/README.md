@@ -1,16 +1,29 @@
-# Tài liệu phát triển Son's Space
+# Hồ sơ phát triển SDLC 3.0
 
-Nguồn điều hành hiện hành là bộ kế hoạch 2.0 ngày 21/11/2026.
+Ngày lập lại: 21/11/2026. Hồ sơ này liên kết từ nhu cầu đến thiết kế, công việc, kiểm chứng và vận hành. Thiết kế đích là đề xuất kỹ thuật, chưa phải source đã triển khai hoặc quyết định dịch vụ trả phí.
 
-| Nhóm | Điểm bắt đầu | Dùng để |
-|---|---|---|
-| Sản phẩm | [Baseline yêu cầu](01-product/requirements.md), [brief](01-product/product-brief.md) | Hiểu mục tiêu và nhu cầu đã xác nhận |
-| Nghiên cứu | [Nghiên cứu bốn website](02-research/reference-study.md) | Tra nguồn và lý do chọn mẫu |
-| Thiết kế | [Thiết kế](03-design/README.md) | Chuẩn bị UX/UI/motion cho story |
-| Kiến trúc | [Kiến trúc](04-architecture/architecture.md), [ADR](04-architecture/adr/README.md) | Quyết định trách nhiệm và tích hợp |
-| Điều hành | [Kế hoạch 2.0](05-agile/README.md), [backlog](05-agile/product-backlog.md), [S01](05-agile/sprints/S01.md) | Chọn và thực hiện công việc |
-| Quyết định | [Decision log](06-decisions/decision-log.md), [changelog](06-decisions/changelog.md) | Truy vết thay đổi đã thực hiện |
+## Nơi quản lý chính thức
 
-Nhu cầu → backlog → Sprint/task → phần mềm → kiểm chứng → review. Thông tin mới theo [change control](05-agile/change-control.md).
+| Câu hỏi | Nguồn chuẩn |
+|---|---|
+| Sản phẩm cho ai, giá trị và giới hạn? | [Product brief](01-product/product-brief.md), [khả thi](01-product/feasibility.md) |
+| Yêu cầu nào đã được Sơn nêu? Giải pháp nào đang đề xuất? | [Requirements](01-product/requirements.md) |
+| Luồng, lỗi và quyền ra sao? | [Use cases](01-product/use-cases.md), [cơ chế nội dung](01-product/content-authoring.md) |
+| Chất liệu cũ nào được giữ? | [Audit](02-research/baseline-audit.md), [nghiên cứu](02-research/reference-study.md), [catalog](02-research/pattern-catalog.md) |
+| Bố cục, trạng thái và tương tác? | [Màn hình](03-design/screen-specifications.md), [wireframe](03-design/wireframes.svg), [UX](03-design/ux.md), [UI](03-design/ui-and-design-system.md), [motion](03-design/motion.md) |
+| Thành phần nào dùng công nghệ nào? | [Architecture](04-architecture/architecture.md), [technology stack](04-architecture/technology-stack.md) |
+| Dữ liệu và giao tiếp giữa các phần? | [Data/API](04-architecture/api-and-data.md), [ADR](04-architecture/adr/README.md) |
+| Phát triển theo quy trình gì? | [SDLC](05-agile/sdlc-plan.md), [Agile](05-agile/agile-plan.md), [working agreement](05-agile/working-agreement.md) |
+| Làm việc gì, trạng thái nào? | [Product Backlog](05-agile/product-backlog.md) — nguồn duy nhất của trạng thái story |
+| Kỳ gần làm gì? | [S01](05-agile/sprints/S01.md), [S02](05-agile/sprints/S02.md), [roadmap](05-agile/roadmap.md) |
+| Thử gì, đạt bằng cách nào? | [Test strategy](05-agile/test-strategy.md), [traceability](05-agile/traceability.json), [DoD](05-agile/definition-of-done.md) |
+| Đã chạy và kiểm chứng gì? | [Delivery register](05-agile/delivery-register.md); báo cáo lịch sử giữ nguyên ngày/phạm vi |
+| Deploy, backup, rollback, bảo trì? | [Runbook](04-architecture/deployment-and-operations.md), [release gate](05-agile/quality-and-release.md) |
+| Điều gì chưa chốt? | [Decision register](05-agile/decision-register.md); lựa chọn đã có trong [decision log](06-decisions/decision-log.md) |
+| Thông tin mới cập nhật thế nào? | [Change control](05-agile/change-control.md), [documentation policy](06-decisions/documentation-policy.md) |
 
-Trạng thái story chỉ ở Product Backlog; bằng chứng ở delivery register. Không dùng số tài liệu hoặc lịch sử chat làm tiến độ phần mềm.
+## Cách dùng
+
+Bắt đầu một thay đổi bằng yêu cầu/story → luồng và thiết kế liên quan → source → kiểm tra → bằng chứng. Không coi một hàng backlog là đặc tả đầy đủ, hoặc coi có tài liệu là tính năng Done.
+
+Nghiên cứu ngày 20/11 và báo cáo phục hồi nguồn là chất liệu có thời điểm. SDLC 3.0 thay thế phần điều hành cũ; không sửa lại lịch sử để trông như đã hoàn thành kế hoạch mới.

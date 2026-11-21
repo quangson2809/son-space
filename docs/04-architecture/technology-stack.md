@@ -1,0 +1,57 @@
+# Công nghệ theo từng phần và cách chọn
+
+Ngày khảo sát: 21/11/2026. **Trạng thái: phương án thiết kế khuyến nghị, chưa triển khai/chốt phiên bản.** Stack hiện tại vẫn là HTML/CSS/JavaScript + Node server tĩnh.
+
+## Tiêu chí lựa chọn
+
+Phải đáp ứng biên tập không sửa HTML, persistence thật, bảo vệ nháp, giao diện riêng, URL/SEO, export/restore và chi phí có thể duy trì. Ưu tiên giảm phần phải tự xây; không chọn theo độ nổi tiếng hoặc vì muốn sử dụng nhiều công nghệ trên portfolio.
+
+## So sánh ở mức kiến trúc
+
+| Phương án | Điểm phù hợp | Đánh đổi cần thử | Đề xuất |
+|---|---|---|---|
+| WordPress quản lý sẵn hoặc headless | Editor/CMS phổ biến, có nhiều lựa chọn vận hành | Tích hợp preview, theme riêng, plugin/cập nhật và export | Ứng viên đối chiếu nếu thao tác editor quan trọng hơn tích hợp TypeScript |
+| Next.js + CMS SaaS | Frontend riêng, giảm một phần vận hành CMS | Gói/giới hạn, dữ liệu ngoài Git, schema/export/preview | Ứng viên nếu ngân sách và phụ thuộc dịch vụ được chấp nhận |
+| Next.js + Payload + PostgreSQL | Một codebase, Admin/editor/access/draft, renderer riêng | Cần DB/media bền và kiểm đúng quyền; phụ thuộc tương thích phiên bản | Khuyến nghị thử trước ở PW-15 |
+| Astro hoặc bộ tạo trang + nội dung Git/Markdown/CMS Git | Trang đọc nhẹ, source/nội dung phiên bản hóa | Thao tác Markdown/quy trình build, nháp/preview và media | Phương án tốt nếu Sơn chọn luồng viết phù hợp |
+| Next.js + backend/editor/auth tự xây | Tùy biến rộng | Khối lượng và rủi ro cao với nghiệp vụ hiện tại | Chưa chọn cho R1 |
+
+Chưa thực hiện benchmark hoặc spike so sánh, vì vậy không chấm điểm số giả. Nếu giải pháp khuyến nghị không qua phép thử thao tác/vận hành, chuyển ứng viên thay vì bảo vệ lựa chọn ban đầu.
+
+## Bản đồ công nghệ đề xuất
+
+| Phần | Công nghệ ứng viên | Dùng để làm gì | Điều kiện chốt |
+|---|---|---|---|
+| Web public và server | Next.js App Router + React + TypeScript | Route, render HTML, trang bài/dự án, metadata và preview | Tương thích Payload, build/route trực tiếp trên môi trường đích |
+| Quản trị/nội dung/quyền | Payload CMS | Collections/globals, Admin UI, validation, auth/access, draft/publish | Test quyền, bootstrap và toàn bộ lát biên tập |
+| Soạn bài | Lexical tích hợp Payload | Nội dung có cấu trúc và bộ định dạng được chọn | Sơn thử thao tác, renderer tương đương, export không mất cấu trúc |
+| Lưu dữ liệu | PostgreSQL qua adapter Payload | Bài/phiên bản, dự án, hồ sơ, tài khoản; migration | Local/test/prod cùng loại DB; chốt provider/backup trước deploy có dữ liệu |
+| Media | Storage adapter tương thích; cân nhắc Vercel Blob hoặc S3-compatible | Giữ ảnh/file ngoài filesystem tạm | D-21 quyền file nháp, export, chi phí và cấu hình được thử |
+| Video | Link/nhúng nguồn được chọn | Chia sẻ nội dung xem được, có fallback | D-19; chưa xây máy chủ streaming |
+| UI/style | CSS, token và font tiếng Việt kế thừa prototype | Bố cục, typography, responsive, theme | Kiểm nội dung thật/tương phản; chưa cần một UI framework mới |
+| Motion | CSS transitions trước | Phản hồi thao tác và nhấn vừa đủ | Thử reduced motion/hiệu năng trước thêm thư viện |
+| Kiểm tra | Công cụ TypeScript/lint của stack + runner phù hợp; Playwright cho luồng chính | Build/type, tích hợp DB/quyền, E2E lưu–đọc | Chốt package sau skeleton; không cài chỉ để ghi tên vào kế hoạch |
+| CI/CD | GitHub Actions + Vercel preview | Kiểm tra theo thay đổi, preview gắn commit, release có thể quay lại | PW-02B, quyền CI và cấu hình repo thực tế |
+| Log/vận hành | Log runtime và lỗi ứng dụng có ngữ cảnh | Phát hiện lỗi biên tập/đọc, điều tra theo phiên bản | Không ghi secret hoặc toàn body nháp |
+| Email | Chưa chọn | Chỉ khi kênh liên hệ hoặc khôi phục tài khoản cần | D-05/D-23, không tự tích hợp provider |
+
+PostgreSQL được khuyến nghị để không phải thiết kế chuyển SQLite local sang Postgres production ngay sau spike. Đây chưa phải yêu cầu database do Sơn áp đặt. Không lưu bài hoặc file quan trọng vào filesystem tạm của runtime Vercel.
+
+## Phiên bản và phụ thuộc
+
+Không dùng một chữ “latest” làm đặc tả tái tạo môi trường. PW-15 phải ghi phiên bản Node/Next/React/Payload/adapter/editor hỗ trợ lẫn nhau, cài cùng dòng tương thích và commit lockfile. Những package @payloadcms đi cùng phiên bản tương thích theo hướng dẫn của nhà cung cấp.
+
+Môi trường audit đang có Node 24.22.3; con số đó không tự thành runtime production. Kiểm runtime hỗ trợ ở hosting, build sạch và kiểm lỗ hổng liên quan trước chốt. Nếu thử không chạy được, ghi Blocked/Fail và nguyên nhân, không tự chọn phiên bản từ trí nhớ.
+
+## Tài liệu kỹ thuật chính thức đã đối chiếu
+
+- [Payload installation](https://payloadcms.com/docs/getting-started/installation): tích hợp trong Next.js, route quản trị/API và các package cần thiết.
+- [Payload rich text](https://payloadcms.com/docs/rich-text/overview): editor và cấu trúc rich text để cấu hình.
+- [Payload drafts](https://payloadcms.com/docs/versions/drafts): phân biệt bản nháp mới và bản công khai, cần access control.
+- [Payload Local API](https://payloadcms.com/docs/local-api/overview): gọi phía server; overrideAccess mặc định có thể bỏ qua quyền, phải kiểm cấu hình từng đường đọc/ghi.
+- [Payload PostgreSQL](https://payloadcms.com/docs/database/postgres): adapter và quản lý schema/migration.
+- [Payload deployment](https://payloadcms.com/docs/production/deployment): môi trường DB, storage và cấu hình production.
+- [Next.js installation](https://nextjs.org/docs/app/getting-started/installation): nền framework và thiết lập công cụ.
+- [Vercel Blob](https://vercel.com/docs/vercel-blob): ứng viên storage, không phải provider đã được thuê.
+
+Các link mô tả khả năng công cụ, chưa chứng minh Son's Space đã cấu hình đúng hoặc một gói hosting cụ thể đáp ứng miễn phí.

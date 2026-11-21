@@ -1,6 +1,6 @@
 # Quy ước vận hành dự án
 
-Phiên bản 2.0, 21/11/2026. Áp dụng cho công việc từ sau lần thiết lập lại kế hoạch.
+Phiên bản 3.0, 21/11/2026. Vận dụng Scrum trong [kế hoạch SDLC](sdlc-plan.md); chưa có Scrum Team đầy đủ hoặc Sprint Active.
 
 ## Trách nhiệm
 
@@ -16,7 +16,7 @@ Không ghi một người đã review hoặc một người dùng đã thử khi
 
 ## Chu kỳ làm việc
 
-Chọn timebox hai tuần cho chu kỳ hoạt động. Không tự gán ngày bắt đầu và số giờ cho Sơn.
+Đề xuất timebox hai tuần khi dự án hoạt động theo Sprint; Sơn/người làm xác nhận nhịp, ngày và capacity ở Planning. Không tự gán thời gian hoặc số giờ cho Sơn.
 
 | Mốc | Đầu vào | Đầu ra bắt buộc |
 |---|---|---|

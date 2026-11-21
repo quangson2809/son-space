@@ -1,156 +1,101 @@
-# Product Backlog
+# Product Backlog — SDLC 3.0
 
-Phiên bản 2.0, 21/11/2026. Đây là backlog dùng để điều hành; thay thế bảng công việc trong kế hoạch 1.x.
+Nguồn duy nhất của thứ tự và trạng thái story/enabler. Các ID cũ PW-01–PW-30 được giữ để truy lịch sử; không tự coi một chức năng Later là yêu cầu đã được duyệt.
 
-**Product Goal:** Sơn vận hành được luồng biên tập đến người đọc, đồng thời trình bày hồ sơ phát triển phần mềm, dự án, bài viết/video và bản thân.
+Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đề xuất theo giá trị/phụ thuộc, chưa phải commitment Sprint. Chưa ước lượng bằng giờ/point khi không có capacity và spike; người làm ước lượng toàn lát tại Planning.
 
-## Quy ước
+## Công việc được sắp thứ tự
 
-Thứ tự trong bảng là thứ tự xem xét hiện tại, có tính phụ thuộc. Now là nhóm chuẩn bị gần; Next là việc hướng tới R1 sau lát đầu; Later chưa có cam kết thực hiện. Epic không phải story để kéo nguyên khối vào Sprint.
-
-S/M/L là cỡ tương đối sơ bộ phục vụ chia việc, không phải số giờ hoặc velocity. Người thực hiện xác định lại tại Planning; L phải chia nhỏ. Các tiêu chí ở dưới là tiêu chí thực thi của bộ kế hoạch, dựa trên mục tiêu đã nêu; bộ định dạng và lựa chọn kỹ thuật còn mở được chốt qua PW-15.
-
-Trạng thái story chỉ cập nhật tại bảng này. Task của Sprint nằm trong Sprint Backlog. Done cần liên kết bằng chứng.
-
-## Danh sách được sắp thứ tự
-
-| ID | Kết quả công việc | Nhóm | Trạng thái | Cỡ | Phụ thuộc hoặc bằng chứng |
+| ID | Kết quả | Loại | Nhóm | Trạng thái | Phụ thuộc |
 |---|---|---|---|---|---|
-| PW-02A | Có nguồn chuẩn trong Git và chạy lại được baseline local | Nền đã có | Done | S | [E-BASE-01/02](delivery-register.md), chỉ hoàn thành phần nhập nguồn |
-| PW-02B | Có kiểm tra tự động, preview từ Git và thử khôi phục bản chạy | Now | Ready | M | PW-02A; quyền môi trường được đối chiếu khi làm |
-| PW-15 | Chọn và kiểm chứng cách soạn/lưu/render bằng một lát thử | Now | Ready | S | [D-06](decision-register.md); đầu ra là quyết định/spike |
-| PW-16A | Tạo và định dạng nội dung qua cơ chế soạn đã chọn | Now | Refinement | M | PW-15; chốt bộ định dạng tối thiểu |
-| PW-16B | Lưu bền và mở lại được một bản nháp | Now | Refinement | M | PW-15, PW-16A; nơi lưu/quyền ghi |
-| PW-07 | Đọc/xem trước được nội dung theo cấu trúc đã lưu | Now | Refinement | M | PW-16A, PW-16B; chia lát preview và public |
-| PW-32 | Quyền soạn/xuất bản và nháp được bảo vệ | Now | Refinement | M | PW-15; giải pháp có thể đáp ứng bằng quyền CMS/Git hoặc cơ chế phù hợp |
-| PW-16C | Xuất bản bài và cập nhật bài đã công khai theo kết quả thật | Next | Refinement | M | PW-16B, PW-07, PW-32 |
-| PW-11 | Danh sách/tìm kiếm phản ánh nội dung đã công khai | Next | Refinement | M | PW-16C; giữ tìm tiếng Việt có/không dấu theo nhu cầu |
-| PW-01 | Chọn phạm vi kỳ gần và sức chứa từ mục tiêu đã xác nhận | Now | Refinement | S | Sơn và người thực hiện; không chặn spike bằng thông tin tiểu sử |
-| PW-13 | Hồ sơ/giới thiệu đúng vai trò và thông tin Sơn cho phép | Next | Refinement | S | D-04; template có thể làm bằng fixture |
-| PW-04 | Trình bày dự án đã làm/đang làm với đóng góp và bằng chứng | Next | Refinement | M | D-04; trạng thái dự án và chất liệu thật |
-| PW-03 | Trang chủ và điều hướng dẫn được đến hồ sơ/dự án/nội dung | Next | Refinement | M | Các lát đọc/hồ sơ có dữ liệu; thiết kế và code cùng luồng |
-| PW-31 | Chia sẻ/xem video theo phương án đã chọn | Next | Refinement | M | D-19; không mặc định xây streaming/upload riêng |
-| PW-18 | Theme và giảm chuyển động hoạt động ở luồng bị ảnh hưởng | Next | Refinement | S | Gắn vào từng story UI, không đợi cuối dự án |
-| PW-19 | Luồng chính dùng được bằng chạm/bàn phím, focus rõ | Next | Refinement | M | Gắn vào từng story UI và release gate |
-| PW-20 | Có baseline hiệu năng và xử lý vấn đề cản trở | Next | Refinement | M | Có preview và kịch bản đo; không tự ghi số liệu |
-| PW-21 | Phát hành lại, rollback code và phục hồi nội dung được thử | Next | Refinement | M | PW-02B, PW-15; phân biệt code và dữ liệu |
-| PW-22 | URL và thông tin chia sẻ phản ánh nội dung công khai | Next | Refinement | S | PW-16C và nội dung được duyệt |
-| PW-05 | Người quan tâm dùng được kênh kết nối Sơn chọn | Next | Refinement | S | D-05, D-04; không bắt buộc form máy chủ |
-| PW-23 | Thử hành trình với Sơn/người phù hợp, ghi vấn đề thật | Next | Refinement | S | Có preview; người thử bên ngoài chỉ ghi khi đã tham gia |
-| PW-06 | Ra mắt R1 khi đạt cổng sản phẩm/nội dung/vận hành | Next | Refinement | M | [Release gate](quality-and-release.md), D-07 |
-| PW-09 | Bài/dự án có đường đọc tiếp phù hợp | Next | Refinement | S | Có quan hệ nội dung thật |
-| PW-08 | Bài dài có công cụ đọc cần thiết | Later | Inbox | M | Mục lục/code/bảng tùy bài thật, không dựng thừa |
-| PW-10 | Chủ đề/series có hành trình biên tập | Later | Inbox | M | Có đủ chất liệu thật |
-| PW-12 | Form máy chủ nếu kênh liên hệ cần đến | Later | Inbox | M | D-05; validation/nhận thật/lỗi/giữ nội dung |
-| PW-14 | Cập nhật cá nhân có thời điểm và chuyện để khám phá | Later | Inbox | S | Sơn chọn nội dung; không chặn R1 bằng nhật ký chưa có |
-| PW-16D | Khôi phục phiên bản/chức năng biên tập nâng cao khi cần | Later | Inbox | M | Nhu cầu sau sử dụng; backup vận hành cơ bản đã thuộc PW-21 |
-| PW-17 | Tương tác đặc trưng giúp hiểu công việc/con người | Later | Inbox | M | Prototype có mục đích, không cản luồng chính |
-| PW-24 | RSS nếu chọn cách theo dõi này | Later | Inbox | S | Luồng nội dung ổn định |
-| PW-25 | Đo lường tối thiểu theo kết quả cần học | Later | Inbox | M | Định nghĩa sự kiện và cách xử lý dữ liệu |
-| PW-26 | Đánh giá kết quả R1 và chọn Product Goal tiếp | Next | Refinement | S | Review bằng chứng, chi phí và phản hồi |
-| PW-27 | Newsletter có vận hành đăng ký/hủy | Later | Inbox | L | Nhu cầu, nội dung, ngân sách và vận hành |
-| PW-28 | Bình luận/sổ lưu bút có kiểm duyệt nếu cần | Later | Inbox | L | Nhu cầu và người duy trì |
-| PW-29 | Nghiên cứu bán tài nguyên/đặt lịch/thanh toán khi có nhu cầu | Later | Inbox | L | Nghiệp vụ chưa xác nhận |
-| PW-30 | Ngôn ngữ thứ hai nếu có nhóm người đọc cần | Later | Inbox | L | Khả năng biên tập |
-| PW-02 | Nguồn và release, gồm PW-02A/PW-02B | Epic | Epic | L | Giữ ID gốc; chưa Done toàn bộ |
-| PW-16 | Cơ chế biên tập, gồm PW-16A/B/C/D | Epic | Epic | L | Không kéo nguyên Epic vào Sprint |
+| PW-02A | Nguồn chuẩn/prototype phục hồi trong Git | Enabler | Nền có | Done | Bằng chứng lịch sử E-BASE-01/02 |
+| PW-33 | Audit, khả thi, yêu cầu và kịch bản có truy vết | Enabler | Now | Review | PW-02A; hồ sơ mới chờ review |
+| PW-34 | IA, màn hình, wireframe, UI/motion cho lát gần | Enabler | Now | Review | PW-33; chưa có UAT |
+| PW-35 | Kiến trúc, stack đề xuất, data/API và ADR | Enabler | Now | Review | PW-33; quyết định tích hợp qua PW-15 |
+| PW-36 | Test intent, deploy/backup/maintenance và cổng chất lượng | Enabler | Now | Review | PW-35; chưa diễn tập vận hành |
+| PW-15 | Spike cơ chế soạn/lưu/preview/publish/quyền và chốt giải pháp | Enabler | Now | Ready | PW-02A; thiết kế đề xuất PW-34/35 là đầu vào thử |
+| PW-02B | Có check tự động, preview từ Git và thử rollback code | Enabler | Now | Refinement | PW-02A; quyền môi trường, stack sau spike |
+| PW-16A | Tạo và định dạng bài qua cơ chế đã chọn | Story | Now | Refinement | PW-15 |
+| PW-16B | Lưu bền và mở lại bản nháp | Story | Now | Refinement | PW-16A |
+| PW-32 | Quyền ghi và bảo vệ nháp trên mọi bề mặt | Story | Now | Refinement | PW-15; đi cùng lát đọc/ghi |
+| PW-07 | Preview/trang đọc dùng mẫu chung từ dữ liệu đã lưu | Story | Now | Refinement | PW-16B, PW-32; chia phần private/public khi chọn lát |
+| PW-16C | Xuất bản/cập nhật bản public có chủ đích | Story | Next | Refinement | PW-07, PW-32 |
+| PW-11 | List/search phản ánh nội dung công khai | Story | Next | Refinement | PW-16C |
+| PW-01 | Chọn phạm vi, capacity và lịch kỳ gần | Enabler | Now | Refinement | Sơn/người làm; không chặn task chuẩn bị độc lập |
+| PW-13 | Hồ sơ/giới thiệu đúng vai trò và thông tin cho phép | Story | Next | Refinement | D-04; template dùng fixture |
+| PW-04 | Dự án đã làm/đang làm có đóng góp và bằng chứng | Story | Next | Refinement | D-04; dữ liệu/credit thật |
+| PW-03 | Trang chủ/điều hướng dẫn đến nội dung và năng lực | Story | Next | Refinement | PW-07, PW-13, PW-04 |
+| PW-31 | Video có nguồn, ngữ cảnh và fallback dùng được | Story | Next | Refinement | D-19/D-21 khi cần media |
+| PW-05 | Kênh kết nối được chọn hoạt động đúng mô tả | Story | Next | Refinement | D-05/D-04 |
+| PW-09 | Có đường đọc tiếp đúng ngữ cảnh | Story | Next | Refinement | PW-07, PW-04; cần quan hệ nội dung thật |
+| PW-18 | Theme/reduced motion nhất quán ở phần UI ảnh hưởng | Story | Next | Refinement | Thiết kế UI; thực hiện theo từng lát |
+| PW-19 | Chạm/bàn phím/focus dùng được ở luồng chính | Story | Next | Refinement | UI của lát tương ứng; không đợi cuối dự án |
+| PW-20 | Có đo hiệu năng và xử lý cản trở được phát hiện | Enabler | Next | Refinement | PW-02B và bản tích hợp để đo |
+| PW-21 | Diễn tập rollback code và restore DB/media | Enabler | Next | Refinement | PW-02B, PW-15; D-08/21/23 |
+| PW-22 | URL/metadata/chia sẻ đúng bản công khai | Story | Next | Refinement | PW-16C |
+| PW-23 | Thử hành trình với người phù hợp, ghi phản hồi thật | Enabler | Next | Refinement | PW-02B và lát có thể dùng |
+| PW-06 | R1 ra mắt qua cổng nội dung/sản phẩm/vận hành | Enabler | Next | Refinement | PW-03, PW-05, PW-11, PW-31, PW-19, PW-20, PW-21, PW-22, PW-23; D-07 |
+| PW-26 | Review kết quả và chọn Product Goal tiếp | Enabler | Next | Refinement | PW-06 |
+| PW-08 | Công cụ đọc bài dài theo nội dung thật | Story | Later | Inbox | PW-07; mục lục/code/bảng theo nhu cầu |
+| PW-10 | Chủ đề/series có hành trình biên tập | Story | Later | Inbox | Có đủ chất liệu; không fix taxonomy |
+| PW-12 | Form máy chủ khi kênh liên hệ cần đến | Story | Later | Inbox | D-05; không bắt buộc R1 |
+| PW-14 | Cập nhật/góc cá nhân có chuyện và thời điểm thật | Story | Later | Inbox | Nội dung Sơn muốn chia sẻ |
+| PW-16D | Lịch sử biên tập/khôi phục nâng cao | Story | Later | Inbox | Nhu cầu sau dùng; backup cơ bản thuộc PW-21 |
+| PW-17 | Tương tác đặc trưng giúp hiểu con người/công việc | Story | Later | Inbox | Prototype có mục đích, không chặn luồng chính |
+| PW-24 | RSS nếu có nhu cầu theo dõi | Story | Later | Inbox | Luồng nội dung ổn định |
+| PW-25 | Đo lường theo câu hỏi cần học | Enabler | Later | Inbox | Mục tiêu/sự kiện và cách xử lý dữ liệu |
+| PW-27 | Newsletter có đăng ký/hủy/vận hành | Epic | Later | Inbox | Nhu cầu, ngân sách và khả năng biên tập |
+| PW-28 | Bình luận/sổ lưu bút có kiểm duyệt | Epic | Later | Inbox | Người duy trì và nhu cầu thật |
+| PW-29 | Bán tài nguyên/đặt lịch/thanh toán nếu có yêu cầu | Epic | Later | Inbox | Nghiệp vụ chưa xác nhận |
+| PW-30 | Ngôn ngữ thứ hai nếu có nhóm đọc cần | Epic | Later | Inbox | Khả năng duy trì nội dung |
+| PW-02 | Nguồn và release; gồm PW-02A/PW-02B | Epic | Nền | Epic | Epic chưa Done |
+| PW-16 | Biên tập; gồm PW-16A/B/C/D | Epic | Nội dung | Epic | Không kéo nguyên epic vào Sprint |
 
-## Tiêu chí chi tiết cho công việc gần
+Bằng chứng lịch sử và thay đổi mới ở [delivery register](delivery-register.md). Review nghĩa là có đầu ra để xem, không phải đã được Sơn duyệt. PW-15 Ready là sẵn sàng làm spike; chưa có kết quả.
 
-### PW-02B Preview và kiểm tra từ nguồn chuẩn
+## AC cho enabler chuẩn bị
 
-Người phát triển cần tạo lại và kiểm tra bản chạy từ Git để mỗi thay đổi có nơi tích hợp và cách quay về.
+PW-33: audit dẫn đến source/mốc Git; feasibility phân biệt kỹ thuật/thị trường/chi phí; REQ xác nhận tách FR/NFR đề xuất; use case có success/error/quyền; không tự thêm chuyên môn/thành tích.
 
-- Từ một phiên bản Git xác định, tạo lại được bản preview bằng lệnh/cấu hình đã ghi.
-- Kiểm tra tự động tối thiểu chạy được trên thay đổi và kết quả truy vết được; nếu quyền CI bị chặn, ghi đúng Blocked, không ghi xanh.
-- Trang đọc/asset liên quan mở được; giữ trạng thái noindex của môi trường thử.
-- Xác định bản đang chạy và thử quay về phiên bản trước trong môi trường phù hợp.
-- Không thay đổi production ngoài phạm vi release đã chọn.
+PW-34: màn hình đầu vào/đầu ra và trạng thái đúng use case; wireframe đọc được; có responsive/phím; editor không chỉ là toolbar trang trí. Chưa có thử người dùng thì ghi chưa UAT.
 
-Đầu ra: cấu hình/quy trình, URL preview, kết quả kiểm tra và bản ghi thử khôi phục. Không chỉ là tài liệu hướng dẫn chưa chạy.
+PW-35: công nghệ chỉ rõ phần dùng và lý do/đánh đổi; kiến trúc/data/API nhất quán với luồng; phân biệt hiện trạng và đích; ADR chưa thử không ghi Accepted.
 
-### PW-15 Quyết định cơ chế nội dung
+PW-36: test nối FR/NFR; release/backup/rollback/maintenance có bước và trách nhiệm; phân biệt hướng dẫn với diễn tập đã chạy.
 
-Sơn cần một cách viết/lưu thực sự phù hợp, còn người phát triển cần quyết định đủ rõ để tích hợp mà không phải xây lại toàn bộ.
+## AC của lát gần
 
-- Dùng một bài thử có nhãn để đi qua soạn/định dạng/lưu/đọc ở các phương án được khảo sát.
-- So sánh theo tiêu chí D-06: trải nghiệm nhập, lưu bền/quyền, tích hợp, backup/export, chi phí và vận hành.
-- Ghi phương án chọn cùng đánh đổi vào ADR 0003; xác định task tích hợp và kiểm tra.
-- Quyết định về thao tác/chi phí cần Sơn xác nhận được ghi rõ; không biến sự im lặng thành chấp thuận.
-- Kết quả chỉ hoàn thành spike. Chức năng PW-16 vẫn cần triển khai và kiểm chứng.
+### PW-15 — Spike và quyết định có bằng chứng
 
-### PW-16A Soạn và định dạng
+- Chọn bài thử có nhãn và bộ định dạng dự kiến trong requirements.
+- Thử tạo→lưu→rời phiên→mở lại→preview→publish→lưu nháp mới→publish cập nhật; public và nháp tách đúng.
+- Thử lỗi lưu, quyền UI/API/Local API, bootstrap chủ ban đầu và export/restore một bài.
+- Ghi bộ phiên bản/lockfile, môi trường, giới hạn vận hành và chi phí có ngày.
+- Sơn đánh giá thao tác; quyết định material còn mở chỉ chặn tích hợp liên quan.
+- Cập nhật ADR 0003 bằng kết quả, lựa chọn, đánh đổi và lý do loại phương án. Spike không đánh Done thay PW-16.
 
-Với vai trò chủ nội dung, Sơn tạo và định dạng bài qua cơ chế soạn để tập trung vào nội dung.
+### PW-02B — Build, kiểm tra, preview và quay lại
 
-- Tạo nội dung mới qua cơ chế đã chọn; không cần sửa HTML/CSS của từng bài.
-- Bộ định dạng tối thiểu được ghi cụ thể sau PW-15 và thể hiện đúng ở vùng soạn/xem trước.
-- Lát đầu ưu tiên đoạn/đề mục và định dạng văn bản cần thiết; ảnh, video, bảng hoặc code được chọn theo ví dụ thật, không tự nhận tất cả editor capability vào scope.
-- Có đường chuyển nội dung sang PW-16B/PW-07, không chỉ dựng thanh công cụ không hoạt động.
-- Dữ liệu không hỗ trợ hoặc thao tác thất bại có phản hồi phù hợp.
+Từ commit xác định tạo lại được bản chạy; check tự động có run/log thật; preview giữ ranh giới dữ liệu/noindex; smoke URL/asset liên quan; thử rollback code trong môi trường phù hợp và ghi bản trước/sau. Không nhận một file workflow chưa chạy là CI đã xanh.
 
-### PW-16B Lưu bền và mở lại
+### PW-16A / PW-16B — Tạo, định dạng và lưu
 
-Với vai trò chủ nội dung, Sơn mở lại bài đang viết ở phiên sau mà không phải tự giữ một bản HTML riêng.
+Given chủ nội dung có quyền, When tạo/định dạng/lưu theo bộ đã chốt, Then dữ liệu và renderer giữ cấu trúc, không sửa HTML từng bài. Rời phiên/mở lại giữ dữ liệu; lỗi mạng/DB/hết phiên không báo lưu thành công và giữ bản đang soạn khi phiên trang còn.
 
-- Lưu một bản nháp, rời phiên làm việc và mở lại từ nơi lưu đã chọn; nội dung/định dạng vẫn đúng.
-- Kết quả lưu phản ánh nơi lưu thực tế; không báo thành công giả.
-- Thử một lỗi lưu; nội dung đang soạn có cách phục hồi phù hợp với phương án.
-- Không dùng việc chỉ giữ trong bộ nhớ/tab hoặc localStorage đơn lẻ để tuyên bố đã có kho nội dung bền vững.
-- Có quyền ghi và ranh giới dữ liệu phù hợp; liên kết PW-32.
+Chỉ lưu memory/localStorage không đáp ứng kho nội dung. Không hứa autosave hoặc phục hồi toàn bộ phần chưa lưu qua crash nếu chưa triển khai.
 
-### PW-07 Trang đọc và preview
+### PW-32 / PW-07 — Quyền và preview/đọc
 
-Người xem cần đọc đúng cấu trúc bài; Sơn cần nhìn thấy kết quả trước khi công khai.
+Khách không tạo/sửa/publish hoặc đọc nháp qua URL/REST/server-render/version/media thuộc scope. Preview kiểm phiên/quyền, không cache public, cùng renderer. Trang public chỉ dữ liệu đã công khai, lỗi/404 rõ; script/link nguy hiểm không thực thi. Kiểm desktop/mobile/phím cho phần UI ảnh hưởng.
 
-- Hiển thị từ dữ liệu nội dung đã lưu bằng mẫu dùng chung.
-- Các định dạng thuộc scope hiển thị đúng; mở URL trực tiếp và điều hướng liên quan dùng được.
-- Preview của nội dung chưa công khai chỉ dành cho người/cơ chế được phép.
-- Thử đọc trên desktop/mobile và bằng bàn phím theo phần UI thay đổi.
-- Nội dung đưa vào không thực thi script hoặc markup nguy hiểm ngoài khả năng đã cho phép.
+### PW-16C / PW-11 / PW-22 — Công khai và tìm thấy
 
-### PW-32 Quyền và nội dung chưa công khai
+Publish hợp lệ cho ra URL public; list/search/metadata đúng bản công khai. Lưu nháp mới không đổi public cho đến publish cập nhật. Slug trùng/thiếu dữ liệu bị từ chối; lỗi lưu không làm nháp tự public. Kiểm tìm tiếng Việt có/không dấu; không lộ nháp trong index/body/metadata. Giữ slug hoặc có quyết định redirect.
 
-Sơn cần kiểm soát ai được sửa nội dung và giữ phần chưa công khai ngoài dữ liệu public.
+## AC cho nhóm Next trước khi chọn Sprint
 
-- Người chưa được cấp quyền không tạo/sửa/xuất bản bằng UI hoặc đường gọi trực tiếp.
-- Nội dung nháp không xuất hiện trong dữ liệu công khai, danh sách/tìm kiếm hay bundle public.
-- Secret hoặc credential không xuất hiện trong frontend.
-- Phương án quyền có thể dùng khả năng của công cụ đã chọn; không mặc định thêm nhiều vai trò, tài khoản người đọc hoặc tự viết hệ thống auth.
+PW-13/04/03 cần nội dung đúng nguồn, trạng thái dự án/vai trò và điều hướng kiểm được theo UC-01; fixture không tự public. PW-31 cần D-19, có tiêu đề/ngữ cảnh, mở/xem được trên thiết bị chính và có fallback; không tự mở rộng thành streaming.
 
-### PW-16C Xuất bản và sửa bài
+PW-05 cần thử kênh đã chọn và thông báo đúng copy/mở/gửi/nhận. PW-19/20 gắn phép kiểm với UI/bản build cụ thể. PW-21 phải diễn tập code rollback và DB/media restore riêng. PW-23 cần người thử/phản hồi thật. PW-06 phải qua toàn bộ release gate và D-07.
 
-Sơn cần đưa một bài đã soạn đến người đọc và cập nhật nó qua cùng cơ chế nội dung.
-
-- Từ nội dung đã lưu, người được phép xuất bản bài và người đọc mở được phiên bản công khai.
-- Sửa nội dung và kiểm chứng trang đọc theo cơ chế cập nhật đã ghi; không phải tự sửa từng trang HTML.
-- Danh sách/tìm kiếm/metadata được cập nhật trong phạm vi tích hợp đã chọn.
-- Lỗi xuất bản/cập nhật được phản hồi theo kết quả thật, không làm nháp bị công khai ngoài ý định.
-- Bảo toàn URL hoặc có quyết định chuyển hướng khi thay đổi URL; không tự đổi link đang dùng.
-
-### PW-31 Video
-
-Người xem cần tiếp cận nội dung video Sơn chia sẻ theo một cách hoạt động trên thiết bị của họ.
-
-- Chốt cách dùng video và một ví dụ có quyền sử dụng trước khi triển khai.
-- Người xem mở/xem video theo cách được chọn trên desktop/mobile.
-- Có cách hiểu và tiếp tục đọc khi video không tải hoặc liên kết không dùng được.
-- Không tự mở rộng thành dịch vụ lưu/encode/stream video riêng.
-
-## Các kiểm tra gắn với mọi story
-
-Đối chiếu [Definition of Done](definition-of-done.md), [quality/release](quality-and-release.md), và phụ thuộc trong [decision register](decision-register.md).
-
-Tiêu chí chi tiết cho các story Next được chia nhỏ khi chuẩn bị kỳ kế tiếp; không lấy một dòng trong bảng làm đặc tả đủ để code. Story cần dữ liệu cá nhân có thể làm template bằng fixture, phần công khai phải đợi duyệt nội dung.
-
-## Truy vết mục tiêu
-
-| Mục tiêu đã nêu | Nhóm công việc |
-|---|---|
-| REQ-01 Nhà tuyển dụng tìm hiểu người phát triển phần mềm | PW-13, PW-04, PW-03, PW-05 |
-| REQ-02 Chia sẻ bài viết/kiến thức/trải nghiệm | PW-15, PW-16A/B/C, PW-07, PW-11 |
-| REQ-03 Chia sẻ video | PW-31, phần media tương ứng trong cơ chế nội dung |
-| REQ-04 Dự án đã làm/đang làm | PW-04 |
-| REQ-05 Chia sẻ bản thân và các chủ đề ngoài lập trình | PW-13, nội dung bài viết; PW-14 khi có cập nhật |
-| REQ-06 Tạo/định dạng không sửa HTML/CSS | PW-15, PW-16A/B/C, PW-07 |
-| Phát triển dài hạn không có hạn hoàn thành | Sprint theo sức chứa và roadmap theo mốc; không đặt ngày giao toàn bộ |
+Các hàng Next/Later cần refinement thành story nhỏ và AC cụ thể trước chọn; một hàng không đủ để tự code hành vi chưa rõ. Mọi phần thực hiện áp dụng [DoD](definition-of-done.md), [test strategy](test-strategy.md), [traceability](traceability.json).

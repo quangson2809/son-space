@@ -1,18 +1,17 @@
-# Motion và tương tác
+# Motion và tương tác có mục đích
 
-> Các mẫu là đề xuất. Chưa xác nhận thời lượng, easing hoặc toàn bộ hành vi động của website nguồn.
+Thiết kế đề xuất, chưa phải đặc tả đã đo trên website tham khảo. Chất liệu R12–R17 được chọn theo lợi ích và khả năng dùng, không sao chép toàn bộ hiệu ứng.
 
+| Tương tác | Trigger/phản hồi | Fallback và điều kiện |
+|---|---|---|
+| Link/nút | Hover/focus nhấn trạng thái; thử khoảng 120–220 ms | CSS trước; focus không phụ thuộc animation |
+| Dự án | Chọn tên/hình mở case; preview phụ nếu cần | Mọi thông tin thiết yếu hiện sẵn, chạm/bàn phím mở được |
+| Trang đọc | Chuyển mục có chủ đích; không delay để chờ hiệu ứng | Reduced motion chuyển tức thời; Back/URL/scroll hoạt động |
+| Lưu bài | Chờ đáp ứng thật, báo đang lưu/đã lưu/lỗi | Không hiệu ứng “thành công” trước khi dữ liệu được ghi |
+| Tìm nội dung | Cập nhật kết quả/trạng thái | Giữ từ khóa, không nhảy focus, có lỗi/thử lại |
+| Góc cá nhân | Một đồ vật dẫn đến câu chuyện/nội dung | PW-17 Later; có link/menu thay thế |
+| Video | Người xem chủ động mở/phát | Không autoplay âm thanh; có link nguồn khi tải lỗi |
 
-Các hàng là đề xuất sản phẩm. Chưa khẳng định đã thử các hành vi này trên website nguồn.
+Luồng R1 dùng CSS transitions/transform/opacity khi đủ. Chưa chọn GSAP, Three.js, WebGL, scroll hijacking hoặc bộ chuyển cảnh toàn site. Chỉ bổ sung qua thử riêng có tác dụng rõ và phép đo trước/sau.
 
-| Tương tác | Mục đích và trigger | Phản hồi | Chạm/bàn phím/giảm chuyển động | Điều kiện chấp nhận |
-|---|---|---|---|---|
-| Xem trước dự án | Hover/focus để xem thêm | Preview và tên rõ | Thông tin cơ bản hiện sẵn; chạm mở trực tiếp | Không cần hover để hiểu hoặc truy cập |
-| Mở case study | Chọn dự án | Chuyển cảnh ngắn, focus đến nội dung | Có thể chuyển tức thời | Link trực tiếp, Back và lịch sử dùng được |
-| Xem ảnh | Chọn hình có nhu cầu xem kỹ | Khung xem, chú thích, đóng | Có nút; Escape; focus trở lại | Không mắc kẹt; ảnh không che thao tác đóng |
-| Tương tác đồ vật | Chọn vật có tên | Mở nội dung tương ứng | Có link/menu tương đương | Không chứa thông tin thiết yếu chỉ có trong trò chơi |
-| Tìm nội dung | Nhập hoặc lọc | Kết quả và số lượng phù hợp | Thao tác thường, không cần gesture | Có rỗng/lỗi; không tự nhảy focus khó hiểu |
-| Gửi liên hệ | Gửi yêu cầu hợp lệ | Đang xử lý/thành công/lỗi theo kết quả thật | Giữ nội dung, có thử lại | Không báo gửi chỉ vì nhấp nút |
-| Theo dõi nội dung | Chủ động chọn RSS/email nếu có | Nói rõ cách theo dõi | Không popup che bài mặc định | Đường đăng ký/hủy tương ứng với kênh thật |
-
-Thời lượng, easing, điểm dừng và tác động hiệu năng chỉ chốt sau prototype. Chuyển động không được tạo chờ giả. Nội dung vẫn có ích khi hiệu ứng không chạy.
+Tôn trọng prefers-reduced-motion, không tạo animation lặp phân tán việc đọc. Không animate layout khiến đổi chỗ nút lưu/publish. Nội dung và thao tác vẫn dùng được khi hiệu ứng tắt hoặc JavaScript cho phần trang trí lỗi.

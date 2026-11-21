@@ -1,57 +1,56 @@
 # Son's Space
 
-Phần mềm website cá nhân của Sơn: hồ sơ phát triển phần mềm, dự án đã làm/đang làm, bài viết, video và những chia sẻ về bản thân.
+Phần mềm website cá nhân của Sơn: nhà tuyển dụng tìm hiểu năng lực phát triển phần mềm; người đọc xem bài viết/video, dự án đã làm/đang làm và những chia sẻ về bản thân.
 
-Repository private: [quangson2809/son-space](https://github.com/quangson2809/son-space). Git là nguồn cập nhật mã và tài liệu.
+**Baseline phát triển hiện hành: SDLC 3.0 — 21/11/2026.** Thay thế cách điều hành 1.x/2.0; dùng lại nghiên cứu và prototype có nguồn. Git là nguồn chuẩn của mã và tài liệu.
 
-## Bắt đầu phát triển
+## Đọc và bắt đầu công việc
 
-1. Đọc [kế hoạch điều hành 2.0](docs/05-agile/agile-plan.md) và [baseline yêu cầu](docs/01-product/requirements.md).
-2. Chọn việc theo [Product Backlog](docs/05-agile/product-backlog.md), đối chiếu [Sprint S01](docs/05-agile/sprints/S01.md).
-3. Đọc [kiến trúc](docs/04-architecture/architecture.md), ADR và source liên quan trước khi triển khai.
-4. Bàn giao theo [Definition of Done](docs/05-agile/definition-of-done.md) và [quy trình chất lượng/release](docs/05-agile/quality-and-release.md).
+1. [Kết quả rà soát bản Git cũ](docs/02-research/baseline-audit.md): thiếu gì, giữ gì, thay gì.
+2. [Kế hoạch SDLC](docs/05-agile/sdlc-plan.md): bảy giai đoạn, đầu ra, trách nhiệm, điều kiện chuyển bước.
+3. [Yêu cầu](docs/01-product/requirements.md) → [kịch bản](docs/01-product/use-cases.md) → [thiết kế màn hình](docs/03-design/screen-specifications.md).
+4. [Kiến trúc](docs/04-architecture/architecture.md), [công nghệ theo từng phần](docs/04-architecture/technology-stack.md), [dữ liệu/API](docs/04-architecture/api-and-data.md).
+5. [Product Backlog](docs/05-agile/product-backlog.md), [S01](docs/05-agile/sprints/S01.md), [kiểm thử](docs/05-agile/test-strategy.md), [trạng thái/bằng chứng](docs/05-agile/delivery-register.md).
 
-[Mục lục toàn bộ tài liệu](docs/README.md). [Quy trình nhận yêu cầu thay đổi](docs/05-agile/change-control.md).
+[Mục lục và nơi quản lý từng loại thông tin](docs/README.md). [Phác thảo cấu trúc ba màn hình](docs/03-design/wireframes.svg).
 
-## Hiện trạng phần mềm
+## Hiện trạng, không nhầm với thiết kế đích
 
-Có baseline HTML/CSS/JavaScript tĩnh, chưa có cơ chế soạn/lưu/xuất bản. Phần nền tiếp theo là luồng nội dung thật, không mở rộng bằng cách thêm từng bài vào HTML.
+| Phần | Trạng thái thực tế |
+|---|---|
+| Source đang chạy | Prototype HTML/CSS/JavaScript, 13 trang, không cần dependency |
+| Tạo/định dạng/lưu bài | Chưa triển khai; nội dung mẫu nằm trong HTML |
+| CMS, database, tài khoản quản trị | Chưa triển khai |
+| Next.js + Payload + PostgreSQL | Phương án kiến trúc đề xuất để kiểm chứng ở PW-15; chưa cài hoặc chốt phiên bản |
+| SDLC 3.0 | Hồ sơ thiết kế/kế hoạch mới, chưa phải phần mềm R1 đã nghiệm thu |
+| Sprint | Chưa Active; không tự đặt lịch hoặc sức chứa cho Sơn |
+| Vercel | Có [prototype cũ](https://son-personal-web.vercel.app/); lần tái lập hồ sơ này không tạo deployment mới |
 
-S01 đang Prepared, S02 Forecast. Có báo cáo kiểm tra baseline; chưa có CI tự động hoặc nghiệm thu tính năng biên tập. Xem [trạng thái](docs/05-agile/sprint-status.md) và [bằng chứng](docs/05-agile/delivery-register.md).
+## Chạy và kiểm tra phần hiện có
 
-## Chạy baseline tại máy
-
-Cần Node.js 22 trở lên và Git; hiện chưa có dependency cần cài.
+Cần Node.js 22 trở lên. Không cần cài package cho prototype.
 
 ```sh
 npm run dev
-```
-
-Mở http://127.0.0.1:4173.
-
-```sh
 npm run check
+npm run check:plan
 ```
 
-Lệnh check hiện kiểm tra tĩnh baseline; không thay cho kiểm tra UI hoặc chức năng mới. Kiểm tra phải được cập nhật khi kiến trúc thay đổi.
+Mở http://127.0.0.1:4173. Hai lệnh kiểm tra xác minh source tĩnh và tính nhất quán hồ sơ; không thay cho kiểm thử CMS, UI hoặc UAT.
 
-## Cấu trúc
+## Cấu trúc và quy tắc
 
-| Vị trí | Trách nhiệm |
+| Vị trí | Nội dung |
 |---|---|
-| docs/01-product | Tầm nhìn, yêu cầu và cơ chế biên tập |
-| docs/02-research | Nghiên cứu nguồn, thị trường và mẫu tham khảo |
-| docs/03-design | UX/UI/motion làm đầu vào cho lát chức năng |
-| docs/04-architecture | Kiến trúc, API/dữ liệu và ADR |
-| docs/05-agile | Bộ kế hoạch điều hành hiện hành |
-| docs/06-decisions | Quyết định, thay đổi và quản lý tài liệu |
-| src | Baseline mã ứng dụng |
-| scripts | Công cụ local và kiểm tra hiện có |
+| docs/01-product | Tầm nhìn, khả thi, yêu cầu, kịch bản và biên tập |
+| docs/02-research | Nghiên cứu cũ, audit, nguồn phương pháp |
+| docs/03-design | UX, màn hình, UI, motion, wireframe |
+| docs/04-architecture | Hiện trạng/đích, công nghệ, dữ liệu/API, ADR và vận hành |
+| docs/05-agile | SDLC, backlog, sprint, kiểm thử, truy vết và bằng chứng |
+| docs/06-decisions | Quyết định, thay đổi và chính sách tài liệu |
+| src | Prototype ứng dụng; giữ để tham khảo và đối chiếu khi thay nền |
+| scripts | Công cụ chạy và kiểm tra hiện có |
 
-## Triển khai và dữ liệu
+Không sửa HTML từng bài để phát triển kho nội dung mới. Không tự coi dữ liệu mẫu là tiểu sử, thành tích hoặc nội dung đã duyệt. Giữ noindex cho preview. Chưa chọn giấy phép phân phối source; tài sản của website tham khảo chỉ được dẫn nguồn.
 
-Bản phác thảo trước đây ở https://son-personal-web.vercel.app/. Chưa có bằng chứng deploy từ repository mới. Giữ noindex cho môi trường thử; public launch theo quyết định và release gate.
-
-Nguồn gốc: [source provenance](docs/04-architecture/source-provenance.md). Tệp kế hoạch/verification/SOURCE.json trong src là snapshot của phác thảo cũ; không dùng để điều hành hiện tại.
-
-Mọi nội dung cá nhân, vai trò và tài nguyên công khai cần đúng nguồn/quyền sử dụng. Chưa chọn giấy phép phân phối mã nguồn. Không đưa credential hoặc dữ liệu chưa được phép công khai vào Git.
+Lịch sử cũ nằm trong Git; không vận hành nhiều bản kế hoạch song song. Các tệp xuất cũ trong src chỉ là snapshot, xem [nguồn gốc](docs/04-architecture/source-provenance.md).

@@ -1,27 +1,13 @@
-# Bộ kế hoạch Agile Scrum hiện hành
+# Điều hành phát triển SDLC 3.0
 
-Phiên bản 2.0, 21/11/2026. Kế hoạch 1.x đã được thay thế; lịch sử giữ trong Git.
+Bắt đầu từ [kế hoạch SDLC](sdlc-plan.md), sau đó [Agile/Scrum](agile-plan.md) và [Product Backlog](product-backlog.md).
 
-## Đọc để bắt đầu làm
-
-1. [Kế hoạch điều hành và Product Goal](agile-plan.md).
-2. [Product Backlog có thứ tự và tiêu chí](product-backlog.md).
-3. [Sprint S01 với kế hoạch task](sprints/S01.md).
-4. [Working agreement](working-agreement.md), [Definition of Done](definition-of-done.md).
-
-## Tra cứu khi điều hành
-
-| Cần tìm | Tài liệu |
+| Nhóm | Tài liệu |
 |---|---|
-| Mốc sản phẩm | [Roadmap](roadmap.md) |
-| Trạng thái kỳ hiện tại | [Sprint status](sprint-status.md) |
-| Dự báo kỳ sau | [Sprint S02](sprints/S02.md) |
-| Quyết định/phụ thuộc/rủi ro | [Decision register](decision-register.md) |
-| Yêu cầu thay đổi từ trao đổi | [Change control](change-control.md) |
-| Kiểm tra, preview, release, khôi phục | [Quality và release](quality-and-release.md) |
-| Nghiệm thu | [Acceptance](acceptance.md) |
-| Bằng chứng thật | [Delivery register](delivery-register.md) |
+| Chuẩn bị, đầu ra và cổng chất lượng | [SDLC](sdlc-plan.md), [working agreement](working-agreement.md) |
+| Công việc và mốc giá trị | [Backlog](product-backlog.md), [roadmap](roadmap.md), [S01](sprints/S01.md), [S02](sprints/S02.md) |
+| Chất lượng | [DoD](definition-of-done.md), [test strategy](test-strategy.md), [traceability](traceability.json), [release](quality-and-release.md) |
+| Thay đổi/phụ thuộc | [Change control](change-control.md), [decision register](decision-register.md) |
+| Tình trạng và bằng chứng | [Sprint status](sprint-status.md), [delivery register](delivery-register.md) |
 
-Nguồn sản phẩm: [yêu cầu](../01-product/requirements.md). Nguồn kiến trúc: [kiến trúc](../04-architecture/architecture.md) và [ADR](../04-architecture/adr/README.md).
-
-Từ bộ kế hoạch này, tiến độ được quản lý theo công việc và phần mềm có thể dùng. Thông tin từ chat được xử lý theo change control thay vì cập nhật rải rác các tài liệu sau từng câu.
+Story status chỉ nằm trong backlog. Sprint file giữ Goal/task của kỳ, không sao chép một bảng trạng thái story khác. Số trang tài liệu không đo thay phần mềm đã dùng được.

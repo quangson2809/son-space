@@ -1,0 +1,488 @@
+{
+  "baseline": "SDLC 3.0",
+  "status": "Proposed design and test intent; not evidence of implemented or passed functionality",
+  "confirmedNeeds": [
+    {
+      "id": "REQ-01",
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-10"
+      ]
+    },
+    {
+      "id": "REQ-02",
+      "requirements": [
+        "FR-03",
+        "FR-06",
+        "FR-07",
+        "FR-08"
+      ]
+    },
+    {
+      "id": "REQ-03",
+      "requirements": [
+        "FR-09"
+      ]
+    },
+    {
+      "id": "REQ-04",
+      "requirements": [
+        "FR-02"
+      ]
+    },
+    {
+      "id": "REQ-05",
+      "requirements": [
+        "FR-01",
+        "FR-03",
+        "FR-07"
+      ]
+    },
+    {
+      "id": "REQ-06",
+      "requirements": [
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-11",
+        "FR-12"
+      ]
+    },
+    {
+      "id": "REQ-07",
+      "requirements": [],
+      "processStories": [
+        "PW-01",
+        "PW-26"
+      ],
+      "processDocuments": [
+        "docs/05-agile/agile-plan.md",
+        "docs/05-agile/roadmap.md"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "useCases": [
+        "UC-01",
+        "UC-07"
+      ],
+      "screens": [
+        "UI-01",
+        "UI-07"
+      ],
+      "stories": [
+        "PW-13",
+        "PW-03",
+        "PW-05"
+      ],
+      "tests": [
+        "T-06",
+        "T-09"
+      ],
+      "design": [
+        "docs/03-design/screen-specifications.md"
+      ]
+    },
+    {
+      "id": "FR-02",
+      "useCases": [
+        "UC-01",
+        "UC-06"
+      ],
+      "screens": [
+        "UI-01",
+        "UI-06"
+      ],
+      "stories": [
+        "PW-04"
+      ],
+      "tests": [
+        "T-06",
+        "T-09"
+      ],
+      "design": [
+        "docs/03-design/screen-specifications.md",
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "FR-03",
+      "useCases": [
+        "UC-03"
+      ],
+      "screens": [
+        "UI-04",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-15",
+        "PW-16A"
+      ],
+      "tests": [
+        "T-01",
+        "T-05",
+        "T-06"
+      ],
+      "design": [
+        "docs/04-architecture/technology-stack.md",
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "FR-04",
+      "useCases": [
+        "UC-03"
+      ],
+      "screens": [
+        "UI-05"
+      ],
+      "stories": [
+        "PW-16B"
+      ],
+      "tests": [
+        "T-01",
+        "T-02"
+      ],
+      "design": [
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "FR-05",
+      "useCases": [
+        "UC-04"
+      ],
+      "screens": [
+        "UI-03",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-07",
+        "PW-32"
+      ],
+      "tests": [
+        "T-03",
+        "T-04"
+      ],
+      "design": [
+        "docs/04-architecture/architecture.md",
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "FR-06",
+      "useCases": [
+        "UC-05"
+      ],
+      "screens": [
+        "UI-03",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-16C"
+      ],
+      "tests": [
+        "T-03",
+        "T-07"
+      ],
+      "design": [
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "FR-07",
+      "useCases": [
+        "UC-02"
+      ],
+      "screens": [
+        "UI-02",
+        "UI-03"
+      ],
+      "stories": [
+        "PW-07",
+        "PW-09"
+      ],
+      "tests": [
+        "T-04",
+        "T-05",
+        "T-06"
+      ],
+      "design": [
+        "docs/03-design/screen-specifications.md"
+      ]
+    },
+    {
+      "id": "FR-08",
+      "useCases": [
+        "UC-02",
+        "UC-05"
+      ],
+      "screens": [
+        "UI-02"
+      ],
+      "stories": [
+        "PW-11",
+        "PW-32"
+      ],
+      "tests": [
+        "T-08"
+      ],
+      "design": [
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "FR-09",
+      "useCases": [
+        "UC-02",
+        "UC-06"
+      ],
+      "screens": [
+        "UI-03"
+      ],
+      "stories": [
+        "PW-31"
+      ],
+      "tests": [
+        "T-06",
+        "T-09"
+      ],
+      "design": [
+        "docs/03-design/screen-specifications.md"
+      ]
+    },
+    {
+      "id": "FR-10",
+      "useCases": [
+        "UC-07"
+      ],
+      "screens": [
+        "UI-07"
+      ],
+      "stories": [
+        "PW-05"
+      ],
+      "tests": [
+        "T-09"
+      ],
+      "design": [
+        "docs/03-design/screen-specifications.md"
+      ]
+    },
+    {
+      "id": "FR-11",
+      "useCases": [
+        "UC-03",
+        "UC-04",
+        "UC-05"
+      ],
+      "screens": [
+        "UI-04",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-32"
+      ],
+      "tests": [
+        "T-03"
+      ],
+      "design": [
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "FR-12",
+      "useCases": [
+        "UC-08"
+      ],
+      "screens": [],
+      "stories": [
+        "PW-21"
+      ],
+      "tests": [
+        "T-10"
+      ],
+      "design": [
+        "docs/04-architecture/deployment-and-operations.md"
+      ]
+    },
+    {
+      "id": "NFR-01",
+      "useCases": [
+        "UC-01",
+        "UC-02",
+        "UC-03"
+      ],
+      "screens": [
+        "UI-01",
+        "UI-03",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-19"
+      ],
+      "tests": [
+        "T-06"
+      ],
+      "design": [
+        "docs/03-design/ui-and-design-system.md"
+      ]
+    },
+    {
+      "id": "NFR-02",
+      "useCases": [
+        "UC-02",
+        "UC-03"
+      ],
+      "screens": [
+        "UI-03",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-18",
+        "PW-19"
+      ],
+      "tests": [
+        "T-06"
+      ],
+      "design": [
+        "docs/03-design/motion.md"
+      ]
+    },
+    {
+      "id": "NFR-03",
+      "useCases": [
+        "UC-03",
+        "UC-04",
+        "UC-05"
+      ],
+      "screens": [
+        "UI-03",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-32"
+      ],
+      "tests": [
+        "T-03",
+        "T-05",
+        "T-08"
+      ],
+      "design": [
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "NFR-04",
+      "useCases": [
+        "UC-03",
+        "UC-08"
+      ],
+      "screens": [
+        "UI-05"
+      ],
+      "stories": [
+        "PW-16B",
+        "PW-21"
+      ],
+      "tests": [
+        "T-01",
+        "T-02",
+        "T-10"
+      ],
+      "design": [
+        "docs/04-architecture/deployment-and-operations.md"
+      ]
+    },
+    {
+      "id": "NFR-05",
+      "useCases": [
+        "UC-01",
+        "UC-02"
+      ],
+      "screens": [
+        "UI-01",
+        "UI-03",
+        "UI-06"
+      ],
+      "stories": [
+        "PW-20"
+      ],
+      "tests": [
+        "T-12"
+      ],
+      "design": [
+        "docs/04-architecture/architecture.md"
+      ]
+    },
+    {
+      "id": "NFR-06",
+      "useCases": [
+        "UC-02",
+        "UC-04",
+        "UC-05"
+      ],
+      "screens": [
+        "UI-02",
+        "UI-03"
+      ],
+      "stories": [
+        "PW-22",
+        "PW-32"
+      ],
+      "tests": [
+        "T-03",
+        "T-04",
+        "T-08"
+      ],
+      "design": [
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "NFR-07",
+      "useCases": [
+        "UC-08"
+      ],
+      "screens": [],
+      "stories": [
+        "PW-02B",
+        "PW-21"
+      ],
+      "tests": [
+        "T-10",
+        "T-11"
+      ],
+      "design": [
+        "docs/04-architecture/deployment-and-operations.md"
+      ]
+    },
+    {
+      "id": "NFR-08",
+      "useCases": [
+        "UC-03",
+        "UC-05",
+        "UC-08"
+      ],
+      "screens": [
+        "UI-05"
+      ],
+      "stories": [
+        "PW-36",
+        "PW-21"
+      ],
+      "tests": [
+        "T-02",
+        "T-07",
+        "T-10"
+      ],
+      "design": [
+        "docs/04-architecture/deployment-and-operations.md"
+      ]
+    }
+  ]
+}

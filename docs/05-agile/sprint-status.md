@@ -1,16 +1,9 @@
-# Trạng thái Sprint
+# Trạng thái điều hành
 
-Cập nhật 21/11/2026 theo baseline điều hành 2.0.
+Baseline hiện hành: **SDLC 3.0, 21/11/2026**.
 
-| Sprint | Trạng thái | Mục tiêu | Lịch |
-|---|---|---|---|
-| S01 | Prepared | Tạo/định dạng/lưu/mở lại/đọc thử bản nháp trên preview | Chưa kích hoạt; Planning xác nhận sức chứa và ngày |
-| S02 | Forecast | Xuất bản/sửa nội dung, người đọc tìm/đọc được, nháp riêng | Lập sau Review/Planning từ S01 |
+Chưa có Sprint Active. [S01](sprints/S01.md) và [S02](sprints/S02.md) là Forecast, cần qua điều kiện chuẩn bị/Planning. Không có ngày giao hoặc capacity được Sơn xác nhận.
 
-Chưa có Sprint Active và chưa có story tính năng biên tập được nghiệm thu.
+Trạng thái từng công việc chỉ ở [Product Backlog](product-backlog.md). Kết quả chạy/giới hạn chỉ ở [delivery register](delivery-register.md). Hồ sơ đã viết không tự biến thành R1, spike, UAT hoặc release đã hoàn thành.
 
-Trạng thái story lấy từ [Product Backlog](product-backlog.md); trạng thái task được ghi trong Sprint khi đã chọn. Không sao chép một bảng tiến độ khác vào đây.
-
-Việc đã làm: nhập nguồn chuẩn và chuẩn bị bộ kế hoạch. Việc còn cần thực hiện để giao phần mềm: preview/kiểm tra, quyết định cơ chế nội dung, triển khai và Verify theo [S01](sprints/S01.md).
-
-Xem [bằng chứng](delivery-register.md). Sự chưa rõ về tiểu sử/cấp độ tuyển dụng không chặn công việc kỹ thuật độc lập.
+Kế hoạch Sprint trong 2.0 được thay bằng thiết kế SDLC có truy vết; giữ lịch sử trong Git, không vận hành hai bản song song.

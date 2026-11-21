@@ -1,51 +1,31 @@
-# Chất lượng và phát hành
+# Chất lượng, review và phát hành
 
-## Tình trạng hiện tại
+## Trước khi bắt đầu code
 
-Có npm run check cho baseline static và báo cáo kiểm tra lúc nhập nguồn. Chưa có CI tự động hoặc bằng chứng preview từ repository mới. Các bước thiết lập nằm ở PW-02B; tài liệu này chưa tuyên bố chúng đã chạy.
+Lát sắp làm có nhu cầu/AC, use case và lỗi/quyền, thiết kế màn hình/data/API tương ứng, lựa chọn kỹ thuật đủ rõ và test intent. Quyết định material còn mở chỉ chặn phần phụ thuộc. Không tự tạo domain rule trong code để lấp một câu hỏi chưa chốt.
 
-## Kiểm tra theo phạm vi
+## Trước khi bàn giao thay đổi
 
-| Phần thay đổi | Kiểm tra cần thiết |
+Review diff và test phù hợp [test strategy](test-strategy.md). Giữ các lệnh đã có: npm run check cho prototype; npm run check:plan cho hồ sơ. Khi đổi nền, thay checker/config đúng kiến trúc trong cùng PR; không giữ assert 13 trang như ràng buộc sản phẩm lâu dài.
+
+Trạng thái check local, CI, browser và UAT phải tách rõ. Source pass không phải UI pass. Preview noindex không thay bảo vệ dữ liệu.
+
+## Release gate R1
+
+| Nhóm | Bằng chứng cần có |
 |---|---|
-| Lưu/đọc nội dung | Tạo → lưu → tải lại → mở lại; dữ liệu và định dạng còn đúng |
-| Soạn thảo | Bộ định dạng đã chọn, dán nội dung đại diện, liên kết, dữ liệu không hỗ trợ |
-| Xuất bản/sửa | Trang đọc và danh sách/tìm kiếm đúng phiên bản; phản hồi theo kết quả thật |
-| Quyền biên tập | Người chưa được phép không ghi hoặc đọc nháp bằng URL/API trực tiếp |
-| Hình/video | Đường dẫn hợp lệ, tải chậm/lỗi, bố cục và cách đọc/xem trên mobile |
-| UI chung | Điều hướng, focus, bàn phím/chạm, theme/reduced motion liên quan |
-| URL và chia sẻ | URL trực tiếp, metadata của nội dung công khai, link cũ nếu bị đổi |
-| Triển khai/dữ liệu | Build/preview, smoke luồng liên quan, backup/restore theo thay đổi |
+| Sản phẩm | Luồng viết/lưu/preview/publish/đọc hoạt động; hồ sơ/dự án/video và kết nối theo scope được duyệt |
+| Nội dung | D-04, dữ kiện/credit/quyền đúng; không public bài mẫu như nội dung thật |
+| Quyền | T-03/05/08; khách không đọc/ghi nháp, phiên bản hoặc file riêng tư thuộc scope |
+| Dùng được | T-06/09; luồng chính trên thiết bị/bàn phím, lỗi/fallback và kênh liên hệ đúng thực tế |
+| Hiệu năng | T-12 có kết quả và vấn đề chặn được xử lý; không cần một điểm số đẹp giả |
+| Tái tạo/phát hành | T-11, code/lockfile/migration/env đồng bộ, deployment gắn commit |
+| Phục hồi | T-10, backup DB/media và rollback code được thử riêng, D-23 có phương án |
+| Vận hành | Provider/chi phí/quyền, người duy trì và kênh báo lỗi rõ; không dùng DB production cho preview tùy ý |
+| Ra mắt | Sơn quyết định D-07; kiểm URL/metadata/robots trước mở index/chuyển production |
 
-Không mặc định chạy toàn bộ kiểm tra sau mọi chỉnh sửa. Mở rộng khi có thay đổi nền tảng chung, lỗi mới hoặc phạm vi ảnh hưởng chưa được giải quyết.
+Chưa đạt thì giữ candidate/preview. Không xin phê duyệt một ý tưởng chưa có bản chạy/bằng chứng, cũng không tự mở production khi việc được giao mới là lập hồ sơ hoặc spike.
 
-## Luồng tích hợp dự kiến
+## Sau release
 
-Story → thay đổi trên nhánh công việc → review diff → kiểm tra tự động phù hợp → preview → kiểm chứng story → tích hợp → smoke → ghi bằng chứng.
-
-PW-02B thiết lập CI tối thiểu dựa trên lệnh hiện có. Khi kiến trúc thay đổi, kiểm tra phải phản ánh hệ thống mới; không giữ assertion baseline 13 trang làm tiêu chuẩn cho mọi phiên bản tương lai.
-
-## Điều kiện ra mắt R1
-
-- Luồng soạn/định dạng/lưu/xuất bản/đọc và sửa nội dung hoạt động theo phương án đã chọn.
-- Có nội dung thật được Sơn duyệt để giới thiệu hồ sơ/dự án và kiểm chứng luồng đọc.
-- Video được chia sẻ theo phương án đã chọn, có trường hợp xem thực tế để kiểm tra.
-- Nháp/quyền ghi không bị lộ, dữ liệu được lưu bền và có cách sao lưu/khôi phục.
-- Đã thao tác UI trên desktop/mobile và kiểm tra những chế độ liên quan.
-- Không còn lỗi cản trở hành trình hoặc lỗi an toàn dữ liệu chưa được xử lý.
-- Có baseline hiệu năng và ghi nhận vấn đề; không tự đặt điểm hoặc số đo giả.
-- Kênh kết nối và thông tin công khai được Sơn xác nhận.
-- Sơn quyết định việc mở index; HTML, header và robots đồng bộ theo quyết định đó.
-- Xác định phiên bản chạy, cách triển khai lại và người xử lý sự cố.
-
-Các mốc nhỏ vẫn có thể release nội bộ/preview trước khi đạt cổng public launch.
-
-## Khôi phục
-
-Phân biệt rollback mã ứng dụng và khôi phục nội dung. Nếu dữ liệu nằm ngoài Git, phải có cơ chế backup/export và thử phục hồi ở môi trường phù hợp. Không giả định rollback deployment tự phục hồi dữ liệu đã sửa.
-
-## Mẫu bằng chứng release
-
-Release ID; commit; phiên bản dữ liệu/config; môi trường; story trong phạm vi; kiểm tra đã chạy; hạn chế; quyết định index; thao tác khôi phục; kết quả smoke; đầu mối vận hành.
-
-Không tự tạo tài nguyên trả phí, mua domain hoặc thay đổi quyền truy cập chỉ vì nằm trong kế hoạch.
+Smoke ngay luồng đọc/ghi thuộc release; theo dõi lỗi thực tế và chi phí; xử lý sự cố theo [runbook](../04-architecture/deployment-and-operations.md). Lỗi mất dữ liệu/lộ nháp ưu tiên hơn tính năng mới. Ghi release/rollback/restore vào delivery register khi thật sự thực hiện.

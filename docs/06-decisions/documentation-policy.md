@@ -1,34 +1,27 @@
-# Quản lý tài liệu và baseline
+# Quản lý baseline và tài liệu
 
-Nguồn chuẩn: repository quangson2809/son-space. README dẫn tới sản phẩm, kiến trúc và bộ kế hoạch hiện hành.
+Nguồn chuẩn là repository quangson2809/son-space. Baseline hiện hành: SDLC 3.0. Mục lục docs/README.md chỉ ra nơi giữ từng loại thông tin; không sao chép cùng trạng thái sang nhiều file.
 
-## Một nguồn cho mỗi trách nhiệm
+## Quyền sở hữu thông tin
 
-- Yêu cầu đã xác nhận: docs/01-product/requirements.md.
-- Công việc, thứ tự và trạng thái story: docs/05-agile/product-backlog.md.
-- Sprint Goal/task: file Sprint tương ứng.
-- Chất lượng chung: Definition of Done.
-- Quyết định kỹ thuật: ADR; trạng thái phụ thuộc cần điều hành: decision register.
-- Kết quả kiểm chứng: delivery register và báo cáo gắn phiên bản.
+Requirements giữ nhu cầu đã xác nhận và đặc tả đề xuất có nhãn. Use case giữ hành vi/lỗi/quyền. Screen/architecture/data giữ thiết kế, ADR giữ lựa chọn và căn cứ. Product Backlog giữ thứ tự/trạng thái; Sprint file giữ Goal/task. Test strategy/traceability giữ test intent; delivery register giữ kết quả chạy theo phiên bản.
 
-Không sao chép một bảng tiến độ sang nhiều tài liệu. Bản nghiên cứu và báo cáo lịch sử giữ ngày, nguồn và giới hạn; không tự coi là trạng thái sản phẩm hiện hành.
+Traceability JSON là mapping chuẩn; không tự tạo bảng mapping khác không đồng bộ. npm run check:plan kiểm ID/liên kết/phụ thuộc, không xác nhận tính đúng của yêu cầu hay việc đã triển khai.
 
-## Từ trao đổi đến thay đổi
+## Thay đổi có căn cứ
 
-Dùng [change control](../05-agile/change-control.md). Ghi nhận và phân loại thông tin, đánh giá tác động, rồi cập nhật một bộ thay đổi có ý nghĩa. Không tự sửa/commit nhiều tài liệu sau từng câu chat.
+Theo change control. Người dùng giao rõ là căn cứ thực hiện trong phạm vi; không thêm xác nhận thường lệ. Phân loại làm rõ/đổi scope/quyết định kỹ thuật/lỗi/ý tưởng trước khi cập nhật một bộ thay đổi nhất quán.
 
-Việc người dùng giao rõ là căn cứ thực hiện trong phạm vi được giao; không xin lại quyền cho các thao tác thường lệ đã được cho phép. Quyết định vật chất chưa rõ chỉ chặn phần phụ thuộc.
+Không commit nhiều tài liệu sau mỗi câu chat. Chỉ cập nhật phần chịu tác động, nối tới nguồn thay vì lặp nội dung. Khi đổi stack/schema/luồng, sửa thiết kế, source, test và hướng dẫn trong cùng PR phù hợp.
 
-## Một lần bàn giao
+## Trạng thái và bằng chứng
 
-Chỉ sửa tài liệu chịu ảnh hưởng, liên kết tới nguồn thay vì lặp nội dung. Review tính nhất quán, đường dẫn và trạng thái; ghi changelog cho thay đổi có ý nghĩa.
+Phân biệt Confirmed need / Proposed design / Accepted decision / Implemented / Verified / User accepted. Có Proposed design không có nghĩa đã được Sơn duyệt. Báo cáo test chỉ ghi PASS sau khi chạy; CI/browser/UAT/deploy/restore cần bằng chứng riêng.
 
-Không cập nhật PASS/Done/lịch giao hoặc người đã duyệt khi chưa có bằng chứng. Phân biệt yêu cầu, phương án và kết quả thực hiện.
+Không sửa báo cáo lịch sử thành kết quả mới. Review hoặc Done có tiêu chí và nguồn bằng chứng; không tự ghi người khác đã tham gia.
 
-## Lịch sử
+## Lịch sử và tài nguyên
 
-Bộ kế hoạch 1.x được thay thế bởi 2.0. Dùng Git để xem mốc trước; không vận hành hai bộ kế hoạch song song. Các tệp KE_HOACH.md/VERIFICATION.md/SOURCE.json trong src thuộc bản xuất nguồn cũ, không là kế hoạch hiện hành.
+SDLC 3.0 thay thế phần điều hành 1.x/2.0. Dùng Git để xem bản trước, không chạy hai kế hoạch song song. Nghiên cứu cũ giữ nguồn/ngày/giới hạn; src/KE_HOACH.md, VERIFICATION.md, SOURCE.json là snapshot prototype.
 
-## Tài nguyên
-
-Tài nguyên lớn có thể lưu bên ngoài với link ổn định. Không đưa credential, token hoặc dữ liệu chưa được phép công khai vào Git. Quyền truy cập repository và tài nguyên chỉ đổi trong phạm vi người dùng yêu cầu.
+Source prototype giữ để đối chiếu cho đến khi thay nền có kiểm chứng. DB và media không được coi là đã backup chỉ vì source nằm trong Git. Không đưa credential, dữ liệu chưa được phép công khai hoặc tài sản tham khảo chưa có quyền vào repository.

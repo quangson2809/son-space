@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+<title id="title">Son's Space — wireframe trang chủ, biên tập và trang đọc</title>
+<desc id="desc">Phác thảo cấu trúc đề xuất, không phải ứng dụng đã triển khai. Ba màn hình trình bày đường từ khám phá hồ sơ, tạo bài đến đọc nội dung.</desc>
+<defs><style>
+text{font-family:Arial,sans-serif;fill:#292922} .title{font-size:32px;font-weight:700}.subtitle{font-size:16px;fill:#6b6c61}.h{font-size:21px;font-weight:700}.b{font-size:15px}.s{font-size:12px;fill:#6b6c61}.line{stroke:#dcdcd0;stroke-width:1}.box{fill:#fffefa;stroke:#dcdcd0}.soft{fill:#eeece3}.accent{fill:#b43b25}.white{fill:#fffefa}
+</style></defs>
+<rect width="1440" height="1000" fill="#f7f5ef"/>
+<text x="50" y="65" class="title">Son's Space / cấu trúc trải nghiệm đầu tiên</text>
+<text x="50" y="96" class="subtitle">SDLC 3.0 · Thiết kế đề xuất · Chưa phải UI/CMS đã hoạt động · Nội dung minh họa có nhãn</text>
+<text x="50" y="151" class="h">UI-01 / Khám phá</text>
+<text x="525" y="151" class="h">UI-05 / Biên tập riêng tư</text>
+<text x="1000" y="151" class="h">UI-03 / Đọc bài</text>
+<rect x="50" y="175" width="390" height="710" rx="8" class="box"/>
+<rect x="525" y="175" width="425" height="710" rx="8" class="box"/>
+<rect x="1000" y="175" width="390" height="710" rx="8" class="box"/>
+<text x="72" y="214" class="h">son's space.</text><text x="300" y="214" class="s">Dự án · Bài · Tôi</text>
+<line x1="72" y1="235" x2="418" y2="235" class="line"/>
+<text x="72" y="282" class="s">GIỚI THIỆU ĐÃ ĐƯỢC DUYỆT</text>
+<text x="72" y="327" class="title">Công việc,</text><text x="72" y="366" class="title">câu chuyện và</text><text x="72" y="405" class="title">góc nhìn của Sơn.</text>
+<text x="72" y="442" class="b">Hướng nghề nghiệp: phát triển phần mềm.</text>
+<rect x="72" y="466" width="149" height="38" rx="4" fill="#292922"/><text x="90" y="490" class="b white">Khám phá dự án</text>
+<text x="72" y="551" class="h">Dự án đã làm / đang làm</text>
+<rect x="72" y="571" width="346" height="100" rx="4" class="soft"/>
+<text x="88" y="601" class="b">Tên dự án + trạng thái</text><text x="88" y="626" class="s">Bối cảnh · Vai trò · Bằng chứng</text><text x="88" y="650" class="s">Đi đến case study →</text>
+<text x="72" y="715" class="h">Bài viết và video</text>
+<text x="72" y="746" class="b">Tiêu đề nội dung được tuyển chọn</text><text x="72" y="770" class="s">Chủ đề · Ngày công khai · Tóm tắt</text>
+<line x1="72" y1="793" x2="418" y2="793" class="line"/>
+<text x="72" y="826" class="b">Một góc cá nhân / một câu chuyện</text><text x="72" y="853" class="s">Kênh kết nối đã chọn →</text>
+<text x="547" y="214" class="h">Quản trị / Bài viết</text>
+<line x1="547" y1="235" x2="928" y2="235" class="line"/>
+<rect x="547" y="252" width="381" height="35" rx="4" class="soft"/><text x="560" y="275" class="s">Nháp · Chỉ bạn có quyền xem</text>
+<text x="547" y="320" class="b">Tiêu đề</text><rect x="547" y="332" width="381" height="42" rx="4" class="box"/>
+<text x="560" y="358" class="s">Tên bài viết thử có nhãn</text>
+<text x="547" y="408" class="b">Tóm tắt</text><rect x="547" y="420" width="381" height="60" rx="4" class="box"/>
+<text x="560" y="447" class="s">Bài này giúp người đọc điều gì?</text>
+<text x="547" y="514" class="b">Nội dung</text>
+<rect x="547" y="526" width="381" height="205" rx="4" class="box"/><rect x="548" y="527" width="379" height="36" class="soft"/>
+<text x="560" y="550" class="b">H2   B   I   Liên kết   Danh sách   Code</text>
+<text x="560" y="593" class="h">Đề mục của bài</text><text x="560" y="622" class="b">Nội dung có cấu trúc, tách khỏi giao diện.</text>
+<line x1="560" y1="647" x2="902" y2="647" class="line"/><line x1="560" y1="672" x2="878" y2="672" class="line"/>
+<text x="547" y="764" class="s">Trạng thái: chưa lưu / đang lưu / đã lưu / lỗi</text>
+<rect x="547" y="785" width="105" height="38" rx="4" class="box"/><text x="561" y="809" class="b">Lưu nháp</text>
+<rect x="664" y="785" width="119" height="38" rx="4" class="box"/><text x="676" y="809" class="b">Xem trước</text>
+<rect x="795" y="785" width="133" height="38" rx="4" fill="#292922"/><text x="812" y="809" class="b white">Xuất bản</text>
+<text x="547" y="853" class="s">Lỗi lưu: giữ nội dung, báo rõ và cho thử lại.</text>
+<text x="1022" y="214" class="h">son's space.</text><text x="1267" y="214" class="s">← Bài viết</text>
+<line x1="1022" y1="235" x2="1368" y2="235" class="line"/>
+<text x="1022" y="279" class="s">BẢN CÔNG KHAI / HOẶC PREVIEW CÓ QUYỀN</text>
+<text x="1022" y="326" class="title">Tiêu đề bài viết</text><text x="1022" y="366" class="title">rõ và có ích.</text>
+<text x="1022" y="403" class="b">Tóm tắt nội dung người đọc sẽ nhận được.</text>
+<text x="1022" y="433" class="s">Tác giả · Thời điểm công khai / cập nhật</text>
+<line x1="1022" y1="457" x2="1368" y2="457" class="line"/>
+<text x="1022" y="497" class="h">Một câu hỏi, một cách tiếp cận</text>
+<text x="1022" y="530" class="b">Nội dung từ dữ liệu đã lưu, cùng template</text><text x="1022" y="554" class="b">với trang đọc thử. Không sửa HTML từng bài.</text>
+<line x1="1022" y1="580" x2="1368" y2="580" class="line"/><line x1="1022" y1="604" x2="1343" y2="604" class="line"/>
+<rect x="1022" y="628" width="346" height="83" rx="4" class="soft"/><text x="1038" y="659" class="b">Code / hình / video theo bộ hỗ trợ</text><text x="1038" y="686" class="s">Mô tả, nguồn và đường dự phòng</text>
+<text x="1022" y="752" class="h">Đọc tiếp đúng ngữ cảnh</text><text x="1022" y="784" class="b">Bài liên quan hoặc dự án được nhắc đến →</text>
+<line x1="1022" y1="807" x2="1368" y2="807" class="line"/><text x="1022" y="845" class="s">Nháp không đi vào danh sách/tìm kiếm public.</text>
+<text x="50" y="932" class="subtitle">Nguyên tắc: có nội dung để khám phá · có công cụ để duy trì · có bằng chứng để tin tưởng.</text>
+<text x="50" y="964" class="s">Mobile: một cột, menu có nhãn; toolbar không che vùng nhập; link và thao tác không phụ thuộc hover.</text>
+</svg>

@@ -1,7 +1,9 @@
 # Nhật ký quyết định kiến trúc
 
-- [ADR 0001 Nguồn tài liệu và cấu trúc repository](0001-project-source.md)
-- [ADR 0002 Giữ baseline static khi nhập nguồn](0002-restore-static-baseline.md)
-- [ADR 0003 Tách nội dung và cơ chế biên tập](0003-content-authoring.md)
+| ADR | Trạng thái | Nội dung |
+|---|---|---|
+| [0001](0001-project-source.md) | Lịch sử nguồn chuẩn | Repository và tài liệu |
+| [0002](0002-restore-static-baseline.md) | Mốc phục hồi prototype | Không là lựa chọn kiến trúc dài hạn |
+| [0003](0003-content-authoring.md) | Proposed | Phương án biên tập và công nghệ, chờ PW-15 |
 
-Mẫu ADR mới: bối cảnh, trạng thái, phương án, quyết định, hệ quả, bằng chứng và khi xem lại. Quyết định còn mở ghi rõ là đề xuất; không tự tạo hợp đồng API hoặc schema.
+ADR ghi bối cảnh, lựa chọn, đánh đổi, bằng chứng và điều kiện xem lại. Không nâng Proposed thành Accepted vì đã viết thiết kế hoặc vì package có tính năng đó.

@@ -1,29 +1,33 @@
-# UI và design system
+# UI và design system ban đầu
 
-> Bản phác thảo hiện tại dùng styles.css; chưa có design system được nghiệm thu.
+Baseline prototype dùng styles.css, Be Vietnam Pro cho sans và Lora cho serif. Đề xuất kế thừa tinh thần nền giấy, mực tối, nhấn đỏ đất; chưa phải bộ component đã được nghiệm thu.
 
+## Token đề xuất
 
-Đây là brief thiết kế mới để thử, không phải phép đo pixel hoặc kết luận audit giao diện hiện tại của bốn nguồn.
+| Nhóm | Giá trị ban đầu | Mục đích |
+|---|---|---|
+| Nền/mực | #f7f5ef / #292922 | Giữ nền và màu chữ từ prototype |
+| Chữ phụ/đường phân cách | #6b6c61 / #dcdcd0 | Mô tả phụ; đường phân cách không thay nhãn/focus |
+| Nhấn trang trí | #dd4a32 | Kế thừa prototype; không mặc định đạt tương phản cho chữ nhỏ |
+| Link/nhấn chữ ứng viên | #b43b25 | Kiểm tra tương phản trên nền và các trạng thái khi triển khai |
+| Spacing | 4, 8, 12, 16, 24, 32, 48, 64 px | Nhịp chung cho màn hình/component |
+| Cột đọc | Khoảng 65–75ch | Nội dung dài dễ theo dõi |
+| Chữ nội dung | 16–18 px, line-height khoảng 1.7 | Thử với tiếng Việt và thiết bị thực tế |
+| Chữ display | Serif, dùng clamp; giảm kích thước ở mobile | Phân cấp và cá tính, không lấn át nội dung |
+| Breakpoint thử | 360, 768, 1280 px | Điểm kiểm tra, không là danh sách thiết bị duy nhất |
 
-- Dùng một hệ thống typography hỗ trợ tiếng Việt, khoảng cách và điều khiển thống nhất trên mọi khu vực.
+Màu dark kế thừa chất liệu prototype nhưng phải kiểm tương phản theo cặp nền/chữ và focus; không chỉ đảo màu. Font cần đủ dấu tiếng Việt, kiểm giấy phép/cách tải trước self-host.
 
-- Portfolio ưu tiên ảnh/demonstration, phân cấp rõ và khoảng thở; phần giải thích kỹ thuật có thể mở sâu hơn.
+## Component cần có ở lát đầu
 
-- Bài viết ưu tiên độ đọc, chiều rộng cột vừa, chú thích ảnh và trạng thái mã nguồn dễ thao tác.
+Link/nút; field/label/error; vùng trạng thái lưu; banner preview; article body; danh sách nội dung; empty/error/loading; header/menu; project row và khối bằng chứng. Dùng Admin UI của CMS nếu phù hợp, không xây một bộ nút editor thứ hai để mô phỏng.
 
-- Góc cá nhân có thể thay nhịp bằng minh họa/đồ vật, nhưng vẫn dùng cùng nút, nhãn, focus và điều hướng.
+Mỗi điều khiển mô tả default/hover/focus/disabled/loading/error khi áp dụng. Focus nhìn rõ, thứ tự DOM theo thứ tự đọc, trạng thái không chỉ biểu đạt bằng màu. Không dùng custom cursor thay con trỏ hệ thống để truy cập chức năng chính.
 
-- Màu sắc hiện có của phác thảo là một giả thuyết thiết kế; không có bằng chứng cần đổi palette chỉ vì thêm Wecommit vào nhóm tham chiếu.
+## Thể hiện ba phong cách
 
-- Ảnh chân dung, hình dự án và lời giới thiệu thật cần được chọn cùng nhau trước khi chốt moodboard.
+Portfolio có khoảng thở và hình dự án như Dennis, nội dung có nhịp đọc rõ như chất liệu Code Dạo, phần cá nhân có một minh họa/tương tác gợi Lynn. Bằng chứng và lời mời kết nối rõ theo Wecommit. Dùng chung chữ, link, khoảng cách và trạng thái để tránh ghép bốn giao diện khác nhau.
 
-- Bố cục bất đối xứng cần giữ thứ tự đọc hợp lý khi thành một cột.
+## Cách chốt
 
-Bộ UI cần đặc tả tiếp: hero, project card/row, khối bằng chứng, project metadata, case-study body, article card/row, series navigation, resource card, FAQ, contact form và trạng thái, personal object link, footer CTA.
-
-Một màn hình có thể có một điểm nhấn chuyển động. Không cần mọi phần đều dùng marquee, glow, con trỏ riêng hoặc parallax.
-
-
-## Khi chi tiết hóa
-
-Đối chiếu màu, chữ, spacing và component đang có trong src/styles.css trước khi đặt token mới. Ghi trạng thái mặc định, hover, focus, disabled và lỗi cho các điều khiển cần dùng. Thông số phải được kiểm tra bằng nội dung tiếng Việt và trên kích thước thực tế.
+PW-34 kiểm prototype/nội dung thử; PW-18/19/20 kiểm theme, khả năng dùng và hiệu năng trong từng lát. Chỉ thêm thư viện UI/motion nếu component hiện có không giải quyết đủ nhu cầu. Giá trị token trên là điểm bắt đầu, không phải kết quả đo website tham khảo.

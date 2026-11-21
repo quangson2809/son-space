@@ -1,36 +1,18 @@
 # Definition of Done
 
-Chuẩn hoàn thành của dự án, phiên bản 2.0. Áp dụng các mục liên quan đến phạm vi thay đổi; phần không áp dụng phải có lý do.
+Áp dụng cho mỗi lát phần mềm; enabler tài liệu cần đầu ra được review và kiểm phù hợp, không được tính như Increment tính năng.
 
-## Với một chức năng phần mềm
+1. AC của phạm vi được chọn đáp ứng và liên kết tới yêu cầu/use case.
+2. UI, logic, quyền và dữ liệu của lát đã tích hợp; không có nút giả hoặc giả lưu.
+3. Test theo rủi ro đã chạy và có kết quả theo commit; test chưa chạy ghi rõ.
+4. UI ảnh hưởng được kiểm trình duyệt/mobile/phím; lỗi/loading/rỗng/quyền xử lý phù hợp.
+5. Dữ liệu/định dạng và quyền đọc/ghi đáp ứng; không lộ nháp, credential hoặc thông tin chưa được phép.
+6. Source/config/schema/lockfile thay đổi cùng nhau khi cần; diff được review, không có lỗi chặn đã biết bị bỏ qua.
+7. Preview hoặc môi trường kiểm chứng có thể tạo lại; CI/release chỉ ghi đạt khi có run thật.
+8. Tài liệu liên quan và truy vết được cập nhật trong cùng thay đổi; không sao chép tiến độ sang nhiều nơi.
+9. Bằng chứng/lệnh/giới hạn được bàn giao; người duyệt/người thử được ghi đúng thực tế.
+10. Nếu phát hành: đạt release gate, có rollback/restore phù hợp; Done của story không tự cho phép public launch.
 
-1. Đạt tiêu chí chấp nhận của story trên bản tích hợp có thể mở/chạy.
-2. Diff, trách nhiệm module và ảnh hưởng tới luồng hiện có đã được review.
-3. Đã chạy kiểm tra phù hợp rủi ro; ghi lệnh, kết quả và phiên bản. Không lấy kết quả cũ thay cho kiểm tra thay đổi mới.
-4. UI thay đổi được thao tác trực tiếp ở desktop và kích thước mobile phù hợp; kiểm tra bàn phím/focus và reduced motion khi bị ảnh hưởng.
-5. Đã kiểm tra trạng thái lỗi/rỗng/chờ/thành công và cách phục hồi của luồng có liên quan.
-6. Nội dung đã lưu không bị coi là thành công chỉ từ phản hồi frontend; luồng tạo/sửa có kiểm chứng đầu nhận hoặc nơi lưu.
-7. Quyền ghi, dữ liệu chưa công khai và nội dung hiển thị được xử lý phù hợp giải pháp; secret không nằm trong frontend/source công khai.
-8. Nguồn/cấu hình/tài liệu liên quan khớp nhau và có cách tái tạo.
-9. Có preview hoặc môi trường tích hợp phù hợp để nghiệm thu; có cách khôi phục nếu thay đổi ảnh hưởng dữ liệu hoặc triển khai.
-10. Bằng chứng, giới hạn và trạng thái được cập nhật trong cùng lần bàn giao. Không còn lỗi cản trở tiêu chí được giấu dưới nhãn hoàn thành.
+Có code, có màn hình, có README hoặc có bản thiết kế chưa đồng nghĩa Done. Nếu một story gồm phần private và public, phải chia phạm vi trước khi đánh Done phần nhỏ; không đánh cả story hoàn tất trong khi phần còn lại chưa triển khai.
 
-## Với nội dung công khai
-
-Vai trò, thành tích, hình và thông tin cá nhân đúng nguồn và được Sơn duyệt. Nội dung thử không được công bố như trải nghiệm thật. Quyền sử dụng tài nguyên được làm rõ.
-
-Duyệt nội dung không thay kiểm tra chức năng, và kiểm tra chức năng không tự duyệt nội dung.
-
-## Với spike hoặc tài liệu kỹ thuật
-
-Có câu hỏi, phạm vi khảo sát, bằng chứng, lựa chọn/đánh đổi, quyết định hoặc điểm còn chặn và bước thực hiện tiếp. Chỉ hoàn thành spike/tài liệu; chưa tính chức năng tương ứng là Done.
-
-## Với một release
-
-Đạt các story nằm trong phạm vi release, kiểm tra [release gate](quality-and-release.md), có phiên bản nguồn và thao tác khôi phục. Deploy thành công đơn thuần không đủ nghiệm thu chức năng.
-
-## Cách ghi
-
-Dùng [delivery register](delivery-register.md): phiên bản, môi trường, kịch bản, kết quả thật, người thực hiện, liên kết bằng chứng và giới hạn.
-
-Công việc chưa đạt chuẩn không được tính vào Increment hoàn thành. Không dùng phần trăm code xong, số file, số commit hoặc số trang tài liệu thay cho tiêu chí.
+DoD là quy tắc chất lượng của dự án, không phải mọi chức năng bắt buộc kiểm toàn hệ thống mỗi lần. Xem [test strategy](test-strategy.md) và [quality/release](quality-and-release.md).

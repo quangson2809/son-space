@@ -1,0 +1,44 @@
+# Đặc tả màn hình R1 đề xuất
+
+Màn hình là đầu vào triển khai, chưa phải UI đã nghiệm thu. [Wireframe](wireframes.svg) minh họa UI-01, UI-05 và UI-03; các nhãn mô tả không phải dữ liệu cá nhân đã được Sơn duyệt.
+
+## Danh mục và bố cục
+
+| ID | Màn hình | Nội dung/điều khiển chính | Trạng thái cần làm | Liên quan |
+|---|---|---|---|---|
+| UI-01 | Trang chủ / | Header; giới thiệu ngắn; dự án nổi bật; nội dung gần đây; góc cá nhân; kết nối | Chưa có bài/dự án, menu mobile, dark/reduced motion nếu bật | FR-01/02, UC-01 |
+| UI-02 | Danh sách bài /bai-viet | Tiêu đề; tìm kiếm; lọc khi có taxonomy; kết quả dạng hàng; phân trang khi cần | Đang tải, rỗng ban đầu, không kết quả, lỗi/thử lại | FR-08, UC-02 |
+| UI-03 | Trang bài /bai-viet/:slug | Tiêu đề, tóm tắt, tác giả/ngày theo dữ liệu; body; mục lục nếu đủ dài; nguồn; nội dung liên quan | 404, media lỗi, code dài, preview riêng tư | FR-05/07/09 |
+| UI-04 | Danh sách quản trị /admin | CMS shell; mục bài/dự án/hồ sơ; tạo mới; danh sách có trạng thái và sửa gần nhất | Chưa đăng nhập, hết phiên, rỗng, lỗi nguồn | FR-03/11 |
+| UI-05 | Editor quản trị | Tiêu đề; tóm tắt; vùng rich text; slug; trạng thái; lưu nháp; preview; publish | Chưa lưu, đang lưu, lưu thành công, lỗi lưu/validation, hết phiên | FR-03/04/05/06 |
+| UI-06 | Danh sách/chi tiết dự án | Bối cảnh, trạng thái, vai trò, quyết định, hình/demo/nguồn, giới hạn và kết quả có bằng chứng | Đang làm, chưa có số đo, link không công khai | FR-02, UC-01/06 |
+| UI-07 | Giới thiệu và kết nối | Nội dung đã duyệt, chủ đề quan tâm, kênh cho phép công khai | Chưa chọn kênh: preview có nhãn; production không có CTA giả | FR-01/10, UC-07 |
+
+Video được tích hợp trong bài/nội dung theo D-19; chưa tự thêm thư viện video hoặc một menu mới. Góc riêng nhiều tương tác là PW-17 Later.
+
+## UI-05 Chi tiết tương tác editor
+
+| Vùng | Thiết kế đề xuất | Kiểm tra |
+|---|---|---|
+| Tiêu đề/tóm tắt | Nhãn riêng, lỗi gắn trường; nháp có thể chưa đầy đủ | Nháp lưu chưa đủ trường; publish thiếu trường bị từ chối |
+| Toolbar | Chỉ các định dạng được chốt sau spike, dùng khả năng CMS | Bàn phím, focus, kết quả renderer tương đương |
+| Nội dung | Cấu trúc rich text; không cho nhập script/HTML tùy ý | Paste nội dung, link nguy hiểm, block không hỗ trợ |
+| Slug | Gợi ý khi tạo, server kiểm duy nhất; khóa quy trình đổi sau công khai | Trùng slug, thao tác sửa bài đã publish |
+| Lưu nháp | Tách rõ nút publish; báo trạng thái theo kết quả server | Mạng lỗi/hết phiên không mất nội dung đang nhập |
+| Preview | Dùng bản lưu gần nhất, nhãn “Xem trước riêng tư” | Khách không xem được URL/API |
+| Publish | Hành động có chủ đích, chỉ có khi được cấp quyền | Người ngoài gọi thẳng; dữ liệu không hợp lệ; cập nhật bản public |
+| Rời trang | Cảnh báo nội dung chưa lưu khi khả thi | Back/đóng tab, thử thực tế trên môi trường được hỗ trợ |
+
+Không thiết kế một editor mới từ đầu nếu CMS đáp ứng. Bố cục trong wireframe biểu đạt nhiệm vụ, cho phép dùng Admin UI chuẩn thay vì custom toàn bộ.
+
+## UI-03 Trang đọc
+
+Cột nội dung khoảng 65–75 ký tự, thứ tự heading hợp lý, code được cuộn riêng. Mục lục là nâng cấp khi bài cần, không bắt buộc mọi bài. Ảnh có kích thước/alt, video tải theo chủ đích và có nguồn thay thế. Link liên quan dựa trên dữ liệu thật, không bịa danh sách bài.
+
+Public không nhận body nháp hoặc email/tài khoản admin. Preview dùng đúng renderer nhưng có banner, không public cache. Khi nháp có sửa chưa publish, người ngoài vẫn thấy bản cũ.
+
+## Nghiệm thu thiết kế và nội dung
+
+Kiểm tra với nội dung tiếng Việt dài/ngắn, link/dự án đang làm, bài có code và lỗi lưu. Sơn duyệt thao tác editor và thông tin cá nhân; người phát triển kiểm trạng thái, responsive và quyền.
+
+Ảnh chân dung, CV, tên chức danh, số kinh nghiệm, số khách hàng và thành tích không được tự điền từ mẫu. Template có thể triển khai bằng fixture có nhãn; fixture không tự đi vào production.

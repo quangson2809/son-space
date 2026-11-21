@@ -51,3 +51,15 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Đồng bộ baseline yêu cầu, tài liệu kiến trúc và điểm bắt đầu. Thêm hướng dẫn làm việc trong AGENTS.md để giữ quy trình qua các phiên.
 - Ngừng cập nhật rải rác theo từng câu chat; thay đổi được đánh giá và bàn giao theo bộ có ý nghĩa.
 - Chưa kích hoạt Sprint, thiết lập CI, chọn provider hoặc triển khai chức năng trong lần bàn giao kế hoạch này.
+
+## 21/11/2026 Tái lập baseline SDLC 3.0
+
+- Audit source/config/docs tại commit 2dfa4ce; kết luận bản cũ chưa đủ cho triển khai.
+- Giữ nghiên cứu bốn nguồn, provenance và source prototype; không reset lịch sử hoặc đổi production.
+- Viết lại product brief/requirements; bổ sung khả thi, actor, FR/NFR, use case thành công/lỗi/quyền và phạm vi chưa chọn.
+- Thiết kế IA, màn hình, wireframe, UI/motion; kiến trúc đích, công nghệ theo phần, data/API và ADR Proposed.
+- Đặt SDLC làm khung vòng đời; chuẩn bị nền trước lát đầu, tổ chức Scrum theo Increment và capacity thật.
+- Giữ ID backlog cũ, bổ sung enabler phân tích/thiết kế/vận hành, lập lại S01/S02 ở Forecast.
+- Nối yêu cầu với use case/màn hình/story/test; thêm npm run check:plan để kiểm ID, đường dẫn và phụ thuộc.
+- Bổ sung test strategy, deploy/migration/backup/rollback/maintenance và release gate; không nhận hướng dẫn chưa chạy là vận hành đã đạt.
+- Công nghệ khuyến nghị chưa được cài/chốt; CMS/DB/API/R1/CI/UAT/deployment mới chưa được thực hiện trong đợt hồ sơ này.

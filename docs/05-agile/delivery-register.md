@@ -9,9 +9,9 @@
 
 PW-02A chỉ bao gồm phần đã nêu ở trên. PW-02B/PW-21 và các luồng biên tập chưa được đánh dấu Done.
 
-## Mốc kế hoạch
+## Baseline hiện hành
 
-Bộ kế hoạch 2.0 thay thế kế hoạch 1.x theo yêu cầu tái lập của Sơn. Đây là bàn giao kế hoạch, không phải Increment chức năng. Kiểm tra bộ tài liệu gồm liên kết, tham chiếu ID, phụ thuộc và phạm vi diff trước khi lưu.
+SDLC 3.0 thay thế phần điều hành 1.x/2.0 sau audit. Các kết quả của 2.0 ở dưới là lịch sử, không phải nghiệm thu hồ sơ mới. Đợt tái lập này bàn giao phân tích/thiết kế/kế hoạch, chưa là Increment tính năng.
 
 ## Bằng chứng sản phẩm cần bổ sung khi làm
 
@@ -42,3 +42,22 @@ Không tự ghi người dùng đã duyệt, CI xanh, dữ liệu lưu bền ho�
 ## E-PLAN-01 Kiểm tra bộ kế hoạch 2.0
 
 Ngày 21/11/2026: đã kiểm tra bộ thay đổi gồm 25 tệp tài liệu/hướng dẫn, 105 liên kết tương đối trỏ tới tài liệu có trong bộ thay đổi hoặc đã đối chiếu trên repository; 38 backlog item không trùng ID, giữ đủ 30 ID gốc và không có chu trình trong phụ thuộc được liệt kê. Không sửa mã ứng dụng. Đây là kiểm chứng bộ kế hoạch, không phải kết quả chạy lại ứng dụng hoặc CI.
+
+## E-SDLC-01 — Kiểm chứng hồ sơ SDLC 3.0
+
+Ngày 21/11/2026. Môi trường Linux, Node.js 24.22.3. Đầu vào là snapshot main tại 2dfa4ce0bd050ea82097e9a179d3510633a63792; so SHA blob với tree remote trước chỉnh sửa. Kết quả áp dụng cho bộ thay đổi cùng commit chứa bản ghi này, sau khi chạy kiểm tra cuối.
+
+| Phần | Kết quả và phạm vi |
+|---|---|
+| npm run check | PASS: JSON/JS, 13 HTML, 220 liên kết nội bộ/fragment và các đường dẫn tài liệu |
+| npm run check:plan | PASS: 7 nhu cầu, 20 FR/NFR, 8 use case, 7 màn hình, 13 test intent, 42 backlog item |
+| Truy vết/phụ thuộc | Mọi FR/NFR có đường tới use case/story/test/design; giữ PW-01–PW-30; không có ID trùng/tham chiếu thiếu hoặc chu trình được liệt kê |
+| Kiểm chiều lỗi của checker | Trong bản sao tạm: story PW-99 không tồn tại và chu trình phụ thuộc đều bị từ chối đúng; dữ liệu workspace không đổi |
+| git diff --check | PASS trong lần kiểm cuối trước cập nhật Git |
+| Wireframe | SVG XML hợp lệ; đã xem bản raster hóa rect/line/text để kiểm bố cục và nhãn, không thấy chữ tràn khung |
+| Source/runtime | src, server/check prototype và vercel.json không đổi; package chỉ thêm lệnh kiểm hồ sơ |
+| Ranh giới tuyên bố | Công nghệ ở Proposed, chưa có CMS/DB/API mới, browser/UAT sản phẩm, CI run hoặc deployment mới |
+
+Thử mở Chromium headless bị môi trường chặn socket; ImageMagick thiếu delegate SVG. Bản xem wireframe được raster hóa bằng thư viện ảnh từ đúng primitive SVG, không được gọi là screenshot trình duyệt. UI sản phẩm chưa được kiểm bằng browser trong đợt hồ sơ này.
+
+Kiểm tra trên chỉ xác nhận tính nhất quán và khả năng mở bản phác thảo, không chứng minh tính đúng với người dùng hoặc R1 vận hành. PW-33/34/35/36 giữ Review; PW-15 chưa chạy; không đánh Done các story tính năng.
