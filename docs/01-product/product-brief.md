@@ -32,9 +32,11 @@ Trong trao đổi trước đó, Sơn cũng nêu kiến thức xã hội, trải
 
 Đây là các chất liệu nội dung do Sơn nêu, chưa xác định thành danh mục cố định, chuyên môn được chứng nhận hoặc dịch vụ tư vấn.
 
-## Phạm vi gần được đề xuất
+## Phạm vi được tổ chức trong kế hoạch 2.0
 
-Lời giới thiệu đúng, dự án có vai trò và bằng chứng, nội dung thật dễ đọc/xem, một đường liên hệ được chọn, khả năng dùng trên thiết bị phù hợp và nguồn có thể tái tạo.
+Luồng biên tập đến người đọc là nền của R1: tạo, định dạng, lưu, xuất bản và cập nhật nội dung. Hồ sơ/dự án/video và phần kết nối hoàn thiện hình hài sản phẩm theo [roadmap](../05-agile/roadmap.md).
+
+Nguồn yêu cầu hiện hành là [baseline yêu cầu](requirements.md); công việc và tiêu chí thực thi ở [Product Backlog](../05-agile/product-backlog.md).
 
 Sơn đã xác nhận cần cơ chế tạo và định dạng bài viết mà không sửa HTML/CSS từng bài. Đây là yêu cầu nền tảng cho hoạt động chia sẻ nội dung. Xem [cơ chế biên tập](content-authoring.md).
 
@@ -50,7 +52,7 @@ Wecommit: niềm tin và cách hợp tác. Dennis: trình bày công việc. Lyn
 
 Sơn không cố định thời gian phát triển dự án này. Chưa có hạn hoàn thành. Quỹ giờ mỗi tuần và nhịp làm việc vẫn chưa xác nhận; không suy ra phải bỏ timebox hoặc tự chuyển sang một phương pháp khác.
 
-Các mốc phát triển cần được hiểu theo kết quả và khả năng làm thực tế.
+Các mốc phát triển đo bằng kết quả. Bộ kế hoạch 2.0 chọn chu kỳ chuẩn hai tuần khi vận hành Sprint; ngày và sức chứa được xác nhận ở Planning, không tự gắn hạn hoàn thành toàn dự án.
 
 ## Điều còn mở
 

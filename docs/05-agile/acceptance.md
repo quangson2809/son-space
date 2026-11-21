@@ -1,9 +1,15 @@
-# Tiêu chí nghiệm thu
+# Cách nghiệm thu
 
-Tiêu chí theo story, Definition of Ready, Definition of Done và cổng public launch được quản lý tại các mục 10–13 và 15 của [kế hoạch Agile](agile-plan.md).
+Nguồn tiêu chí của từng story là [Product Backlog](product-backlog.md). Chuẩn chất lượng chung là [Definition of Done](definition-of-done.md). Cổng phát hành nằm tại [quality và release](quality-and-release.md).
 
-Nghiên cứu có đầu ra riêng: câu hỏi, nguồn, quan sát, suy luận, đề xuất và điều còn cần kiểm chứng. Hoàn thành nghiên cứu không hoàn thành tính năng.
+## Một lần nghiệm thu
 
-Đối với việc nhập repository: đối chiếu đủ sáu nhóm docs, có source và README, chạy lại bằng lệnh đã ghi, kiểm tra liên kết, xác nhận remote và commit sau push. Nếu chưa tạo được remote, ghi rõ phần đó còn blocked.
+1. Xác định story, commit và môi trường.
+2. Thực hiện kịch bản theo tiêu chí, gồm cạnh lỗi/quyền/dữ liệu thuộc phạm vi.
+3. Ghi kết quả thật và phần chưa kiểm tra trong delivery register.
+4. Đạt tiêu chí và DoD thì Done; thiếu bằng chứng hoặc còn lỗi cản trở thì giữ Verify/Blocked phù hợp.
+5. Phản hồi mới được phân loại theo change control, không âm thầm thêm tiêu chí giữa chừng.
 
-Thay đổi UI cần kiểm tra trực tiếp theo phạm vi ảnh hưởng. Kết quả kiểm tra tĩnh không thay cho nghiệm thu mobile, bàn phím, motion hoặc việc nhận email thật.
+Kiểm chứng kỹ thuật và duyệt nội dung là hai việc riêng. Sơn duyệt thông tin cá nhân; người thực hiện kiểm tra chức năng; người thử bên ngoài chỉ được ghi khi thực sự tham gia.
+
+Spike/tài liệu có tiêu chí đầu ra riêng, không được dùng thay phần mềm hoạt động. Review dùng để xem kết quả và điều chỉnh hướng tiếp, không là một thủ tục hợp thức hóa việc chưa xong.

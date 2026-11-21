@@ -41,3 +41,13 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Đề xuất PW-15/PW-16 vào refinement gần; kiểm chứng cơ chế cùng bài thật đầu tiên, trước khi mở rộng nội dung.
 - Các công cụ định dạng và bước nháp/xem trước/xuất bản trong tài liệu mới là đề xuất để lựa chọn; chưa chọn editor, CMS, database hoặc provider.
 - Chưa triển khai tính năng, thay đổi source ứng dụng hay deployment.
+
+## 21/11/2026 Tái lập kế hoạch điều hành 2.0
+
+- Thay kế hoạch 1.x bằng một bộ điều hành có Product Goal, backlog có thứ tự, phạm vi R1 và roadmap theo mốc.
+- Giữ các ID PW gốc, chia nguồn/release và cơ chế biên tập thành các lát có tiêu chí. Chỉ phần nhập nguồn được tính Done với bằng chứng đã có.
+- Chuẩn bị S01 soạn/lưu/đọc thử và S02 xuất bản đến người đọc, gồm task, phụ thuộc và kiểm chứng.
+- Thiết lập working agreement, DoD, quality/release, decision/risk register, delivery register và change control.
+- Đồng bộ baseline yêu cầu, tài liệu kiến trúc và điểm bắt đầu. Thêm hướng dẫn làm việc trong AGENTS.md để giữ quy trình qua các phiên.
+- Ngừng cập nhật rải rác theo từng câu chat; thay đổi được đánh giá và bàn giao theo bộ có ý nghĩa.
+- Chưa kích hoạt Sprint, thiết lập CI, chọn provider hoặc triển khai chức năng trong lần bàn giao kế hoạch này.

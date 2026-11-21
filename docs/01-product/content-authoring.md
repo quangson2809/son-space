@@ -1,59 +1,34 @@
-# Tạo và định dạng bài viết
+# Cơ chế tạo và định dạng bài viết
 
-Ngày ghi nhận: 21/11/2026. Trạng thái: yêu cầu đã xác nhận; cơ chế triển khai và bộ công cụ cụ thể cần làm rõ.
+## Yêu cầu đã được xác nhận
 
-## Yêu cầu Sơn đã nêu
+Sơn muốn tạo và định dạng bài qua một cơ chế riêng, không sửa HTML/CSS cho từng bài. Nội dung cần được tách khỏi mẫu giao diện.
 
-Sơn muốn có cơ chế tạo và định dạng bài viết, không phải sửa trực tiếp HTML/CSS để đưa từng bài lên website.
+## Khoảng cách với source hiện tại
 
-Nội dung bài cần được quản lý riêng với phần giao diện dùng chung. Đây là nhu cầu sản phẩm cốt lõi, không chỉ là thao tác thay chữ cho các trang mẫu.
+Bài mẫu và danh sách đang nằm trong HTML; tìm kiếm dùng search-index.json. Nguồn đã đối chiếu chưa có trình soạn hoặc luồng xuất bản. Phác thảo dùng để tái sử dụng giao diện và kiểm chứng, chưa đáp ứng yêu cầu này.
 
-## Hiện trạng đối chiếu từ source
+## Phạm vi thực hiện gần
 
-- src/bai-viet/chon-dung-van-de.html chứa trực tiếp các đề mục và đoạn văn của một bài.
-- src/bai-viet.html chứa các thẻ và liên kết bài viết trong danh sách.
-- src/app.js tải src/search-index.json để tìm kiếm; chưa có trình soạn thảo hoặc luồng xuất bản trong nguồn đã đọc.
-- package.json hiện chỉ có công cụ chạy local và kiểm tra nguồn.
+[Kế hoạch 2.0](../05-agile/agile-plan.md) đặt luồng nội dung ở phần nền của phiên bản đầu:
 
-Bản phác thảo chưa đáp ứng cơ chế tạo/định dạng bài theo yêu cầu này.
+- PW-15 kiểm chứng và chọn cách soạn/lưu/render.
+- PW-16A tạo/định dạng.
+- PW-16B lưu bền và mở lại nháp.
+- PW-07 hiển thị/preview theo mẫu dùng chung.
+- PW-32 quyền ghi và nội dung chưa công khai.
+- PW-16C xuất bản/sửa, PW-11 đồng bộ danh sách/tìm kiếm.
 
-## Luồng biên tập đề xuất để lựa chọn
+Các tiêu chí, trạng thái và phạm vi thật nằm tại [Product Backlog](../05-agile/product-backlog.md), không duy trì một bảng chức năng cam kết khác ở đây.
 
-Mở nơi soạn bài → tạo nội dung → định dạng → lưu → xem trước → xuất bản → chỉnh sửa.
+## Cần quyết định qua PW-15
 
-Lưu nháp, lịch sử phiên bản, tự lưu, hẹn giờ, ẩn bài và quy trình duyệt là các khả năng cần chọn theo nhu cầu; chưa tự chốt tất cả vào phiên bản đầu.
+Cách soạn trực quan/Markdown/cơ chế khác; bộ định dạng tối thiểu; nơi quản lý và lưu; quyền biên tập; cách render, preview và xuất bản; backup/export; chi phí.
 
-## Công cụ định dạng ứng viên
+Dùng một bài đại diện để thử. Lát đầu có thể giới hạn định dạng; ảnh/video/code/bảng được chọn theo nội dung thật. Tự lưu, hẹn giờ, nhiều vai trò và lịch sử biên tập nâng cao không tự trở thành scope đầu.
 
-| Nhóm | Khả năng để làm rõ |
-|---|---|
-| Văn bản | Đoạn, đề mục, đậm/nghiêng, liên kết, danh sách |
-| Nội dung dài | Trích dẫn, ghi chú, bảng khi có nhu cầu |
-| Nội dung kỹ thuật | Đoạn mã và ngôn ngữ mã |
-| Hình ảnh | Ảnh, chú thích và mô tả ảnh |
-| Video | Chèn nội dung video theo cách được chọn; chưa chọn nền tảng hoặc tự lưu |
-| Thông tin bài | Tiêu đề, mô tả, ảnh đại diện, đường dẫn và chủ đề nếu cần |
+## Nguyên tắc kỹ thuật
 
-Bảng là đề xuất công cụ, chưa phải danh sách chức năng đã duyệt hoặc schema dữ liệu.
+HTML/CSS vẫn là phần trình bày. Có HTML đầu ra không đồng nghĩa người viết phải sửa HTML. Nơi lưu có thể là CMS, tệp nội dung hoặc hệ thống phù hợp; không mặc định phải tự viết CMS hoặc database.
 
-## Những phần cần liên kết với việc xuất bản
-
-Đề xuất: bài mới hoặc bài sửa được thể hiện nhất quán ở trang chi tiết, danh sách bài, chủ đề, tìm kiếm và thông tin chia sẻ tương ứng. Tránh việc Sơn phải tự đồng bộ từng nơi bằng tay.
-
-Trang đọc dùng mẫu giao diện và kiểu chữ của website. Định dạng bài diễn đạt cấu trúc nội dung; khả năng tùy biến màu, font hoặc HTML tùy ý cần cân nhắc để giữ trải nghiệm đọc nhất quán.
-
-## Quyết định còn mở
-
-1. Cách soạn: trình trực quan với thanh công cụ, Markdown hay một cơ chế khác.
-2. Nơi Sơn muốn viết: trang quản trị riêng hoặc công cụ quản lý nội dung khác.
-3. Cách lưu và xuất bản: CMS, tệp nội dung cùng bộ tạo trang hoặc giải pháp khác.
-4. Nhu cầu nháp, xem trước, sửa, khôi phục và thời điểm bài xuất hiện công khai.
-5. Cách dùng hình/video, quyền chỉnh sửa và ngân sách vận hành.
-
-Chọn cách soạn là bước khai thác tiếp theo. Không tự suy ra cần database, editor cụ thể, provider hoặc viết CMS riêng.
-
-## Liên hệ kế hoạch
-
-PW-15 và PW-16 cần được refinement sớm cho nhu cầu này trước khi mở rộng kho bài. Cần có một lát tạo → định dạng → hiển thị để kiểm chứng bằng nội dung thật. Chưa khởi động sprint hoặc đánh dấu hạng mục hoàn thành.
-
-Xem [yêu cầu](requirements.md), [ADR nội dung](../04-architecture/adr/0003-content-authoring.md) và [kế hoạch Agile](../05-agile/agile-plan.md).
+Xem [ADR 0003](../04-architecture/adr/0003-content-authoring.md) và [D-06](../05-agile/decision-register.md).

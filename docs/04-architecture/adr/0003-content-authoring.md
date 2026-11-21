@@ -1,31 +1,25 @@
-# ADR 0003 Tách nội dung và cơ chế biên tập
+# ADR 0003 Cơ chế biên tập và nội dung tách giao diện
 
-Ngày: 21/11/2026. Trạng thái: yêu cầu tạo/định dạng được Sơn xác nhận; phương án kỹ thuật chưa quyết định.
+Trạng thái: yêu cầu đã xác nhận; giải pháp chờ kết quả PW-15. Cập nhật theo kế hoạch 2.0 ngày 21/11/2026.
 
 ## Bối cảnh
 
-Các bài mẫu hiện được viết trực tiếp trong HTML. Sơn yêu cầu có cơ chế tạo và định dạng bài viết mà không sửa HTML/CSS từng bài.
+Bản phác thảo chứa nội dung bài trong HTML. Sơn yêu cầu cơ chế tạo/định dạng để không sửa HTML/CSS từng bài. Giữ baseline ở ADR 0002 là quyết định phục hồi, không phải lựa chọn nền tảng dài hạn.
 
-## Nguyên tắc cần đáp ứng
+## Điều cần đáp ứng
 
-Tách phần soạn/lưu nội dung khỏi mẫu giao diện đọc bài. HTML/CSS vẫn là phần trình bày; việc có HTML đầu ra không đồng nghĩa Sơn phải biên tập bằng HTML.
+Một lát có thể dùng từ soạn/định dạng đến lưu bền và render, sau đó xuất bản/sửa cho người đọc. Tách dữ liệu, giao diện và quyền/trạng thái phù hợp. Chưa chọn editor, CMS, nơi lưu, provider, schema hoặc API.
 
-## Phương án để lựa chọn
+## Việc phải thực hiện để quyết định
 
-- Trình soạn trực quan đi cùng một cơ chế quản lý nội dung.
-- Markdown hoặc tệp nội dung được xử lý thành trang từ mẫu chung.
-- Cơ chế khác nếu đáp ứng thao tác Sơn thực sự muốn dùng.
+PW-15 so sánh phương án bằng thao tác thực tế và các tiêu chí tại D-06. Người phát triển chuẩn bị bằng chứng/đánh đổi, Sơn xác nhận trải nghiệm và chi phí thuộc thẩm quyền.
 
-Trình soạn thảo là cách nhập nội dung; CMS là một khả năng quản lý nội dung; cách lưu và tạo trang là quyết định riêng. Chưa chọn thư viện, provider, backend, database hoặc schema.
+Có thể dùng trình trực quan hoặc cơ chế tệp nội dung phù hợp; chọn bằng kết quả, không bằng việc hỏi tên công nghệ rồi chốt ngay.
 
-## Hệ quả với kế hoạch
+## Bản ghi khi chốt
 
-Phải kiểm chứng cách tạo/định dạng/hiển thị bài trước khi nhân rộng kho nội dung. PW-15/PW-16 được đề xuất đưa vào refinement gần, cùng luồng đọc bài.
+Phương án; bộ định dạng lát đầu; mẫu dữ liệu cần render; đường lưu/quyền; preview/xuất bản; backup/export; chi phí/vận hành; kế hoạch tích hợp và kiểm tra; hạn chế; khi xem lại.
 
-ADR 0002 giữ baseline static chỉ là quyết định phục hồi nguồn; không ngăn việc bổ sung cơ chế biên tập.
+Không mở task tích hợp phụ thuộc trước khi có quyết định tương ứng. Các task nghiên cứu/môi trường/fixture độc lập vẫn làm được.
 
-## Bằng chứng cần có trước khi chốt giải pháp
-
-Sơn chọn được cách soạn phù hợp và thử một bài đại diện. Ghi rõ thao tác lưu/xuất bản, cách hiển thị, phần phải duy trì và giới hạn. Cần thiết kế quyền ghi và xử lý nội dung phù hợp với giải pháp được chọn.
-
-Xem [yêu cầu biên tập](../../01-product/content-authoring.md).
+Liên quan: [yêu cầu biên tập](../../01-product/content-authoring.md), [PW-15 và story liên quan](../../05-agile/product-backlog.md), [decision register](../../05-agile/decision-register.md).

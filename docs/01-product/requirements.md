@@ -1,40 +1,44 @@
-# Yêu cầu và trạng thái
+# Baseline yêu cầu sản phẩm
 
-## Đã xác nhận từ yêu cầu dự án
+Phiên bản điều hành 2.0, ngày 21/11/2026. Đây là phần đã được Sơn nêu và cơ sở để lập kế hoạch; giải pháp và tiêu chí thực thi được quản lý ở backlog/ADR.
 
-- Nhà tuyển dụng IT có thể tìm hiểu và đọc thông tin về Sơn; hướng vị trí được Sơn nêu là phát triển phần mềm. Cấp độ và chuyên hướng chưa chốt.
-- Chia sẻ trải nghiệm cá nhân và kiến thức qua bài viết và video.
-- Có cơ chế tạo và định dạng bài viết mà không sửa trực tiếp HTML/CSS cho từng bài. Nội dung tách khỏi giao diện dùng chung; cách soạn và lưu/xuất bản cụ thể chưa chọn.
-- Trình bày các dự án đã làm và đang làm.
-- Có nội dung chia sẻ về bản thân.
-- Sơn làm rõ các chủ đề ngoài lập trình: tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm; cùng các chất liệu xã hội, trải nghiệm và góc nhìn cuộc sống đã nêu trước đó.
-- Phát triển dự án không có hạn hoàn thành cố định; chưa chốt quỹ giờ hoặc nhịp làm việc.
-- Nghiên cứu và chắt lọc bốn website đã chỉ định.
-- Quản lý phát triển theo Agile.
-- Dùng repository riêng với docs chia sáu nhóm, src và README.
+## Yêu cầu đã xác nhận
 
-Các mục trên được Sơn nêu ngày 21/11/2026; thứ tự triển khai và phương thức kỹ thuật chưa được chốt.
-
-## Đề xuất sản phẩm chưa tự trở thành cam kết
-
-| Nhóm | Đề xuất | Nơi chi tiết hóa |
+| ID | Nhu cầu | Truy vết công việc |
 |---|---|---|
-| Công việc | Dự án tuyển chọn, vai trò, quyết định, demo, kết quả có nguồn | PW-04 |
-| Nội dung | Bài thật, lối bắt đầu, chủ đề/series, đọc tiếp | PW-07 đến PW-10 |
-| Video | Chọn cách trình bày và liên kết video theo nội dung thật; chưa chọn nền tảng hoặc cách lưu | Cần refinement, chưa cấp story hoặc tiêu chí mới |
-| Liên hệ | Kênh thật, bước tiếp rõ, trạng thái đúng kết quả | PW-05, PW-12 |
-| Cá tính | Cập nhật và thử nghiệm có nội dung gắn kèm | PW-14, PW-17 |
-| Khả năng dùng | Bàn phím/chạm, sáng tối, giảm chuyển động | PW-18, PW-19 |
-| Vận hành | Preview, kiểm tra, release, khôi phục | PW-02, PW-21 |
+| REQ-01 | Nhà tuyển dụng IT biết và tìm hiểu Sơn cho hướng phát triển phần mềm | PW-13, PW-04, PW-03, PW-05 |
+| REQ-02 | Chia sẻ kiến thức/trải nghiệm qua bài viết | PW-15, PW-16A/B/C, PW-07, PW-11 |
+| REQ-03 | Chia sẻ nội dung video | PW-31 |
+| REQ-04 | Trình bày dự án đã làm và đang làm | PW-04 |
+| REQ-05 | Chia sẻ bản thân; chủ đề có tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm, trải nghiệm và góc nhìn cuộc sống | PW-13, nội dung bài viết, PW-14 khi cần |
+| REQ-06 | Có cơ chế tạo và định dạng bài viết, không sửa trực tiếp HTML/CSS từng bài | PW-15, PW-16A/B/C, PW-07 |
 
-Các ID trỏ tới [backlog trong kế hoạch Agile](../05-agile/agile-plan.md). Tiêu chí nghiệm thu nằm cùng story; tài liệu này không tạo thêm tiêu chí số lượng hoặc KPI.
+Các chủ đề không tự xác định thành danh mục bắt buộc, dịch vụ tư vấn hoặc chứng chỉ của Sơn.
 
-Chi tiết yêu cầu vừa làm rõ: [tạo và định dạng bài viết](content-authoring.md). Các khả năng như nháp, thanh công cụ, media hoặc lịch sử phiên bản trong tài liệu đó là đề xuất cần lựa chọn.
+## Ràng buộc dự án đã nêu
 
-## Nguyên tắc nội dung
+- Dùng repository quangson2809/son-space để cả Sơn và người hỗ trợ đọc/cập nhật source, tài liệu.
+- docs chia sáu nhóm; src chứa mã ứng dụng; README là điểm bắt đầu.
+- Có nghiên cứu bốn website tham chiếu, chọn nguyên lý phù hợp thay vì sao chép tài sản.
+- Phát triển dài hạn, chưa có hạn hoàn thành cố định.
+- Làm theo một bộ kế hoạch Agile Scrum và quy trình thay đổi có kiểm soát.
 
-Phân biệt mẫu với nội dung đã duyệt. Công khai đúng đóng góp, quyền sử dụng và giới hạn. Không dùng số liệu, logo hay lời chứng thực tự tạo.
+## Phạm vi triển khai R1
 
-## Thay đổi yêu cầu
+[Kế hoạch 2.0](../05-agile/agile-plan.md) chuyển các nhu cầu trên thành hành trình vận hành: biên tập → lưu → xuất bản/đọc, cùng hồ sơ/dự án/video.
 
-Ghi bối cảnh và trạng thái vào [decision log](../06-decisions/decision-log.md), cập nhật story và tài liệu liên quan trong cùng thay đổi khi có thể.
+[Product Backlog](../05-agile/product-backlog.md) chứa thứ tự, trạng thái và tiêu chí thực thi. Các bước nháp/xem trước/quyền/backup là cách tổ chức triển khai cần kiểm chứng; không được mô tả là các chức năng đã tồn tại.
+
+## Những lựa chọn còn mở
+
+Bộ định dạng tối thiểu, editor/công cụ quản lý, nơi lưu dữ liệu, cách dùng video, kênh liên hệ, nội dung công khai, ngân sách, sức chứa và ngày bắt đầu kỳ.
+
+Không cần tất cả lựa chọn để làm mọi task. [Decision register](../05-agile/decision-register.md) ghi rõ ai chốt, thời điểm và phần phụ thuộc.
+
+## Quy tắc làm rõ và thay đổi
+
+Tiêu chí chi tiết phải quan sát được, gắn với mục tiêu và điều kiện thực tế. Không tự thêm giới hạn ký tự, quy tắc nghiệp vụ, endpoint, schema, KPI hoặc lịch giao chưa có căn cứ.
+
+Thông tin mới đi qua [change control](../05-agile/change-control.md), được đánh giá tác động và cập nhật baseline theo đợt có ý nghĩa.
+
+Xem thêm [product brief](product-brief.md), [yêu cầu biên tập](content-authoring.md) và [nghiên cứu](../02-research/reference-study.md).

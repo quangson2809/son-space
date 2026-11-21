@@ -1,14 +1,16 @@
 # Tài liệu phát triển Son's Space
 
-Ngày nhập tài liệu: 21/11/2026. Cấu trúc thư mục do Sơn yêu cầu; nội dung được tổng hợp từ thảo luận, kế hoạch Agile và nghiên cứu đã lưu.
+Nguồn điều hành hiện hành là bộ kế hoạch 2.0 ngày 21/11/2026.
 
-| Nhóm | Điểm bắt đầu | Trạng thái |
+| Nhóm | Điểm bắt đầu | Dùng để |
 |---|---|---|
-| Sản phẩm | [Product brief](01-product/product-brief.md), [yêu cầu](01-product/requirements.md) | Mục tiêu đã nêu; định vị chi tiết còn mở |
-| Nghiên cứu | [Nghiên cứu nguồn](02-research/reference-study.md), [mẫu](02-research/pattern-catalog.md), [thị trường](02-research/market-questions.md) | Nghiên cứu tham chiếu có nguồn; chưa xác minh thị trường |
-| Thiết kế | [UX](03-design/ux.md), [UI](03-design/ui-and-design-system.md), [motion](03-design/motion.md) | Giả thuyết để thử, chưa nghiệm thu UI |
-| Kiến trúc | [Hiện trạng](04-architecture/architecture.md), [API và dữ liệu](04-architecture/api-and-data.md), [ADR](04-architecture/adr/README.md) | Có nguồn static phục hồi |
-| Agile | [Kế hoạch](05-agile/agile-plan.md), [sprint](05-agile/sprint-status.md), [nghiệm thu](05-agile/acceptance.md) | Chưa bắt đầu sprint |
-| Quyết định | [Decision log](06-decisions/decision-log.md), [changelog](06-decisions/changelog.md), [quy tắc](06-decisions/documentation-policy.md) | Có quyết định về nguồn chuẩn |
+| Sản phẩm | [Baseline yêu cầu](01-product/requirements.md), [brief](01-product/product-brief.md) | Hiểu mục tiêu và nhu cầu đã xác nhận |
+| Nghiên cứu | [Nghiên cứu bốn website](02-research/reference-study.md) | Tra nguồn và lý do chọn mẫu |
+| Thiết kế | [Thiết kế](03-design/README.md) | Chuẩn bị UX/UI/motion cho story |
+| Kiến trúc | [Kiến trúc](04-architecture/architecture.md), [ADR](04-architecture/adr/README.md) | Quyết định trách nhiệm và tích hợp |
+| Điều hành | [Kế hoạch 2.0](05-agile/README.md), [backlog](05-agile/product-backlog.md), [S01](05-agile/sprints/S01.md) | Chọn và thực hiện công việc |
+| Quyết định | [Decision log](06-decisions/decision-log.md), [changelog](06-decisions/changelog.md) | Truy vết thay đổi đã thực hiện |
 
-Mỗi tài liệu có một mục đích. Nghiên cứu giữ kết quả quan sát và suy luận; yêu cầu mô tả điều đã chọn; ADR ghi quyết định kiến trúc; backlog quản lý việc thực hiện. Liên kết giữa chúng thay vì tự đánh dấu nghiên cứu là tính năng đã xong.
+Nhu cầu → backlog → Sprint/task → phần mềm → kiểm chứng → review. Thông tin mới theo [change control](05-agile/change-control.md).
+
+Trạng thái story chỉ ở Product Backlog; bằng chứng ở delivery register. Không dùng số tài liệu hoặc lịch sử chat làm tiến độ phần mềm.

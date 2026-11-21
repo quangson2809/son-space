@@ -11,11 +11,17 @@
 | D-14 | 21/11/2026 | Không cố định thời gian phát triển dự án | Chưa đặt hạn hoàn thành; sức chứa và nhịp làm việc vẫn mở |
 | D-15 | 21/11/2026 | Chủ đề ngoài lập trình được làm rõ: tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm | Sơn trực tiếp bổ sung; kinh nghiệm và dạng nội dung từng lĩnh vực còn cần khai thác |
 | D-17 | 21/11/2026 | Có cơ chế tạo và định dạng bài viết mà không sửa HTML/CSS từng bài | Yêu cầu đã được Sơn xác nhận; trình soạn và cách quản lý/lưu/xuất bản còn mở |
+| D-18 | 21/11/2026 | Tái lập bộ kế hoạch điều hành 2.0, thay thế 1.x | Theo yêu cầu Sơn: phát triển dựa trên kế hoạch; chat đi qua change control |
+| D-19 | 21/11/2026 | Chọn cách chia sẻ video qua task có bằng chứng | Chưa chọn giải pháp; xử lý trước PW-31 |
 | D-16 | 21/11/2026 | Hướng vị trí tuyển dụng: phát triển phần mềm | Đã được Sơn nêu; cấp độ và chuyên hướng chưa chốt |
 | D-12 | 21/11/2026 | Git là nguồn cập nhật mã và tài liệu hiện hành | Nhập bộ nguồn vào repository do Sơn cung cấp |
 
-Các quyết định còn mở từ kế hoạch: D-01 cấp độ/chuyên hướng tuyển dụng và thứ tự đầu tư giữa các mục tiêu; D-02 sức chứa/nhịp làm việc; D-04 thông tin công khai; D-05 kênh liên hệ/provider; D-06 cách soạn, quản lý/lưu và xuất bản sau yêu cầu D-17; D-07 public launch/index; D-08 ngân sách.
+Các điểm còn mở được điều hành theo [decision register](../05-agile/decision-register.md). Các mã từ kế hoạch: D-01 cấp độ/chuyên hướng tuyển dụng và thứ tự đầu tư giữa các mục tiêu; D-02 sức chứa/nhịp làm việc; D-04 thông tin công khai; D-05 kênh liên hệ/provider; D-06 cách soạn, quản lý/lưu và xuất bản sau yêu cầu D-17; D-07 public launch/index; D-08 ngân sách.
 
 Nhật ký này cập nhật lựa chọn repository và mục tiêu sản phẩm so với mốc kế hoạch 20/11. Không suy ra các quyết định còn mở đã được chốt.
 
 Mỗi dòng mới cần: câu hỏi, người quyết định, căn cứ, trạng thái, tài liệu/story chịu ảnh hưởng và điều kiện xem lại khi có.
+
+## Quy tắc sau khi tái lập
+
+Bộ kế hoạch 2.0 là baseline điều hành. Mỗi thông tin mới được phân loại và đi qua change control, không tự động trở thành một đợt sửa mọi tài liệu. Sức chứa, lựa chọn giải pháp và nội dung công khai được quyết định tại đúng công việc phụ thuộc.

@@ -1,38 +1,34 @@
-# Kiến trúc hiện tại
+# Kiến trúc và đường cơ sở triển khai
 
-## Đường cơ sở
+## Hiện trạng đã đối chiếu
 
-Bản phác thảo HTML/CSS/JavaScript tĩnh được phục hồi vào src. Trình duyệt tải trang, styles.css, app.js và search-index.json. Hiện không có máy chủ nghiệp vụ, API gửi email hoặc database trong gói nguồn.
+Nguồn trong src là baseline HTML/CSS/JavaScript tĩnh. Nội dung bài nằm trực tiếp trong HTML; app.js xử lý tương tác và đọc search-index.json. Chưa có cơ chế soạn/lưu/xuất bản, API nghiệp vụ hoặc database trong gói này.
 
-package.json chỉ cung cấp lệnh chạy local và kiểm tra bằng Node.js; không thêm framework hay dependency.
+package.json có lệnh chạy local và kiểm tra tĩnh. Chưa có CI tự động hoặc bằng chứng triển khai lại từ repository. Bản Vercel trước đây vẫn là phác thảo noindex.
 
-## Trách nhiệm thư mục
+## Ranh giới cần hình thành để đáp ứng sản phẩm
 
-| Vị trí | Trách nhiệm |
-|---|---|
-| src | Tệp website và tài nguyên của phác thảo |
-| scripts/serve.mjs | HTTP local, URL sạch, 404 |
-| scripts/check.mjs | Kiểm tra tĩnh nguồn và liên kết |
-| vercel.json | Cấu hình triển khai từ src, giữ noindex |
-| docs | Tài liệu phát triển hiện hành |
+| Trách nhiệm | Điều cần đạt | Quyết định thực hiện |
+|---|---|---|
+| Biên tập | Tạo và định dạng qua cơ chế riêng | PW-15/PW-16A |
+| Lưu nội dung | Dữ liệu tồn tại qua phiên, mở lại và xuất được | PW-15/PW-16B/PW-21 |
+| Quyền/trạng thái | Chỉ người được phép ghi; nháp không lộ ra dữ liệu public | PW-32 |
+| Render | Trang đọc dùng cùng mẫu từ dữ liệu nội dung | PW-07 |
+| Xuất bản và khám phá | Người xem nhận đúng nội dung đã công khai | PW-16C/PW-11/PW-22 |
+| Vận hành | Preview, kiểm tra, deploy và phục hồi truy vết được | PW-02B/PW-21 |
 
-## Luồng hiện có
+Đây là trách nhiệm cần đáp ứng, chưa phải cấu trúc service, database hoặc schema đã chọn. Không suy ra cần microservice, tài khoản người đọc hoặc CMS tự viết.
 
-- Trang liên kết trực tiếp đến trang dự án/bài viết.
-- app.js xử lý các tương tác frontend và chỉ mục tìm kiếm.
-- Liên hệ hỗ trợ soạn/sao chép/tải lời nhắn; chưa chứng minh có yêu cầu nào được gửi tới Sơn.
-- Các bài mẫu và cấu hình noindex vẫn giữ nguyên như phác thảo.
+## Điểm quyết định kỹ thuật
 
-## Yêu cầu phát triển tiếp đã được làm rõ
+PW-15 thử một lát soạn/lưu/render, đối chiếu khả năng preview, quyền, export và chi phí rồi cập nhật ADR 0003. Chỉ thiết kế hợp đồng API/dữ liệu cụ thể cho phần chuẩn bị tích hợp sau quyết định đó.
 
-Sơn cần tạo và định dạng bài mà không sửa HTML/CSS từng bài. Hiện trạng static là đường cơ sở, chưa đáp ứng cơ chế đó. Phần nội dung cần tách khỏi mẫu hiển thị; luồng tạo/xuất bản phải được thiết kế cùng luồng đọc.
+Giữ phần giao diện/tài nguyên hiện có có ích; thay phần nhúng cứng nội dung theo lát chức năng. Không đổi toàn bộ stack chỉ để tổ chức lại thư mục, cũng không giữ baseline static làm lý do từ chối cơ chế nội dung đã được yêu cầu.
 
-## Điều chưa quyết định
+## Nguồn thao tác
 
-Cách soạn, nơi quản lý nội dung, generator/CMS, form máy chủ, provider, database và đa ngôn ngữ. Yêu cầu biên tập đã xác nhận, còn cách đáp ứng cần lựa chọn. Xem [ADR 0003](adr/0003-content-authoring.md) và [yêu cầu](../01-product/content-authoring.md).
+src: baseline ứng dụng. scripts: công cụ local/kiểm tra hiện có. vercel.json: cấu hình nguồn, noindex. docs: yêu cầu, kiến trúc và điều hành.
 
-## Triển khai
+Mỗi story phải cập nhật kiểm tra theo kiến trúc thực tế; assertion 13 trang trong baseline không phải tiêu chuẩn bất biến của sản phẩm.
 
-Vercel hiện tại là một bản production trước khi có repository này. Cấu hình tại root phục vụ cấu trúc mới nhưng chưa được deploy hoặc kiểm chứng bằng build Vercel mới. Chưa bật tự động triển khai từ Git.
-
-Xem [ADR](adr/README.md) và [nguồn gốc](source-provenance.md).
+Xem [API và dữ liệu](api-and-data.md), [ADR](adr/README.md), [kế hoạch](../05-agile/agile-plan.md), [nguồn gốc](source-provenance.md).

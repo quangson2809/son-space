@@ -1,68 +1,57 @@
 # Son's Space
 
-Website cá nhân của Sơn: nơi người lạ, đối tác, bạn bè và khách hàng tìm hiểu con người, đánh giá công việc và bắt đầu kết nối.
+Phần mềm website cá nhân của Sơn: hồ sơ phát triển phần mềm, dự án đã làm/đang làm, bài viết, video và những chia sẻ về bản thân.
 
-Repository: [quangson2809/son-space](https://github.com/quangson2809/son-space), chế độ private. Tên hiển thị: **Son's Space**. Đây là nguồn chuẩn của mã ứng dụng và tài liệu phát triển.
+Repository private: [quangson2809/son-space](https://github.com/quangson2809/son-space). Git là nguồn cập nhật mã và tài liệu.
 
-## Bắt đầu từ đây
+## Bắt đầu phát triển
 
-1. Đọc [mục lục tài liệu](docs/README.md) và [tầm nhìn, phạm vi](docs/01-product/product-brief.md).
-2. Xem [nghiên cứu bốn website](docs/02-research/reference-study.md) và [20 mẫu đã chắt lọc](docs/02-research/pattern-catalog.md).
-3. Đọc [kiến trúc hiện tại](docs/04-architecture/architecture.md), rồi chạy bản phác thảo.
-4. Chọn công việc từ [kế hoạch Agile](docs/05-agile/agile-plan.md); ghi quyết định vào [nhật ký](docs/06-decisions/decision-log.md).
+1. Đọc [kế hoạch điều hành 2.0](docs/05-agile/agile-plan.md) và [baseline yêu cầu](docs/01-product/requirements.md).
+2. Chọn việc theo [Product Backlog](docs/05-agile/product-backlog.md), đối chiếu [Sprint S01](docs/05-agile/sprints/S01.md).
+3. Đọc [kiến trúc](docs/04-architecture/architecture.md), ADR và source liên quan trước khi triển khai.
+4. Bàn giao theo [Definition of Done](docs/05-agile/definition-of-done.md) và [quy trình chất lượng/release](docs/05-agile/quality-and-release.md).
 
-## Cấu trúc
+[Mục lục toàn bộ tài liệu](docs/README.md). [Quy trình nhận yêu cầu thay đổi](docs/05-agile/change-control.md).
 
-| Đường dẫn | Nội dung |
-|---|---|
-| [docs/01-product/](docs/01-product/README.md) | Tầm nhìn, phạm vi, đối tượng và yêu cầu |
-| [docs/02-research/](docs/02-research/README.md) | Website tham khảo, đối chiếu và câu hỏi thị trường |
-| [docs/03-design/](docs/03-design/README.md) | UX, UI, design system và motion |
-| [docs/04-architecture/](docs/04-architecture/README.md) | Kiến trúc, API, dữ liệu và ADR |
-| [docs/05-agile/](docs/05-agile/README.md) | Roadmap, sprint và tiêu chí nghiệm thu |
-| [docs/06-decisions/](docs/06-decisions/README.md) | Quyết định, thay đổi và điều còn mở |
-| [src/](src/) | Bản phác thảo HTML, CSS, JavaScript đã khôi phục |
-| [scripts/](scripts/) | Chạy local và kiểm tra nguồn, không cần thư viện ngoài |
+## Hiện trạng phần mềm
 
-## Chạy tại máy
+Có baseline HTML/CSS/JavaScript tĩnh, chưa có cơ chế soạn/lưu/xuất bản. Phần nền tiếp theo là luồng nội dung thật, không mở rộng bằng cách thêm từng bài vào HTML.
 
-Cần Node.js 22 trở lên và Git. Không cần cài dependency.
+S01 đang Prepared, S02 Forecast. Có báo cáo kiểm tra baseline; chưa có CI tự động hoặc nghiệm thu tính năng biên tập. Xem [trạng thái](docs/05-agile/sprint-status.md) và [bằng chứng](docs/05-agile/delivery-register.md).
+
+## Chạy baseline tại máy
+
+Cần Node.js 22 trở lên và Git; hiện chưa có dependency cần cài.
 
 ```sh
 npm run dev
 ```
 
-Mở http://127.0.0.1:4173. Server local hỗ trợ URL không có đuôi HTML như bản Vercel.
+Mở http://127.0.0.1:4173.
 
 ```sh
 npm run check
 ```
 
-Kiểm tra JSON, cú pháp JavaScript, liên kết nội bộ, fragment và ID trùng. Đây là kiểm tra tĩnh, không thay thế thao tác trên trình duyệt/mobile.
+Lệnh check hiện kiểm tra tĩnh baseline; không thay cho kiểm tra UI hoặc chức năng mới. Kiểm tra phải được cập nhật khi kiến trúc thay đổi.
 
-## Hiện trạng
+## Cấu trúc
 
-- Khôi phục bản phác thảo từ SOURCE.json của https://son-personal-web.vercel.app/; nguồn gốc chi tiết trong [source-provenance.md](docs/04-architecture/source-provenance.md).
-- Nền tảng hiện có: HTML/CSS/JavaScript tĩnh, 13 trang HTML; chưa có backend gửi email.
-- Bài viết mẫu vẫn là nội dung mẫu. Nội dung cá nhân và thành tích cần Sơn duyệt.
-- Đã xác nhận nhu cầu [tạo và định dạng bài qua cơ chế riêng](docs/01-product/content-authoring.md). Bản hiện tại chưa có trình soạn thảo; lựa chọn kỹ thuật còn mở.
-- Giữ noindex của phác thảo. Repository này chưa thay đổi production.
-- Kế hoạch Agile là đề xuất; chưa có sprint được khởi động hoặc story được nghiệm thu nhờ việc nhập tài liệu.
+| Vị trí | Trách nhiệm |
+|---|---|
+| docs/01-product | Tầm nhìn, yêu cầu và cơ chế biên tập |
+| docs/02-research | Nghiên cứu nguồn, thị trường và mẫu tham khảo |
+| docs/03-design | UX/UI/motion làm đầu vào cho lát chức năng |
+| docs/04-architecture | Kiến trúc, API/dữ liệu và ADR |
+| docs/05-agile | Bộ kế hoạch điều hành hiện hành |
+| docs/06-decisions | Quyết định, thay đổi và quản lý tài liệu |
+| src | Baseline mã ứng dụng |
+| scripts | Công cụ local và kiểm tra hiện có |
 
-## Nguồn tài liệu chuẩn
+## Triển khai và dữ liệu
 
-Repository này là nơi cập nhật source, yêu cầu, thiết kế, kế hoạch và quyết định. Tài liệu phải phân biệt **đã xác nhận**, **đề xuất**, **chưa rõ** và **đã kiểm chứng**.
+Bản phác thảo trước đây ở https://son-personal-web.vercel.app/. Chưa có bằng chứng deploy từ repository mới. Giữ noindex cho môi trường thử; public launch theo quyết định và release gate.
 
-Các bản ChatGPT trước khi nhập chỉ dùng để truy nguồn. Tài nguyên dung lượng lớn có thể lưu bên ngoài và dẫn link từ tài liệu; không đưa token, mật khẩu, dữ liệu khách hàng hoặc thông tin chưa được phép công khai vào Git.
+Nguồn gốc: [source provenance](docs/04-architecture/source-provenance.md). Tệp kế hoạch/verification/SOURCE.json trong src là snapshot của phác thảo cũ; không dùng để điều hành hiện tại.
 
-Xem [quy tắc cập nhật](docs/06-decisions/documentation-policy.md).
-
-## Vercel
-
-File [vercel.json](vercel.json) giữ các quy tắc của bản phác thảo và đặt outputDirectory là src. Chưa kết nối repository này với Vercel hay tạo deployment mới trong lần nhập nguồn.
-
-Các tệp KE_HOACH.md, VERIFICATION.md và SOURCE.json trong src là tài nguyên xuất kèm bản phác thảo cũ để giữ các liên kết đang có. Tài liệu hiện hành nằm trong docs. Xem [ghi chú phục hồi](docs/04-architecture/source-provenance.md) trước khi thay thế cơ chế xuất nguồn.
-
-## Quyền sử dụng
-
-Chưa chọn giấy phép phân phối mã nguồn. Không coi các hình, bài viết, nhận diện hoặc code của website tham khảo là tài sản được cấp quyền dùng lại.
+Mọi nội dung cá nhân, vai trò và tài nguyên công khai cần đúng nguồn/quyền sử dụng. Chưa chọn giấy phép phân phối mã nguồn. Không đưa credential hoặc dữ liệu chưa được phép công khai vào Git.

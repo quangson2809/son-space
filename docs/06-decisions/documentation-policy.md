@@ -1,32 +1,34 @@
-# Quy tắc cập nhật tài liệu
+# Quản lý tài liệu và baseline
 
-## Nguồn chuẩn
+Nguồn chuẩn: repository quangson2809/son-space. README dẫn tới sản phẩm, kiến trúc và bộ kế hoạch hiện hành.
 
-Repository quangson2809/son-space quản lý source, yêu cầu, nghiên cứu, thiết kế, kiến trúc, kế hoạch và quyết định. README là điểm bắt đầu; docs/README là mục lục.
+## Một nguồn cho mỗi trách nhiệm
 
-Chat có thể dùng để thảo luận, nhưng kết luận ảnh hưởng dự án phải được cập nhật thành tài liệu hoặc decision log. Memory và lịch sử chat không thay thế tài liệu dự án.
+- Yêu cầu đã xác nhận: docs/01-product/requirements.md.
+- Công việc, thứ tự và trạng thái story: docs/05-agile/product-backlog.md.
+- Sprint Goal/task: file Sprint tương ứng.
+- Chất lượng chung: Definition of Done.
+- Quyết định kỹ thuật: ADR; trạng thái phụ thuộc cần điều hành: decision register.
+- Kết quả kiểm chứng: delivery register và báo cáo gắn phiên bản.
 
-## Trạng thái
+Không sao chép một bảng tiến độ sang nhiều tài liệu. Bản nghiên cứu và báo cáo lịch sử giữ ngày, nguồn và giới hạn; không tự coi là trạng thái sản phẩm hiện hành.
 
-Dùng đúng nghĩa: đã xác nhận; đề xuất; chưa rõ; đang làm; blocked; đã kiểm chứng. Không gộp một ý tưởng tham khảo thành yêu cầu hoặc kết quả kiểm thử.
+## Từ trao đổi đến thay đổi
 
-## Chọn nơi ghi
+Dùng [change control](../05-agile/change-control.md). Ghi nhận và phân loại thông tin, đánh giá tác động, rồi cập nhật một bộ thay đổi có ý nghĩa. Không tự sửa/commit nhiều tài liệu sau từng câu chat.
 
-| Nội dung | Nơi cập nhật |
-|---|---|
-| Mục tiêu, người dùng, phạm vi, yêu cầu | 01-product |
-| Quan sát, nguồn, giả thuyết thị trường | 02-research |
-| Hành trình, UI, motion | 03-design |
-| Ranh giới hệ thống, API/dữ liệu đã chọn, ADR | 04-architecture |
-| Roadmap, story, sprint, nghiệm thu | 05-agile |
-| Lý do, trạng thái quyết định và thay đổi | 06-decisions |
+Việc người dùng giao rõ là căn cứ thực hiện trong phạm vi được giao; không xin lại quyền cho các thao tác thường lệ đã được cho phép. Quyết định vật chất chưa rõ chỉ chặn phần phụ thuộc.
 
-## Một thay đổi
+## Một lần bàn giao
 
-Đọc tài liệu hiện hành; làm rõ điều ảnh hưởng; cập nhật phần có trách nhiệm; liên kết tới story/ADR khi có; kiểm tra tác động và liên kết. Không tạo nhiều bản hiện hành với trạng thái mâu thuẫn.
+Chỉ sửa tài liệu chịu ảnh hưởng, liên kết tới nguồn thay vì lặp nội dung. Review tính nhất quán, đường dẫn và trạng thái; ghi changelog cho thay đổi có ý nghĩa.
 
-Bản nghiên cứu và báo cáo kiểm tra lịch sử giữ ngày và giới hạn. Tệp kế hoạch/verification trong src thuộc phác thảo cũ, không cập nhật thay tài liệu hiện hành.
+Không cập nhật PASS/Done/lịch giao hoặc người đã duyệt khi chưa có bằng chứng. Phân biệt yêu cầu, phương án và kết quả thực hiện.
 
-## Tài nguyên và quyền truy cập
+## Lịch sử
 
-Tài nguyên lớn có thể lưu bên ngoài với link ổn định. Không commit credential, token, file môi trường riêng hoặc dữ liệu ngoài phạm vi cho phép. Không chọn giấy phép hoặc công khai repository thay Sơn khi chưa có quyết định phù hợp.
+Bộ kế hoạch 1.x được thay thế bởi 2.0. Dùng Git để xem mốc trước; không vận hành hai bộ kế hoạch song song. Các tệp KE_HOACH.md/VERIFICATION.md/SOURCE.json trong src thuộc bản xuất nguồn cũ, không là kế hoạch hiện hành.
+
+## Tài nguyên
+
+Tài nguyên lớn có thể lưu bên ngoài với link ổn định. Không đưa credential, token hoặc dữ liệu chưa được phép công khai vào Git. Quyền truy cập repository và tài nguyên chỉ đổi trong phạm vi người dùng yêu cầu.
