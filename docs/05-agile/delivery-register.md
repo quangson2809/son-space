@@ -61,3 +61,15 @@ Ngày 21/11/2026. Môi trường Linux, Node.js 24.22.3. Đầu vào là snapsho
 Thử mở Chromium headless bị môi trường chặn socket; ImageMagick thiếu delegate SVG. Bản xem wireframe được raster hóa bằng thư viện ảnh từ đúng primitive SVG, không được gọi là screenshot trình duyệt. UI sản phẩm chưa được kiểm bằng browser trong đợt hồ sơ này.
 
 Kiểm tra trên chỉ xác nhận tính nhất quán và khả năng mở bản phác thảo, không chứng minh tính đúng với người dùng hoặc R1 vận hành. PW-33/34/35/36 giữ Review; PW-15 chưa chạy; không đánh Done các story tính năng.
+
+## E-RULES-01 — Thiết lập quy tắc làm việc
+
+Ngày 21/11/2026. Đầu vào là main tại 52ffe19e5294cbd93199da3a64073ced3289d013; 83 tệp local đã được so SHA blob với tree remote trước thay đổi.
+
+- Tập hợp 24 rule PRJ-01–PRJ-24 từ chỉ dẫn và chính sách đã có; cập nhật AGENTS và điểm vào README/mục lục.
+- npm run check: PASS — 13 HTML, 220 liên kết nội bộ/fragment, 191 liên kết tài liệu, JSON/JS và Vercel output.
+- npm run check:plan: PASS — 7 nhu cầu, 20 FR/NFR, 8 use case, 7 màn hình, 13 test intent, 42 backlog item; không có tham chiếu thiếu/chu trình trong phạm vi checker.
+- Kiểm danh mục rule: đủ PRJ-01–PRJ-24, không trùng mã; các đường dẫn tương đối được check nguồn xác nhận.
+- Chỉ đổi quy tắc/hướng dẫn/changelog và bản ghi này; source ứng dụng, yêu cầu/thiết kế sản phẩm, backlog, package/scripts và cấu hình runtime không đổi.
+- Chưa thiết lập CI/required checks/branch protection. Không tuyên bố test đã xác minh AI luôn tuân thủ hoặc rules đã được máy tự động cưỡng chế.
+- Các lựa chọn editor/CMS/stack, chiến lược nhánh và quy ước framework chưa được chốt trong thay đổi này.

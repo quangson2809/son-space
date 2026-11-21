@@ -6,6 +6,7 @@ Ngày lập lại: 21/11/2026. Hồ sơ này liên kết từ nhu cầu đến t
 
 | Câu hỏi | Nguồn chuẩn |
 |---|---|
+| Làm việc theo những quy tắc nào, kiểm chứng và xử lý xung đột ra sao? | [Project rules](06-decisions/project-rules.md), [AGENTS](../AGENTS.md) |
 | Sản phẩm cho ai, giá trị và giới hạn? | [Product brief](01-product/product-brief.md), [khả thi](01-product/feasibility.md) |
 | Yêu cầu nào đã được Sơn nêu? Giải pháp nào đang đề xuất? | [Requirements](01-product/requirements.md) |
 | Luồng, lỗi và quyền ra sao? | [Use cases](01-product/use-cases.md), [cơ chế nội dung](01-product/content-authoring.md) |

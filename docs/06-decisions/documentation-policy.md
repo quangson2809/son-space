@@ -4,6 +4,8 @@ Nguồn chuẩn là repository quangson2809/son-space. Baseline hiện hành: SD
 
 ## Quyền sở hữu thông tin
 
+[Project rules](project-rules.md) là danh mục quy tắc làm việc có mã, phạm vi và cách kiểm; [AGENTS](../../AGENTS.md) là điểm vào bắt buộc. Các tài liệu chuyên môn dưới đây giữ chi tiết tương ứng; không sao chép toàn bộ quy định sang bộ rules thứ hai.
+
 Requirements giữ nhu cầu đã xác nhận và đặc tả đề xuất có nhãn. Use case giữ hành vi/lỗi/quyền. Screen/architecture/data giữ thiết kế, ADR giữ lựa chọn và căn cứ. Product Backlog giữ thứ tự/trạng thái; Sprint file giữ Goal/task. Test strategy/traceability giữ test intent; delivery register giữ kết quả chạy theo phiên bản.
 
 Traceability JSON là mapping chuẩn; không tự tạo bảng mapping khác không đồng bộ. npm run check:plan kiểm ID/liên kết/phụ thuộc, không xác nhận tính đúng của yêu cầu hay việc đã triển khai.

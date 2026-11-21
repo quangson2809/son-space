@@ -6,6 +6,8 @@ Phần mềm website cá nhân của Sơn: nhà tuyển dụng tìm hiểu năng
 
 ## Đọc và bắt đầu công việc
 
+Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án PRJ-01–PRJ-24](docs/06-decisions/project-rules.md). Rules chỉ rõ phạm vi, cách áp dụng và bằng chứng phải có; không tự chốt stack hoặc kích hoạt CI.
+
 1. [Kết quả rà soát bản Git cũ](docs/02-research/baseline-audit.md): thiếu gì, giữ gì, thay gì.
 2. [Kế hoạch SDLC](docs/05-agile/sdlc-plan.md): bảy giai đoạn, đầu ra, trách nhiệm, điều kiện chuyển bước.
 3. [Yêu cầu](docs/01-product/requirements.md) → [kịch bản](docs/01-product/use-cases.md) → [thiết kế màn hình](docs/03-design/screen-specifications.md).

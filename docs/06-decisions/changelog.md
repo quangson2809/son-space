@@ -63,3 +63,12 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Nối yêu cầu với use case/màn hình/story/test; thêm npm run check:plan để kiểm ID, đường dẫn và phụ thuộc.
 - Bổ sung test strategy, deploy/migration/backup/rollback/maintenance và release gate; không nhận hướng dẫn chưa chạy là vận hành đã đạt.
 - Công nghệ khuyến nghị chưa được cài/chốt; CMS/DB/API/R1/CI/UAT/deployment mới chưa được thực hiện trong đợt hồ sơ này.
+
+## 21/11/2026 Thiết lập bộ quy tắc dự án 1.0
+
+- Tập hợp các quy tắc hiện có thành PRJ-01–PRJ-24 tại project-rules.md: scope, source, quyết định, thiết kế, code, kiểm chứng, dữ liệu, Git và bàn giao.
+- AGENTS yêu cầu đọc rules theo đúng branch/commit, xác định scope/unknown/checks, tự đối chiếu và bàn giao có bằng chứng.
+- Làm rõ thứ tự chỉ dẫn, rule theo phạm vi, ngoại lệ và cách tiếp tục ở phiên mới; không dựa riêng vào memory.
+- Giữ chi tiết SDLC/DoD/test/change control ở nguồn cũ bằng liên kết; không viết lại backlog hoặc yêu cầu sản phẩm.
+- Phân biệt rules hướng dẫn, kiểm tra local, CI/required checks và review con người; chưa thiết lập CI hoặc bảo vệ nhánh.
+- Không chốt công nghệ, quy ước framework hoặc chiến lược branch/merge chưa được lựa chọn.
