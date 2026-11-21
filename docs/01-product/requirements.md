@@ -4,6 +4,7 @@
 
 - Nhà tuyển dụng IT có thể tìm hiểu và đọc thông tin về Sơn; hướng vị trí được Sơn nêu là phát triển phần mềm. Cấp độ và chuyên hướng chưa chốt.
 - Chia sẻ trải nghiệm cá nhân và kiến thức qua bài viết và video.
+- Có cơ chế tạo và định dạng bài viết mà không sửa trực tiếp HTML/CSS cho từng bài. Nội dung tách khỏi giao diện dùng chung; cách soạn và lưu/xuất bản cụ thể chưa chọn.
 - Trình bày các dự án đã làm và đang làm.
 - Có nội dung chia sẻ về bản thân.
 - Sơn làm rõ các chủ đề ngoài lập trình: tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm; cùng các chất liệu xã hội, trải nghiệm và góc nhìn cuộc sống đã nêu trước đó.
@@ -27,6 +28,8 @@ Các mục trên được Sơn nêu ngày 21/11/2026; thứ tự triển khai v�
 | Vận hành | Preview, kiểm tra, release, khôi phục | PW-02, PW-21 |
 
 Các ID trỏ tới [backlog trong kế hoạch Agile](../05-agile/agile-plan.md). Tiêu chí nghiệm thu nằm cùng story; tài liệu này không tạo thêm tiêu chí số lượng hoặc KPI.
+
+Chi tiết yêu cầu vừa làm rõ: [tạo và định dạng bài viết](content-authoring.md). Các khả năng như nháp, thanh công cụ, media hoặc lịch sử phiên bản trong tài liệu đó là đề xuất cần lựa chọn.
 
 ## Nguyên tắc nội dung
 

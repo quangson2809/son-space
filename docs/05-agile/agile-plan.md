@@ -1,6 +1,6 @@
 # KẾ HOẠCH PHÁT TRIỂN AGILE — WEBSITE CÁ NHÂN SƠN
 
-**Phiên bản:** 1.1 — lập ngày 20/11/2026, cập nhật mục tiêu ngày 21/11/2026  
+**Phiên bản:** 1.2 — lập ngày 20/11/2026, cập nhật mục tiêu và yêu cầu biên tập ngày 21/11/2026  
 **Sản phẩm:** https://son-personal-web.vercel.app/  
 **Phạm vi:** từ phác thảo 01 đến website cá nhân có thể sử dụng, xuất bản và vận hành lâu dài.  
 **Chân trời:** Sơn không cố định thời gian phát triển. Khung 12 sprint hai tuần trong bản đầu chỉ dùng làm minh họa; chưa xác nhận lịch, sức chứa hoặc hạn hoàn thành.  
@@ -161,17 +161,19 @@ Bất kỳ sprint nào cũng có thể chứa nội dung, giao diện, code, ki�
 
 ## 8. Các sprint ứng viên
 
+**Refinement mới 21/11:** cơ chế tạo/định dạng bài đã được Sơn yêu cầu. Cần kiểm chứng phần này cùng bài thật đầu tiên, trước khi mở rộng kho bài; không coi S7 là thời điểm sớm nhất được làm xuất bản. Cách soạn và lưu còn mở, các sprint chưa được khởi động.
+
 Chỉ Sprint 1–2 được chuẩn bị chi tiết ở giai đoạn này. Các hàng sau là ứng viên để dễ hình dung hướng đi; chủ đề và thứ tự có thể đổi sau review.
 
 | Sprint | Mục tiêu ứng viên | Increment có thể demo | Điều cần học để quyết định tiếp |
 |---|---|---|---|
 | S1 | Một người mới hiểu và duyệt được website trên thiết bị thật | Trang chủ cùng một luồng dự án/đọc đã sửa lỗi, có nguồn tái tạo và preview | Vướng mắc lớn nhất nằm ở nội dung, điều hướng hay hiển thị? |
 | S2 | Người quan tâm xem được công việc thật và kết nối được | Case study đầu + kênh liên hệ được xác nhận + kiểm tra end-to-end | Người xem hiểu đúng năng lực và biết cần gửi gì chưa? |
-| S3 | Một người đến từ liên kết bài viết có thể đọc trọn và tìm hiểu tác giả | Bài thật đã duyệt, đường dẫn chia sẻ, mục lục và điều hướng đọc tiếp | Nội dung nào đáng đọc; phần nào gây gián đoạn? |
+| S3 | Sơn tạo/định dạng được bài qua cơ chế đã chọn và người đọc xem được nội dung | Một lát soạn → lưu/xuất bản → trang đọc bằng nội dung thật; chia nhỏ sau khi chọn cách soạn | Cách viết có phù hợp và trang đọc có thể hiện đúng nội dung không? |
 | S4 | Ra mắt một phạm vi nhỏ đã được kiểm chứng | Sửa các trở ngại ưu tiên, SEO/preview cơ bản, hướng dẫn xử lý sự cố | Đủ điều kiện mở index và phân phối chưa? |
 | S5 | Người đọc theo được một chủ đề | Một cụm nội dung hoặc series có đủ chất liệu thật | Series có ích hơn danh sách theo ngày không? |
 | S6 | Tìm đúng nội dung với ít nỗ lực hơn | Cải tiến tìm kiếm hoặc nội dung liên quan theo vấn đề đã quan sát | Cần search nâng cao hay chỉ cần đặt tên và liên kết tốt hơn? |
-| S7 | Sơn xuất bản được mà không phải nhờ sửa nhiều trang | Một lần xuất bản hoàn chỉnh qua quy trình tối thiểu được chọn | Tệp nội dung và generator đã đủ hay cần CMS? |
+| S7 | Giảm vướng mắc trong quá trình xuất bản đã có | Cải tiến từ một lần Sơn biên tập/xuất bản thực tế | Bước nào còn mất công hoặc dễ sai? |
 | S8 | Chỉnh sửa và phục hồi nội dung đáng tin | Xem trước, media và khôi phục một thay đổi trong luồng xuất bản | Phần vận hành nào tốn thời gian hoặc dễ sai? |
 | S9 | Một tương tác thể hiện rõ năng lực/cá tính | Một demo hữu ích gắn dự án hoặc Góc riêng | Có giúp hiểu và khám phá thêm không? |
 | S10 | Kiểm chứng một lý do quay lại | Một thử nghiệm RSS, cập nhật hoặc cách theo dõi đã chọn | Có người sử dụng thật và có duy trì được không? |
@@ -205,8 +207,8 @@ Trạng thái toàn bộ bảng: **Đề xuất — chưa kéo vào sprint, chư
 | PW-12 | Liên hệ | Nếu dùng form gửi: thấy lỗi, giữ nội dung và không nhận thông báo gửi giả | P0 có điều kiện | M | Quyết định dùng form máy chủ, PW-05 |
 | PW-13 | Giới thiệu | Phân biệt rõ công việc, vai trò và con người của Sơn | P0 | S | Tiểu sử và liên kết đã duyệt |
 | PW-14 | Góc riêng | Xem cập nhật hiện tại có thời điểm và đường đọc tiếp | P1 | S | Nội dung Sơn muốn công khai |
-| PW-15 | Xuất bản | Chọn quy trình nội dung bằng một thử nghiệm nhỏ và ghi quyết định | P1 | S | Quan sát một lần biên tập thật |
-| PW-16 | Xuất bản | Chủ website viết/xem trước/sửa/khôi phục một nội dung | P1 | L | PW-15; tách story trước khi làm |
+| PW-15 | Xuất bản | Chọn cách tạo/định dạng bài không sửa HTML/CSS bằng một thử nghiệm và ghi quyết định | P0 phần cơ chế tối thiểu | S | Sơn chọn cách soạn; quan sát một lần biên tập |
+| PW-16 | Xuất bản | Chủ website tạo/định dạng bài qua cơ chế riêng; chọn phạm vi xem trước/sửa/khôi phục khi refinement | P0 phần tạo/định dạng; phần còn lại cần chọn | L | PW-15; tách story trước khi làm |
 | PW-17 | Điểm riêng | Dùng một demo hoặc tương tác giúp hiểu công việc/cá tính | P1 | M | Có mục đích và nội dung gắn kèm |
 | PW-18 | Trải nghiệm | Dùng sáng/tối và giảm chuyển động ổn định trên trang liên quan | P0 phần cốt lõi | M | PW-03; kiểm tra thiết bị |
 | PW-19 | Khả năng dùng | Hoàn thành luồng chính bằng bàn phím/chạm, không mắc kẹt | P0 | M | Preview PW-02 |
@@ -345,7 +347,7 @@ Task nghiên cứu/spike có đầu ra riêng: câu hỏi, bằng chứng, phư�
 
 ### 14.1. Điểm xuất phát
 
-Giữ bản static hiện có để kiểm chứng sản phẩm. Khôi phục một nguồn chuẩn và cách build/generate có thể lặp lại trước khi mở rộng số lượng nội dung.
+Bản static hiện có là đường cơ sở để kiểm chứng giao diện. Sơn đã yêu cầu tạo và định dạng bài mà không sửa HTML/CSS từng bài. Vì vậy cần có cơ chế biên tập và nội dung tách khỏi mẫu hiển thị trước khi mở rộng kho bài. Xem [yêu cầu biên tập](../01-product/content-authoring.md) và [ADR 0003](../04-architecture/adr/0003-content-authoring.md).
 
 Hướng tổ chức cần đạt:
 - Nội dung tách khỏi hành vi giao diện.
@@ -359,7 +361,7 @@ Hướng tổ chức cần đạt:
 
 | Quyết định | Cách kiểm chứng | Thời điểm hợp lý |
 |---|---|---|
-| Tệp nội dung hay CMS | Quan sát Sơn tạo và sửa một bài; đo vướng mắc | Trước khi đầu tư luồng xuất bản |
+| Cách soạn và quản lý nội dung | Sơn chọn trải nghiệm soạn; thử tạo/định dạng/hiển thị một bài | Trước khi mở rộng kho bài; PW-15/16 |
 | Có cần static generator/framework | Thử tạo bài mới mà không sửa lặp nhiều trang; xem nhu cầu URL/metadata/server | Sau khi có vấn đề quy trình cụ thể |
 | Có cần API gửi liên hệ | Xác định kênh thật và nhu cầu người gửi | Trước PW-05/12 |
 | Có cần database | Chỉ rõ dữ liệu bền vững, thao tác và ai quản lý | Trước tính năng thực sự cần lưu |

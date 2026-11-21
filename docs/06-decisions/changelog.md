@@ -32,3 +32,12 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Sơn xác nhận hướng vị trí phát triển phần mềm; cấp độ và chuyên hướng còn mở.
 - Làm rõ chủ đề ngoài lập trình: tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm.
 - Cập nhật brief, yêu cầu và decision log; chưa đặt thêm phạm vi tính năng hoặc thay đổi mã ứng dụng.
+
+## 21/11/2026 Xác nhận cơ chế tạo và định dạng bài viết
+
+- Sơn yêu cầu tạo/định dạng bài qua cơ chế riêng, không sửa HTML/CSS từng bài.
+- Đối chiếu source: nội dung bài và danh sách hiện nằm trong HTML, tìm kiếm dùng JSON; chưa có trình soạn.
+- Ghi yêu cầu sản phẩm, ADR giải pháp còn mở và ảnh hưởng tới kiến trúc.
+- Đề xuất PW-15/PW-16 vào refinement gần; kiểm chứng cơ chế cùng bài thật đầu tiên, trước khi mở rộng nội dung.
+- Các công cụ định dạng và bước nháp/xem trước/xuất bản trong tài liệu mới là đề xuất để lựa chọn; chưa chọn editor, CMS, database hoặc provider.
+- Chưa triển khai tính năng, thay đổi source ứng dụng hay deployment.

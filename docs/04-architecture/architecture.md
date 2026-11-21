@@ -23,9 +23,13 @@ package.json chỉ cung cấp lệnh chạy local và kiểm tra bằng Node.js;
 - Liên hệ hỗ trợ soạn/sao chép/tải lời nhắn; chưa chứng minh có yêu cầu nào được gửi tới Sơn.
 - Các bài mẫu và cấu hình noindex vẫn giữ nguyên như phác thảo.
 
+## Yêu cầu phát triển tiếp đã được làm rõ
+
+Sơn cần tạo và định dạng bài mà không sửa HTML/CSS từng bài. Hiện trạng static là đường cơ sở, chưa đáp ứng cơ chế đó. Phần nội dung cần tách khỏi mẫu hiển thị; luồng tạo/xuất bản phải được thiết kế cùng luồng đọc.
+
 ## Điều chưa quyết định
 
-Cách xuất bản, nhu cầu generator/CMS, form máy chủ, provider, database và đa ngôn ngữ. Các lựa chọn nằm trong kế hoạch Agile; chưa chốt chỉ từ việc tổ chức repository.
+Cách soạn, nơi quản lý nội dung, generator/CMS, form máy chủ, provider, database và đa ngôn ngữ. Yêu cầu biên tập đã xác nhận, còn cách đáp ứng cần lựa chọn. Xem [ADR 0003](adr/0003-content-authoring.md) và [yêu cầu](../01-product/content-authoring.md).
 
 ## Triển khai
 

@@ -45,6 +45,7 @@ Kiểm tra JSON, cú pháp JavaScript, liên kết nội bộ, fragment và ID t
 - Khôi phục bản phác thảo từ SOURCE.json của https://son-personal-web.vercel.app/; nguồn gốc chi tiết trong [source-provenance.md](docs/04-architecture/source-provenance.md).
 - Nền tảng hiện có: HTML/CSS/JavaScript tĩnh, 13 trang HTML; chưa có backend gửi email.
 - Bài viết mẫu vẫn là nội dung mẫu. Nội dung cá nhân và thành tích cần Sơn duyệt.
+- Đã xác nhận nhu cầu [tạo và định dạng bài qua cơ chế riêng](docs/01-product/content-authoring.md). Bản hiện tại chưa có trình soạn thảo; lựa chọn kỹ thuật còn mở.
 - Giữ noindex của phác thảo. Repository này chưa thay đổi production.
 - Kế hoạch Agile là đề xuất; chưa có sprint được khởi động hoặc story được nghiệm thu nhờ việc nhập tài liệu.
 

@@ -36,7 +36,9 @@ Trong trao đổi trước đó, Sơn cũng nêu kiến thức xã hội, trải
 
 Lời giới thiệu đúng, dự án có vai trò và bằng chứng, nội dung thật dễ đọc/xem, một đường liên hệ được chọn, khả năng dùng trên thiết bị phù hợp và nguồn có thể tái tạo.
 
-Cách tổ chức bài viết/video, mức chi tiết cho dự án đang làm và vị trí thông tin cá nhân là các lựa chọn cần khai thác tiếp. Chưa quyết định tự lưu video, nền tảng video, CMS hoặc API mới.
+Sơn đã xác nhận cần cơ chế tạo và định dạng bài viết mà không sửa HTML/CSS từng bài. Đây là yêu cầu nền tảng cho hoạt động chia sẻ nội dung. Xem [cơ chế biên tập](content-authoring.md).
+
+Cách tổ chức bài viết/video, trình soạn thảo, nơi lưu/xuất bản, mức chi tiết cho dự án đang làm và vị trí thông tin cá nhân còn cần lựa chọn. Chưa chọn nền tảng video, CMS, API hoặc database cụ thể.
 
 ## Bốn vai trò tham chiếu
 

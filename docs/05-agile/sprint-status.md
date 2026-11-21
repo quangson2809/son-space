@@ -5,6 +5,7 @@ Ngày cập nhật: 21/11/2026.
 - Chưa khởi động sprint.
 - Sơn không cố định thời gian phát triển; chưa có hạn hoàn thành. Quỹ giờ và nhịp làm việc vẫn chưa xác nhận.
 - Đã làm rõ các mục tiêu: nhà tuyển dụng IT tìm hiểu Sơn; bài viết/video; dự án đã làm/đang làm; chia sẻ bản thân.
+- Đã xác nhận cần tạo và định dạng bài viết mà không sửa HTML/CSS từng bài. Đề xuất refinement PW-15/PW-16 sớm, trước khi mở rộng kho nội dung; chưa chọn trình soạn hay nơi lưu/xuất bản.
 - Các backlog item trong kế hoạch vẫn là đề xuất; chưa tự tạo issue hoặc đánh dấu Done.
 - Sơn đã cung cấp repository private quangson2809/son-space; bộ nguồn được nhập vào main. PW-02 còn cần preview và thử khôi phục theo tiêu chí của story, chưa tự đánh dấu Done.
 
