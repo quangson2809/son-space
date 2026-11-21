@@ -1,34 +1,41 @@
 # ADR 0003 — Cơ chế nội dung và công nghệ đích
 
-Ngày cập nhật: 21/11/2026. Trạng thái: **Proposed, cần spike PW-15**. Thay thế ghi chú chờ lựa chọn bằng một đề xuất đủ cụ thể để đánh giá; chưa coi là Accepted.
+Cập nhật 21/11/2026. **Proposed — đã có kiểm chứng kỹ thuật local, chờ Sơn thử thao tác và quyết định tích hợp.** Kết quả ở [E-PW15-01](../../05-agile/delivery-register.md). Không coi stack production hoặc D-06 đã Accepted.
 
-## Vấn đề và ràng buộc
+## Bối cảnh
 
-REQ-06 yêu cầu tạo/định dạng không sửa HTML/CSS. Prototype hiện đang hardcode bài, danh sách và search JSON. Cần luồng từ biên tập đến đọc có lưu bền, quyền riêng tư, khả năng xuất dữ liệu và vận hành phù hợp dự án nhỏ.
+REQ-06 cần soạn/định dạng không sửa HTML/CSS. Prototype hardcode bài/list/search. Lát đầu cần lưu DB thật, mở lại, preview riêng tư, publish có chủ đích và xuất dữ liệu. [Rà soát R1](../../01-product/r1-review.md) và [đặc tả thao tác](../../01-product/content-authoring.md) phân biệt nhu cầu xác nhận với thiết kế được thử.
 
-## Phương án được khuyến nghị để thử
+## Phương án đã thử
 
-Next.js/React/TypeScript cho web, Payload cho Admin/auth/access/draft/API, Lexical cho nội dung có cấu trúc, PostgreSQL cho persistence. CSS kế thừa chất liệu prototype; media/video chỉ tích hợp sau quyết định nguồn/quyền. Không tự viết CMS/auth riêng.
+Spike riêng ở [spikes/pw15](../../../spikes/pw15/README.md): Next.js 16.4.6, React 19.3.1, Payload/Next adapter/PostgreSQL adapter/Lexical package 3.94.1, Node 24.22.3, PostgreSQL native 18.7. Lockfile có phiên bản đầy đủ. PostgreSQL chạy bằng wrapper embedded-postgres 18.7.0-beta.19 cho local/test; không chọn wrapper beta làm hạ tầng production.
 
-[Technology stack](../technology-stack.md) ghi phương án thay thế, công nghệ ở từng phần và nguồn chính thức. [Data/API](../api-and-data.md) là mô hình logic dự kiến.
+Dùng Admin/auth/REST/drafts/versions của CMS, renderer chung và query server áp access rõ. Không tự xây CMS/auth/backend bọc lại. Giữ prototype/root deployment.
 
-## Vì sao chưa Accepted
+## Kết quả làm căn cứ
 
-Chưa có thử nghiệm tích hợp, chưa chốt bộ phiên bản, Sơn chưa thử editor, chưa có ngân sách/provider DB/media. Không dùng sự tồn tại của tài liệu công cụ làm bằng chứng vận hành của dự án.
+- Tích hợp DB: lưu/mở lại rich text, draft chưa đầy đủ và publish có validation; giữ bản V1 khi lưu V2, chỉ đổi public khi republish.
+- Quyền: anonymous Local API/REST/version/preview/ghi bị chặn; draft flag không cấp quyền; bootstrap có hàng rào cả trước khi owner đầu được tạo.
+- Browser: nhập/định dạng thật trong Admin, phiên mới, preview, publish/sửa; lỗi PATCH không ghi bản đang nhập và UI giữ nhập. Public renderer thử heading/marks/list/link/quote/code và 360/768/1280 px.
+- Restart DB/CMS vẫn có public và working copy; export hai bản này và restore qua CMS vào DB khác, giữ nội dung/cấu trúc và quyền.
+- Type/build local chạy; đây không phải CI, preview deploy hoặc UAT.
 
-## Phép thử để chốt
+Phạm vi và lệnh/bằng chứng cụ thể chỉ ở delivery register; không sao chép bảng trạng thái story vào ADR.
 
-- Cài bộ phiên bản tương thích và lưu lockfile.
-- Một bài có nhãn đi qua tạo/định dạng/lưu/mở lại/preview/publish/sửa nháp/publish lại.
-- Chứng minh public vẫn thấy bản đã publish khi có nháp mới; khách không đọc/ghi nháp qua URL/API.
-- Thử lỗi lưu, export/restore một bài và cách bootstrap/chặn đăng ký quản trị.
-- Đo công sức/cấu hình và ghi chi phí/giới hạn thực tế của phương án vận hành.
-- Sơn đánh giá thao tác trực quan; nếu không phù hợp, đối chiếu CMS/Markdown thay vì tự suy ra sở thích.
+## Phát hiện làm thay đổi đánh giá
 
-Chấp nhận khi có bằng chứng kỹ thuật và quyết định cho các tác động thao tác/chi phí liên quan. Nếu chưa chọn dịch vụ production, vẫn có thể chốt skeleton local bằng dữ liệu thử; không tuyên bố sẵn sàng vận hành.
+Richtext-lexical 3.94.1 cập nhật state form qua requestIdleCallback. Kịch bản gõ rồi lưu ngay tái hiện body null dù lưu thành công. Spike thêm patch-package nhỏ, cập nhật prevValueRef và field state đồng bộ. Regression giữ thao tác nhanh, không chờ để che lỗi; sau patch luồng browser đã qua.
 
-## Hệ quả nếu chấp nhận
+Đánh đổi: duy trì patch theo đúng phiên bản và đo với bài dài trước tích hợp. Không nói rằng bản upstream nguyên gốc đã qua mọi test. Nếu không chấp nhận chi phí patch, phải thử phiên bản đã sửa hoặc đối chiếu CMS khác. Overrides dependency được khóa và kiểm lại, không dùng audit fix downgrade CMS hàng loạt.
 
-Một codebase giảm tích hợp rời; vẫn phải quản lý schema migration, backup, access control và cập nhật dependency. DB/media không nằm trong Git. Xuất/khôi phục dữ liệu phải thử; rich text JSON có chi phí đổi renderer/editor.
+## Kết luận kỹ thuật và quyết định còn mở
 
-Điều kiện xem lại: thao tác không phù hợp, spike quyền/publish thất bại, chi phí vượt giới hạn, hosting không hỗ trợ bộ phiên bản, hoặc yêu cầu biên tập thay đổi.
+**Giữ Next.js + Payload + Lexical + PostgreSQL là ứng viên có căn cứ cho lát S01**, với patch/lockfile và ranh giới đã thử. Chưa có benchmark hay thử nghiệm tương đương WordPress/CMS SaaS/Astro để tuyên bố ứng viên này tốt nhất.
+
+D-06 cần Sơn thử luồng và chọn liệu thao tác cùng chi phí bảo trì có phù hợp. D-08/21/23 chặn provider/media/production tương ứng; không chặn demo bài chữ. Nếu chấp nhận thử S01, dùng một nhánh tích hợp sau đó; không coi source spike là đã thay nền sản phẩm.
+
+## Điều kiện trước production hoặc mở rộng
+
+Migration và cài sạch phải lặp lại được; chọn provider/backup/recovery; giải quyết advisory công cụ còn lại; thử DB lỗi/hết phiên/xung đột và bài dài; media/video theo D-21/19; chính sách xóa/retention theo D-22. Export hiện tại chưa khôi phục ID/ngày/lịch sử/auth/media, nên PW-21 vẫn cần diễn tập riêng.
+
+Xem lại quyết định khi upstream sửa, thao tác không phù hợp, patch ảnh hưởng hiệu năng, chi phí/provider không đáp ứng, hoặc yêu cầu biên tập thay đổi.

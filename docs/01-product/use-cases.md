@@ -20,6 +20,8 @@
 
 ## UC-03 Sơn tạo, định dạng và lưu nháp
 
+[Đặc tả thao tác](content-authoring.md) ghi đầu vào/xử lý/kết quả/lỗi/quyền từng bước; [PW-15](../../spikes/pw15/README.md) là source thử, không phải đã tích hợp R1.
+
 Tiền điều kiện: chủ nội dung có quyền ghi; kết nối kho dữ liệu đã cấu hình; editor đã được chọn sau PW-15.
 
 1. Mở quản trị, đăng nhập bằng cơ chế của CMS.

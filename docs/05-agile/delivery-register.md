@@ -15,6 +15,8 @@ SDLC 3.0 thay thế phần điều hành 1.x/2.0 sau audit. Các kết quả c�
 
 ## Bằng chứng sản phẩm cần bổ sung khi làm
 
+Bảng này nói về sản phẩm R1 được tích hợp/triển khai. Kết quả kỹ thuật của spike độc lập nằm ở E-PW15-01 bên dưới, không thay nghiệm thu các tính năng sản phẩm hoặc production.
+
 | Mốc | Chưa có bằng chứng |
 |---|---|
 | Preview từ Git/CI | URL, run kiểm tra và thử quay phiên bản |
@@ -73,3 +75,54 @@ Ngày 21/11/2026. Đầu vào là main tại 52ffe19e5294cbd93199da3a64073ced328
 - Chỉ đổi quy tắc/hướng dẫn/changelog và bản ghi này; source ứng dụng, yêu cầu/thiết kế sản phẩm, backlog, package/scripts và cấu hình runtime không đổi.
 - Chưa thiết lập CI/required checks/branch protection. Không tuyên bố test đã xác minh AI luôn tuân thủ hoặc rules đã được máy tự động cưỡng chế.
 - Các lựa chọn editor/CMS/stack, chiến lược nhánh và quy ước framework chưa được chốt trong thay đổi này.
+
+## E-PW15-01 — Rà soát R1, thử kỹ thuật một bài và chuẩn bị S01
+
+Ngày 21/11/2026, Linux x64, Node 24.22.3. Đầu vào: main tại `6d0aa0f3e1e8d6c2857b93fed5e311d10e4baf65`; đã so SHA blob của 84 tệp source với tree remote trước sửa. Kết quả áp dụng source cùng bộ thay đổi chứa bản ghi này, có [manifest kiểm chứng và hash source spike](../../spikes/pw15/evidence.json).
+
+**Phạm vi:** [rà soát R1](../01-product/r1-review.md), [thao tác biên tập](../01-product/content-authoring.md), đối chiếu screen/data/stack, source PW-15 độc lập và [S01 đã chia task](sprints/S01.md). Không thay source prototype hoặc root Vercel output. Git là nguồn chuẩn của bộ bàn giao.
+
+| Phép kiểm đã thực hiện | Kết quả / oracle thực tế |
+|---|---|
+| Cài sạch | PASS `npm ci --no-fund`; postinstall áp patch richtext-lexical 3.94.1; package/lockfile có phiên bản cụ thể |
+| Bootstrap/quyền Local API | PASS: chặn create thiếu context trước khi có owner, kể cả overrideAccess=true; bootstrap riêng tạo owner; anonymous create/update/draft/version bị chặn |
+| Rich text và DB | PASS: lưu/mở lại toàn cấu trúc mẫu; draft thiếu trường được lưu; publish thiếu trường/slug trùng/link nguy hiểm bị từ chối |
+| Public/working copy | PASS: public V1 và ngày public giữ nguyên khi lưu draft V2, query draft trái quyền không nhận V2; explicit republish đổi public, đổi slug sau public bị chặn |
+| Restart | PASS: dừng rồi khởi động lại PostgreSQL và CMS process, đọc lại public/working copy đúng title/body |
+| Export/restore một bài | PASS: export public hiện hành + working copy, restore qua CMS vào DB `pw15_restore`, đúng nội dung/cấu trúc và quyền; ID/ngày sinh lại |
+| Type/build | PASS `tsc --noEmit`, `next build` trong runner local; bản production local được dùng cho browser |
+| Browser/REST | PASS 2 test, 0 skip/0 unexpected/0 flaky, Chromium 141; khoảng 5,9 giây trong lần cuối; thao tác thật được mô tả dưới đây |
+| Demo startup | PASS `npm run demo -- --smoke`: bootstrap DB/owner thử, mở trang login local HTTP 200 và dừng web/DB |
+| Dependency audit | Production dependency audit: 0 high/critical/low, còn 5 moderate trong chuỗi công cụ migration/esbuild; chưa kết luận production đã harden |
+
+Browser: đăng nhập Admin; gõ tiếng Việt/đậm/nghiêng/H2 và bấm lưu ngay; mở lại bằng phiên browser mới; mở nút preview thực; publish V1; lưu draft V2; khách vẫn thấy V1; chặn PATCH để gây lỗi mạng, thấy “Failed to fetch”, input còn và DB/public không đổi; bỏ chặn rồi publish V2 thành công. Renderer thử H2/H3/đậm/nghiêng/link/list/quote/code, code chứa script chỉ hiện chữ. Public thử 360/768/1280 px không tràn ngang; editor kiểm nút và focus Tab tại 360 px, chưa phải audit mobile/a11y đầy đủ.
+
+REST khách: list và đọc thẳng `draft=true` không nhận working copy, versions/ghi/first-register không mở quyền, preview trả 404 và không có nội dung riêng tư. Preview dùng cùng renderer, private/no-store/noindex. Không lấy HTTP thay bằng chứng thao tác UI.
+
+### Phát hiện và sửa trong spike
+
+Bản upstream richtext-lexical 3.94.1 đã làm regression gõ→lưu ngay thất bại: body null dù trả lưu thành công. Đã đọc source Field.js: cập nhật form state bị dời sang requestIdleCallback. Patch-package nhỏ cập nhật đồng bộ prevValueRef/setValue; cài sạch áp lại được. Giữ nguyên thao tác nhanh, không thêm chờ để làm test xanh. Các test sau patch nêu trên đã qua. Tradeoff/bỏ patch khi upstream sửa được ghi ở README spike/ADR.
+
+### Giới hạn và hệ quả kế hoạch
+
+- Sơn chưa thao tác/UAT; D-06 và ADR vẫn Proposed, PW-15 giữ Review; không đánh Done PW-16/PW-07/PW-32 bằng spike.
+- Không có CI run hoặc deploy mới; source/build local không đồng nghĩa production/preview từ Git đã đạt.
+- Chưa thử DB chết giữa transaction, hết phiên lúc đang gõ, nhiều tab cùng sửa, bài rất dài hoặc thiết bị vật lý/Safari/Firefox. S01-T06/T07 giữ các kiểm này.
+- Export chưa khôi phục lịch sử/auth/media/ID/ngày; PW-21 vẫn cần backup/restore đầy đủ và rollback code riêng. Schema push chỉ dùng DB thử; migration tích hợp chưa được kiểm.
+- Không chọn provider/ngân sách/media/video/xóa, không mở index/production. S01 đã thu hẹp một lát nháp riêng tư và cách kiểm; chưa Active vì thiếu capacity/ngày và đánh giá editor của Sơn.
+
+Bộ phiên bản, lệnh tái hiện, bản vá và demo tại [README spike](../../spikes/pw15/README.md). Quyết định tại ADR/decision register; story status chỉ ở backlog.
+
+Kiểm tra cuối bộ bàn giao: root `npm run check` PASS (13 HTML, 220 liên kết source, 232 liên kết tài liệu); `npm run check:plan` PASS (7 nhu cầu, 20 FR/NFR, 8 UC, 7 UI, 13 test intent, 42 backlog item). Typecheck bản sao sạch không có output Next/generated env cũng PASS. So diff/whitespace không có lỗi, kiểm credential không thấy secret thử trong bộ commit; source prototype, AGENTS và root package/Vercel config giữ nguyên. Đây là check local, chưa phải CI.
+
+## E-G0-01 — Review phạm vi R1 theo Product brief và feasibility
+
+Ngày 22/11/2026. Đầu vào: PR #1, nhánh `feature/pw15-authoring-spike`, commit `4b9d51c847e4f9a64da3bcb44679196d621ae76b`; main còn tại `6d0aa0f3e1e8d6c2857b93fed5e311d10e4baf65`. Đã đọc AGENTS/rules hiện hành; sáu tệp chịu tác động đã được so SHA blob với PR head trước sửa, không ghi đè thay đổi local không rõ nguồn.
+
+Đầu ra là [Review G0/R1](../01-product/r1-review.md): mục tiêu có căn cứ REQ/D, người dùng và giả thuyết; scope ra mắt/phần sau; phép kiểm tính hữu ích; kết luận khả thi có điều kiện; nguồn lực/rủi ro; tác động, thời điểm và phần việc vẫn tiếp tục được khi quyết định còn mở. Phạm vi R1 phân biệt với S01 và vẫn ở đề xuất.
+
+Cập nhật feasibility theo bằng chứng PW-15 đã có, bổ sung D-01 đang mở vào decision register, làm rõ người/capacity của D-02 và thứ tự Review G0 → yêu cầu → thiết kế/kiểm kỹ thuật → Planning trong SDLC. Không suy kiểm kỹ thuật thành UAT/giá trị thị trường. Ngân sách production chưa chốt không chặn review/nghiên cứu/local.
+
+Đây là rà soát hồ sơ, không phải lần chạy lại PW-15 hoặc nghiệm thu sản phẩm. Sơn chưa được ghi là đã duyệt ưu tiên/scope/editor/chi phí; S01 vẫn Forecast. Kết quả E-PW15-01 giữ nguyên là bằng chứng lịch sử, không thay bằng một lần kiểm tài liệu.
+
+Kiểm cuối: `npm run check` PASS (13 HTML, 220 liên kết source, 242 liên kết tài liệu); `npm run check:plan` PASS (7 nhu cầu, 20 FR/NFR, 8 use case, 7 màn hình, 13 test intent, 42 backlog item). Diff chỉ sáu tệp tài liệu, không có lỗi whitespace; không đổi requirement IDs, schema/API, runtime hoặc trạng thái story/Sprint. Không chạy lại build/browser/DB vì thay đổi này chỉ rà soát hồ sơ; không ghi đây là CI hoặc UAT.

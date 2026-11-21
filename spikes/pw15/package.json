@@ -1,0 +1,46 @@
+{
+  "name": "son-space-pw15",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.22.3"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3100",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3100",
+    "typecheck": "tsc --noEmit",
+    "payload": "payload",
+    "bootstrap": "tsx scripts/bootstrap.ts",
+    "test:integration": "tsx scripts/verify.ts",
+    "test:browser": "playwright test",
+    "postinstall": "patch-package --error-on-fail",
+    "test": "node scripts/run.mjs --bootstrap",
+    "demo": "node scripts/demo.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.94.1",
+    "@payloadcms/next": "3.94.1",
+    "@payloadcms/richtext-lexical": "3.94.1",
+    "graphql": "16.12.0",
+    "next": "16.4.6",
+    "payload": "3.94.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.6",
+    "@types/react-dom": "19.2.3",
+    "embedded-postgres": "18.7.0-beta.19",
+    "patch-package": "8.0.1",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "happy-dom": "21.0.4",
+    "dompurify": "3.4.18"
+  }
+}

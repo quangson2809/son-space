@@ -13,7 +13,7 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-34 | IA, màn hình, wireframe, UI/motion cho lát gần | Enabler | Now | Review | PW-33; chưa có UAT |
 | PW-35 | Kiến trúc, stack đề xuất, data/API và ADR | Enabler | Now | Review | PW-33; quyết định tích hợp qua PW-15 |
 | PW-36 | Test intent, deploy/backup/maintenance và cổng chất lượng | Enabler | Now | Review | PW-35; chưa diễn tập vận hành |
-| PW-15 | Spike cơ chế soạn/lưu/preview/publish/quyền và chốt giải pháp | Enabler | Now | Ready | PW-02A; thiết kế đề xuất PW-34/35 là đầu vào thử |
+| PW-15 | Spike cơ chế soạn/lưu/preview/publish/quyền và chốt giải pháp | Enabler | Now | Review | PW-02A; E-PW15-01 có kiểm chứng local, còn Sơn thử editor/D-06 |
 | PW-02B | Có check tự động, preview từ Git và thử rollback code | Enabler | Now | Refinement | PW-02A; quyền môi trường, stack sau spike |
 | PW-16A | Tạo và định dạng bài qua cơ chế đã chọn | Story | Now | Refinement | PW-15 |
 | PW-16B | Lưu bền và mở lại bản nháp | Story | Now | Refinement | PW-16A |
@@ -51,7 +51,7 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-02 | Nguồn và release; gồm PW-02A/PW-02B | Epic | Nền | Epic | Epic chưa Done |
 | PW-16 | Biên tập; gồm PW-16A/B/C/D | Epic | Nội dung | Epic | Không kéo nguyên epic vào Sprint |
 
-Bằng chứng lịch sử và thay đổi mới ở [delivery register](delivery-register.md). Review nghĩa là có đầu ra để xem, không phải đã được Sơn duyệt. PW-15 Ready là sẵn sàng làm spike; chưa có kết quả.
+Bằng chứng lịch sử và thay đổi mới ở [delivery register](delivery-register.md). Review nghĩa là có đầu ra để xem, không phải đã được Sơn duyệt. PW-15 Review có source/bằng chứng kỹ thuật E-PW15-01; chưa Done vì còn thao tác thực của Sơn và quyết định D-06. Các PW-16/PW-07/PW-32 không được đánh Done bằng kết quả spike.
 
 ## AC cho enabler chuẩn bị
 

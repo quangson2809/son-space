@@ -1,6 +1,6 @@
 # Công nghệ theo từng phần và cách chọn
 
-Ngày khảo sát: 21/11/2026. **Trạng thái: phương án thiết kế khuyến nghị, chưa triển khai/chốt phiên bản.** Stack hiện tại vẫn là HTML/CSS/JavaScript + Node server tĩnh.
+Ngày khảo sát: 21/11/2026. **Trạng thái: phương án đích còn Proposed; đã kiểm chứng một spike local độc lập.** Sản phẩm chính vẫn là HTML/CSS/JavaScript + Node server tĩnh. Xem [ADR 0003](adr/0003-content-authoring.md) và [source thử](../../spikes/pw15/README.md) cho bộ phiên bản/patch/giới hạn; không hiểu spike là đã thay nền production.
 
 ## Tiêu chí lựa chọn
 
@@ -16,7 +16,7 @@ Phải đáp ứng biên tập không sửa HTML, persistence thật, bảo vệ
 | Astro hoặc bộ tạo trang + nội dung Git/Markdown/CMS Git | Trang đọc nhẹ, source/nội dung phiên bản hóa | Thao tác Markdown/quy trình build, nháp/preview và media | Phương án tốt nếu Sơn chọn luồng viết phù hợp |
 | Next.js + backend/editor/auth tự xây | Tùy biến rộng | Khối lượng và rủi ro cao với nghiệp vụ hiện tại | Chưa chọn cho R1 |
 
-Chưa thực hiện benchmark hoặc spike so sánh, vì vậy không chấm điểm số giả. Nếu giải pháp khuyến nghị không qua phép thử thao tác/vận hành, chuyển ứng viên thay vì bảo vệ lựa chọn ban đầu.
+Đã thử ứng viên Payload bằng một bài; chưa chạy thử tương đương các ứng viên khác hoặc benchmark so sánh, vì vậy không chấm điểm số giả. Nếu giải pháp khuyến nghị không qua phép thử thao tác/vận hành, chuyển ứng viên thay vì bảo vệ lựa chọn ban đầu.
 
 ## Bản đồ công nghệ đề xuất
 

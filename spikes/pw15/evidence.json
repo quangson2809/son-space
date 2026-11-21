@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-21",
+  "baseCommit": "6d0aa0f3e1e8d6c2857b93fed5e311d10e4baf65",
+  "scope": "PW-15 isolated local technical experiment, not production or user acceptance",
+  "environment": {
+    "os": "Linux x64",
+    "node": "24.22.3",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "payloadPackages": "3.94.1",
+    "postgres": "18.7 native",
+    "postgresWrapper": "18.7.0-beta.19",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37"
+  },
+  "cleanInstall": {
+    "result": "PASS",
+    "command": "npm ci --no-fund",
+    "patchApplied": "@payloadcms/richtext-lexical@3.94.1"
+  },
+  "run": [
+    {
+      "check": "Private owner bootstrap",
+      "result": "PASS"
+    },
+    {
+      "check": "CMS/PostgreSQL integration",
+      "result": "PASS"
+    },
+    {
+      "check": "Separate database content restore",
+      "result": "PASS"
+    },
+    {
+      "check": "Persistence after database restart",
+      "result": "PASS"
+    },
+    {
+      "check": "TypeScript",
+      "result": "PASS"
+    },
+    {
+      "check": "Production build",
+      "result": "PASS"
+    },
+    {
+      "check": "Browser and REST checks",
+      "result": "PASS"
+    }
+  ],
+  "integration": [
+    {
+      "check": "T-01: draft stored and reopened with complete rich text",
+      "result": "PASS"
+    },
+    {
+      "check": "T-07: incomplete draft allowed, incomplete publication rejected",
+      "result": "PASS"
+    },
+    {
+      "check": "T-03: anonymous draft/version read and writes denied through Local API",
+      "result": "PASS"
+    },
+    {
+      "check": "T-03: public owner creation denied",
+      "result": "PASS"
+    },
+    {
+      "check": "T-07: duplicate slug rejected by database contract",
+      "result": "PASS"
+    },
+    {
+      "check": "T-05: unsafe link rejected at server boundary",
+      "result": "PASS"
+    },
+    {
+      "check": "T-07: V2 draft isolated; public V1 and public date unchanged",
+      "result": "PASS"
+    },
+    {
+      "check": "T-07: explicit republish updates public; published slug immutable",
+      "result": "PASS"
+    },
+    {
+      "check": "T-10: exported current published and working copy for isolated restore",
+      "result": "PASS"
+    }
+  ],
+  "browser": {
+    "startTime": "2026-11-21T09:33:58.924Z",
+    "duration": 5897.685,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "restore": {
+    "result": "PASS",
+    "check": "T-10: restored current public and working copy to separate PostgreSQL database, structure and access preserved",
+    "limitations": "Content portability test; IDs/timestamps regenerated. Historical versions, media and auth backup are outside this export."
+  },
+  "demoStartup": {
+    "command": "npm run demo -- --smoke",
+    "result": "PASS"
+  },
+  "dependencyAuditProduction": {
+    "info": 0,
+    "low": 0,
+    "moderate": 5,
+    "high": 0,
+    "critical": 0,
+    "total": 5
+  },
+  "patchReason": {
+    "before": "Rapid edit followed by Save Draft returned success with body:null in browser regression.",
+    "cause": "Upstream Field.js scheduled form state with requestIdleCallback, so submit could precede setValue.",
+    "after": "Pinned patch synchronizes editor state before save; unchanged rapid-save scenario passes."
+  },
+  "notVerified": [
+    "Son editor UAT",
+    "deployed preview and CI",
+    "production migration, provider and account recovery",
+    "media and historical-version restore",
+    "database failure mid-transaction, session expiration and concurrent edits",
+    "physical devices, Safari/Firefox, long-article performance"
+  ],
+  "sourceSha256": {
+    ".gitignore": "f3f0c048415bba5297bfba6e989d836e41055ab9d8c4a6479a706a17aa71c3cd",
+    "README.md": "6c388f5c30547e0de751e65cd4f37bed9ddfc4a618982d8b098436317ed765f3",
+    "app/(payload)/admin/[[...segments]]/page.tsx": "d84d286d3aa0c57105efb7fc61c196e34300ebb6e89673d9d290f04e1d695ddb",
+    "app/(payload)/admin/importMap.js": "19bcae4febff05eb4347038bbd704bd5e547a5a28841136558fc74ef4e0669c7",
+    "app/(payload)/api/[...slug]/route.ts": "d8dc5499245c86027d429fa95674a09cf5093fa369dd3081bb81732f82f24e2f",
+    "app/(payload)/layout.tsx": "1b32e54b4ede450e842ddc46d8c5d242ec04b3c01c07b816f8864fbbae6c19ae",
+    "app/(site)/bai-viet/[slug]/page.tsx": "b9a1def4006d1428e29066bc58b205766ac22d46f69ec58ea80e196539f4c6be",
+    "app/(site)/layout.tsx": "72613109117f35764a040c63e4ec0aa030094079bd47e0966248bd5ad7edb8de",
+    "app/(site)/page.tsx": "509a9dff3e853796eec0bcdca29bc93ef65d6e722914cdc2aa030841e5024545",
+    "app/(site)/preview/[id]/page.tsx": "59eda180c9ef29782e3cafecefc6d852d4c8f7885bb58ed37861d80c3b74a14d",
+    "app/(site)/site.css": "9b827509000b601bc896eba176d227c559f30cbaa53d510644ad54f7800d4884",
+    "next.config.mjs": "e4bdfd0bb9440311b577eea520a63b6ebb7aebf92ba7463a2bca4a84e336e363",
+    "package-lock.json": "eaa04ea4f11c13b2c177486f5599ad94f77c5d9f8b9901c739bd142f338c3c8e",
+    "package.json": "4316ed87fbafdc0b156ba8a3fec5336dd9e2288f12964d84ab760a2505465782",
+    "patches/@payloadcms+richtext-lexical+3.94.1.patch": "69c83bdbf8aee80ce2a5a99a03f91f5bfdbb790be8156e89fe331a005aac95fa",
+    "payload-types.ts": "1eb6998bd902d000ae6de9b20bd8f200d564306dcd5b6c8c9e1b5fb520271f46",
+    "payload.config.ts": "de6df4162c726e1ff96722281ff3d3699cfb68d70bb82f7d8b4acf0accc81304",
+    "playwright.config.ts": "e3b15122dc213e7d32a2e393fa645aed9448f8cdf7379b86b20e1f4fd10b3eda",
+    "scripts/bootstrap.ts": "5713fe59200285c7ece7dd8cd12f0092c80bd534f452f87451509df1db868483",
+    "scripts/database.mjs": "7627764c90e00a3afeead9565d09c6411c3930fe98e1b63a08a93bf91d789287",
+    "scripts/demo.mjs": "1e874536fec2d21291459414034dd3ce10325a42378956e1ffe9fb35a6806256",
+    "scripts/fixture.ts": "af216300358abbe42c016303632c2ded919e5fe8b894af06e9ffef07778af4f5",
+    "scripts/reopen.ts": "7998d9f46aab2e928e75c74c7a4ae13d24f30c4dd4ac0218010b6c8aafb5e8aa",
+    "scripts/restore.ts": "c746e6e5191563774f2708d4cda8afb7188571292ca1c86382ca2e20d182466f",
+    "scripts/run.mjs": "2391d6a28827fd39a4dd21337d841f5184bb64ffce596d2135ba7165cb846de0",
+    "scripts/verify.ts": "9ba8bf5dea5f770a21afe5e1a3f44d534d0e38341c0ca174d18f8d8d12e62d5b",
+    "src/Article.tsx": "022b67bee260f7ca21a3d7219c6d2a75f110f1da248d0251e17adaeeb1fcd926",
+    "src/Posts.ts": "3721f81f5cabf686412a3cb6c65aa6525c7b8ca228d2c4d766c9212dab9ca93e",
+    "src/queries.ts": "47cb23e24a29a442b6bb7fb94cfeaef6e93ec17334279e9b3a55fda75bef1436",
+    "tests/authoring.spec.ts": "e29d1766f859961831233aefef12dcc1e02c8eade6c0435a9d15a9dcb1a2abf9",
+    "tsconfig.json": "0a36a364ece8cd1886089981a4e19e5fd4fe096ec234010f19544950d934dfad"
+  },
+  "finalRepositoryChecks": {
+    "sourceCheck": "PASS: 13 HTML, 220 source links, 232 documentation links",
+    "planCheck": "PASS: 7 needs, 20 FR/NFR, 8 UC, 7 UI, 13 test intents, 42 backlog items",
+    "cleanSourceTypecheck": "PASS without Next output or generated next-env.d.ts",
+    "diffWhitespace": "PASS: no findings",
+    "credentialScan": "PASS: no generated test secrets in change set"
+  }
+}

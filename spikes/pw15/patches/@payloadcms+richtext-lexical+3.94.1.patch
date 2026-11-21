@@ -1,0 +1,36 @@
+diff --git a/node_modules/@payloadcms/richtext-lexical/dist/field/Field.js b/node_modules/@payloadcms/richtext-lexical/dist/field/Field.js
+index 15f2900..43197de 100644
+--- a/node_modules/@payloadcms/richtext-lexical/dist/field/Field.js
++++ b/node_modules/@payloadcms/richtext-lexical/dist/field/Field.js
+@@ -8,7 +8,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
+ import { ErrorBoundary } from 'react-error-boundary';
+ import './bundled.css';
+ import { LexicalProvider } from '../lexical/LexicalProvider.js';
+-import { useRunDeprioritized } from '../utilities/useRunDeprioritized.js';
+ import { useRichTextView } from './RichTextViewProvider.js';
+ import { ViewSelector } from './ViewSelector.js';
+ const baseClass = 'rich-text-lexical';
+@@ -99,19 +98,11 @@ const RichTextComponent = props => {
+   }, [isSmallWidthViewport]);
+   const classes = ['field-type', baseClass, className, showError && 'error', disabled && `${baseClass}--read-only`, editorConfig?.admin?.hideGutter !== true && !isSmallWidthViewport ? `${baseClass}--show-gutter` : null].filter(Boolean).join(' ');
+   const pathWithEditDepth = `${path}.${editDepth}`;
+-  const runDeprioritized = useRunDeprioritized() // defaults to 500 ms timeout
+-;
+   const handleChange = useCallback(editorState => {
+-    // Capture `editorState` in the closure so we can safely run later.
+-    const updateFieldValue = () => {
+-      const newState = editorState.toJSON();
+-      prevValueRef.current = newState;
+-      setValue(newState);
+-    };
+-    // Queue the update for the browser’s idle time (or Safari shim)
+-    // and let the hook handle debouncing/cancellation.
+-    void runDeprioritized(updateFieldValue);
+-  }, [setValue, runDeprioritized]);
++    const newState = editorState.toJSON();
++    prevValueRef.current = newState;
++    setValue(newState);
++  }, [setValue]);
+   const styles = useMemo(() => mergeFieldStyles(field), [field]);
+   const handleInitialValueChange = useEffectEvent(initialValue_0 => {
+     // Object deep equality check here, as re-mounting the editor if
