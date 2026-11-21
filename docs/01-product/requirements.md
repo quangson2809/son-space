@@ -2,11 +2,11 @@
 
 ## Đã xác nhận từ yêu cầu dự án
 
-- Nhà tuyển dụng IT có thể tìm hiểu và đọc thông tin về Sơn.
+- Nhà tuyển dụng IT có thể tìm hiểu và đọc thông tin về Sơn; hướng vị trí được Sơn nêu là phát triển phần mềm. Cấp độ và chuyên hướng chưa chốt.
 - Chia sẻ trải nghiệm cá nhân và kiến thức qua bài viết và video.
 - Trình bày các dự án đã làm và đang làm.
 - Có nội dung chia sẻ về bản thân.
-- Chất liệu ngoài lập trình gồm kiến thức xã hội, trải nghiệm, góc nhìn cuộc sống, bảo hiểm, tài chính và các chủ đề Sơn lựa chọn.
+- Sơn làm rõ các chủ đề ngoài lập trình: tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm; cùng các chất liệu xã hội, trải nghiệm và góc nhìn cuộc sống đã nêu trước đó.
 - Phát triển dự án không có hạn hoàn thành cố định; chưa chốt quỹ giờ hoặc nhịp làm việc.
 - Nghiên cứu và chắt lọc bốn website đã chỉ định.
 - Quản lý phát triển theo Agile.

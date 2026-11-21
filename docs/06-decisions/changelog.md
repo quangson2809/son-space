@@ -26,3 +26,9 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Ghi nhận chất liệu ngoài lập trình: xã hội, trải nghiệm, góc nhìn cuộc sống, bảo hiểm, tài chính và các chủ đề khác.
 - Ghi nhận dự án không có hạn hoàn thành cố định; chưa suy ra sức chứa hoặc chọn lại phương pháp làm việc.
 - Đồng bộ brief, yêu cầu, ghi chú kế hoạch, roadmap, trạng thái sprint và decision log. Chưa khởi động sprint hoặc triển khai tính năng.
+
+## 21/11/2026 Bổ sung hướng nghề nghiệp và chủ đề
+
+- Sơn xác nhận hướng vị trí phát triển phần mềm; cấp độ và chuyên hướng còn mở.
+- Làm rõ chủ đề ngoài lập trình: tâm lý học, bán hàng, hoạch định tài chính – bảo hiểm.
+- Cập nhật brief, yêu cầu và decision log; chưa đặt thêm phạm vi tính năng hoặc thay đổi mã ứng dụng.

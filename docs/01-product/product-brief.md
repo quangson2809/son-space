@@ -9,7 +9,7 @@ Cập nhật ngày 21/11/2026 từ câu trả lời trực tiếp của Sơn.
 3. Chia sẻ, trình bày các dự án đã làm và đang làm.
 4. Chia sẻ về bản thân.
 
-Nhà tuyển dụng IT là nhóm mục tiêu đã được xác nhận. Thứ tự đầu tư giữa bốn mục tiêu và vị trí tuyển dụng cụ thể còn cần làm rõ. Giả định cũ ưu tiên khách hàng/đối tác chưa được Sơn chọn làm trọng tâm.
+Nhà tuyển dụng IT là nhóm mục tiêu đã được xác nhận. Hướng vị trí Sơn muốn được tuyển dụng là phát triển phần mềm. Cấp độ và chuyên hướng cụ thể còn cần làm rõ, cùng thứ tự đầu tư giữa bốn mục tiêu. Giả định cũ ưu tiên khách hàng/đối tác chưa được Sơn chọn làm trọng tâm.
 
 ## Nhóm người dùng
 
@@ -23,7 +23,12 @@ Nhà tuyển dụng IT là nhóm mục tiêu đã được xác nhận. Thứ t�
 
 ## Chất liệu cá nhân đã nêu
 
-Ngoài lập trình, bạn bè thường tìm đến Sơn về kiến thức xã hội, trải nghiệm, góc nhìn cuộc sống, bảo hiểm, tài chính và những chủ đề khác.
+Sơn vừa làm rõ các chủ đề ngoài lập trình:
+- Tâm lý học.
+- Bán hàng.
+- Hoạch định tài chính – bảo hiểm.
+
+Trong trao đổi trước đó, Sơn cũng nêu kiến thức xã hội, trải nghiệm và góc nhìn cuộc sống. Vai trò và kinh nghiệm trong từng lĩnh vực, cũng như dạng bài viết/video muốn chia sẻ, còn cần khai thác.
 
 Đây là các chất liệu nội dung do Sơn nêu, chưa xác định thành danh mục cố định, chuyên môn được chứng nhận hoặc dịch vụ tư vấn.
 
@@ -47,7 +52,7 @@ Các mốc phát triển cần được hiểu theo kết quả và khả năng 
 
 ## Điều còn mở
 
-- Vị trí IT và cấp độ muốn được tuyển dụng; bằng chứng phù hợp để thể hiện.
+- Cấp độ và chuyên hướng trong phát triển phần mềm; bằng chứng phù hợp để thể hiện.
 - Thứ tự ưu tiên triển khai giữa mục tiêu nghề nghiệp, nội dung và cá nhân.
 - Tiểu sử, ảnh, video, vai trò dự án và thông tin được phép công khai.
 - Kênh liên hệ thật.
