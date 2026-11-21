@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử theo rủi ro
 
-Baseline 3.0. Đây là **kế hoạch test**, không phải kết quả đã chạy. Nguồn hiện hành mới có npm run check cho prototype và npm run check:plan cho hồ sơ.
+Baseline 3.0. Đây là **kế hoạch test**, không phải kết quả đã chạy. Root có npm run check cho prototype và npm run check:plan cho hồ sơ. Spike có `npm test` tại [spikes/pw15](../../spikes/pw15/README.md) cho tích hợp DB/REST/browser; kết quả chạy ở delivery register, không biến toàn bộ test intent dưới đây thành đã PASS.
 
 ## Mức và môi trường
 

@@ -18,6 +18,8 @@ Video được tích hợp trong bài/nội dung theo D-19; chưa tự thêm th�
 
 ## UI-05 Chi tiết tương tác editor
 
+Đầu vào/xử lý/kết quả/lỗi/quyền chi tiết tại [đặc tả thao tác](../01-product/content-authoring.md). [PW-15](../../spikes/pw15/README.md) đã dùng Admin UI chuẩn để kiểm chứng; không cần custom toàn bộ wireframe. Nút preview chỉ có sau khi bài có ID; bản soạn chưa lưu không tự đi vào preview.
+
 | Vùng | Thiết kế đề xuất | Kiểm tra |
 |---|---|---|
 | Tiêu đề/tóm tắt | Nhãn riêng, lỗi gắn trường; nháp có thể chưa đầy đủ | Nháp lưu chưa đủ trường; publish thiếu trường bị từ chối |

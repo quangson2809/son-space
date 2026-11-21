@@ -6,7 +6,7 @@
 
 | ID | Cần quyết định | Căn cứ/đầu mối | Hạn theo công việc | Có thể tiếp tục trước đó |
 |---|---|---|---|---|
-| D-06 | Cơ chế editor/CMS/lưu/preview/publish | Người phát triển thử PW-15; Sơn đánh giá thao tác; ADR 0003 Proposed | Trước tích hợp nền PW-16 | Audit, thiết kế, so sánh và spike cô lập |
+| D-06 | Cơ chế editor/CMS/lưu/preview/publish | E-PW15-01 đã thử kỹ thuật local; Sơn cần đánh giá demo; ADR 0003 còn Proposed, có patch editor tạm | Trước tích hợp nền PW-16 | Audit, thiết kế, so sánh và spike cô lập |
 | D-02 | Capacity, nhịp và ngày Sprint thực tế | Sơn/người làm ở Planning; hai tuần chỉ là đề xuất | Trước Active | Chuẩn bị tài liệu và task độc lập |
 | D-04 | Nội dung cá nhân/dự án được công khai | Sơn; vai trò, nguồn/credit và quyền sử dụng | Trước công khai dữ liệu thật | Template/fixture có nhãn |
 | D-05 | Kênh kết nối, có cần form máy chủ | Sơn chọn kênh, người phát triển thử kết quả | Trước PW-05/12 | Các luồng bài và hồ sơ mẫu |

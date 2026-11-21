@@ -28,3 +28,7 @@ Ngày lập lại: 21/11/2026. Hồ sơ này liên kết từ nhu cầu đến t
 Bắt đầu một thay đổi bằng yêu cầu/story → luồng và thiết kế liên quan → source → kiểm tra → bằng chứng. Không coi một hàng backlog là đặc tả đầy đủ, hoặc coi có tài liệu là tính năng Done.
 
 Nghiên cứu ngày 20/11 và báo cáo phục hồi nguồn là chất liệu có thời điểm. SDLC 3.0 thay thế phần điều hành cũ; không sửa lại lịch sử để trông như đã hoàn thành kế hoạch mới.
+
+## Bắt đầu R1 theo năm bước
+
+[Rà soát phạm vi](01-product/r1-review.md) → [thao tác biên tập](01-product/content-authoring.md) → thiết kế màn hình/data/stack trong mục lục → [source và cách thử PW-15](../spikes/pw15/README.md) → [S01](05-agile/sprints/S01.md). Kết quả thực nghiệm ở delivery register, không vận hành thêm bản kế hoạch song song.

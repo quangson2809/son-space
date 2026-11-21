@@ -72,3 +72,7 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Giữ chi tiết SDLC/DoD/test/change control ở nguồn cũ bằng liên kết; không viết lại backlog hoặc yêu cầu sản phẩm.
 - Phân biệt rules hướng dẫn, kiểm tra local, CI/required checks và review con người; chưa thiết lập CI hoặc bảo vệ nhánh.
 - Không chốt công nghệ, quy ước framework hoặc chiến lược branch/merge chưa được lựa chọn.
+
+## 21/11/2026 — Rà soát R1 và PW-15 có phần mềm thử
+
+Làm rõ phạm vi xác nhận/đề xuất và từng thao tác tạo→định dạng→lưu→mở lại→preview→publish→sửa. Thêm spike riêng Next/Payload/Lexical/PostgreSQL, kiểm DB/REST/browser/restart/content restore. Sửa lỗi lưu nhanh bằng patch có regression, khóa phiên bản/overrides. Cập nhật ADR theo bằng chứng, giữ Proposed; chuẩn bị S01 một lát private và decision còn mở. Không Active Sprint, thay nền prototype, CI hoặc production. Kết quả chi tiết tại E-PW15-01; trạng thái ở Product Backlog.

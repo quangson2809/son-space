@@ -12,7 +12,8 @@ Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án 
 2. [Kế hoạch SDLC](docs/05-agile/sdlc-plan.md): bảy giai đoạn, đầu ra, trách nhiệm, điều kiện chuyển bước.
 3. [Yêu cầu](docs/01-product/requirements.md) → [kịch bản](docs/01-product/use-cases.md) → [thiết kế màn hình](docs/03-design/screen-specifications.md).
 4. [Kiến trúc](docs/04-architecture/architecture.md), [công nghệ theo từng phần](docs/04-architecture/technology-stack.md), [dữ liệu/API](docs/04-architecture/api-and-data.md).
-5. [Product Backlog](docs/05-agile/product-backlog.md), [S01](docs/05-agile/sprints/S01.md), [kiểm thử](docs/05-agile/test-strategy.md), [trạng thái/bằng chứng](docs/05-agile/delivery-register.md).
+5. [Rà soát R1](docs/01-product/r1-review.md), [thao tác biên tập](docs/01-product/content-authoring.md), [source thử PW-15](spikes/pw15/README.md).
+6. [Product Backlog](docs/05-agile/product-backlog.md), [S01](docs/05-agile/sprints/S01.md), [kiểm thử](docs/05-agile/test-strategy.md), [trạng thái/bằng chứng](docs/05-agile/delivery-register.md).
 
 [Mục lục và nơi quản lý từng loại thông tin](docs/README.md). [Phác thảo cấu trúc ba màn hình](docs/03-design/wireframes.svg).
 
@@ -21,9 +22,9 @@ Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án 
 | Phần | Trạng thái thực tế |
 |---|---|
 | Source đang chạy | Prototype HTML/CSS/JavaScript, 13 trang, không cần dependency |
-| Tạo/định dạng/lưu bài | Chưa triển khai; nội dung mẫu nằm trong HTML |
-| CMS, database, tài khoản quản trị | Chưa triển khai |
-| Next.js + Payload + PostgreSQL | Phương án kiến trúc đề xuất để kiểm chứng ở PW-15; chưa cài hoặc chốt phiên bản |
+| Tạo/định dạng/lưu bài | Sản phẩm chính chưa tích hợp; [PW-15](spikes/pw15/README.md) có bài mẫu với DB và browser test |
+| CMS, database, tài khoản quản trị | Có trong spike local độc lập; chưa là hệ thống production |
+| Next.js + Payload + PostgreSQL | Đã khóa phiên bản và thử trong spike; ADR vẫn Proposed, cần Sơn thử editor trước tích hợp |
 | SDLC 3.0 | Hồ sơ thiết kế/kế hoạch mới, chưa phải phần mềm R1 đã nghiệm thu |
 | Sprint | Chưa Active; không tự đặt lịch hoặc sức chứa cho Sơn |
 | Vercel | Có [prototype cũ](https://son-personal-web.vercel.app/); lần tái lập hồ sơ này không tạo deployment mới |

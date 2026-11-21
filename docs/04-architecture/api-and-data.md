@@ -1,6 +1,6 @@
 # Thiết kế dữ liệu và hợp đồng giao tiếp dự kiến
 
-**Đề xuất để kiểm chứng, chưa có schema/API tương ứng trong source.** Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận. Nếu PW-15 chọn công cụ khác, giữ hợp đồng hành vi và thay chi tiết adapter.
+**Mô hình đích đề xuất; chưa tích hợp vào sản phẩm chính.** [Spike PW-15](../../spikes/pw15/README.md) có collection/API cho bài chữ, không phải toàn schema R1. Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận. Nếu PW-15 chọn công cụ khác, giữ hợp đồng hành vi và thay chi tiết adapter.
 
 ## Mô hình logic
 
@@ -81,3 +81,20 @@ Collections/globals là nguồn schema ứng dụng; migration được sinh, đ
 Khi chuyển prototype: chỉ đưa bài mẫu vào fixture/test có nhãn; nội dung thật cần duyệt. Search được tạo từ projection public khi dữ liệu thay đổi, không giữ JSON sửa tay làm nguồn chuẩn. Export cần bảo toàn body structure, phiên bản cần giữ, file và quan hệ.
 
 Quy tắc xóa/ẩn, đổi slug và giữ version là D-22; chưa làm chức năng phá hủy dữ liệu trước quyết định. [Runbook](deployment-and-operations.md) quy định migration, rollback code và restore riêng biệt.
+
+## Ánh xạ đã chạy trong PW-15
+
+Chỉ áp dụng thư mục spike và bộ phiên bản trong ADR 0003. Không thay contract của prototype hoặc tự đặt API wrapper.
+
+| Nhiệm vụ | Cơ chế/đường thực tế | Giới hạn đã kiểm |
+|---|---|---|
+| Quản trị | `/admin`, collection `posts` của Payload | Chủ đăng nhập, Save Draft/Publish changes chuẩn |
+| Lưu/mở lại | REST chuẩn `/api/posts`, `/api/posts/:id`; Local API | Auth/access ở server, nháp không đủ trường được lưu; lỗi không ghi |
+| Preview | `/preview/:id` | Chưa login trả 404 trước query draft; chủ đọc draft mới nhất; private/no-store/noindex |
+| Public | `/bai-viet/:slug`, list `/` của spike | Query có select public, `overrideAccess: false`, `user: null`, `draft: false` và published filter |
+| Phiên bản | `/api/posts/versions` và readVersions | Khách bị chặn; không dùng draft=true để cấp quyền |
+| Owner đầu | Lệnh bootstrap local, context nội bộ | Hook chặn create kể cả overrideAccess=true khi chưa có owner nhưng thiếu context; first-register/POST public không mở quyền |
+| Mốc public | `publishedAt`, `publicUpdatedAt` | Server đặt lúc publish; save draft và mốc client không đổi ngày public |
+| Export | Public hiện hành + working copy | Restore sang DB khác qua CMS; ID/ngày sinh lại, chưa là backup lịch sử/auth/media |
+
+HTTP public/preview không thấy bài: 404. REST khách ghi/version bị từ chối; lỗi lưu mạng là request thất bại và toast lỗi, không phải response thành công giả. Bộ test kiểm cả list và đọc thẳng draft qua ID. Schema push chỉ bật cho DB local/test rỗng; migration để tích hợp vẫn thuộc S01-T02.

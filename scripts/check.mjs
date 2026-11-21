@@ -10,7 +10,7 @@ async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const found = [];
   for (const entry of entries) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (['.git', 'node_modules', '.next', '.runtime', 'test-results', 'playwright-report'].includes(entry.name)) continue;
     const path = resolve(dir, entry.name);
     if (entry.isDirectory()) found.push(...await walk(path));
     else found.push(path);

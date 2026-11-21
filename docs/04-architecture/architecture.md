@@ -21,7 +21,7 @@ flowchart TD
     CMS --> Media["Kho media theo chính sách"]
 ```
 
-Next.js/Payload/PostgreSQL là phương án khuyến nghị tại [technology stack](technology-stack.md), chưa là quyết định triển khai hoặc dịch vụ đã thuê. PW-15 phải chứng minh lát đầu và cập nhật ADR trước tích hợp nền chính.
+Next.js/Payload/PostgreSQL là phương án tại [technology stack](technology-stack.md). [PW-15](../../spikes/pw15/README.md) đã kiểm chứng lát bài chữ trong thư mục riêng; ADR 0003 giữ Proposed vì Sơn chưa thử thao tác và chưa chọn vận hành. Không có dịch vụ production mới được thuê hoặc thay nền chính trong spike.
 
 ## Ranh giới và trách nhiệm
 

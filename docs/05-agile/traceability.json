@@ -129,7 +129,8 @@
       ],
       "design": [
         "docs/04-architecture/technology-stack.md",
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/01-product/content-authoring.md"
       ]
     },
     {
@@ -148,7 +149,8 @@
         "T-02"
       ],
       "design": [
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/01-product/content-authoring.md"
       ]
     },
     {
@@ -170,7 +172,8 @@
       ],
       "design": [
         "docs/04-architecture/architecture.md",
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/01-product/content-authoring.md"
       ]
     },
     {
@@ -190,7 +193,8 @@
         "T-07"
       ],
       "design": [
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/01-product/content-authoring.md"
       ]
     },
     {
@@ -291,7 +295,8 @@
         "T-03"
       ],
       "design": [
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/01-product/content-authoring.md"
       ]
     },
     {
@@ -395,7 +400,8 @@
         "T-10"
       ],
       "design": [
-        "docs/04-architecture/deployment-and-operations.md"
+        "docs/04-architecture/deployment-and-operations.md",
+        "docs/01-product/content-authoring.md"
       ]
     },
     {
