@@ -55,3 +55,11 @@ Môi trường audit đang có Node 24.22.3; con số đó không tự thành ru
 - [Vercel Blob](https://vercel.com/docs/vercel-blob): ứng viên storage, không phải provider đã được thuê.
 
 Các link mô tả khả năng công cụ, chưa chứng minh Son's Space đã cấu hình đúng hoặc một gói hosting cụ thể đáp ứng miễn phí.
+
+## Quyết định nhập nội dung ngày 22/11/2026
+
+Nguồn C đầu tiên đã chọn là Notion API block qua internal connection chỉ đọc; Word .docx dùng Mammoth cho phép thử cùng bước làm sạch; nguồn A và các converter ánh xạ về cùng editor. Chi tiết và phạm vi tại [ADR 0004](adr/0004-content-import.md), căn cứ ở [nghiên cứu](../02-research/content-input-research.md).
+
+Không đổi stack đích thành Accepted chỉ nhờ chọn nguồn. Bảng đơn giản cần block dữ liệu/renderer phù hợp; không dùng EXPERIMENTAL_TableFeature làm phụ thuộc bắt buộc. HTML-to-Lexical có đường chuyển được tài liệu mô tả nhưng không tự nhập/lưu ảnh thay cho adapter media. Kiểm hai điểm này trong PW-15 trước khi khóa editor/phiên bản.
+
+Notion-Version được chọn làm mốc thử là 2026-03-11; package SDK/converter/sanitizer còn khóa sau phép thử. Không có dependency mới đã được cài hoặc API người dùng đã được kết nối trong đợt quyết định thiết kế này.

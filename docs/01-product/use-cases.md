@@ -46,7 +46,7 @@ Hậu điều kiện: nháp tồn tại qua phiên mới và không xuất hiệ
 2. Bản công khai có slug duy nhất, tiêu đề, tóm tắt, nội dung và thời điểm công khai. Bộ trường chính xác là đề xuất tại data/API.
 3. Sau khi lưu thành công, URL bài và danh sách/tìm kiếm/metadata dùng dữ liệu công khai nhất quán theo cơ chế đã thiết kế.
 4. Mở trang như người ngoài để xác minh, không dùng phiên admin làm bằng chứng duy nhất.
-5. Khi sửa bài đã công khai, đề xuất giữ bản đang công khai cho đến khi chọn xuất bản cập nhật. Khả năng này phải qua test CMS, không suy từ nhãn UI.
+5. Khi sửa bài đã công khai, chọn giữ bản đang công khai cho đến khi chọn xuất bản cập nhật theo ADR 0004. Đây là mặc định thiết kế theo ủy quyền; phải qua test CMS, không suy từ nhãn UI.
 6. Giữ slug sau lần công khai đầu. Đổi slug cần một quyết định riêng về redirect và liên kết cũ.
 
 Ngoại lệ: slug trùng → từ chối và giữ dữ liệu nhập; lỗi lưu → bản công khai cũ giữ nguyên; lỗi làm mới cache sau khi DB đã lưu → thông báo đúng tình trạng và thử đồng bộ, không báo thất bại toàn bộ hoặc publish lặp mù quáng.
@@ -69,7 +69,7 @@ Người vận hành tạo bản sao nội dung và media theo phạm vi đã ch
 
 ## UC-09 Nhập file Word .docx
 
-Nhu cầu nguồn nhập đã được Sơn xác nhận ngày 22/11/2026; các bước xử lý dưới đây là thiết kế đề xuất, chưa triển khai.
+Nhu cầu nguồn nhập đã được Sơn xác nhận ngày 22/11/2026; mặc định xử lý được chọn theo ủy quyền tại ADR 0004, chưa triển khai/kiểm chứng.
 
 Tiền điều kiện: chủ nội dung được phép nhập; bộ định dạng/mapping và chính sách file của lát đã được chọn.
 
@@ -77,23 +77,23 @@ Tiền điều kiện: chủ nội dung được phép nhập; bộ định dạ
 2. Kiểm quyền, nội dung file và giới hạn kỹ thuật tương ứng; không chỉ tin đuôi tên.
 3. Chuyển đổi các cấu trúc được hỗ trợ sang cùng mô hình của editor.
 4. Hiển thị nội dung và phần không chuyển được; chủ nội dung rà soát/chỉnh sửa.
-5. Lưu theo luồng UC-03 và xem trước theo UC-04. Đề xuất nhập thành nháp, không tự publish.
+5. Chọn lưu thành nháp mới theo UC-03, xem trước theo UC-04. Không tự publish hoặc ghi đè; nhập lại cũng tạo nháp mới theo ADR 0004.
 
-Ngoại lệ: file sai/hỏng/quá giới hạn, hết phiên, lỗi chuyển đổi hoặc media/block không hỗ trợ. Không âm thầm làm mất nội dung hoặc ghi đè bản đang public. Tạo mới/nhập lại/ghi đè và việc giữ file nguồn cần D-28 trước code tương ứng.
+Ngoại lệ: file sai/hỏng/quá giới hạn, hết phiên, lỗi chuyển đổi hoặc media/block không hỗ trợ. Không âm thầm làm mất nội dung hoặc ghi đè bản đang public. Đã chọn nhập/nhập lại thành nháp mới, không ghi đè; .docx dùng tạm, không lưu kho file nguồn lâu dài mặc định. Cách cleanup và mapping thực tế phải kiểm khi triển khai ADR 0004.
 
 ## UC-10 Nhập từ liên kết hoặc kết nối nguồn ngoài
 
-Nhu cầu nguồn nhập đã được xác nhận; Notion/CMS/protocol cụ thể vẫn chờ D-27. Không mặc định mọi CMS hoặc mọi URL đều được hỗ trợ.
+Theo ủy quyền nghiên cứu/quyết định ngày 22/11/2026, chọn Notion API block và internal connection chỉ đọc. D-27 đã có lựa chọn thiết kế ở [ADR 0004](../04-architecture/adr/0004-content-import.md); không mặc định mọi CMS/URL đều được hỗ trợ.
 
-1. Chủ nội dung chọn nguồn đã được hỗ trợ và bài/link/định danh.
+1. Chủ nội dung chọn nhập Notion và cung cấp page ID hoặc link được nhận dạng để lấy ID; không fetch URL đầu vào tùy ý.
 2. Kiểm quyền trong ứng dụng và quyền đọc nguồn; cấp kết nối nếu phương án được chọn cần.
-3. Đọc nội dung trong phạm vi nguồn được cho phép, ánh xạ về cấu trúc editor.
+3. Đọc page/block của trang được phép qua API Notion; xử lý pagination/block con cần thiết, không quét workspace hoặc tự nhập các trang được liên kết; ánh xạ về cấu trúc editor.
 4. Hiển thị kết quả/cảnh báo để rà soát và sửa.
-5. Lưu, mở lại và preview qua luồng chung. Đề xuất không tự publish hoặc ghi ngược nguồn.
+5. Rà soát rồi chọn lưu thành nháp mới, mở lại và preview qua luồng chung. Không tự publish, ghi ngược nguồn hoặc thay bài đã có; nhập lại tạo nháp mới.
 
 Ngoại lệ: link không được hỗ trợ, không tìm thấy/không có quyền, credential hết hạn, nguồn tạm lỗi hoặc block không chuyển được. Không làm lộ credential, lấy dữ liệu ngoài quyền hoặc nhận “nhập xong” khi thất bại. Không tự bổ sung sync nền/hai chiều hoặc bulk import.
 
-Chi tiết lựa chọn và phạm vi tại [content authoring](content-authoring.md); test intent T-14/T-15/T-16. Danh sách thành phần bài mẫu chưa được xác nhận hết.
+Chi tiết quyết định ở ADR 0004 và [content authoring](content-authoring.md); test intent T-14/T-15/T-16 chưa chạy. Baseline định dạng được chọn theo ủy quyền, không nhận là bộ importer đã hoạt động hoặc người dùng đã thử.
 
 ## Trạng thái biên tập tối thiểu để kiểm chứng
 

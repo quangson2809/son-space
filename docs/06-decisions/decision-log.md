@@ -54,3 +54,20 @@ Bài đại diện là “Tổng quan thị trường IT”. Danh sách ảnh/co
 - Cách kiểm chứng: kiểm liên kết/ID/truy vết/phụ thuộc của hồ sơ; các test importer là intent chưa chạy.
 - Rủi ro/phụ thuộc: chuyển đổi mất định dạng, file/media riêng tư, quyền nguồn, nhập lại/ghi đè, ngân sách nếu chọn dịch vụ. Xử lý trước đúng phần phụ thuộc.
 - Phiên bản: bổ sung vào SDLC 3.0, không tạo baseline điều hành mới.
+
+## Nghiên cứu và quyết định theo ủy quyền, ngày 22/11/2026
+
+| ID | Ngày | Quyết định | Trạng thái/căn cứ |
+|---|---|---|---|
+| D-29 | 22/11/2026 | Sơn ủy quyền nghiên cứu và lựa chọn phương án cho cơ chế nhập sau câu hỏi nguồn C | Chỉ dẫn “Nghiên cứu và quyết định đi”; không cần hỏi lại cùng lựa chọn provider |
+| D-27 | 22/11/2026 | Chọn Notion API block làm nguồn C đầu tiên, internal connection chỉ đọc, nhập theo yêu cầu; thứ tự kỹ thuật A → B → C | Accepted cho hướng thiết kế dựa trên nguồn chính thức, ADR 0004; chưa có live connection |
+| D-28 | 22/11/2026 | Baseline cấu trúc/định dạng, nhập mới/nhập lại thành nháp, không ghi đè/public tự động, xử lý file/media | Accepted cho thiết kế theo ủy quyền, ADR 0004; chưa có test/UAT sản phẩm |
+
+### CR-20261122-02 — Giải quyết lựa chọn nguồn và chuyển đổi
+
+- Nguồn/ủy quyền: chỉ dẫn trực tiếp của Sơn sau CR-20261122-01.
+- Thay đổi: đóng câu hỏi lựa chọn D-27/D-28 ở mức thiết kế, nghiên cứu Notion/WordPress/Word/editor, tạo ADR 0004, làm rõ mapping và giới hạn.
+- Tác động: luồng nhập, UI/hợp đồng dự kiến, technology notes, PW-37/38/39 và test intent/truy vết.
+- Không tự thay phạm vi R1, lịch/capacity Sprint, tài nguyên trả phí hoặc production. WordPress chưa là cam kết phải triển khai; ADR 0003 vẫn Proposed.
+- Bằng chứng: báo cáo nguồn chính thức và kiểm hồ sơ; không có importer/API credential/người dùng thử để nhận đã tích hợp.
+- Xem lại khi nguồn thực tế khác ưu tiên, quyền Notion không khả thi, spike editor/converter thất bại hoặc yêu cầu sync/ghi đè xuất hiện.

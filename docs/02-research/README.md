@@ -7,3 +7,5 @@
 - [Nguồn SDLC/Scrum](sdlc-sources.md): cơ sở phương pháp, không lấy timeline dự án khác gán cho Sơn.
 
 Bốn website là nguồn tham chiếu, chưa có căn cứ coi tất cả là đối thủ trực tiếp. Nghiên cứu không thay bằng chứng thử người dùng hoặc số liệu thị trường.
+
+[Nghiên cứu nguồn nhập nội dung ngày 22/11/2026](content-input-research.md) đối chiếu Notion, WordPress, Word .docx và editor; lựa chọn thiết kế tại ADR 0004, không thay bằng chứng tích hợp thật.

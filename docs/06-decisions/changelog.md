@@ -81,3 +81,12 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Thêm PW-37/38/39 ở Refinement, chưa xếp kỳ; thêm test intent T-14/15/16 và truy vết tương ứng.
 - Giữ ADR 0003 ở Proposed; PW-15 đánh giá nền và khả năng tích hợp, không trở thành task phải hoàn tất mọi importer production trước S01.
 - Không sửa source, cài dependency, tích hợp dịch vụ, chạy importer, kích hoạt Sprint hoặc tạo deployment.
+
+## 22/11/2026 Chọn phương án nhập theo ủy quyền nghiên cứu
+
+- Đối chiếu tài liệu chính thức Notion, WordPress, Payload và Mammoth; lưu báo cáo nguồn và đánh đổi.
+- Chọn Notion API block/internal connection chỉ đọc làm nguồn C đầu tiên; nhập chủ động, không sync nền/hai chiều.
+- Chọn baseline định dạng và rà soát/lưu thành nháp mới; nhập lại không ghi đè; .docx chuyển qua Mammoth và làm sạch; media cần bản lưu bền/riêng tư.
+- Không phụ thuộc bắt buộc vào feature bảng EXPERIMENTAL của Payload; dùng hướng block bảng đơn giản nếu stack này qua PW-15.
+- Giải D-27/D-28 ở mức thiết kế qua ADR 0004; đồng bộ luồng, contract, backlog và test intent. Stack ADR 0003 vẫn Proposed.
+- Không cài package, dùng token tài khoản, chạy importer/live API/UI/UAT hoặc thay production. S01/R1 chưa bị mở rộng tự động.

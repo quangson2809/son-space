@@ -39,11 +39,11 @@ Bổ sung thiết kế đề xuất sau xác nhận A/B/C ngày 22/11/2026. Khô
 |---|---|---|
 | Viết/dán | Editor hiện có, nhận clipboard theo bộ hỗ trợ | Nội dung được chuẩn hóa, phần không hỗ trợ theo policy; sửa/lưu/preview như bài viết trực tiếp |
 | Nhập Word | Chọn file .docx, thao tác nhập có nhãn rõ | Kiểm file, đang xử lý, lỗi, kết quả chuyển đổi/cảnh báo và rà soát trước lưu |
-| Nhập nguồn ngoài | Chọn nguồn được hỗ trợ, link/định danh và trạng thái quyền đọc | Chưa cấp quyền, đang lấy, lỗi nguồn/quyền, kết quả/cảnh báo và biên tập tiếp |
+| Nhập nguồn ngoài | Notion trước: page ID/link hỗ trợ, trạng thái quyền Read content của kết nối nội bộ | Chưa cấp quyền, đang lấy, lỗi nguồn/quyền, kết quả/cảnh báo và lưu thành nháp mới |
 
-Đề xuất có lối vào từ danh sách quản trị để tránh import làm mất nội dung đang soạn. Nếu cho nhập vào bài đang mở, phải giải quyết D-28 về ghép/ghi đè trước khi thiết kế hành động đó. Không mặc định thao tác nhập là xuất bản hoặc dữ liệu đã được lưu.
+Theo [ADR 0004](../04-architecture/adr/0004-content-import.md), đặt lối nhập từ danh sách quản trị và tạo nháp mới sau khi rà soát/chọn lưu. Không có ghép/ghi đè tự động vào bài đang soạn/public; nhập lại thành một nháp mới. Thao tác chuyển đổi không được báo là đã lưu hoặc đã xuất bản.
 
-FR-03/13/14, UC-03/09/10 và T-14/15/16 nối vào UI-04/UI-05. Nguồn cụ thể và bộ thành phần chưa chốt không được mô phỏng thành nút “kết nối thành công” giả.
+FR-03/13/14, UC-03/09/10 và T-14/15/16 nối vào UI-04/UI-05. Notion và baseline kỹ thuật đã được chọn cho thiết kế, nhưng chưa có integration/UI chạy thật; không mô phỏng thành nút “kết nối thành công” giả. Bảng đơn giản cần UI/renderer được kiểm chứng, không mặc định feature bảng thử nghiệm đã đủ dùng.
 
 ## UI-03 Trang đọc
 

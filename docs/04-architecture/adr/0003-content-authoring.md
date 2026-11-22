@@ -1,6 +1,6 @@
 # ADR 0003 — Cơ chế nội dung và công nghệ đích
 
-Ngày cập nhật: 21/11/2026. Trạng thái: **Proposed, cần spike PW-15**. Thay thế ghi chú chờ lựa chọn bằng một đề xuất đủ cụ thể để đánh giá; chưa coi là Accepted.
+Ngày cập nhật: 22/11/2026. Trạng thái: **Proposed, cần spike PW-15**. Thay thế ghi chú chờ lựa chọn bằng một đề xuất đủ cụ thể để đánh giá; chưa coi là Accepted.
 
 ## Vấn đề và ràng buộc
 
@@ -35,10 +35,16 @@ Một codebase giảm tích hợp rời; vẫn phải quản lý schema migratio
 
 ## Bổ sung ngày 22/11/2026 — Đầu vào A/B/C
 
-Sơn xác nhận cả viết trực tiếp/sao chép-dán, nhập .docx và nhập qua liên kết/kết nối Notion hoặc CMS khác. Bài đại diện là “Tổng quan thị trường IT”; bộ thành phần ảnh/code/bảng/sơ đồ/video chưa được chọn cụ thể.
+Sơn xác nhận cả viết trực tiếp/sao chép-dán, nhập .docx và nhập qua liên kết/kết nối Notion hoặc CMS khác. Bài đại diện là “Tổng quan thị trường IT”. Sau ủy quyền nghiên cứu, baseline thành phần kỹ thuật đã được chọn ở ADR 0004; không nhận là kết quả UAT.
 
 ADR vẫn Proposed. Khi thử nền cần đánh giá đường ánh xạ về cấu trúc editor, khả năng bảo toàn bộ định dạng được chọn, cảnh báo phần không hỗ trợ và cách tích hợp bộ nhập phù hợp. Không giả định Payload/Lexical có sẵn mọi import hoặc rằng lựa chọn này đã được chấp thuận.
 
-PW-15 tiếp tục chứng minh nền biên tập và tính phù hợp; PW-37/38/39 giữ phần triển khai nhập riêng, chưa tự đưa vào S01 hoặc bắt làm hết trước khi có một lát dùng được. D-27/D-28 cần giải cho phần tích hợp tương ứng; ngân sách production chưa chốt không chặn phân tích/local thử.
+PW-15 tiếp tục chứng minh nền biên tập và tính phù hợp; PW-37/38/39 giữ phần triển khai nhập riêng, chưa tự đưa vào S01 hoặc bắt làm hết trước khi có một lát dùng được. D-27/D-28 đã được giải ở mức lựa chọn thiết kế qua ADR 0004; package/mapper/quyền live vẫn cần thử. Ngân sách production chưa chốt không chặn phân tích/local thử.
 
 Nhu cầu nhập từ nguồn ngoài không tự bao gồm sync hai chiều, truy cập mọi CMS hoặc import hàng loạt.
+
+## Quyết định nguồn nhập theo ủy quyền, ngày 22/11/2026
+
+[ADR 0004](0004-content-import.md) chọn Notion trước, internal connection chỉ đọc, nhập theo yêu cầu thành nháp mới; baseline định dạng, xử lý Word/ảnh và thứ tự kỹ thuật A → B → C. [Nghiên cứu](../../02-research/content-input-research.md) phát hiện feature bảng Lexical của Payload hiện là EXPERIMENTAL; nếu giữ stack này, thử block bảng đơn giản của ứng dụng thay vì phụ thuộc feature đó làm nền bắt buộc.
+
+D-27/D-28 có lựa chọn thiết kế, không còn chờ Sơn nêu tên CMS. ADR 0003 vẫn Proposed vì chưa có PW-15, bộ package khóa, test lưu/quyền/renderer hoặc đánh giá thao tác. Không dùng ADR 0004 làm bằng chứng stack đã triển khai/đạt nghiệm thu.

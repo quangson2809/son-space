@@ -13,7 +13,7 @@ Baseline SDLC 3.0 — 21/11/2026. **REQ** là nhu cầu Sơn đã nêu; **FR/NFR
 | REQ-05 | Chia sẻ bản thân/góc nhìn; tâm lý học, bán hàng, hoạch định tài chính–bảo hiểm | Không suy ra chứng nhận hoặc dịch vụ |
 | REQ-06 | Có cơ chế tạo và định dạng bài, không sửa HTML/CSS mỗi bài | Editor trực quan/Markdown chưa được Sơn chọn |
 | REQ-07 | Phát triển dài hạn, không cố định hạn hoàn thành | Sức chứa và ngày Sprint chưa biết |
-| REQ-08 | Hỗ trợ cả viết trực tiếp/sao chép-dán, nhập file Word .docx và nhập từ liên kết/kết nối Notion hoặc CMS khác | Sơn chọn cả A/B/C ngày 22/11/2026; nguồn cụ thể, mức giữ định dạng và thứ tự triển khai chưa chốt |
+| REQ-08 | Hỗ trợ cả viết trực tiếp/sao chép-dán, nhập file Word .docx và nhập từ liên kết/kết nối Notion hoặc CMS khác | Sơn chọn cả A/B/C ngày 22/11/2026; sau đó ủy quyền nghiên cứu/quyết định. Nguồn đầu tiên và baseline chuyển đổi theo ADR 0004; phạm vi R1/S01 chưa khóa |
 
 ## Actor và ranh giới
 
@@ -35,8 +35,8 @@ Người vãng lai đọc nội dung công khai. Sơn là chủ nội dung; thi�
 | FR-10 | Người quan tâm mở được kênh kết nối Sơn chọn; trạng thái phản ánh thao tác thật | Tầm nhìn kết nối, REQ-01/05 |
 | FR-11 | Chỉ chủ thể được cấp quyền tạo/sửa/xuất bản; không có đăng ký quản trị công khai | FR-03/04/05/06 cần ranh giới ghi |
 | FR-12 | Nội dung/media có cách sao lưu và phục hồi kiểm chứng được | Khả năng duy trì REQ-02/06 |
-| FR-13 | Chủ nội dung nhập file .docx vào luồng biên tập, xem kết quả chuyển đổi và xử lý phần không hỗ trợ trước khi lưu/xuất bản | REQ-08; hành vi chi tiết đang đề xuất |
-| FR-14 | Chủ nội dung nhập bài từ nguồn Notion/CMS được chọn qua liên kết hoặc kết nối có quyền, rồi tiếp tục biên tập trong hệ thống | REQ-08; chưa chốt provider/protocol hoặc đồng bộ tự động |
+| FR-13 | Chủ nội dung nhập .docx, rà soát kết quả/cảnh báo và lưu nháp mới; tiếp tục sửa/preview/publish bằng luồng chung | REQ-08; thiết kế chuyển đổi theo ADR 0004, chưa triển khai |
+| FR-14 | Chủ nội dung nhập một trang Notion được cấp quyền qua kết nối chỉ đọc, rà soát và lưu nháp mới để biên tập tiếp | REQ-08; Notion là nguồn C đầu tiên theo ADR 0004, không phải hỗ trợ mọi CMS |
 
 FR-05/06/11/12 là yêu cầu an toàn và khả năng sử dụng của giải pháp được đề xuất, không phải tuyên bố Sơn đã mô tả đầy đủ quy trình nháp/duyệt.
 
@@ -46,11 +46,11 @@ Sơn xác nhận cả ba cách A/B/C trong câu hỏi về nguồn nhập: viế
 
 Bài đại diện: **Tổng quan thị trường IT**. Danh sách văn bản/ảnh/code/bảng/sơ đồ/video chưa được Sơn chọn cụ thể; không diễn giải câu trả lời “cả 3” thành chọn toàn bộ thành phần. “Kết nối” chưa đồng nghĩa đồng bộ hai chiều, chạy nền hoặc hỗ trợ mọi CMS.
 
-Chi tiết luồng chuyển đổi và các lựa chọn còn mở ở [content authoring](content-authoring.md), D-27/D-28.
+Sau đó Sơn giao nghiên cứu và quyết định. D-27/D-28 đã có lựa chọn thiết kế ở [ADR 0004](../04-architecture/adr/0004-content-import.md): Notion trước, nhập chủ động thành nháp mới, baseline định dạng và thứ tự A → B → C. Đây là lựa chọn theo ủy quyền, không phải tuyên bố Sơn đã chọn từng thành phần trước đó hoặc importer đã chạy. Chi tiết ở [content authoring](content-authoring.md).
 
 ## Bộ định dạng để thử ở PW-15
 
-Đề xuất tối thiểu: đoạn văn, H2/H3, đậm/nghiêng, liên kết, danh sách và trích dẫn. Với nội dung lập trình, thử thêm code có ngôn ngữ; thử ảnh có alt/chú thích và video liên kết trước khi quyết định hỗ trợ upload/nhúng.
+Baseline kỹ thuật để kiểm chứng đã chọn ở ADR 0004: đoạn văn, H2/H3, đậm/nghiêng, link, danh sách, trích dẫn, code, bảng đơn giản, ảnh có media bền; sơ đồ dạng ảnh và video dạng link. Media provider, UI và bộ phiên bản còn phải thử; không tự hứa giữ toàn bộ layout/định dạng nguồn.
 
 Bảng phức tạp, HTML tùy ý, đổi font/màu từng đoạn, autosave, hẹn giờ và lịch sử khôi phục nâng cao chưa được chọn. [ADR 0003](../04-architecture/adr/0003-content-authoring.md) quy định cách chốt sau thao tác thử.
 

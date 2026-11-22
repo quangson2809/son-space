@@ -85,3 +85,16 @@ Ngày 22/11/2026. Đầu vào là main tại 6d0aa0f3e1e8d6c2857b93fed5e311d10e4
 - Source, dependency, scripts, cấu hình runtime, Sprint và các rule không đổi. PW-37/38/39 ở Refinement, chưa xếp kỳ.
 - T-14/T-15/T-16 là NOT_RUN: chưa có editor/importer/connector mới để kiểm chứng chức năng. Kiểm hồ sơ không thay thử Word/Notion/CMS, UI/UAT, CI hoặc triển khai.
 - Điểm còn mở trước phần tích hợp: D-27 nguồn/quyền/thứ tự; D-28 định dạng, phần không hỗ trợ, nhập lại/ghi đè/giữ file; media/video và cách sửa bản public theo quyết định tương ứng.
+
+## E-DECISION-01 — Nghiên cứu và chọn thiết kế nhập nội dung
+
+Ngày 22/11/2026. Mốc đầu vào main: 678d1e131d54f422f41932e9b8bda72944023f43; 84 tệp local khớp SHA blob remote trước thay đổi.
+
+- Sơn giao nghiên cứu/quyết định sau câu hỏi nguồn C. Đã đọc tài liệu chính thức Notion, WordPress, Payload và repository Mammoth; báo cáo tại docs/02-research/content-input-research.md.
+- ADR 0004 chốt Notion trước, kết nối nội bộ chỉ đọc, nhập chủ động thành nháp mới, baseline chuyển đổi và thứ tự kỹ thuật A → B → C. D-27/D-28 được giải ở mức thiết kế.
+- Đã đồng bộ yêu cầu/use case/luồng, UI/hợp đồng, technology/ADR, backlog, test intent và traceability; không tự thay R1/S01.
+- npm run check: PASS — 13 HTML, 220 liên kết nội bộ/fragment, 209 liên kết tài liệu, JSON/JS và Vercel output.
+- npm run check:plan: PASS — 8 nhu cầu, 22 FR/NFR, 10 use case, 7 màn hình, 16 test intent, 45 backlog item; không có tham chiếu thiếu/chu trình theo checker.
+- Giữ nguyên source ứng dụng, dependency, scripts và cấu hình runtime. Không cài package, tạo tài nguyên hoặc dùng credential người dùng.
+- T-14/T-15/T-16, live Notion, CMS, browser/UAT, CI/deployment: NOT_RUN. Tài liệu nhà cung cấp và kiểm consistency không thay test tích hợp thật.
+- ADR 0003 vẫn Proposed; không ghi PW-15/37/38/39 Done. Cần thử editor/phiên bản/mapping và cấp quyền Notion khi tới tích hợp, media provider/ngân sách vẫn giải đúng thời điểm.

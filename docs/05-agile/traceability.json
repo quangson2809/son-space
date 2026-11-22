@@ -140,7 +140,8 @@
       "design": [
         "docs/04-architecture/technology-stack.md",
         "docs/04-architecture/api-and-data.md",
-        "docs/01-product/content-authoring.md"
+        "docs/01-product/content-authoring.md",
+        "docs/04-architecture/adr/0004-content-import.md"
       ]
     },
     {
@@ -389,7 +390,8 @@
         "T-16"
       ],
       "design": [
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/04-architecture/adr/0004-content-import.md"
       ]
     },
     {
@@ -411,7 +413,8 @@
         "T-10"
       ],
       "design": [
-        "docs/04-architecture/deployment-and-operations.md"
+        "docs/04-architecture/deployment-and-operations.md",
+        "docs/04-architecture/adr/0004-content-import.md"
       ]
     },
     {
@@ -520,7 +523,8 @@
       "design": [
         "docs/01-product/content-authoring.md",
         "docs/03-design/screen-specifications.md",
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/04-architecture/adr/0004-content-import.md"
       ]
     },
     {
@@ -543,7 +547,8 @@
       "design": [
         "docs/01-product/content-authoring.md",
         "docs/03-design/screen-specifications.md",
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/04-architecture/adr/0004-content-import.md"
       ]
     }
   ]

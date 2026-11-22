@@ -26,12 +26,12 @@ Không chạy full suite một cách máy móc. Mở rộng khi đổi schema/au
 | T-12 | Đo trang đọc/dự án trên preview, media/bundle/layout; ghi môi trường, kết quả và vấn đề cần sửa | Performance/browser; PW-20 |
 | T-13 | Kiểm thông tin public/credit/link, cấu hình môi trường, recovery, owner vận hành và quyết định index | Release review; PW-06 |
 | T-14 | Dán mẫu từ các nguồn đã chọn, đối chiếu cấu trúc/định dạng thuộc scope; sửa/lưu/mở lại/preview; xử lý markup nguy hiểm và phần không hỗ trợ | Logic + editor/browser + persistence khi tích hợp; PW-37 |
-| T-15 | Nhập .docx hợp lệ và sai/hỏng; đối chiếu mapping/cảnh báo, không mất nội dung im lặng; lưu/mở lại/preview; không ghi đè/public ngoài ý định | Converter + integration + browser; PW-38 |
-| T-16 | Nhập một nguồn ngoài đã chọn có/không quyền; link/nguồn/credential lỗi; mapping/cảnh báo, lưu/mở lại/preview; không lộ secret hoặc đọc ngoài phạm vi | Connector + integration + browser; PW-39 |
+| T-15 | .docx hợp lệ/sai/hỏng; đối chiếu baseline ADR 0004, làm sạch HTML, cảnh báo bảng/ảnh phức tạp; lưu nháp mới/mở lại/preview; dọn file tạm, không ghi đè/public | Converter + integration + browser; PW-38 |
+| T-16 | Notion page ID có/không quyền; pagination/block con, 429/Retry-After, credential lỗi, block không hỗ trợ, ảnh URL tạm; rà soát/lưu nháp mới/mở lại/preview, nhập lại giữ bản public | Notion connector + integration + browser; PW-39; live API cần quyền thật |
 
 Oracle cụ thể chốt khi stack/schema được chọn: trường public bắt buộc, shape lỗi của CMS, cách phục hồi chưa lưu và media policy. Không bịa một endpoint đang chạy để điền test.
 
-T-14/T-15/T-16 bổ sung ngày 22/11/2026 sau xác nhận A/B/C; chỉ là test intent, chưa có importer để chạy. Nguồn, bộ thành phần, hành vi nhập lại/ghi đè và media policy cần D-27/D-28/D-21 trước triển khai tương ứng.
+T-14/T-15/T-16 bổ sung ngày 22/11/2026 sau xác nhận A/B/C; chỉ là test intent, chưa có importer để chạy. Sau ủy quyền nghiên cứu, D-27/D-28 được giải ở ADR 0004. Tập fixture dùng baseline được chọn; tài nguyên/quyền live/media storage vẫn cần cấu hình và kiểm tương ứng. Chưa có live Notion thì không nhận test fixture là live integration PASS.
 
 ## Test data và ranh giới
 
