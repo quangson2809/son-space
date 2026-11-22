@@ -15,9 +15,13 @@
 | D-21 | Chính sách file: nháp riêng tư, public khi nào, kho/export | Người phát triển đưa phương án; Sơn chọn mức riêng tư/chi phí | Trước upload media thực | Lát bài chữ, media public được phép dùng |
 | D-22 | Ẩn/xóa bài, đổi URL, thời gian giữ phiên bản | Sơn chọn hành vi; người phát triển đánh giá mất dữ liệu/redirect | Trước chức năng phá hủy hoặc retention | Tạo/lưu/preview/publish và giữ slug |
 | D-23 | Khôi phục tài khoản, owner vận hành, backup/RPO/RTO | Sơn/người vận hành, căn cứ thử restore và cơ chế auth chọn | Trước public launch | Test recovery với tài khoản/dữ liệu thử |
+| D-27 | Nguồn nhập Notion/CMS đầu tiên, link/kết nối, quyền đọc và thứ tự triển khai A/B/C | Sơn xác nhận nguồn/phạm vi; người phát triển phân tích cách tích hợp | Trước tích hợp PW-39 và chọn các importer vào kỳ | Viết/dán, phân tích .docx và mô hình nội dung chung |
+| D-28 | Bộ định dạng cần giữ; phần không hỗ trợ; tạo mới/nhập lại/ghi đè; giữ file nguồn | Sơn chọn hành vi; người phát triển thử chuyển đổi và đánh giá mất dữ liệu | Trước code các thao tác nhập chịu ảnh hưởng | Dùng fixture có nhãn, thiết kế và thử nghiệm cô lập |
 | D-07 | Ra mắt, index và chuyển production | Sơn sau release gate | Trước PW-06 | Preview noindex có quyền phù hợp |
 
 Cấp độ/chuyên hướng tuyển dụng chưa rõ nhưng không chặn spike editor. Chưa có quyết định trả phí không chặn việc viết contract hoặc thử local bằng dữ liệu thử.
+
+Nhu cầu A/B/C đã được ghi nhận ở REQ-08/D-26; chưa tự chốt nguồn cụ thể, sync hai chiều, toàn bộ thành phần hoặc phạm vi R1/S01. Chi tiết ở [content authoring](../01-product/content-authoring.md).
 
 ## Rủi ro và biện pháp
 

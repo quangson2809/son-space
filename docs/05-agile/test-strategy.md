@@ -25,8 +25,13 @@ Không chạy full suite một cách máy móc. Mở rộng khi đổi schema/au
 | T-11 | Build/preview từ commit sạch, URL/asset/noindex và migration tương ứng; kết quả CI gắn commit | CI + HTTP/operations; PW-02B |
 | T-12 | Đo trang đọc/dự án trên preview, media/bundle/layout; ghi môi trường, kết quả và vấn đề cần sửa | Performance/browser; PW-20 |
 | T-13 | Kiểm thông tin public/credit/link, cấu hình môi trường, recovery, owner vận hành và quyết định index | Release review; PW-06 |
+| T-14 | Dán mẫu từ các nguồn đã chọn, đối chiếu cấu trúc/định dạng thuộc scope; sửa/lưu/mở lại/preview; xử lý markup nguy hiểm và phần không hỗ trợ | Logic + editor/browser + persistence khi tích hợp; PW-37 |
+| T-15 | Nhập .docx hợp lệ và sai/hỏng; đối chiếu mapping/cảnh báo, không mất nội dung im lặng; lưu/mở lại/preview; không ghi đè/public ngoài ý định | Converter + integration + browser; PW-38 |
+| T-16 | Nhập một nguồn ngoài đã chọn có/không quyền; link/nguồn/credential lỗi; mapping/cảnh báo, lưu/mở lại/preview; không lộ secret hoặc đọc ngoài phạm vi | Connector + integration + browser; PW-39 |
 
 Oracle cụ thể chốt khi stack/schema được chọn: trường public bắt buộc, shape lỗi của CMS, cách phục hồi chưa lưu và media policy. Không bịa một endpoint đang chạy để điền test.
+
+T-14/T-15/T-16 bổ sung ngày 22/11/2026 sau xác nhận A/B/C; chỉ là test intent, chưa có importer để chạy. Nguồn, bộ thành phần, hành vi nhập lại/ghi đè và media policy cần D-27/D-28/D-21 trước triển khai tương ứng.
 
 ## Test data và ranh giới
 
@@ -44,6 +49,7 @@ DB test tách production; dùng credential thử. Không đưa mật khẩu/toke
 | Publish/list/search | T-03/04/07/08, UI của phần đổi |
 | Template/visual/motion | T-04/06 và T-12 khi ảnh hưởng media/layout/bundle |
 | Deploy/schema/backup | T-10/11/13 và regression luồng đọc/ghi bị ảnh hưởng |
+| Dán/import/chuyển đổi nguồn | T-14/15/16 theo phần ảnh hưởng, T-03/05 về quyền/renderer, T-01/02 cho lưu và lỗi liên quan |
 
 Không dùng test giả mô phỏng đúng một hàm rồi coi đã chứng minh DB bền hoặc quyền CMS. Chức năng chịu rủi ro mất dữ liệu/lộ nháp cần tích hợp thực.
 

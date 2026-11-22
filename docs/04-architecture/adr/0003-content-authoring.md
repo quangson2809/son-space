@@ -32,3 +32,13 @@ Chấp nhận khi có bằng chứng kỹ thuật và quyết định cho các t
 Một codebase giảm tích hợp rời; vẫn phải quản lý schema migration, backup, access control và cập nhật dependency. DB/media không nằm trong Git. Xuất/khôi phục dữ liệu phải thử; rich text JSON có chi phí đổi renderer/editor.
 
 Điều kiện xem lại: thao tác không phù hợp, spike quyền/publish thất bại, chi phí vượt giới hạn, hosting không hỗ trợ bộ phiên bản, hoặc yêu cầu biên tập thay đổi.
+
+## Bổ sung ngày 22/11/2026 — Đầu vào A/B/C
+
+Sơn xác nhận cả viết trực tiếp/sao chép-dán, nhập .docx và nhập qua liên kết/kết nối Notion hoặc CMS khác. Bài đại diện là “Tổng quan thị trường IT”; bộ thành phần ảnh/code/bảng/sơ đồ/video chưa được chọn cụ thể.
+
+ADR vẫn Proposed. Khi thử nền cần đánh giá đường ánh xạ về cấu trúc editor, khả năng bảo toàn bộ định dạng được chọn, cảnh báo phần không hỗ trợ và cách tích hợp bộ nhập phù hợp. Không giả định Payload/Lexical có sẵn mọi import hoặc rằng lựa chọn này đã được chấp thuận.
+
+PW-15 tiếp tục chứng minh nền biên tập và tính phù hợp; PW-37/38/39 giữ phần triển khai nhập riêng, chưa tự đưa vào S01 hoặc bắt làm hết trước khi có một lát dùng được. D-27/D-28 cần giải cho phần tích hợp tương ứng; ngân sách production chưa chốt không chặn phân tích/local thử.
+
+Nhu cầu nhập từ nguồn ngoài không tự bao gồm sync hai chiều, truy cập mọi CMS hoặc import hàng loạt.

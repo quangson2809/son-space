@@ -31,6 +31,20 @@ Video được tích hợp trong bài/nội dung theo D-19; chưa tự thêm th�
 
 Không thiết kế một editor mới từ đầu nếu CMS đáp ứng. Bố cục trong wireframe biểu đạt nhiệm vụ, cho phép dùng Admin UI chuẩn thay vì custom toàn bộ.
 
+## UI-04/UI-05 Đầu vào từ nhiều nguồn
+
+Bổ sung thiết kế đề xuất sau xác nhận A/B/C ngày 22/11/2026. Không coi wireframe cũ đã thể hiện đầy đủ chức năng import.
+
+| Luồng | Điều khiển/dữ liệu vào dự kiến | Trạng thái/kết quả cần thể hiện |
+|---|---|---|
+| Viết/dán | Editor hiện có, nhận clipboard theo bộ hỗ trợ | Nội dung được chuẩn hóa, phần không hỗ trợ theo policy; sửa/lưu/preview như bài viết trực tiếp |
+| Nhập Word | Chọn file .docx, thao tác nhập có nhãn rõ | Kiểm file, đang xử lý, lỗi, kết quả chuyển đổi/cảnh báo và rà soát trước lưu |
+| Nhập nguồn ngoài | Chọn nguồn được hỗ trợ, link/định danh và trạng thái quyền đọc | Chưa cấp quyền, đang lấy, lỗi nguồn/quyền, kết quả/cảnh báo và biên tập tiếp |
+
+Đề xuất có lối vào từ danh sách quản trị để tránh import làm mất nội dung đang soạn. Nếu cho nhập vào bài đang mở, phải giải quyết D-28 về ghép/ghi đè trước khi thiết kế hành động đó. Không mặc định thao tác nhập là xuất bản hoặc dữ liệu đã được lưu.
+
+FR-03/13/14, UC-03/09/10 và T-14/15/16 nối vào UI-04/UI-05. Nguồn cụ thể và bộ thành phần chưa chốt không được mô phỏng thành nút “kết nối thành công” giả.
+
 ## UI-03 Trang đọc
 
 Cột nội dung khoảng 65–75 ký tự, thứ tự heading hợp lý, code được cuộn riêng. Mục lục là nâng cấp khi bài cần, không bắt buộc mọi bài. Ảnh có kích thước/alt, video tải theo chủ đích và có nguồn thay thế. Link liên quan dựa trên dữ liệu thật, không bịa danh sách bài.

@@ -73,3 +73,15 @@ Ngày 21/11/2026. Đầu vào là main tại 52ffe19e5294cbd93199da3a64073ced328
 - Chỉ đổi quy tắc/hướng dẫn/changelog và bản ghi này; source ứng dụng, yêu cầu/thiết kế sản phẩm, backlog, package/scripts và cấu hình runtime không đổi.
 - Chưa thiết lập CI/required checks/branch protection. Không tuyên bố test đã xác minh AI luôn tuân thủ hoặc rules đã được máy tự động cưỡng chế.
 - Các lựa chọn editor/CMS/stack, chiến lược nhánh và quy ước framework chưa được chốt trong thay đổi này.
+
+## E-INPUT-01 — Phân tích nguồn nhập A/B/C
+
+Ngày 22/11/2026. Đầu vào là main tại 6d0aa0f3e1e8d6c2857b93fed5e311d10e4baf65; 84 tệp local khớp SHA blob của tree remote trước chỉnh sửa.
+
+- Nhu cầu mới: Sơn chọn cả A/B/C về nguồn nhập. Ghi REQ-08/D-26 và CR-20261122-01; không suy thành chọn mọi thành phần, mọi CMS, sync hai chiều hoặc chốt R1/S01.
+- Cập nhật theo bộ: requirements/use case/content-authoring, màn hình/hợp đồng dự kiến, ADR, backlog/decisions, test intent/traceability và nhật ký.
+- npm run check: PASS — 13 HTML, 220 liên kết nội bộ/fragment, 195 liên kết tài liệu, JSON/JS và Vercel output.
+- npm run check:plan: PASS — 8 nhu cầu, 22 FR/NFR, 10 use case, 7 màn hình, 16 test intent, 45 backlog item; không có ID/tham chiếu thiếu/chu trình trong phạm vi checker.
+- Source, dependency, scripts, cấu hình runtime, Sprint và các rule không đổi. PW-37/38/39 ở Refinement, chưa xếp kỳ.
+- T-14/T-15/T-16 là NOT_RUN: chưa có editor/importer/connector mới để kiểm chứng chức năng. Kiểm hồ sơ không thay thử Word/Notion/CMS, UI/UAT, CI hoặc triển khai.
+- Điểm còn mở trước phần tích hợp: D-27 nguồn/quyền/thứ tự; D-28 định dạng, phần không hỗ trợ, nhập lại/ghi đè/giữ file; media/video và cách sửa bản public theo quyết định tương ứng.

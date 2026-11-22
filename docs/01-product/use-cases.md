@@ -23,7 +23,7 @@
 Tiền điều kiện: chủ nội dung có quyền ghi; kết nối kho dữ liệu đã cấu hình; editor đã được chọn sau PW-15.
 
 1. Mở quản trị, đăng nhập bằng cơ chế của CMS.
-2. Chọn tạo bài; nhập tiêu đề và nội dung, áp dụng bộ định dạng đã chọn.
+2. Chọn tạo bài; nhập trực tiếp hoặc dán nội dung từ nguồn ngoài, tiếp tục sửa và áp dụng bộ định dạng đã chọn. Nhập file .docx và lấy bài từ nguồn kết nối đi qua UC-09/UC-10.
 3. Chọn lưu nháp. Server kiểm quyền, kiểm dữ liệu phù hợp với việc lưu nháp và ghi vào kho.
 4. UI chỉ báo đã lưu sau đáp ứng thành công; cho biết thời điểm lưu gần nhất.
 5. Rời trang/phiên, mở lại bài từ quản trị: lấy dữ liệu đã lưu và giữ cấu trúc định dạng.
@@ -66,6 +66,34 @@ Người xem chọn kênh đã được Sơn công khai. Liên kết mở ứng 
 ## UC-08 Phục hồi và tiếp tục vận hành
 
 Người vận hành tạo bản sao nội dung và media theo phạm vi đã chọn → khôi phục vào môi trường biệt lập → kiểm tra số bản ghi/tham chiếu và quyền nháp/public → mở một bài đại diện. Rollback code được thử riêng; không dùng nó thay cho restore dữ liệu.
+
+## UC-09 Nhập file Word .docx
+
+Nhu cầu nguồn nhập đã được Sơn xác nhận ngày 22/11/2026; các bước xử lý dưới đây là thiết kế đề xuất, chưa triển khai.
+
+Tiền điều kiện: chủ nội dung được phép nhập; bộ định dạng/mapping và chính sách file của lát đã được chọn.
+
+1. Chọn nhập Word từ quản trị, cung cấp file .docx.
+2. Kiểm quyền, nội dung file và giới hạn kỹ thuật tương ứng; không chỉ tin đuôi tên.
+3. Chuyển đổi các cấu trúc được hỗ trợ sang cùng mô hình của editor.
+4. Hiển thị nội dung và phần không chuyển được; chủ nội dung rà soát/chỉnh sửa.
+5. Lưu theo luồng UC-03 và xem trước theo UC-04. Đề xuất nhập thành nháp, không tự publish.
+
+Ngoại lệ: file sai/hỏng/quá giới hạn, hết phiên, lỗi chuyển đổi hoặc media/block không hỗ trợ. Không âm thầm làm mất nội dung hoặc ghi đè bản đang public. Tạo mới/nhập lại/ghi đè và việc giữ file nguồn cần D-28 trước code tương ứng.
+
+## UC-10 Nhập từ liên kết hoặc kết nối nguồn ngoài
+
+Nhu cầu nguồn nhập đã được xác nhận; Notion/CMS/protocol cụ thể vẫn chờ D-27. Không mặc định mọi CMS hoặc mọi URL đều được hỗ trợ.
+
+1. Chủ nội dung chọn nguồn đã được hỗ trợ và bài/link/định danh.
+2. Kiểm quyền trong ứng dụng và quyền đọc nguồn; cấp kết nối nếu phương án được chọn cần.
+3. Đọc nội dung trong phạm vi nguồn được cho phép, ánh xạ về cấu trúc editor.
+4. Hiển thị kết quả/cảnh báo để rà soát và sửa.
+5. Lưu, mở lại và preview qua luồng chung. Đề xuất không tự publish hoặc ghi ngược nguồn.
+
+Ngoại lệ: link không được hỗ trợ, không tìm thấy/không có quyền, credential hết hạn, nguồn tạm lỗi hoặc block không chuyển được. Không làm lộ credential, lấy dữ liệu ngoài quyền hoặc nhận “nhập xong” khi thất bại. Không tự bổ sung sync nền/hai chiều hoặc bulk import.
+
+Chi tiết lựa chọn và phạm vi tại [content authoring](content-authoring.md); test intent T-14/T-15/T-16. Danh sách thành phần bài mẫu chưa được xác nhận hết.
 
 ## Trạng thái biên tập tối thiểu để kiểm chứng
 

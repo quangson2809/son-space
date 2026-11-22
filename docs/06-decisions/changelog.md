@@ -72,3 +72,12 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Giữ chi tiết SDLC/DoD/test/change control ở nguồn cũ bằng liên kết; không viết lại backlog hoặc yêu cầu sản phẩm.
 - Phân biệt rules hướng dẫn, kiểm tra local, CI/required checks và review con người; chưa thiết lập CI hoặc bảo vệ nhánh.
 - Không chốt công nghệ, quy ước framework hoặc chiến lược branch/merge chưa được lựa chọn.
+
+## 22/11/2026 Làm rõ nguồn nhập nội dung A/B/C
+
+- Ghi nhận chủ đề mẫu “Tổng quan thị trường IT” và nhu cầu cả viết/dán, nhập .docx, nhập từ liên kết/kết nối Notion hoặc CMS.
+- Phân biệt nhu cầu nhập được xác nhận với bộ thành phần, nguồn cụ thể, sync hai chiều, thứ tự triển khai và phạm vi R1/S01 chưa chọn.
+- Cập nhật yêu cầu, use case, luồng nhập/chuẩn hóa, màn hình và hợp đồng dự kiến trong một bộ CR-20261122-01.
+- Thêm PW-37/38/39 ở Refinement, chưa xếp kỳ; thêm test intent T-14/15/16 và truy vết tương ứng.
+- Giữ ADR 0003 ở Proposed; PW-15 đánh giá nền và khả năng tích hợp, không trở thành task phải hoàn tất mọi importer production trước S01.
+- Không sửa source, cài dependency, tích hợp dịch vụ, chạy importer, kích hoạt Sprint hoặc tạo deployment.

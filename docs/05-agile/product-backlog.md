@@ -21,6 +21,9 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-07 | Preview/trang đọc dùng mẫu chung từ dữ liệu đã lưu | Story | Now | Refinement | PW-16B, PW-32; chia phần private/public khi chọn lát |
 | PW-16C | Xuất bản/cập nhật bản public có chủ đích | Story | Next | Refinement | PW-07, PW-32 |
 | PW-11 | List/search phản ánh nội dung công khai | Story | Next | Refinement | PW-16C |
+| PW-37 | Dán nội dung Word/Notion/CMS và tiếp tục biên tập theo cấu trúc hỗ trợ | Story | Chưa xếp | Refinement | PW-16A; bộ định dạng/cảnh báo cần D-28 |
+| PW-38 | Nhập file Word .docx vào luồng biên tập chung | Story | Chưa xếp | Refinement | PW-16B, PW-32; D-21/D-28 theo phần file/media |
+| PW-39 | Nhập từ nguồn Notion/CMS được chọn qua link/kết nối | Story | Chưa xếp | Refinement | PW-16B, PW-32; D-27/D-28 trước tích hợp nguồn |
 | PW-01 | Chọn phạm vi, capacity và lịch kỳ gần | Enabler | Now | Refinement | Sơn/người làm; không chặn task chuẩn bị độc lập |
 | PW-13 | Hồ sơ/giới thiệu đúng vai trò và thông tin cho phép | Story | Next | Refinement | D-04; template dùng fixture |
 | PW-04 | Dự án đã làm/đang làm có đóng góp và bằng chứng | Story | Next | Refinement | D-04; dữ liệu/credit thật |
@@ -52,6 +55,12 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-16 | Biên tập; gồm PW-16A/B/C/D | Epic | Nội dung | Epic | Không kéo nguyên epic vào Sprint |
 
 Bằng chứng lịch sử và thay đổi mới ở [delivery register](delivery-register.md). Review nghĩa là có đầu ra để xem, không phải đã được Sơn duyệt. PW-15 Ready là sẵn sàng làm spike; chưa có kết quả.
+
+## Làm rõ ngày 22/11/2026 — Nguồn nhập nội dung
+
+Sơn chọn cả A/B/C, ghi REQ-08. PW-37/38/39 ở Refinement, chưa chọn vào R1/S01 hoặc ước lượng cam kết; nhóm “Chưa xếp” thể hiện thứ tự chưa được quyết định. PW-16A vẫn là viết trực tiếp, PW-37 tách công việc dán/chuẩn hóa từ nguồn ngoài.
+
+PW-15 cần xem tính phù hợp của mô hình nội dung và khả năng tích hợp chuyển đổi; không phải hoàn thành mọi importer production trước S01. Chỉ phần phụ thuộc D-27/D-28 bị chặn khi thiếu quyết định.
 
 ## AC cho enabler chuẩn bị
 
@@ -99,3 +108,28 @@ PW-13/04/03 cần nội dung đúng nguồn, trạng thái dự án/vai trò và
 PW-05 cần thử kênh đã chọn và thông báo đúng copy/mở/gửi/nhận. PW-19/20 gắn phép kiểm với UI/bản build cụ thể. PW-21 phải diễn tập code rollback và DB/media restore riêng. PW-23 cần người thử/phản hồi thật. PW-06 phải qua toàn bộ release gate và D-07.
 
 Các hàng Next/Later cần refinement thành story nhỏ và AC cụ thể trước chọn; một hàng không đủ để tự code hành vi chưa rõ. Mọi phần thực hiện áp dụng [DoD](definition-of-done.md), [test strategy](test-strategy.md), [traceability](traceability.json).
+
+## AC đề xuất cho các nguồn nhập mới
+
+### PW-37 — Dán nội dung và biên tập tiếp
+
+- Dùng mẫu Word/Notion/CMS đại diện, đối chiếu bộ định dạng được chọn và nội dung sau dán.
+- Sửa, lưu, mở lại và preview từ cùng mô hình nội dung như bài viết trực tiếp.
+- Nội dung dán không thực thi script; phần không hỗ trợ được xử lý theo chính sách D-28, không tuyên bố bảo toàn toàn bộ định dạng.
+- T-14 là test intent, chưa chạy.
+
+### PW-38 — Nhập .docx
+
+- Người có quyền chọn file, nhận kết quả chuyển đổi/cảnh báo rồi tiếp tục sửa/lưu/preview theo UC-09.
+- File sai/hỏng hoặc lỗi chuyển đổi/lưu có phản hồi thật; không tự ghi đè bài hay public file/nội dung ngoài ý định.
+- Bộ trường/định dạng/media được hỗ trợ, giới hạn kỹ thuật và cách xử lý phần thiếu được xác định trước code; không mặc định mọi sơ đồ/ảnh/video trong Word đều nhập được.
+- Tạo nháp mới/nhập lại/ghi đè và giữ file nguồn là thiết kế đang đề xuất tại D-28.
+- T-15, T-03 kiểm chuyển đổi/persistence/quyền sau khi có bản tích hợp, chưa phải đã đạt.
+
+### PW-39 — Nhập từ nguồn ngoài được chọn
+
+- Chốt một nguồn cụ thể, cách chọn bài/link/định danh và quyền đọc trước khi tích hợp.
+- Lấy nội dung trong quyền cho phép, ánh xạ cấu trúc, báo phần không hỗ trợ, cho rà soát và đi vào luồng lưu/preview chung.
+- Lỗi nguồn/quyền/credential/định dạng không được báo thành công; không để lộ secret hoặc đọc tùy ý tài nguyên ngoài phạm vi nguồn.
+- Không suy ra sync nền/hai chiều, ghi ngược hoặc nhập mọi CMS từ yêu cầu nhập.
+- T-16, T-03 là test intent; D-27/D-28 còn mở và chưa có endpoint import trong source.

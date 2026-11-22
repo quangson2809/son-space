@@ -61,6 +61,14 @@
         "docs/05-agile/agile-plan.md",
         "docs/05-agile/roadmap.md"
       ]
+    },
+    {
+      "id": "REQ-08",
+      "requirements": [
+        "FR-03",
+        "FR-13",
+        "FR-14"
+      ]
     }
   ],
   "requirements": [
@@ -120,16 +128,19 @@
       ],
       "stories": [
         "PW-15",
-        "PW-16A"
+        "PW-16A",
+        "PW-37"
       ],
       "tests": [
         "T-01",
         "T-05",
-        "T-06"
+        "T-06",
+        "T-14"
       ],
       "design": [
         "docs/04-architecture/technology-stack.md",
-        "docs/04-architecture/api-and-data.md"
+        "docs/04-architecture/api-and-data.md",
+        "docs/01-product/content-authoring.md"
       ]
     },
     {
@@ -358,7 +369,9 @@
       "useCases": [
         "UC-03",
         "UC-04",
-        "UC-05"
+        "UC-05",
+        "UC-09",
+        "UC-10"
       ],
       "screens": [
         "UI-03",
@@ -370,7 +383,10 @@
       "tests": [
         "T-03",
         "T-05",
-        "T-08"
+        "T-08",
+        "T-14",
+        "T-15",
+        "T-16"
       ],
       "design": [
         "docs/04-architecture/api-and-data.md"
@@ -482,6 +498,52 @@
       ],
       "design": [
         "docs/04-architecture/deployment-and-operations.md"
+      ]
+    },
+    {
+      "id": "FR-13",
+      "useCases": [
+        "UC-09"
+      ],
+      "screens": [
+        "UI-04",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-38",
+        "PW-32"
+      ],
+      "tests": [
+        "T-15",
+        "T-03"
+      ],
+      "design": [
+        "docs/01-product/content-authoring.md",
+        "docs/03-design/screen-specifications.md",
+        "docs/04-architecture/api-and-data.md"
+      ]
+    },
+    {
+      "id": "FR-14",
+      "useCases": [
+        "UC-10"
+      ],
+      "screens": [
+        "UI-04",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-39",
+        "PW-32"
+      ],
+      "tests": [
+        "T-16",
+        "T-03"
+      ],
+      "design": [
+        "docs/01-product/content-authoring.md",
+        "docs/03-design/screen-specifications.md",
+        "docs/04-architecture/api-and-data.md"
       ]
     }
   ]

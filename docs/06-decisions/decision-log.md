@@ -37,3 +37,20 @@ Baseline SDLC 3.0 thay thế bộ điều hành 1.x/2.0. Mỗi thông tin mới 
 D-18 là mốc lịch sử của 2.0, được D-20 thay thế về baseline điều hành. D-24 không thay D-06: quyết định editor/lưu vẫn cần bằng chứng PW-15 và đánh giá thao tác/chi phí liên quan. D-21/22/23 là các câu hỏi material đang mở ở decision register, chưa phải hành vi được chốt.
 
 Không xóa quyết định lịch sử; khi thay một lựa chọn, ghi mốc và lý do thay để truy vết.
+
+## Làm rõ cơ chế nhập ngày 22/11/2026
+
+| ID | Ngày | Nội dung | Trạng thái/căn cứ |
+|---|---|---|---|
+| D-26 | 22/11/2026 | Hỗ trợ cả A: viết/dán; B: nhập .docx; C: nhập qua liên kết/kết nối Notion hoặc CMS khác | Sơn trả lời “Cả 3” cho ba lựa chọn nguồn nhập; REQ-08 đã xác nhận ở mức nhu cầu |
+
+Bài đại diện là “Tổng quan thị trường IT”. Danh sách ảnh/code/bảng/sơ đồ/video chưa được chọn cụ thể. Nguồn CMS cụ thể, mapping định dạng, nhập mới/nhập lại/ghi đè và thứ tự triển khai ở D-27/D-28. D-26 không chấp thuận toàn bộ R1, stack, S01 hoặc sync hai chiều.
+
+### CR-20261122-01 — Đầu vào nội dung A/B/C
+
+- Nguồn: Sơn làm rõ nhu cầu soạn/nhập sau bản rà soát G0; câu hỏi trước đó liệt kê A/B/C và Sơn chọn cả ba.
+- Tác động: bổ sung REQ-08, FR-13/14; mở rộng FR-03; UC-09/10; màn hình/hợp đồng nhập đề xuất; PW-37/38/39; T-14/15/16 và traceability.
+- Quyết định: ghi nhận ba nguồn nhập là nhu cầu; thứ tự giá trị và phạm vi ra mắt vẫn chờ Sơn chọn. Không tự đưa các importer vào Sprint.
+- Cách kiểm chứng: kiểm liên kết/ID/truy vết/phụ thuộc của hồ sơ; các test importer là intent chưa chạy.
+- Rủi ro/phụ thuộc: chuyển đổi mất định dạng, file/media riêng tư, quyền nguồn, nhập lại/ghi đè, ngân sách nếu chọn dịch vụ. Xử lý trước đúng phần phụ thuộc.
+- Phiên bản: bổ sung vào SDLC 3.0, không tạo baseline điều hành mới.

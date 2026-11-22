@@ -74,6 +74,25 @@ Preview không phải một cờ URL đủ quyền. Query draft từ người kh
 
 Mã HTTP và shape lỗi chuẩn phải xác minh theo version CMS ở PW-15; không tự đặt API envelope song song. Nếu phải viết custom route, hợp đồng request/response/error cần có trước code route đó.
 
+## Ranh giới nhập và chuyển đổi nội dung
+
+Bổ sung đề xuất cho REQ-08; chưa có endpoint/schema import trong source. Không tự tạo API của Notion hoặc một CMS chưa được chọn.
+
+| Thao tác logic | Đầu vào | Kết quả cần đặc tả trước triển khai |
+|---|---|---|
+| Chuẩn hóa nội dung dán | Clipboard ở editor, bộ định dạng được hỗ trợ | Cấu trúc sửa được, xử lý markup nguy hiểm và phần không hỗ trợ |
+| Chuyển đổi .docx | File từ chủ nội dung có quyền | Nội dung theo mô hình editor, cảnh báo/phần thiếu và lỗi file/chuyển đổi |
+| Đọc nguồn đã chọn | Provider + link/định danh + quyền đọc cần thiết | Nội dung được lấy trong quyền cho phép, ánh xạ và lỗi nguồn/quyền |
+| Lưu kết quả đã rà soát | Nội dung nhập được chủ nội dung chọn lưu | Đi qua validation/access/draft của CMS như bài soạn trực tiếp |
+
+Đề xuất tách đọc/chuyển đổi khỏi thao tác publish. Các bộ nhập dùng cùng mô hình nội dung và renderer, không tạo một schema bài riêng cho từng provider.
+
+Kết quả chuyển đổi và cảnh báo không tự là bản ghi đã lưu. Khi chọn hợp đồng cụ thể cần nêu rõ giữ dữ liệu tạm ở đâu, khi nào ghi bền, lỗi giữ phần nào và có rollback/cleanup gì nếu đã tạo file. D-28 quyết định việc giữ nguồn, nhập lại/ghi đè; không tạo bảng log/provenance bắt buộc khi nhu cầu chưa rõ.
+
+Link từ người dùng không được dùng để đọc tùy ý các tài nguyên mạng ngoài phạm vi đã chọn. Phải kiểm nguồn/đích, quyền, thời gian và giới hạn tài nguyên theo giải pháp trước triển khai server fetch. File/media của bài nhập chịu cùng chính sách D-21; không mặc định ảnh nháp có thể public.
+
+Test intent T-14/T-15/T-16 chưa được chạy. [Content authoring](../01-product/content-authoring.md) giữ các điểm còn mở; [UC-09/UC-10](../01-product/use-cases.md) mô tả luồng.
+
 ## Migration và indexing
 
 Collections/globals là nguồn schema ứng dụng; migration được sinh, đọc và commit cùng thay đổi. Ràng buộc slug duy nhất và index hỗ trợ đọc published được đối chiếu SQL sinh ra. Không để schema push tùy ý lên production.
