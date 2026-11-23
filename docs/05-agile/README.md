@@ -11,3 +11,5 @@ Bắt đầu từ [kế hoạch SDLC](sdlc-plan.md), sau đó [Agile/Scrum](agil
 | Tình trạng và bằng chứng | [Sprint status](sprint-status.md), [delivery register](delivery-register.md) |
 
 Story status chỉ nằm trong backlog. Sprint file giữ Goal/task của kỳ, không sao chép một bảng trạng thái story khác. Số trang tài liệu không đo thay phần mềm đã dùng được.
+
+[Task chuẩn bị hiện tại](current-iteration.md): mục tiêu và đầu ra để tiếp tục PW-15; chưa là Sprint S01 Active.

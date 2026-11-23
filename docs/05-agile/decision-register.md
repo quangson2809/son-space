@@ -6,7 +6,7 @@
 
 | ID | Cần quyết định | Căn cứ/đầu mối | Hạn theo công việc | Có thể tiếp tục trước đó |
 |---|---|---|---|---|
-| D-06 | Cơ chế editor/CMS/lưu/preview/publish | Người phát triển thử PW-15; Sơn đánh giá thao tác; ADR 0003 Proposed | Trước tích hợp nền PW-16 | Audit, thiết kế, so sánh và spike cô lập |
+| D-06 | Cơ chế editor/CMS/lưu/preview/publish | Sơn chọn công nghệ theo hồ sơ ngày 23/11; người phát triển thử PW-15; ADR 0003 Proposed | Trước tích hợp nền PW-16 | Audit, thiết kế, so sánh và spike cô lập |
 | D-02 | Capacity, nhịp và ngày Sprint thực tế | Sơn/người làm ở Planning; hai tuần chỉ là đề xuất | Trước Active | Chuẩn bị tài liệu và task độc lập |
 | D-04 | Nội dung cá nhân/dự án được công khai | Sơn; vai trò, nguồn/credit và quyền sử dụng | Trước công khai dữ liệu thật | Template/fixture có nhãn |
 | D-05 | Kênh kết nối, có cần form máy chủ | Sơn chọn kênh, người phát triển thử kết quả | Trước PW-05/12 | Các luồng bài và hồ sơ mẫu |
@@ -45,3 +45,7 @@ ADR 0003 vẫn Proposed và PW-15 chưa Done. Quyết định thiết kế khôn
 | RISK-09 | Thất lạc môi trường/tài liệu | Git source chuẩn, checkpoint và bàn giao có commit | Người thực hiện |
 
 Không duy trì cảnh báo chung không có công việc xử lý. Tại Review, ghi rủi ro nào đã được thử hoặc còn thực tế; chưa có bằng chứng thì không đóng.
+
+## Chỉ dẫn thực hiện ngày 23/11/2026
+
+Sơn giao chủ động nghiên cứu/thiết kế/phát triển/deploy Vercel và tổ chức Git để review; công nghệ mới phải hỏi Sơn trước tích hợp. [Hồ sơ lựa chọn](../04-architecture/technology-decision-brief.md) giữ phương án/giá/quyền; [đợt chuẩn bị](current-iteration.md) giữ task. Chưa tự quyết framework/CMS/DB/CI hoặc thuê dịch vụ trả phí.

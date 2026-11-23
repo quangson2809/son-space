@@ -90,3 +90,7 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 - Không phụ thuộc bắt buộc vào feature bảng EXPERIMENTAL của Payload; dùng hướng block bảng đơn giản nếu stack này qua PW-15.
 - Giải D-27/D-28 ở mức thiết kế qua ADR 0004; đồng bộ luồng, contract, backlog và test intent. Stack ADR 0003 vẫn Proposed.
 - Không cài package, dùng token tài khoản, chạy importer/live API/UI/UAT hoặc thay production. S01/R1 chưa bị mở rộng tự động.
+
+## 23/11/2026 — Chuẩn bị giao hàng và quyết định công nghệ
+
+Tổ chức nhánh/PR theo mục tiêu, thêm hướng dẫn đóng góp/mẫu PR; chuẩn bị hồ sơ A/B/C và quyền theo chỉ dẫn mới. Build prototype chỉ xuất runtime vào dist; gắn nhãn thử nghiệm, giữ noindex. Chưa cài CMS/DB/package, kích hoạt CI hoặc nhận PW-15/S01 đã hoàn thành. Bằng chứng thực tế nằm trong delivery register.

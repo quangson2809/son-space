@@ -28,3 +28,7 @@ Ngày lập lại: 21/11/2026. Hồ sơ này liên kết từ nhu cầu đến t
 Bắt đầu một thay đổi bằng yêu cầu/story → luồng và thiết kế liên quan → source → kiểm tra → bằng chứng. Không coi một hàng backlog là đặc tả đầy đủ, hoặc coi có tài liệu là tính năng Done.
 
 Nghiên cứu ngày 20/11 và báo cáo phục hồi nguồn là chất liệu có thời điểm. SDLC 3.0 thay thế phần điều hành cũ; không sửa lại lịch sử để trông như đã hoàn thành kế hoạch mới.
+
+## Đợt chuẩn bị 23/11/2026
+
+[Luồng Git/review](../CONTRIBUTING.md), [task hiện tại](05-agile/current-iteration.md) và [hồ sơ lựa chọn công nghệ/quyền](04-architecture/technology-decision-brief.md). Công nghệ chờ Sơn quyết định trước tích hợp; chưa Active S01.

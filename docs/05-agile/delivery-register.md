@@ -1,5 +1,19 @@
 # Bằng chứng giao hàng
 
+## E-DELIVERY-PREP-01 — Nền preview và hồ sơ chọn công nghệ, 23/11/2026
+
+Đầu vào main b19491009e91a6074495291bec37a2404344ae40. Đối chiếu 86/86 SHA blob và tree; phục hồi checkout shallow đúng commit bằng Git object được kiểm SHA, bảo toàn các snapshot cũ. Thay đổi áp dụng cho nhánh chore/delivery-foundation và các commit của bộ bàn giao này.
+
+- Theo chỉ dẫn mới, chuẩn bị lựa chọn công nghệ trước tích hợp; chưa cài package/CMS/DB hoặc chạy PW-15.
+- Local Linux, Node 24.22.3: npm run check PASS (13 HTML, 218 liên kết runtime); npm run check:plan PASS (8 nhu cầu, 22 FR/NFR, 10 use case, 7 màn hình, 16 test intent, 45 backlog item). Đây là kiểm nguồn/tài liệu, không là nghiệm thu chức năng CMS.
+- npm run build:preview PASS: 19 runtime files trong dist. Kiểm mọi href/src nội bộ trong artifact có đích; không có SOURCE.json, VERIFICATION.md, KE_HOACH.md, vercel.json hoặc Markdown. Build dùng Node built-ins đã có, không thêm dependency/công nghệ nền mới.
+- Browser Chrome desktop, viewport rộng 1348 px: thấy nhãn thử nghiệm; mở tìm kiếm, tìm fido có kết quả; Escape lần đầu xóa search đang nhập, lần tiếp đóng hộp và trả focus đúng nút; theme đổi sáng/tối, banner không vượt chiều rộng viewport; trang kế hoạch dẫn GitHub và mô tả đúng hướng biên tập. Đây là kiểm trực tiếp theo phần thay đổi, chưa UAT.
+- git diff --check PASS ở lần kiểm cuối. Mẫu PR/CONTRIBUTING và task chuẩn bị có liên kết hợp lệ; không nhân bản trạng thái story.
+- Chưa chạy mobile, đo hiệu năng, auth/nháp, database restore, CI hoặc rollback code. PW-02B/PW-15 chưa Done; S01 chưa Active. Giữ noindex và nội dung mẫu có nhãn.
+- Deployment/PR: ghi bằng chứng thực tế tiếp theo sau khi thao tác có kết quả; bản ghi này không tự khẳng định đã deploy.
+
+Áp dụng PRJ-01/02/04/06/07/09/13/14/15/16/18/21/23/24. [Hồ sơ công nghệ](../04-architecture/technology-decision-brief.md) và [task hiện tại](current-iteration.md) giữ việc tiếp theo.
+
 ## Bằng chứng nền đã có
 
 | ID | Sự việc có bằng chứng | Nguồn | Giới hạn |

@@ -1,0 +1,28 @@
+# Đợt chuẩn bị triển khai — 23/11/2026
+
+Đầu vào: main b19491009e91a6074495291bec37a2404344ae40; đủ 86 tệp được đối chiếu SHA blob với GitHub. Sơn giao chủ động nghiên cứu, phát triển, thiết kế và deploy Vercel; công nghệ mới và nhu cầu cấp quyền phải được đưa ra để Sơn quyết định.
+
+## Mục tiêu và giới hạn
+
+Chuẩn bị nền giao hàng có thể review, bản preview đúng nguồn và hồ sơ chọn công nghệ để bắt đầu PW-15. Đây là task chuẩn bị được giao trực tiếp, chưa là Sprint S01 Active và chưa là R1 ra mắt. Không đặt giờ làm, velocity hoặc lịch của Sơn.
+
+Người thực hiện task chuẩn bị: Codex trong phiên hiện tại. Sơn quyết định công nghệ và cấp tài nguyên khi cần. Không coi quá trình này chạy tiếp ngầm khi phiên đã kết thúc.
+
+| Task | Đầu vào | Đầu ra và phép kiểm |
+|---|---|---|
+| PREP-01 | Snapshot Git, AGENTS/rules, backlog | Workspace đúng baseline; bảo toàn bản cũ; nhánh/PR theo mục tiêu |
+| PREP-02 | D-06, ADR 0003/0004, nguồn chính thức | So sánh stack, vai trò từng công nghệ, giá có ngày, quyền cần thiết; hỏi Sơn trước phần phụ thuộc |
+| PREP-03 | Prototype, Vercel đã chọn | Build runtime riêng, nhãn thử nghiệm, noindex và smoke/browser phần ảnh hưởng |
+| PREP-04 | Diff, kết nối GitHub/Vercel | PR và preview gắn phiên bản; ghi đúng kết quả/blocker, không báo CI/UAT chưa chạy |
+
+Backlog PW-02B vẫn chưa Done nếu chưa có CI/rollback; PW-15 chưa Done nếu chưa thử editor/lưu/quyền. Không đổi điều kiện nghiệm thu để nhận phần chuẩn bị là hoàn thành story.
+
+## Trình tự phát triển sau khi Sơn chọn công nghệ
+
+1. PW-15: khóa bộ phiên bản/lockfile tương thích; dùng dữ liệu thử kiểm viết → lưu → mở lại → preview → publish → sửa nháp; thử truy cập khách, lỗi lưu và export/restore một bài.
+2. Review kết quả kỹ thuật và thao tác: ghi PASS/FAIL/NOT_RUN theo phép thử; ADR 0003 chỉ Accepted ở phạm vi có bằng chứng và quyết định.
+3. Planning S01: chọn lát nháp riêng tư dựa trên sức chứa của người thực hiện, không tự cam kết lịch cho Sơn. Triển khai auth/access, dữ liệu, editor và preview thành một lát tích hợp.
+4. Lát kế tiếp: publish/đọc/list/search, hồ sơ/dự án/kênh kết nối đúng nguồn; nhập A → B → C theo ADR 0004. Không kéo mọi importer vào lát đầu.
+5. Candidate R1: kiểm nội dung thật, quyền, thiết bị, hiệu năng và phục hồi; phát hành qua release gate. Preview hiện tại không thay điều kiện ra mắt.
+
+[Hồ sơ công nghệ và quyền](../04-architecture/technology-decision-brief.md). [Bằng chứng](delivery-register.md). [Backlog](product-backlog.md) là nguồn duy nhất của trạng thái story.

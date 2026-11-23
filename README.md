@@ -6,6 +6,8 @@ Phần mềm website cá nhân của Sơn: nhà tuyển dụng tìm hiểu năng
 
 ## Đọc và bắt đầu công việc
 
+Luồng Git/review: [CONTRIBUTING](CONTRIBUTING.md). [Đợt chuẩn bị hiện tại](docs/05-agile/current-iteration.md) và [hồ sơ chọn công nghệ](docs/04-architecture/technology-decision-brief.md).
+
 Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án PRJ-01–PRJ-24](docs/06-decisions/project-rules.md). Rules chỉ rõ phạm vi, cách áp dụng và bằng chứng phải có; không tự chốt stack hoặc kích hoạt CI.
 
 1. [Kết quả rà soát bản Git cũ](docs/02-research/baseline-audit.md): thiếu gì, giữ gì, thay gì.
@@ -36,9 +38,10 @@ Cần Node.js 22 trở lên. Không cần cài package cho prototype.
 npm run dev
 npm run check
 npm run check:plan
+npm run build:preview
 ```
 
-Mở http://127.0.0.1:4173. Hai lệnh kiểm tra xác minh source tĩnh và tính nhất quán hồ sơ; không thay cho kiểm thử CMS, UI hoặc UAT.
+Mở http://127.0.0.1:4173. Hai lệnh kiểm tra xác minh source tĩnh và tính nhất quán hồ sơ; build xuất runtime vào dist, không phát hành snapshot/tài liệu trong src. Các lệnh này không thay cho kiểm thử CMS, UI hoặc UAT.
 
 ## Cấu trúc và quy tắc
 

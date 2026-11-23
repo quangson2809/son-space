@@ -33,3 +33,7 @@ Không đưa secret hoặc dữ liệu chưa được phép công khai vào Git/
 Ở phiên mới hoặc sau mất ngữ cảnh, đọc lại AGENTS và bộ rules từ đúng phiên bản repo đang làm. Khi chỉ có URL GitHub, chủ động đọc các tệp đó qua kết nối Git; không mặc định URL tự đưa nội dung rules vào ngữ cảnh.
 
 Rules 1.0 cụ thể hóa các quy định đã có, không thay baseline sản phẩm hoặc tự chốt công nghệ/chiến lược nhánh. Chi tiết và cách kiểm ở [project-rules.md](docs/06-decisions/project-rules.md).
+
+## Chỉ dẫn công nghệ hiện hành — 23/11/2026
+
+Sơn giao chủ động phát triển/thiết kế và deploy Vercel; công nghệ mới phải được hỏi trước tích hợp. Chuẩn bị vai trò, lựa chọn thay thế, đánh đổi, chi phí và quyền theo [hồ sơ lựa chọn](docs/04-architecture/technology-decision-brief.md). Không dùng ủy quyền nghiên cứu cũ để tự chốt framework/CMS/DB/provider/CI hoặc thư viện mới. Tiếp tục phần độc lập trên nền đã có trong lúc chờ; kiểm kết nối trước khi xin quyền.

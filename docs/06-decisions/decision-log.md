@@ -71,3 +71,9 @@ Bài đại diện là “Tổng quan thị trường IT”. Danh sách ảnh/co
 - Không tự thay phạm vi R1, lịch/capacity Sprint, tài nguyên trả phí hoặc production. WordPress chưa là cam kết phải triển khai; ADR 0003 vẫn Proposed.
 - Bằng chứng: báo cáo nguồn chính thức và kiểm hồ sơ; không có importer/API credential/người dùng thử để nhận đã tích hợp.
 - Xem lại khi nguồn thực tế khác ưu tiên, quyền Notion không khả thi, spike editor/converter thất bại hoặc yêu cầu sync/ghi đè xuất hiện.
+
+## D-30 — Phạm vi tự chủ phát triển và quyền chọn công nghệ, 23/11/2026
+
+Sơn giao Codex nghiên cứu, thiết kế, tiếp tục phần mềm, tổ chức Git để review và triển khai Vercel theo kế hoạch. Công nghệ mới phải trình đầy đủ phương án, vai trò/đánh đổi/chi phí và hỏi Sơn trước tích hợp. Việc cần quyền/kết nối phải kiểm khả năng hiện có rồi nêu đúng phần thiếu. Không suy ra quyền tạo dịch vụ trả phí.
+
+Áp dụng [luồng Git](../../CONTRIBUTING.md), [đợt chuẩn bị](../05-agile/current-iteration.md) và [hồ sơ công nghệ](../04-architecture/technology-decision-brief.md). Stack vẫn Proposed; triển khai prototype dùng nền có sẵn không thay kết quả PW-15, Sprint Active hoặc release gate.

@@ -63,3 +63,7 @@ Nguồn C đầu tiên đã chọn là Notion API block qua internal connection 
 Không đổi stack đích thành Accepted chỉ nhờ chọn nguồn. Bảng đơn giản cần block dữ liệu/renderer phù hợp; không dùng EXPERIMENTAL_TableFeature làm phụ thuộc bắt buộc. HTML-to-Lexical có đường chuyển được tài liệu mô tả nhưng không tự nhập/lưu ảnh thay cho adapter media. Kiểm hai điểm này trong PW-15 trước khi khóa editor/phiên bản.
 
 Notion-Version được chọn làm mốc thử là 2026-03-11; package SDK/converter/sanitizer còn khóa sau phép thử. Không có dependency mới đã được cài hoặc API người dùng đã được kết nối trong đợt quyết định thiết kế này.
+
+## Quyền quyết định cập nhật 23/11/2026
+
+Theo chỉ dẫn mới, Sơn quyết định công nghệ trước tích hợp. Xem [hồ sơ so sánh, chi phí và quyền](technology-decision-brief.md). Next.js/Payload/PostgreSQL, DB provider và CI vẫn chờ lựa chọn; không lấy ủy quyền thiết kế cũ thay quyết định công nghệ. Prototype chỉ dùng Node/CSS/JavaScript và Vercel đã có.
