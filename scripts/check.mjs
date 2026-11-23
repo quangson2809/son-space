@@ -67,7 +67,7 @@ for (const file of files.filter(f => f.endsWith('.md') && !f.startsWith(source +
 }
 assert.equal(html.length, 13, 'Restored baseline should contain 13 HTML pages');
 const config = JSON.parse(await readFile(resolve(root, 'vercel.json'), 'utf8'));
-assert.equal(config.outputDirectory, 'src', 'Vercel output must match source directory');
+assert.equal(config.outputDirectory, 'dist', 'Vercel output must use the runtime-only preview build');
 for (const error of errors) console.error(error);
 if (errors.length) process.exitCode = 1;
 else console.log(JSON.stringify({ result: 'PASS', htmlPages: html.length, localLinks, docLinks, checks: ['JSON', 'JavaScript syntax', 'HTML IDs', 'local targets and fragments', 'documentation targets', 'Vercel output'] }, null, 2));

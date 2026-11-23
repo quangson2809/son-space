@@ -24,5 +24,7 @@
       ]
     }
   ],
-  "outputDirectory": "src"
+  "outputDirectory": "dist",
+  "buildCommand": "npm run check && npm run check:plan && npm run build:preview",
+  "installCommand": "echo No dependencies required for the static prototype"
 }

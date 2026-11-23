@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
-    "check:plan": "node scripts/check-plan.mjs"
+    "check:plan": "node scripts/check-plan.mjs",
+    "build:preview": "node scripts/build-preview.mjs"
   }
 }
