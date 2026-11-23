@@ -28,7 +28,7 @@ Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án 
 | Next.js + Payload + PostgreSQL | Phương án kiến trúc đề xuất để kiểm chứng ở PW-15; chưa cài hoặc chốt phiên bản |
 | SDLC 3.0 | Hồ sơ thiết kế/kế hoạch mới, chưa phải phần mềm R1 đã nghiệm thu |
 | Sprint | Chưa Active; không tự đặt lịch hoặc sức chứa cho Sơn |
-| Vercel | Có [prototype cũ](https://son-personal-web.vercel.app/); lần tái lập hồ sơ này không tạo deployment mới |
+| Vercel | [Preview 23/11/2026](https://son-personal-n8rif0x3o-quangson2809s-projects.vercel.app/) READY tại commit 6d191b1; giữ bảo vệ Vercel/noindex, chưa promote production |
 
 ## Chạy và kiểm tra phần hiện có
 

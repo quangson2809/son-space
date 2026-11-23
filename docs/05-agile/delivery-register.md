@@ -31,7 +31,8 @@ SDLC 3.0 thay thế phần điều hành 1.x/2.0 sau audit. Các kết quả c�
 
 | Mốc | Chưa có bằng chứng |
 |---|---|
-| Preview từ Git/CI | URL, run kiểm tra và thử quay phiên bản |
+| Preview từ Git | Đã có E-VERCEL-PREVIEW-01 bên dưới; chưa thay nghiệm thu toàn bộ PW-02B |
+| CI/rollback code | GitHub Actions run và thử quay phiên bản chưa chạy |
 | Soạn/lưu/mở lại | Kịch bản và dữ liệu thật từ cơ chế nội dung |
 | Xuất bản/đọc | URL và nội dung theo trạng thái đã chọn |
 | Quyền/nháp | Thử đường ghi và dữ liệu không công khai |
@@ -112,3 +113,16 @@ Ngày 22/11/2026. Mốc đầu vào main: 678d1e131d54f422f41932e9b8bda72944023f
 - Giữ nguyên source ứng dụng, dependency, scripts và cấu hình runtime. Không cài package, tạo tài nguyên hoặc dùng credential người dùng.
 - T-14/T-15/T-16, live Notion, CMS, browser/UAT, CI/deployment: NOT_RUN. Tài liệu nhà cung cấp và kiểm consistency không thay test tích hợp thật.
 - ADR 0003 vẫn Proposed; không ghi PW-15/37/38/39 Done. Cần thử editor/phiên bản/mapping và cấp quyền Notion khi tới tích hợp, media provider/ngân sách vẫn giải đúng thời điểm.
+
+## E-VERCEL-PREVIEW-01 — Preview từ Git, 23/11/2026
+
+- PR: [#2](https://github.com/quangson2809/son-space/pull/2), nhánh chore/delivery-foundation; hai commit triển khai ban đầu: 0017245af44d5098c1fa0538e8409bd36dfe566d (build/runtime), 6d191b14cb48f4b79d2116952df604478ffdce36 (hồ sơ/review). Commit bằng chứng sau đó chỉ đổi tài liệu, không đổi runtime đã deploy.
+- Team Vercel: team_vAvdjMnH28cfPiC8VFxTA7gd, Hobby đã có. Project son-personal-web, prj_lnfSfadHlkDS365PLcxLhFs0Hoks; dùng project hiện có, không đổi gói hoặc tạo DB/storage/CI mới.
+- Deployment: dpl_HnUFZETnQUZE5atKgT9j9QVicq11, **READY**, preview (target null trong API), từ Git SHA **6d191b14cb48f4b79d2116952df604478ffdce36**.
+- URL: https://son-personal-n8rif0x3o-quangson2809s-projects.vercel.app/ . Giữ Deployment Protection hiện có; URL không phải tuyên bố mở public production.
+- Build log Vercel chạy check, check:plan và build:preview thành công; 13 HTML, 218 runtime links, 235 doc links tại commit deploy; 8 nhu cầu/22 FR-NFR/10 use case/7 màn hình/16 test intent/45 backlog item; 19 runtime files. npm có cảnh báo config môi trường cache-dir, không làm build fail.
+- Smoke bằng connector có xác thực: / trả 200 và có nhãn thử nghiệm, X-Robots-Tag: noindex, nofollow; /styles.css 200; /search-index.json 200; /SOURCE.json 404 như mong đợi. Không lưu token/share bypass vào repo hoặc bản ghi.
+- Local tree của bộ 33 tệp thay đổi đã đối chiếu đúng a19df52a8dd0bf1c254d43e662c57c375e8593c6 trước commit bằng chứng; nhánh remote giữ parent main thật, không push snapshot lịch sử giả.
+- Không promote/rollback production; không kích hoạt GitHub Actions; không nhận CMS/DB/quyền nội dung đã làm. Browser kiểm trên local tương ứng runtime; chưa browser toàn bộ URL remote/mobile/UAT/hiệu năng.
+
+Đợt chuẩn bị có đầu ra thực tế để review. PW-02B còn CI/rollback và phạm vi đích; PW-15 còn chờ lựa chọn công nghệ và phép thử. Giữ trạng thái story tại backlog, không nhận preview prototype là R1.

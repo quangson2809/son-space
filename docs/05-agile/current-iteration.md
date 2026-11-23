@@ -26,3 +26,7 @@ Backlog PW-02B vẫn chưa Done nếu chưa có CI/rollback; PW-15 chưa Done n�
 5. Candidate R1: kiểm nội dung thật, quyền, thiết bị, hiệu năng và phục hồi; phát hành qua release gate. Preview hiện tại không thay điều kiện ra mắt.
 
 [Hồ sơ công nghệ và quyền](../04-architecture/technology-decision-brief.md). [Bằng chứng](delivery-register.md). [Backlog](product-backlog.md) là nguồn duy nhất của trạng thái story.
+
+## Điểm tiếp tục
+
+PR [#2](https://github.com/quangson2809/son-space/pull/2) có bộ chuẩn bị và preview READY. Bằng chứng phiên bản/kết quả ở E-DELIVERY-PREP-01 và E-VERCEL-PREVIEW-01 trong [delivery register](delivery-register.md). Việc phụ thuộc tiếp theo là Sơn chọn stack/DB thử/CI trong hồ sơ; không cần xin lại quyền đọc GitHub hoặc deploy preview đang hoạt động.
