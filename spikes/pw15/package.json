@@ -13,7 +13,8 @@
     "generate:importmap": "payload generate:importmap",
     "verify:preview": "tsc --noEmit && node scripts/require-preview.ts && payload run scripts/richtext-compatibility.ts && payload run scripts/check-schema-snapshot.ts && payload migrate && payload run scripts/integration-smoke.ts",
     "bootstrap": "payload run scripts/bootstrap-owner.ts",
-    "verify:http": "payload run scripts/http-smoke.ts"
+    "verify:http": "payload run scripts/http-smoke.ts",
+    "bootstrap:job": "payload run scripts/bootstrap-job.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.1",
