@@ -146,7 +146,7 @@ try {
   extraPostIDs.push((await ascii.json()).doc.id);
   assert.equal((await request('/bai-viet/' + asciiSlug)).status, 200, 'ASCII article remains readable');
   const invalidPath = await request('/bai-viet/%E0%A4%A');
-  assert.ok([400, 404].includes(invalidPath.status), 'Malformed encoding must not produce a server error');
+  assert.ok([400, 404].includes(invalidPath.status), 'Malformed encoding must not produce a server error; status=' + invalidPath.status);
   assert.equal((await request('/bai-viet/pw15-missing-' + randomUUID())).status, 404);
   checks.push('http-ascii-missing-and-malformed-url');
 } finally {

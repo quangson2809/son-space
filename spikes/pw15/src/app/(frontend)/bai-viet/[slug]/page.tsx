@@ -5,10 +5,14 @@ import { readPublishedPost } from '../../../../content/read-post';
 export const dynamic = 'force-dynamic';
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug: encodedSlug } = await params;
   let slug: string;
-  try { slug = decodeURIComponent(encodedSlug); }
-  catch { notFound(); }
+  try {
+    const { slug: encodedSlug } = await params;
+    slug = decodeURIComponent(encodedSlug);
+  } catch (error) {
+    if (error instanceof URIError) notFound();
+    throw error;
+  }
   const post = await readPublishedPost(slug);
   if (!post) notFound();
   return <main><a className="back" href="/">← Trang chủ</a>
