@@ -16,7 +16,7 @@ Không bắt đầu sửa chỉ từ memory/tên commit. Chỉ dẫn rõ của S
 
 Quyết định chưa rõ chỉ chặn phần phụ thuộc; tiếp tục việc độc lập. Một người chỉ có một story In Progress. Không thay đổi rule, AC hoặc kết quả mong đợi để hợp thức hóa phần làm chưa đạt.
 
-Source hiện tại vẫn là prototype tĩnh. Sơn đã chọn Next.js/Payload/PostgreSQL cho PW-15, Supabase PostgreSQL cho DB thử và GitHub Actions cho CI theo lựa chọn A ngày 23/11 và cập nhật provider ngày 24/11/2026. Lựa chọn đã rõ; DB Supabase thử đã healthy và query qua connector; CMS chưa tích hợp để nhận persistence/quyền đã xác minh. Không hỏi lại các lựa chọn này; provider/media/package mới ngoài bộ đã chọn vẫn phải trình trước dùng. Không phát triển kho bài bằng HTML hardcode. Khi đổi nền, đổi checker/config tương ứng; 13 HTML chỉ mô tả prototype.
+Source hiện tại vẫn là prototype tĩnh. Sơn đã chọn Next.js/Payload/PostgreSQL cho PW-15, Supabase PostgreSQL cho DB thử và GitHub Actions cho CI theo lựa chọn A ngày 23/11 và cập nhật provider ngày 24/11/2026. Lựa chọn đã rõ; DB Supabase thử đã healthy; bộ thử ở spikes/pw15 đã kết nối/lưu/quyền/publish qua server trên Vercel Preview. Xem PW-15/delivery register để phân biệt phần đã kiểm với editor/browser/renderer/full restore còn mở; upstream SSL chưa bật thì không bootstrap owner thật. Không hỏi lại các lựa chọn này; provider/media/package mới ngoài bộ đã chọn vẫn phải trình trước dùng. Không phát triển kho bài bằng HTML hardcode. Khi đổi nền, đổi checker/config tương ứng; 13 HTML chỉ mô tả prototype.
 
 ## Kiểm chứng và bàn giao
 

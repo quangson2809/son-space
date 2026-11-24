@@ -150,3 +150,35 @@ Local Windows Node portable 24.22.3 cũng chạy check/check:plan/build:preview 
 Đầu vào 182cfd4bf407039280869e9c4ac0c237c0acfd78. Đã kiểm Vercel env metadata: trước cấu hình không có biến nào; tạo PAYLOAD_SECRET bằng randomBytes, lưu sensitive/preview, không ghi value vào source/log. Supabase son-space-dev vẫn ACTIVE_HEALTHY. Vercel Supabase integration Free có projects=[]; chưa có PostgreSQL connection string. Không tạo DB, nâng gói, đổi Production hoặc schema.
 
 Có bộ source Next/Payload cô lập, cấu hình Posts/Users/draft/access và route chuẩn; push=false, fail-fast khi thiếu server env, không có credential/admin mặc định. package-lock-only resolve thành công; cài đầy đủ trên Windows chưa hoàn tất. Typecheck local trên dependency chưa đủ FAIL thiếu Next declaration, chưa là kết luận code đúng. Check source/plan ở root PASS (13 HTML/218 links, truy vết 45 backlog item), không thay test CMS. CI có thêm clean install/typecheck và được đối chiếu sau push. Browser, build/import map, DB save/publish/quyền/restore: NOT_RUN, chờ metadata kết nối và kiểm chứng. PW-15 chưa Done, S01 chưa Active.
+
+
+## E-PW15-DB-01 — Kết nối Payload từ Vercel và phép thử server, 24/11/2026
+
+Đầu vào: source spike ca7fe3f trên draft [PR #3](https://github.com/quangson2809/son-space/pull/3), base chore/delivery-foundation. Sơn cung cấp session pooler host/port/database/user và cho phép chỉ dùng son-space-dev + Vercel Preview. Không tạo database mới, nâng gói, reset postgres password, sửa project cũ, đổi Production hoặc merge PR.
+
+### Nguồn và deployment đã kiểm
+
+- Source **ac6ce89aacd65fdadbb8445b0b5d86bc91cc42ce**; [CI 45343169598](https://github.com/quangson2809/son-space/actions/runs/45343169598) completed/success. Hai job prototype/plan/build và clean npm ci/typecheck CMS đã qua.
+- Deployment **dpl_H8tgeBWqUMUuZxwuFse9zuddrSRA**, READY, target null (Preview); [URL kiểm chứng](https://son-personal-j0nf3c1c6-quangson2809s-projects.vercel.app/). Đóng gói source từ spikes/pw15 bằng files API, Git SHA/ref gắn metadata đúng; giữ project-wide framework/root/protection và Production.
+- Một lần deploy Git bị root vercel.json prototype chi phối; chuyển sang cấu hình riêng của spike. Hai lỗi kiểm kiểu/negative TLS ở lượt trung gian được sửa; không nhận các lượt ERROR là thành công. pg ghi đè ssl.servername bằng hostname kết nối; phép thử identity sai dùng checkServerIdentity chuẩn của Node.
+- Cài local sạch thành công trong runtime staging, typecheck qua; query local EACCES và sau đó host unavailable. Build/test có DB thật chạy ở Vercel, không nhận là browser local đã kiểm.
+
+### Kết nối, schema và quyền
+
+Tạo son_space_payload bằng verifier SCRAM, không log plaintext credential; LOGIN/CONNECT/schema USAGE+CREATE, không superuser/createdb/createrole/bypassrls/replication. Vercel DATABASE_URL/PAYLOAD_SECRET sensitive, DATABASE_CA_CERT plain là public certificate; cả ba target preview, không có biến Production.
+
+CA tải theo URL trong mã nguồn Supabase Studio, kiểm subject/issuer/expiry/fingerprint. Ứng dụng→pooler xác thực CA/hostname; thiếu CA bị SELF_SIGNED_CERT_IN_CHAIN, identity sai bị ERR_TLS_CERT_ALTNAME_INVALID. Native Payload migration 20261124_063301_initial_cms chạy qua app role, payload_migrations ghi batch 1. 10 bảng thuộc son_space_payload, RLS=true, anon/authenticated SELECT=false. Advisor có 10 INFO no-policy: deny-all Data API có chủ đích; [remediation/reference](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy).
+
+Chặng **pooler→PostgreSQL SSL=false** trong pg_stat_ssl. TLS client→pooler đã xác minh không thay được chặng upstream. Cần bật SSL enforcement trong Database settings và kiểm lại; công cụ hiện có không có thao tác này. Đã hỏi Sơn; chưa ghi đã bật. Bootstrap owner của bản tiếp theo có guard upstream SSL trước tạo tài khoản thật.
+
+### Phép thử đã chạy
+
+Server integration log trả PASS cho 10 mục: app-role connection; từ chối thiếu CA; từ chối sai hostname; chặn create-user bypass; bootstrap fixture riêng + native login; draft save/reopen; khách bị chặn nháp/versions/write; public giữ revision cũ khi có draft mới; republish cập nhật public; JSON body export/import cùng DB. Dọn đúng fixture; query cuối users=0, posts=0, _posts_v=0. Không tạo owner thật hoặc để mật khẩu mặc định.
+
+HTTP qua connector Vercel có xác thực: /health **200** với connected/verify-full và upstreamTLS=false; /api/posts **200** danh sách rỗng; /api/users **403**. Các route giữ X-Robots-Tag noindex,nofollow. Không lưu bypass token/share secret vào tài liệu hoặc source.
+
+Snapshot schema native được tạo bằng cùng adapter/config và thu hồi từ build khi local unavailable; không lấy schema/nội dung bằng suy đoán. Snapshot được commit cùng native migration và security guard; bản tiếp theo kiểm không có schema diff trước chạy migration.
+
+### Giới hạn / bước tiếp
+
+Không nhận UI/browser/editor/mobile, renderer/private preview, đầy đủ định dạng, lỗi lưu UI, Word/Notion/video/media, full DB/versions/media restore hoặc UAT đã qua. JSON body round-trip cùng DB không thay diễn tập phục hồi kho khác. Owner email/password riêng và upstream SSL còn mở; email delivery/recovery chưa cấu hình. PW-15 In Progress, ADR Selected for PW-15, S01 chưa Active, R1 chưa ra mắt. Kết nối bằng env không phải link Marketplace integration (projects=[]).

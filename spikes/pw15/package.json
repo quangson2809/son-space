@@ -11,7 +11,7 @@
     "build": "payload generate:importmap && next build",
     "typecheck": "tsc --noEmit",
     "generate:importmap": "payload generate:importmap",
-    "verify:preview": "tsc --noEmit && node scripts/require-preview.ts && payload run scripts/emit-schema-snapshot.ts && payload migrate && payload run scripts/integration-smoke.ts",
+    "verify:preview": "tsc --noEmit && node scripts/require-preview.ts && payload run scripts/check-schema-snapshot.ts && payload migrate && payload run scripts/integration-smoke.ts",
     "bootstrap": "payload run scripts/bootstrap-owner.ts"
   },
   "dependencies": {

@@ -37,7 +37,7 @@ export default buildConfig({
       max: 2,
       connectionTimeoutMillis: 10000,
     },
-    // Chỉ sinh/review migration; không tự đẩy schema lên DB khi chạy dev.
+    // Schema chỉ đổi bằng migration đã review; không auto-push khi chạy dev.
     push: false,
   }),
 });

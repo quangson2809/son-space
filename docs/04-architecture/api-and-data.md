@@ -1,6 +1,6 @@
 # Thiết kế dữ liệu và hợp đồng giao tiếp dự kiến
 
-**Đề xuất để kiểm chứng, chưa có schema/API tương ứng trong source.** Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận. Nếu PW-15 chọn công cụ khác, giữ hợp đồng hành vi và thay chi tiết adapter.
+**Mô hình đích đề xuất; bộ thử Users/Posts đã có schema/API trong spikes/pw15.** Bằng chứng và phần còn mở ở [PW-15](pw-15-experiment.md); không coi toàn bộ hợp đồng bên dưới đã triển khai. Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận. Nếu PW-15 chọn công cụ khác, giữ hợp đồng hành vi và thay chi tiết adapter.
 
 ## Mô hình logic
 

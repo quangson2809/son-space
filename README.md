@@ -22,15 +22,15 @@ Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án 
 
 | Phần | Trạng thái thực tế |
 |---|---|
-| Source đang chạy | Prototype HTML/CSS/JavaScript, 13 trang, không cần dependency |
-| Tạo/định dạng/lưu bài | Chưa triển khai; nội dung mẫu nằm trong HTML |
-| CMS, tài khoản quản trị | Chưa triển khai |
-| PostgreSQL thử | Supabase son-space-dev đã ACTIVE_HEALTHY và query qua connector được; ứng dụng Payload chưa kết nối |
-| GitHub Actions | [Run 1 đã PASS](https://github.com/quangson2809/son-space/actions/runs/45318967274), commit cd9f980; kiểm prototype/plan/build, chưa kiểm CMS |
-| Next.js + Payload + PostgreSQL | Sơn đã chọn A ngày 23/11/2026; Supabase thay Neon ngày 24/11; GitHub Actions đã chọn. Chưa có CMS/DB tích hợp; chuẩn bị [PW-15](docs/04-architecture/pw-15-experiment.md) |
+| Source | Prototype 13 trang ở src được giữ; bộ thử Next/Payload có Preview riêng ở spikes/pw15, chưa thay toàn bộ sản phẩm |
+| Tạo/lưu/publish | Có cơ chế Payload trong spike; server test lưu/mở lại/quyền/publish đã qua. Editor/browser và renderer chung chưa nghiệm thu |
+| CMS, tài khoản quản trị | Admin/REST đã triển khai trong spike; bootstrap private, fixture đã dọn. Chưa tạo tài khoản thật của Sơn |
+| PostgreSQL thử | Payload từ Vercel đã kết nối son-space-dev, chạy migration 10 bảng; TLS client→pooler xác minh được, upstream SSL còn cần bật/kiểm |
+| GitHub Actions | [Run 45343169598 PASS](https://github.com/quangson2809/son-space/actions/runs/45343169598) tại ac6ce89; prototype/plan/build + clean install/typecheck CMS; không đưa DB secret vào Actions |
+| Next.js + Payload + PostgreSQL | Đã chọn A, có lockfile và lát tích hợp Preview; [PW-15](docs/04-architecture/pw-15-experiment.md) đang thực hiện, chưa Done |
 | SDLC 3.0 | Hồ sơ thiết kế/kế hoạch mới, chưa phải phần mềm R1 đã nghiệm thu |
 | Sprint | Chưa Active; không tự đặt lịch hoặc sức chứa cho Sơn |
-| Vercel | [Preview 23/11/2026](https://son-personal-n8rif0x3o-quangson2809s-projects.vercel.app/) READY tại commit 6d191b1; giữ bảo vệ Vercel/noindex, chưa promote production |
+| Vercel | [CMS Preview kiểm chứng](https://son-personal-j0nf3c1c6-quangson2809s-projects.vercel.app/) READY tại ac6ce89; giữ Protection/noindex. Bản tiếp theo và bằng chứng ở delivery register; chưa promote Production |
 
 ## Chạy và kiểm tra phần hiện có
 
@@ -56,7 +56,8 @@ Mở http://127.0.0.1:4173. Hai lệnh kiểm tra xác minh source tĩnh và tí
 | docs/05-agile | SDLC, backlog, sprint, kiểm thử, truy vết và bằng chứng |
 | docs/06-decisions | Quyết định, thay đổi và chính sách tài liệu |
 | src | Prototype ứng dụng; giữ để tham khảo và đối chiếu khi thay nền |
-| scripts | Công cụ chạy và kiểm tra hiện có |
+| scripts | Công cụ chạy và kiểm tra prototype/hồ sơ |
+| spikes/pw15 | Next/Payload, collections, migration và phép kiểm DB thử; [hướng dẫn riêng](spikes/pw15/README.md) |
 
 Không sửa HTML từng bài để phát triển kho nội dung mới. Không tự coi dữ liệu mẫu là tiểu sử, thành tích hoặc nội dung đã duyệt. Giữ noindex cho preview. Chưa chọn giấy phép phân phối source; tài sản của website tham khảo chỉ được dẫn nguồn.
 
