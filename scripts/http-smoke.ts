@@ -173,6 +173,11 @@ try {
   assert.equal((await request('/this-page-is-not-present')).status, 404);
   assert.equal((await request('/SOURCE.json')).status, 404);
   checks.push('http-site-pages-search-empty-and-404');
+  const publicRecord = await (await request('/api/posts/' + postID)).json();
+  assert.ok(!Object.hasOwn(publicRecord, 'searchText'), 'Public REST must not expose the search index');
+  const forgedSearchContext = await request('/api/posts?where[searchText][contains]=fixture&context[v1PublicSearch]=true');
+  assert.equal(forgedSearchContext.status, 400, 'REST query cannot forge a private Local API context');
+  checks.push('http-search-index-projection-and-context-forgery-denied');
 
   const projectSlug = 'v1-project-' + randomUUID() + '-Dự án %2F ';
   const projectTitle = 'Fixture HTTP project ' + randomUUID();

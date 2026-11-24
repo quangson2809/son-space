@@ -17,6 +17,7 @@ export async function listPublishedPosts(query = '', page = 1, limit = 12) {
   const payload = await getPayload({ config });
   const term = normalizeSearch(query);
   return payload.find({ collection: 'posts', overrideAccess: false, draft: false,
+    context: { v1PublicSearch: true },
     where: term ? { searchText: { contains: term } } : undefined,
     sort: '-publishedAt', page, limit, depth: 0,
     select: { title: true, slug: true, excerpt: true, publishedAt: true, publicUpdatedAt: true },

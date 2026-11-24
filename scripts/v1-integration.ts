@@ -37,6 +37,7 @@ try {
   assert.ok(post.publishedAt && post.publicUpdatedAt);
   const firstDate = post.publishedAt, firstUpdate = post.publicUpdatedAt;
   assert.ok((await listPublishedPosts('sinh vien dau tu alpha ' + suffix)).docs.some(p => p.id === post.id));
+  assert.ok((await listPublishedPosts('sinh vien dau tu alpha ' + suffix)).docs.every(p => !Object.hasOwn(p, 'searchText')));
   await payload.update({ collection: 'posts', id: post.id, draft: true, user: owner, overrideAccess: false,
     data: { title: 'Bí mật beta ' + suffix, _status: 'draft' } });
   assert.ok(!(await listPublishedPosts('bi mat beta ' + suffix)).docs.some(p => p.id === post.id));

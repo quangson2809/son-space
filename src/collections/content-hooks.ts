@@ -23,16 +23,13 @@ export const maintainPublication: CollectionBeforeChangeHook = ({ data, original
 export const stableSlug: Field = {
   name: 'slug', type: 'text', required: true, unique: true,
   admin: { description: 'Giữ nguyên đường dẫn sau khi xuất bản.' },
-  validate: (value: unknown) => {
-    if (!value || typeof value !== 'string') return 'Nhập đường dẫn bài viết.';
-    return true;
-  },
 };
 
 export const publicationFields: Field[] = [
   { name: 'publishedAt', label: 'Xuất bản lần đầu', type: 'date', admin: { readOnly: true }, access: { update: () => false } },
   { name: 'publicUpdatedAt', label: 'Cập nhật bản công khai', type: 'date', admin: { readOnly: true }, access: { update: () => false } },
-  { name: 'searchText', type: 'textarea', admin: { hidden: true }, access: { read: () => false, update: () => false } },
+  { name: 'searchText', type: 'textarea', admin: { hidden: true },
+    access: { read: ({ req }) => req.context.v1PublicSearch === true, update: () => false } },
 ];
 
 export function approvedURL(value: unknown): true | string {

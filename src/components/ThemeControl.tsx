@@ -16,7 +16,10 @@ export function ThemeControl() {
     try { localStorage.setItem('son-space-theme', value); } catch { /* Tùy chọn vẫn áp dụng trong phiên trang. */ }
   }
   return <label className="theme-control"><span className="sr-only">Giao diện</span>
-    <select aria-label="Giao diện" value={theme} onChange={event => change(event.target.value as Theme)}>
+    <select aria-label="Giao diện" value={theme} onChange={event => {
+      const value = event.target.value;
+      if (value === 'system' || value === 'light' || value === 'dark') change(value);
+    }}>
       <option value="system">Tự động</option><option value="light">Sáng</option><option value="dark">Tối</option>
     </select></label>;
 }

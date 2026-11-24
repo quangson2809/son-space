@@ -10,11 +10,12 @@ export const readSiteProfile = cache(async () => {
 
 export async function listPublishedProjects(page = 1, limit = 12, ids?: number[]) {
   const payload = await getPayload({ config });
+  const selected = ids?.slice(0, limit);
   const result = await payload.find({ collection: 'projects', overrideAccess: false, draft: false, page, limit, depth: 0,
-    where: ids?.length ? { id: { in: ids } } : undefined,
+    where: selected?.length ? { id: { in: selected } } : undefined,
     sort: '-publishedAt', select: { title: true, slug: true, summary: true, projectState: true, contribution: true },
   });
-  if (ids?.length) result.docs.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+  if (selected?.length) result.docs.sort((a, b) => selected.indexOf(a.id) - selected.indexOf(b.id));
   return result;
 }
 
