@@ -28,19 +28,19 @@ push=false và disableCreateDatabase=true. Migration do Payload sinh/review, 10 
 |---|---|
 | App role → DB thật | PASS qua Payload từ Vercel; health 200, current_user/current_database đúng |
 | CA/hostname TLS | PASS ứng dụng→pooler; thiếu CA và sai hostname bị từ chối |
-| Pooler→PostgreSQL | OPEN: pg_stat_ssl trả false; cần SSL enforcement và kiểm lại trước owner/nội dung thật |
-| Bootstrap/quyền | PASS server: bootstrap riêng + native login bằng fixture, create bypass bị chặn; chưa tạo owner của Sơn |
+| Pooler→PostgreSQL | PASS sau khi Sơn bật Enforce SSL; health và kiểm DB thật trả upstream SSL=true |
+| Bootstrap/quyền | PASS server/HTTP: first-register bị chặn, login cookie thật; đã bootstrap owner riêng sau khi dọn fixture |
 | Lưu/rời thao tác/mở lại | PASS Local API: rich text JSON fixture lưu và đọc lại; chưa là thao tác editor/browser |
 | Khách đọc nháp/versions/ghi | PASS Local API; HTTP /api/users trả 403, /api/posts trả danh sách rỗng sau dọn fixture |
 | Publish/nháp sửa/publish cập nhật | PASS Local API: public giữ bản cũ đến publish lại; draft=true không làm lộ bản sửa |
 | Xuất/nhập body JSON | PASS cùng DB, cấu trúc giữ nguyên; chưa là restore DB/phiên bản/media vào kho biệt lập |
 | RLS/Data API | 10 bảng owner app role, RLS=true, anon/authenticated SELECT=false; 10 INFO no-policy có chủ đích deny-all |
-| Dọn fixture | PASS: users/posts/_posts_v đều 0 sau test; không để account mặc định |
-| Type/build/CI/HTTP | CI + build Preview qua tại source de2bd34; URL/commit cụ thể ở delivery register |
-| Browser/editor/mobile/UAT | NOT_RUN; host/browser hiện không có để thao tác, chưa có tài khoản Sơn |
-| Rich text đầy đủ, private preview renderer, lỗi lưu UI, Word/Notion/media, full restore | NOT_RUN/chưa triển khai trong lát thử này |
+| Dọn fixture | PASS: users/posts/_posts_v về 0 sau test; sau đó bootstrap một owner thật, posts/versions vẫn 0 |
+| Type/build/CI/HTTP | CI + build Preview qua tại source aab8a1e; URL/commit cụ thể ở delivery register |
+| Browser/editor/mobile/UAT | NOT_RUN; chưa có kiểm thao tác browser; tài khoản owner Preview đã tạo |
+| Định dạng mở rộng, lỗi lưu UI, Word/Notion/media, full restore | NOT_RUN/chưa triển khai trong lát thử này; renderer/private preview đã có HTTP checks |
 
-Fixture “Tổng quan thị trường IT” trong server test dùng đoạn text Lexical có nhãn; không nhận là kiểm đủ heading/list/link/quote/code/bảng/ảnh/video hoặc nội dung nghiên cứu thật đã duyệt.
+Fixture “Tổng quan thị trường IT” hiện được chuyển từ HTML sang Lexical, gồm heading, bold/italic, inline code, link, hai kiểu list và quote. Đã thử chuyển đổi/render/lưu/mở lại/publish qua server và HTTP; bảng/code block/media, clipboard và thao tác editor/browser vẫn phải kiểm riêng. Đây là fixture, không phải nghiên cứu nội dung thật đã duyệt.
 
 ## Cách vận hành lượt kiểm chứng
 
@@ -50,7 +50,7 @@ Preview dùng source API files từ đúng thư mục spike với SHA Git gắn 
 
 ## Điều kiện tiếp tục
 
-Bật/kiểm SSL enforcement → bootstrap owner bằng email/password riêng → browser thử định dạng/lưu/mở lại/preview → thử lỗi và renderer dùng chung → export/restore theo scope → Sơn đánh giá thao tác. PW-15 chưa Done, ADR 0003 vẫn Selected for PW-15; S01 chưa Active. Không cần hỏi lại stack/provider/CI đã chọn.
+SSL và owner đã thiết lập; renderer dùng chung/public/private preview đã có kiểm HTTP. Tiếp theo: Sơn/browser thử định dạng/lưu/mở lại/preview, lỗi UI và clipboard → export/restore đúng phạm vi → đánh giá thao tác. PW-15 chưa Done, ADR 0003 vẫn Selected for PW-15; S01 chưa Active. Không cần hỏi lại stack/provider/CI đã chọn.
 
 Ngân sách production chưa chốt không chặn thử dev, nhưng vẫn phải giải trước thuê hoặc phát hành. Provider media và importer mới theo quyết định riêng; không thêm thư viện nhập/test runner ngoài stack đã duyệt.
 
@@ -58,4 +58,10 @@ Nguồn: [Payload installation](https://payloadcms.com/docs/getting-started/inst
 
 ## Dependency audit còn mở
 
-Audit riêng báo 8 package bị đánh dấu (5 moderate, 3 high), high thuộc chuỗi Lexical/happy-dom. [Hồ sơ audit/phương án](pw-15-dependency-audit.md) phân biệt khả năng tiếp cận và phạm vi chưa kiểm; chưa áp dụng force/downgrade/override. Đây là việc cần xử lý trước dữ liệu/owner thật và ra mắt, không thay bằng CI type/build xanh.
+Audit trước vá có 5 moderate/3 high. Bản override happy-dom 21.0.4 trong spike đã kiểm, hiện còn 5 moderate/0 high/0 critical. [Hồ sơ audit](pw-15-dependency-audit.md) và JSON đầy đủ giữ phạm vi/giới hạn; CI chặn high/critical. Moderate ở tooling còn cần rà trước Production.
+
+## Renderer và kiểm HTTP bổ sung
+
+Article.tsx dùng chung cho /bai-viet/[slug] và /xem-truoc/[id]. Public đọc projection published qua Local API overrideAccess=false; private xác thực cookie ở server, truyền user và draft=true, không cache public. Admin preview dẫn tới ID bài đã lưu. Types được Payload sinh từ collections; không dùng declaration giả để vượt strict typecheck.
+
+vercel.json chạy verify:preview → Next build → verify:http. Verifier HTTP mở Next production server chỉ trên loopback, dùng fixture/password ngẫu nhiên riêng, đi qua REST auth cookie/create/save/publish, kiểm trang public/private, escaping, no-store, phiên bản công khai cũ và chặn khách. Dọn đúng fixture và dừng process đã tạo trong finally. Đây là HTTP/SSR, chưa là trình duyệt hoặc UAT.

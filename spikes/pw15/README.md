@@ -27,7 +27,7 @@ npm run verify:preview tạo tài khoản và bài fixture có ID riêng, dùng 
 
 npm run bootstrap là lệnh riêng, không nằm trong build hoặc REST. Chạy trong môi trường server riêng có VERCEL_ENV=preview, đúng DB dev và PW15_OWNER_EMAIL/PW15_OWNER_PASSWORD được cấp riêng. Lệnh kiểm upstream SSL, từ chối khi đã có tài khoản và dùng context nội bộ để tạo owner. Không gửi mật khẩu trong chat hoặc commit env; không in credential ra log.
 
-Luồng đăng ký đầu tiên của Payload dùng overrideAccess=true; beforeChange chặn tạo users nếu thiếu context bootstrap riêng, kể cả luồng đó. Tài khoản fixture đã được dọn; chưa tạo owner của Sơn. Email delivery/chức năng phục hồi tài khoản chưa cấu hình và không được coi dùng được.
+Luồng đăng ký đầu tiên của Payload dùng overrideAccess=true; beforeChange chặn tạo users nếu thiếu context bootstrap riêng, kể cả luồng đó. Tài khoản fixture đã được dọn; owner của Sơn đã tạo qua bootstrap riêng sau kiểm thử. Email delivery được tắt bằng adapter fail-fast, không fallback ghi reset email/token ra console; email recovery chưa hỗ trợ.
 
 ## Migration và phục hồi
 
@@ -39,4 +39,14 @@ Không chạy down/reset/fresh trên dữ liệu thật: migration down ban đ�
 
 [PW-15](../../docs/04-architecture/pw-15-experiment.md) và [delivery register](../../docs/05-agile/delivery-register.md) giữ kết quả gắn commit/deployment. CI, typecheck, test server và HTTP smoke không thay browser/editor/UAT. Preview giữ Vercel Protection/noindex.
 
-Tại lần kiểm ngày 24/11/2026: ứng dụng→pooler xác thực TLS thành công; pooler→PostgreSQL trả SSL=false. Cần bật Enforce SSL on incoming connections ở DB thử và kiểm lại trước tài khoản/nội dung thật. Không promote Production.
+Lượt kiểm tiếp theo sau khi Sơn bật Enforce SSL: health trả 200, verify-full và upstreamTLS=true; DB test bắt buộc upstream SSL. Owner đã bootstrap riêng; không promote Production.
+
+## Bản vá và luồng đọc/preview
+
+Override chỉ @lexical/headless → happy-dom 21.0.4; phần còn lại của bộ Next/Payload giữ nguyên. Audit còn 5 moderate, 0 high/critical; CI chặn high/critical. Bộ định dạng heading/bold/italic/inline-code/link/list/quote đã qua chuyển đổi, render và persistence. Browser/clipboard/UAT còn mở.
+
+/bai-viet/[slug] là trang published; /xem-truoc/[id] là bản lưu nháp chỉ owner có cookie. Dùng chung Article/RichText. Native Admin Preview dùng ID đã lưu. Next production HTTP verifier chạy sau build, chỉ listen loopback, tạo/dọn fixture riêng; không có endpoint test public.
+
+## Bootstrap job riêng đã dùng
+
+npm run bootstrap:job gọi bootstrap-owner rồi ghi receipt tĩnh trong .next/owner-bootstrap-receipt. Cấu hình vercel.bootstrap.json được chọn riêng cho lượt vận hành, thay vercel.json trong gói upload với metadata dirty=true/configurationFile rõ; không dùng làm cấu hình web chính. Job chỉ Preview, kiểm đúng DB/upstream SSL/countUsers=0 và không in credential. Receipt tĩnh không chứa email/password hoặc API bootstrap. Khi owner đã tồn tại không chạy lại để thay mật khẩu. Biến PW15_OWNER_PASSWORD có thể được operator xóa sau bootstrap; không nhận đã xóa khi chưa thực hiện.

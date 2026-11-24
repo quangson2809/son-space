@@ -14,7 +14,7 @@ Next.js/React/TypeScript cho web, Payload cho Admin/auth/access/draft/API, Lexic
 
 ## Vì sao chưa xác minh để tích hợp
 
-Sơn đã chọn stack và thay provider DB thử sang Supabase PostgreSQL ngày 24/11/2026. Đã có bộ phiên bản/lockfile, app connection và test server lưu/quyền/publish trên Preview; còn upstream SSL, đánh giá editor/browser, renderer/preview, lỗi lưu UI và phục hồi đầy đủ. Provider/budget production và media vẫn chưa chốt. Không dùng sự tồn tại của tài liệu công cụ làm bằng chứng vận hành của dự án.
+Sơn đã chọn stack và thay provider DB thử sang Supabase PostgreSQL ngày 24/11/2026. Đã có bộ phiên bản/lockfile, app connection và test server lưu/quyền/publish trên Preview; SSL đã xác minh, renderer/private preview đã được kiểm HTTP; còn đánh giá editor/browser/clipboard, lỗi lưu UI và phục hồi đầy đủ. Provider/budget production và media vẫn chưa chốt. Không dùng sự tồn tại của tài liệu công cụ làm bằng chứng vận hành của dự án.
 
 ## Phép thử để chốt
 
@@ -61,3 +61,7 @@ Theo yêu cầu “thay neon bằng supabase”, Supabase PostgreSQL thay Neon; 
 ## Kết quả tích hợp bước đầu — 24/11/2026
 
 [E-PW15-DB-01](../../05-agile/delivery-register.md) ghi CI/build/server/HTTP và giới hạn. Giữ Selected for PW-15: chưa chấp nhận toàn bộ nền khi chưa có browser/UAT, renderer, lỗi UI và phục hồi phù hợp. Importer/media không được nhận hoàn tất từ test JSON body cùng DB.
+
+## Kết quả tiếp theo — 24/11/2026
+
+Đã kiểm TLS cả hai chặng, xử lý high bằng bản vá dependency đã có, dựng renderer chung/trang đọc/private preview và bootstrap owner thật. Các kiểm server/HTTP/DOM không thay browser/editor UAT. Giữ Selected for PW-15, không tự chuyển Accepted hoặc kích hoạt Sprint. Bằng chứng chi tiết ở delivery register.

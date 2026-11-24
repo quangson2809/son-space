@@ -190,3 +190,34 @@ Source **de2bd34b42751a70063dfa31e2eec17cea19d304** có native schema snapshot, 
 Deployment **dpl_9STkYjGYPuKNmYi9zNTQUhLWf5Zk**, [Preview bàn giao](https://son-personal-mq9lepq86-quangson2809s-projects.vercel.app/), READY, target null, metadata trùng source SHA. Snapshot no-diff PASS, migration idempotent không chạy lại initial, 10 server checks PASS; import map và Next build qua. HTTP /health 200 (upstreamTLS vẫn false), /api/posts/versions 403, /admin 200 trả HTML; không nhận HTTP này là browser/UAT. Query cuối users/posts/_posts_v đều 0; payload_migrations count 1.
 
 [Npm audit riêng](../04-architecture/pw-15-dependency-audit.md) phát hiện 5 moderate/3 high trên các package liên quan; chưa vá, chưa nhận vulnerability reachability đã kiểm hết. Diagnostic deployment dpl_EcoHp9fw85NGbsdFY1esThqDZ12g trả exit 1 có chủ đích do audit; không có app/migration/test DB và không thay Preview ứng dụng READY. Giữ cổng dữ liệu thật/owner/phát hành cho đến xử lý các điểm còn mở. Bản cập nhật sau de2bd34 chỉ tài liệu, không thay runtime deployment này.
+
+
+## E-PW15-SSL-02 — SSL, bản vá và luồng biên tập Preview, 24/11/2026
+
+Sơn xác nhận đã bật Enforce SSL. Kiểm lại từ deployment cũ de2bd34 trả /health 200, verify-full/upstreamTLS=true; không chỉ dựa vào trạng thái Dashboard. Supabase vẫn ACTIVE_HEALTHY. Không tạo database, đổi gói hoặc thay Production.
+
+### Source và kiểm chứng
+
+- Khôi phục workspace mới từ branch feature/pw15-payload-spike tại b062525, đối chiếu 121/121 SHA blob, giữ các bản cũ. Không ghi đè bản cũ hoặc rewrite lịch sử.
+- Security commit **77c3db9f66418f1d8d118de8cd3a4c9e4ad10ffa**: override giới hạn happy-dom 21.0.4, type sinh từ Payload, CI audit high/critical, TLS guard và email adapter fail-fast.
+- Source UI/HTTP sau chuẩn hóa fixture JSON: **aab8a1e2c3aff40812ca0a70d822ccb635e0de23**; [CI 45361888583](https://github.com/quangson2809/son-space/actions/runs/45361888583) completed/success.
+- Deployment ứng dụng **dpl_2n7xtQk9vTsAD3nkkPXAyvhUNoY7**, [Preview](https://son-personal-29vp1oq9z-quangson2809s-projects.vercel.app/), READY, target null, Git metadata đúng source SHA.
+- Typecheck local PASS; npm audit --audit-level=high --json exit 0, 5 moderate/0 high/0 critical; [JSON audit](../04-architecture/evidence/pw15-npm-audit.json) lưu đầy đủ. So lock chỉ happy-dom 20.14.6→21.0.4 đổi version. Không dùng --force/downgrade CMS.
+- HTML→Lexical→React PASS cho 8 nhóm định dạng và escaping code. Input fixture chuẩn JSON trước lưu vì undefined không thuộc JSON; vẫn giữ deep equality sau lưu/mở lại.
+- Schema snapshot no-diff PASS, migration cũ không chạy lại; không thêm schema/DB. Có 11 nhóm kiểm server PASS, gồm app role, upstream SSL, negative CA/hostname, bootstrap/login fixture, nháp/quyền/publish/republish và body JSON round-trip.
+- Có 7 nhóm HTTP/SSR PASS trên Next production server loopback: chặn first-register, login cookie thật, REST tạo nháp rich text, private preview owner-only/no-store/không serialize email, public renderer/escaping/noindex, giữ revision cũ khi nháp sửa + chặn khách, republish cập nhật public.
+- Sau các test và trước bootstrap thật: users/posts/_posts_v đều 0. Không suy HTTP/DOM thành browser, clipboard hoặc UAT.
+
+### Owner thật qua job riêng
+
+Sơn cung cấp email riêng và đặt PW15_OWNER_PASSWORD. Metadata xác nhận password sensitive, chỉ target preview; không đọc giá trị. Email chỉ lưu ở server Preview, không ghi vào Git như thông tin liên hệ công khai.
+
+Ops source **9ad968e29f59ae833a72ae2eec116c9114ddc63b**, [CI 45362805058](https://github.com/quangson2809/son-space/actions/runs/45362805058) completed/success. Job **dpl_9o6ZZbezMNHuEMXTWyv9ijtmaACM** READY, target null; dùng vercel.bootstrap.json được chọn riêng với metadata dirty=true/configurationFile rõ. Job chạy private bootstrap rồi chỉ xuất receipt tĩnh; không có API bootstrap, không đổi cấu hình web chính. Build log chỉ báo owner created, không có credential.
+
+DB xác nhận users_count=1, owner_count=1 theo email đã cung cấp, hash/salt được khởi tạo. Không đọc giá trị hash/salt hoặc nhận Sơn đã đăng nhập. Bootstrap từ chối owner đã tồn tại; không dùng lại job để reset mật khẩu.
+
+### Kết luận đúng phạm vi
+
+SSL được kiểm ở cả hai chặng; phía client xác minh CA/hostname, pg_stat_ssl chứng minh upstream có mã hóa, không tự khẳng định chế độ xác minh certificate nội bộ của pooler. Current /health trả 200/verify-full/upstreamTLS=true. Shared Article/RichText, /bai-viet/[slug], /xem-truoc/[id] và Native Admin Preview đã có source/HTTP checks.
+
+Còn browser/editor/clipboard, thao tác lỗi/hết phiên, bảng/code block/media, Word/Notion và full restore DB/versions/media. Moderate ở tooling chưa được vá, cần rà trước Production. PW-15 vẫn In Progress; ADR Selected for PW-15, S01 chưa Active, R1 chưa ra mắt. Production/env/gói và project cũ không thay đổi.

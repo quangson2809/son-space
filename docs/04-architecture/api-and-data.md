@@ -100,3 +100,7 @@ Collections/globals là nguồn schema ứng dụng; migration được sinh, đ
 Khi chuyển prototype: chỉ đưa bài mẫu vào fixture/test có nhãn; nội dung thật cần duyệt. Search được tạo từ projection public khi dữ liệu thay đổi, không giữ JSON sửa tay làm nguồn chuẩn. Export cần bảo toàn body structure, phiên bản cần giữ, file và quan hệ.
 
 Quy tắc xóa/ẩn, đổi slug và giữ version là D-22; chưa làm chức năng phá hủy dữ liệu trước quyết định. [Runbook](deployment-and-operations.md) quy định migration, rollback code và restore riêng biệt.
+
+## Ánh xạ đã triển khai trong PW-15
+
+/bai-viet/[slug] đọc chỉ published qua projection title/excerpt/body; /xem-truoc/[id] xác thực cookie Payload ở server trước đọc draft bằng user context và overrideAccess=false. Hai đường dùng Article/RichText chung, dynamic/no public cache; tài khoản không đi trong props của renderer. Admin preview dùng ID bài đã lưu. REST gốc Payload được kiểm trực tiếp bằng cookie; type dữ liệu sinh từ collections ở spikes/pw15/src/payload-types.ts. Những phần model đích khác trong tài liệu này vẫn là đề xuất/chưa triển khai.

@@ -1,8 +1,8 @@
 # PW-15 — Dependency audit, 24/11/2026
 
-Kiểm tra package-lock ở source de2bd34b42751a70063dfa31e2eec17cea19d304. Audit riêng, không thay dependency hoặc cấu hình sản phẩm. Chưa nhận bộ package sạch lỗ hổng để dùng nội dung thật/ra mắt.
+Bản ban đầu kiểm package-lock de2bd34. Đợt tiếp theo trong spike đã ghim happy-dom 21.0.4 qua override giới hạn ở @lexical/headless; Next/Payload/provider không đổi. Hiện audit còn **5 moderate, 0 high, 0 critical**. Không nhận toàn bộ dependency đã sạch hoặc sản phẩm đã sẵn sàng Production.
 
-## Bằng chứng và cách hiểu
+## Lịch sử audit trước bản vá
 
 Vercel diagnostic deployment dpl_EcoHp9fw85NGbsdFY1esThqDZ12g chỉ có package.json/lock và cấu hình audit: npm ci --ignore-scripts --no-audit --no-fund, rồi npm audit --json. Không có app, migration hoặc test DB; không gửi credential DB vào audit. Lượt diagnostic kết thúc ERROR vì npm audit trả exit 1, đúng kết quả phát hiện cảnh báo; không nhầm với Preview ứng dụng READY.
 
@@ -22,7 +22,7 @@ Code spike chưa có server import Word/Notion/HTML, không bật JavaScript eva
 
 CI type/build/persistence đã qua không thay kiểm tra bảo mật dependency. Không chạy npm audit fix --force: đề xuất tự động có thể hạ Payload richtext về 3.78.0, làm lệch bộ 3.94.1 đang khóa.
 
-## Phương án xử lý để review trước áp dụng
+## Các phương án đã xem xét trước phép thử
 
 | Phương án | Lợi ích | Đánh đổi / kiểm chứng cần có |
 |---|---|---|
@@ -33,3 +33,15 @@ CI type/build/persistence đã qua không thay kiểm tra bảo mật dependency
 Không thay CMS/provider/ORM hoặc thêm package mới chỉ để xóa số cảnh báo. Nếu lựa chọn làm đổi bộ công nghệ/khả năng biên tập thì trình Sơn đầy đủ tác động trước tích hợp. Khuyến nghị nghiên cứu/phép thử override trước; chưa ghi thành quyết định đã duyệt hoặc đã vá.
 
 Trước dữ liệu thật/owner và phát hành: giải high ở đường liên quan, đánh giá moderate, kiểm lại audit và hành vi. [PW-15](pw-15-experiment.md), [bằng chứng](../05-agile/delivery-register.md).
+
+## Bản vá đã kiểm trong PW-15
+
+package.json dùng overrides riêng cho @lexical/headless → happy-dom=21.0.4. So sánh lock cho thấy chỉ một package đổi version: happy-dom 20.14.6 → 21.0.4; không dùng --force, không hạ Payload/Lexical hoặc đổi provider. Node engine >=20 phù hợp Node 24.22.3 hiện hành.
+
+Clean npm ci, strict typecheck, Payload HTML→Lexical→React (heading, bold, italic, inline code, link, hai kiểu list, quote), code escaping, schema snapshot no-diff, DB persistence/quyền/publish và Next production HTTP/SSR đã được kiểm. Fixture được chuẩn hóa thành JSON trước khi lưu vì undefined không phải dữ liệu JSON; phép so sánh sâu sau lưu/mở lại vẫn giữ nguyên.
+
+[npm audit JSON sau vá](evidence/pw15-npm-audit.json) giữ kết quả đầy đủ: 5 moderate/0 high/0 critical; npm audit --audit-level=high trả exit 0. CI bổ sung bước chặn high/critical, không ẩn moderate hoặc tự đổi tiêu chí thành sạch mọi mức.
+
+Năm moderate còn ở chuỗi drizzle-kit/@esbuild-kit/esbuild cũ. Code/config hiện không chạy esbuild serve; advisory này thuộc development server. Đây là đánh giá phạm vi PW-15, chưa phải vá các package moderate. Cần rà lại trước Production hoặc khi thay toolchain; không ép API esbuild khác vào loader cũ chỉ để xóa số cảnh báo.
+
+Override vượt dải ^20.9.0 của dependency gián tiếp nên vẫn cần browser/editor/clipboard UAT và theo dõi bản upstream hỗ trợ bản vá. Không nhận test DOM chạy server là browser. Các đoạn ghi chưa áp dụng ở phần phương án phía trên mô tả thời điểm trước phép thử này.
