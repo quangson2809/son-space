@@ -11,7 +11,7 @@ const payload = await getPayload({ config });
 const suffix = randomUUID();
 const prefix = 'Fixture V1 ' + suffix;
 const posts: number[] = [], projects: number[] = [];
-let userID: number | undefined, profileID: number | undefined;
+let userID: number | undefined;
 const checks: string[] = [];
 const baseline = (await payload.db.pool.query('SELECT id, md5(row_to_json(p)::text) fingerprint FROM posts p ORDER BY id')).rows;
 const profileWasEmpty = Number((await payload.db.pool.query('SELECT count(*) n FROM site_profile')).rows[0].n) === 0;
@@ -76,9 +76,8 @@ try {
   checks.push('project-draft-publish-public-snapshot-and-url-validation');
 
   if (profileWasEmpty) {
-    const draftProfile = await payload.updateGlobal({ slug: 'site-profile', user: owner, overrideAccess: false, draft: true,
+    await payload.updateGlobal({ slug: 'site-profile', user: owner, overrideAccess: false, draft: true,
       data: { name: prefix + ' PRIVATE', introduction: prefix + ' PRIVATE', _status: 'draft' } });
-    profileID = draftProfile.id;
     const anonymousDraft = await payload.findGlobal({ slug: 'site-profile', overrideAccess: false, draft: true });
     assert.ok(!JSON.stringify(anonymousDraft).includes(prefix));
     assert.equal(await readSiteProfile(), null);
@@ -101,11 +100,13 @@ try {
   }
 } finally {
   try {
-    // Global chỉ được ghi thử khi bảng ban đầu rỗng; xóa đúng ID và nhãn fixture.
-    if (profileID !== undefined) {
+    // Global không trả ID như collection; chỉ dọn nhãn UUID riêng khi bảng ban đầu rỗng.
+    if (profileWasEmpty) {
       await payload.db.pool.query('DELETE FROM _site_profile_v WHERE version_name = ANY($1::text[])', [[prefix, prefix + ' PRIVATE']]);
-      const removed = await payload.db.pool.query('DELETE FROM site_profile WHERE id=$1 AND name = ANY($2::text[])', [profileID, [prefix, prefix + ' PRIVATE']]);
-      assert.equal(removed.rowCount, 1, 'Only the newly created fixture global may be removed');
+      const removed = await payload.db.pool.query('DELETE FROM site_profile WHERE name = ANY($1::text[])', [[prefix, prefix + ' PRIVATE']]);
+      assert.ok((removed.rowCount ?? 0) <= 1, 'Only the newly created fixture global may be removed');
+      assert.equal(Number((await payload.db.pool.query('SELECT count(*) n FROM site_profile')).rows[0].n), 0, 'Fixture global must be removed');
+      assert.equal(Number((await payload.db.pool.query('SELECT count(*) n FROM _site_profile_v')).rows[0].n), 0, 'Fixture global versions must be removed');
     }
     for (const id of projects.reverse()) await payload.delete({ collection: 'projects', id, overrideAccess: true });
     for (const id of posts.reverse()) await payload.delete({ collection: 'posts', id, overrideAccess: true });

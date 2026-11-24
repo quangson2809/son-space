@@ -31,7 +31,6 @@ let ownerID: string | number | undefined;
 let postID: string | number | undefined;
 let cookie = '';
 const extraProjectIDs: number[] = [];
-let fixtureProfileID: number | undefined;
 const profileMarker = 'Fixture HTTP profile ' + randomUUID();
 const profileEmpty = Number((await payload.db.pool.query('SELECT count(*) n FROM site_profile')).rows[0].n) === 0;
 const extraPostIDs: (string | number)[] = [];
@@ -204,7 +203,6 @@ try {
     const draftGlobal = await request('/api/globals/site-profile?draft=true', { method: 'POST', owner: true,
       data: { name: profileMarker + ' PRIVATE', introduction: profileMarker + ' PRIVATE', _status: 'draft' } });
     assert.equal(draftGlobal.status, 200);
-    fixtureProfileID = (await draftGlobal.json()).result.id;
     const guestDraft = await request('/api/globals/site-profile?draft=true');
     assert.ok(!(await guestDraft.text()).includes(profileMarker), 'Global REST must hide drafts');
     assert.ok(!(await (await request('/ve-son')).text()).includes(profileMarker));
@@ -239,10 +237,12 @@ try {
       const leftover = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1, overrideAccess: true });
       ownerID = leftover.docs[0]?.id;
     }
-    if (fixtureProfileID !== undefined) {
+    if (profileEmpty) {
       await payload.db.pool.query('DELETE FROM _site_profile_v WHERE version_name = ANY($1::text[])', [[profileMarker, profileMarker + ' PRIVATE']]);
-      const removed = await payload.db.pool.query('DELETE FROM site_profile WHERE id=$1 AND name = ANY($2::text[])', [fixtureProfileID, [profileMarker, profileMarker + ' PRIVATE']]);
-      assert.equal(removed.rowCount, 1, 'Delete only the newly created fixture global');
+      const removed = await payload.db.pool.query('DELETE FROM site_profile WHERE name = ANY($1::text[])', [[profileMarker, profileMarker + ' PRIVATE']]);
+      assert.ok((removed.rowCount ?? 0) <= 1, 'Delete only the newly created fixture global');
+      assert.equal(Number((await payload.db.pool.query('SELECT count(*) n FROM site_profile')).rows[0].n), 0, 'Fixture global must be removed');
+      assert.equal(Number((await payload.db.pool.query('SELECT count(*) n FROM _site_profile_v')).rows[0].n), 0, 'Fixture global versions must be removed');
     }
     for (const id of extraProjectIDs) await payload.delete({ collection: 'projects', id, overrideAccess: true });
     for (const id of extraPostIDs) await payload.delete({ collection: 'posts', id, overrideAccess: true });
