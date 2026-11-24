@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { mkdtemp, readFile, writeFile, unlink, rmdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import type { Post } from '../src/payload-types';
 import { checkServerIdentity } from 'node:tls';
 import { getPayload } from 'payload';
 import config from '../src/payload.config';
@@ -15,6 +19,13 @@ const password = randomBytes(36).toString('base64url');
 const createdPosts: (string | number)[] = [];
 let ownerID: string | number | undefined;
 const checks: string[] = [];
+let exportDirectory: string | undefined;
+const fingerprintSQL = `select
+  (select coalesce(jsonb_agg(jsonb_build_array(id, md5(row_to_json(p)::text)) order by id), '[]') from public.posts p) as posts,
+  (select coalesce(jsonb_agg(jsonb_build_array(id, md5(row_to_json(v)::text)) order by id), '[]') from public._posts_v v) as versions`;
+const baseline = (await payload.db.pool.query(fingerprintSQL)).rows[0];
+const contentOf = (post: Post) => ({ title: post.title, slug: post.slug,
+  excerpt: post.excerpt, body: post.body, _status: post._status });
 const forbidden = (error: unknown) => (error as { status?: number }).status === 403;
 const hidden = (error: unknown) => [403, 404].includes((error as { status: number }).status);
 const body = await createRichTextFixture();
@@ -96,16 +107,70 @@ try {
   assert.equal(updated.title, changedTitle);
   checks.push('republish-updates-public-revision');
 
-  const exportBody = JSON.parse(JSON.stringify(reopened.body));
-  const restored = await payload.create({ collection: 'posts', user: owner, overrideAccess: false, draft: true,
-    data: { title: 'Fixture — Bản nhập lại', slug: 'pw15-restored-' + suffix, excerpt: post.excerpt, body: exportBody } });
+  const draftTitle = 'Fixture — Bản nháp cần phục hồi';
+  await payload.update({ collection: 'posts', id: post.id, user: owner, overrideAccess: false,
+    draft: true, data: { title: draftTitle, _status: 'draft' } });
+  const publishedState = contentOf(await payload.findByID({
+    collection: 'posts', id: post.id, overrideAccess: false }));
+  const draftState = contentOf(await payload.findByID({
+    collection: 'posts', id: post.id, user: owner, overrideAccess: false, draft: true }));
+  exportDirectory = await mkdtemp(path.join(tmpdir(), 'son-space-pw15-article-'));
+  const exportPath = path.join(exportDirectory, 'article.json');
+  const serialized = JSON.stringify({ format: 'pw15-article-fixture-v1',
+    published: publishedState, draft: draftState });
+  await writeFile(exportPath, serialized, { encoding: 'utf8', mode: 0o600 });
+  const diskCopy = await readFile(exportPath, 'utf8');
+  assert.equal(createHash('sha256').update(diskCopy).digest('hex'),
+    createHash('sha256').update(serialized).digest('hex'));
+  const exported = JSON.parse(diskCopy) as { format: string;
+    published: ReturnType<typeof contentOf>; draft: ReturnType<typeof contentOf> };
+  assert.equal(exported.format, 'pw15-article-fixture-v1');
+  checks.push('article-json-file-export-and-checksum');
+
+  // Chỉ xóa ID fixture vừa tạo; không thao tác bài thật.
+  await payload.delete({ collection: 'posts', id: post.id, overrideAccess: true });
+  createdPosts.splice(createdPosts.indexOf(post.id), 1);
+  await assert.rejects(payload.findByID({ collection: 'posts', id: post.id,
+    user: owner, overrideAccess: false, draft: true }), hidden);
+  const restored = await payload.create({ collection: 'posts', user: owner, overrideAccess: false,
+    data: exported.published });
   createdPosts.push(restored.id);
-  const restoredRead = await payload.findByID({ collection: 'posts', id: restored.id, user: owner, overrideAccess: false, draft: true });
-  assert.deepEqual(restoredRead.body, body);
-  checks.push('body-json-export-and-reimport-same-db');
+  assert.notEqual(restored.id, post.id, 'Restore must create a new record');
+  await payload.update({ collection: 'posts', id: restored.id, user: owner,
+    overrideAccess: false, draft: true, data: exported.draft });
+  const restoredPublished = await payload.findByID({
+    collection: 'posts', id: restored.id, overrideAccess: false });
+  const restoredDraft = await payload.findByID({
+    collection: 'posts', id: restored.id, user: owner, overrideAccess: false, draft: true });
+  assert.deepEqual(contentOf(restoredPublished), exported.published);
+  assert.deepEqual(contentOf(restoredDraft), exported.draft);
+  assert.equal(restoredPublished.title, changedTitle);
+  assert.equal(restoredDraft.title, draftTitle);
+  checks.push('article-restore-after-delete-preserves-public-and-draft');
+  try {
+    const guest = await payload.findByID({ collection: 'posts', id: restored.id,
+      overrideAccess: false, draft: true });
+    assert.notEqual(guest.title, draftTitle);
+  } catch (error) { if (!hidden(error)) throw error; }
+  checks.push('restored-draft-remains-private');
+
 } finally {
-  for (const id of createdPosts.reverse()) await payload.delete({ collection: 'posts', id, overrideAccess: true });
-  if (ownerID !== undefined) await payload.delete({ collection: 'users', id: ownerID, overrideAccess: true });
-  await payload.destroy();
+  try {
+    for (const id of createdPosts.reverse()) await payload.delete({ collection: 'posts', id, overrideAccess: true });
+  } finally {
+    try {
+      if (ownerID !== undefined) await payload.delete({ collection: 'users', id: ownerID, overrideAccess: true });
+      assert.deepEqual((await payload.db.pool.query(fingerprintSQL)).rows[0], baseline,
+        'Existing articles and versions must remain unchanged');
+      checks.push('existing-articles-and-versions-unchanged');
+    } finally {
+      await payload.destroy();
+      if (exportDirectory) {
+        try { await unlink(path.join(exportDirectory, 'article.json')); }
+        catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+        await rmdir(exportDirectory);
+      }
+    }
+  }
 }
-console.log(JSON.stringify({ result: 'PASS', scope: 'PW-15 server integration; excludes browser, editor UAT, full backup/restore', checks, fixturesRemoved: true }));
+console.log(JSON.stringify({ result: 'PASS', scope: 'PW-15 server integration; includes one-article disk export/restore in the same approved DB; excludes browser, editor UAT, historical IDs/timestamps, full DB/media backup/restore', checks, fixturesRemoved: true }));
