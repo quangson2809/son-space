@@ -221,3 +221,15 @@ DB xác nhận users_count=1, owner_count=1 theo email đã cung cấp, hash/sal
 SSL được kiểm ở cả hai chặng; phía client xác minh CA/hostname, pg_stat_ssl chứng minh upstream có mã hóa, không tự khẳng định chế độ xác minh certificate nội bộ của pooler. Current /health trả 200/verify-full/upstreamTLS=true. Shared Article/RichText, /bai-viet/[slug], /xem-truoc/[id] và Native Admin Preview đã có source/HTTP checks.
 
 Còn browser/editor/clipboard, thao tác lỗi/hết phiên, bảng/code block/media, Word/Notion và full restore DB/versions/media. Moderate ở tooling chưa được vá, cần rà trước Production. PW-15 vẫn In Progress; ADR Selected for PW-15, S01 chưa Active, R1 chưa ra mắt. Production/env/gói và project cũ không thay đổi.
+
+## E-PW15-CONTINUE-03 — Đối chiếu bàn giao và chuẩn bị thử editor, 24/11/2026
+
+Đối chiếu trực tiếp PR #3: draft/open, base chore/delivery-foundation, head 24e2744253f38f7222ab5dbc17c54c2cffbf2813; tài liệu E-PW15-SSL-02 đã có trên Git, không phải thay đổi còn nằm riêng ở workspace. Commit này chỉ cập nhật hồ sơ so với 9ad968e; runtime Preview vẫn là aab8a1e.
+
+[CI 45364311538](https://github.com/quangson2809/son-space/actions/runs/45364311538) của head 24e2744 completed/success. Hai job Prototype and plan và Payload spike types đều success, gồm clean install/typecheck và audit gate high/critical. Không nhận các job này đã chạy kiểm browser hoặc DB.
+
+Kiểm lại deployment dpl_2n7xtQk9vTsAD3nkkPXAyvhUNoY7 vẫn READY, target null, Git metadata aab8a1e đúng URL đã bàn giao. GET /health qua connector có xác thực lúc 23:12 ngày 24/11/2026 (Asia/Saigon) trả 200, ready=true, database=connected, tls=verify-full, upstreamTLS=true, Cache-Control=no-store và X-Robots-Tag=noindex,nofollow.
+
+Browser/editor trong lượt này BLOCKED: môi trường không có Playwright dùng được; lần thử khởi chạy Chrome headless qua CDP pipe hết thời gian và không tạo được phiên điều khiển. Không cài thêm package/test runner. Chưa thử đăng nhập CMS, chưa tạo/sửa bài hoặc thay tài khoản/dữ liệu DB trong lượt này. Chuẩn bị [kịch bản thử editor](../04-architecture/pw-15-editor-check.md) từ source collection/renderer và test intent hiện có, phân biệt lớp Vercel với CMS; chờ kết quả thao tác thực tế để kiểm tiếp.
+
+Không thay runtime, env, schema, Production hoặc gói dịch vụ; không bootstrap lại owner, merge PR hoặc nhận PW-15/UAT đã hoàn tất. Full restore vẫn chưa được kiểm chứng.

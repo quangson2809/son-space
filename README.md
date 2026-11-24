@@ -68,3 +68,5 @@ Lịch sử cũ nằm trong Git; không vận hành nhiều bản kế hoạch s
 Mở [CMS Preview](https://son-personal-29vp1oq9z-quangson2809s-projects.vercel.app/admin), đăng nhập bằng email đã cung cấp và mật khẩu Sơn đặt qua Vercel PW15_OWNER_PASSWORD. Trong Posts tạo bài, nhập title/slug/excerpt/body, lưu nháp và dùng Preview. Publish để đọc tại /bai-viet/<slug>; sửa thành nháp giữ bản public cũ đến khi publish lại. Preview riêng dùng /xem-truoc/<id> và cùng renderer.
 
 Source có kiểm server/HTTP/DOM, Sơn chưa nghiệm thu browser/clipboard. Audit hiện 0 high/critical, còn 5 moderate ở tooling; [hồ sơ audit](docs/04-architecture/pw-15-dependency-audit.md). PW-15 In Progress, không phải R1 ra mắt.
+
+[Các bước thử editor trên Preview](docs/04-architecture/pw-15-editor-check.md) hướng dẫn lưu/mở lại, quyền xem trước, publish/nháp sửa, clipboard, lỗi lưu/hết phiên và kiểm tra kích thước/bàn phím. Kết quả thực tế tiếp tục ghi ở delivery register.
