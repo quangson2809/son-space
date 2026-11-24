@@ -9,18 +9,34 @@ import { Posts } from './collections/Posts';
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const secret = process.env.PAYLOAD_SECRET;
 const databaseURL = process.env.DATABASE_URL;
-if (!secret || !databaseURL) {
-  throw new Error('PW-15 requires server-side PAYLOAD_SECRET and DATABASE_URL.');
+const databaseCA = process.env.DATABASE_CA_CERT?.replace(/\\n/g, '\n');
+if (!secret || !databaseURL || !databaseCA) {
+  throw new Error('PW-15 requires server-side PAYLOAD_SECRET, DATABASE_URL and DATABASE_CA_CERT.');
 }
+const connectionURL = new URL(databaseURL);
+if (connectionURL.searchParams.get('sslmode') !== 'verify-full' ||
+  [...connectionURL.searchParams.keys()].some(key => key !== 'sslmode')) {
+  throw new Error('PW-15 expects sslmode=verify-full; TLS trust is configured explicitly.');
+}
+// pg ưu tiên TLS trong URI hơn pool.ssl; bỏ tham số URI để giữ CA và xác minh hostname.
+connectionURL.searchParams.delete('sslmode');
 
 export default buildConfig({
   secret,
-  admin: { user: Users.slug, importMap: { baseDir: directory } },
+  admin: { user: Users.slug, importMap: {
+    baseDir: directory,
+    importMapFile: path.resolve(directory, 'app/(payload)/admin/importMap.ts'),
+  } },
   collections: [Users, Posts],
   editor: lexicalEditor(),
   db: postgresAdapter({
     disableCreateDatabase: true,
-    pool: { connectionString: databaseURL, max: 2, connectionTimeoutMillis: 10000 },
+    pool: {
+      connectionString: connectionURL.href,
+      ssl: { ca: databaseCA, rejectUnauthorized: true },
+      max: 2,
+      connectionTimeoutMillis: 10000,
+    },
     // Chỉ sinh/review migration; không tự đẩy schema lên DB khi chạy dev.
     push: false,
   }),
