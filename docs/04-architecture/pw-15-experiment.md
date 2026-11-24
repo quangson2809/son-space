@@ -36,7 +36,7 @@ push=false và disableCreateDatabase=true. Migration do Payload sinh/review, 10 
 | Xuất/nhập body JSON | PASS cùng DB, cấu trúc giữ nguyên; chưa là restore DB/phiên bản/media vào kho biệt lập |
 | RLS/Data API | 10 bảng owner app role, RLS=true, anon/authenticated SELECT=false; 10 INFO no-policy có chủ đích deny-all |
 | Dọn fixture | PASS: users/posts/_posts_v đều 0 sau test; không để account mặc định |
-| Type/build/CI/HTTP | CI + build Preview qua tại source ac6ce89; URL/commit cụ thể ở delivery register |
+| Type/build/CI/HTTP | CI + build Preview qua tại source de2bd34; URL/commit cụ thể ở delivery register |
 | Browser/editor/mobile/UAT | NOT_RUN; host/browser hiện không có để thao tác, chưa có tài khoản Sơn |
 | Rich text đầy đủ, private preview renderer, lỗi lưu UI, Word/Notion/media, full restore | NOT_RUN/chưa triển khai trong lát thử này |
 
@@ -55,3 +55,7 @@ Bật/kiểm SSL enforcement → bootstrap owner bằng email/password riêng �
 Ngân sách production chưa chốt không chặn thử dev, nhưng vẫn phải giải trước thuê hoặc phát hành. Provider media và importer mới theo quyết định riêng; không thêm thư viện nhập/test runner ngoài stack đã duyệt.
 
 Nguồn: [Payload installation](https://payloadcms.com/docs/getting-started/installation), [Payload PostgreSQL](https://payloadcms.com/docs/database/postgres), [Node distribution](https://nodejs.org/dist/v24.22.3/SHASUMS256.txt), [Supabase kết nối/TLS](supabase-postgres.md), [ADR 0003](adr/0003-content-authoring.md), [test strategy](../05-agile/test-strategy.md).
+
+## Dependency audit còn mở
+
+Audit riêng báo 8 package bị đánh dấu (5 moderate, 3 high), high thuộc chuỗi Lexical/happy-dom. [Hồ sơ audit/phương án](pw-15-dependency-audit.md) phân biệt khả năng tiếp cận và phạm vi chưa kiểm; chưa áp dụng force/downgrade/override. Đây là việc cần xử lý trước dữ liệu/owner thật và ra mắt, không thay bằng CI type/build xanh.

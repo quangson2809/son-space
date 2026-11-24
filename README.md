@@ -26,11 +26,11 @@ Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án 
 | Tạo/lưu/publish | Có cơ chế Payload trong spike; server test lưu/mở lại/quyền/publish đã qua. Editor/browser và renderer chung chưa nghiệm thu |
 | CMS, tài khoản quản trị | Admin/REST đã triển khai trong spike; bootstrap private, fixture đã dọn. Chưa tạo tài khoản thật của Sơn |
 | PostgreSQL thử | Payload từ Vercel đã kết nối son-space-dev, chạy migration 10 bảng; TLS client→pooler xác minh được, upstream SSL còn cần bật/kiểm |
-| GitHub Actions | [Run 45343169598 PASS](https://github.com/quangson2809/son-space/actions/runs/45343169598) tại ac6ce89; prototype/plan/build + clean install/typecheck CMS; không đưa DB secret vào Actions |
+| GitHub Actions | [Run 45344277727 PASS](https://github.com/quangson2809/son-space/actions/runs/45344277727) tại de2bd34; prototype/plan/build + clean install/typecheck CMS; không đưa DB secret vào Actions |
 | Next.js + Payload + PostgreSQL | Đã chọn A, có lockfile và lát tích hợp Preview; [PW-15](docs/04-architecture/pw-15-experiment.md) đang thực hiện, chưa Done |
 | SDLC 3.0 | Hồ sơ thiết kế/kế hoạch mới, chưa phải phần mềm R1 đã nghiệm thu |
 | Sprint | Chưa Active; không tự đặt lịch hoặc sức chứa cho Sơn |
-| Vercel | [CMS Preview kiểm chứng](https://son-personal-j0nf3c1c6-quangson2809s-projects.vercel.app/) READY tại ac6ce89; giữ Protection/noindex. Bản tiếp theo và bằng chứng ở delivery register; chưa promote Production |
+| Vercel | [CMS Preview kiểm chứng](https://son-personal-mq9lepq86-quangson2809s-projects.vercel.app/) READY tại de2bd34; giữ Protection/noindex. Bản tiếp theo và bằng chứng ở delivery register; chưa promote Production |
 
 ## Chạy và kiểm tra phần hiện có
 

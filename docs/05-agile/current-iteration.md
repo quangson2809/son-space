@@ -20,13 +20,13 @@ Tích hợp stack A đã chọn với Supabase son-space-dev và Vercel son-pers
 
 [PR #2](https://github.com/quangson2809/son-space/pull/2) giữ nền giao hàng. [Draft PR #3](https://github.com/quangson2809/son-space/pull/3), base chore/delivery-foundation, giữ mã thử trong spikes/pw15 và bằng chứng tương ứng. Chưa merge hoặc rewrite lịch sử.
 
-Đã có DB persistence/quyền/publish qua server và Preview thật; chi tiết ở E-PW15-DB-01 trong [delivery register](delivery-register.md). Cần bật SSL enforcement ở DB dev và kiểm chặng pooler→PostgreSQL, cấp email/password owner riêng, rồi kiểm browser/editor. Không chờ công nghệ, hostname, database mới hoặc quyền đọc GitHub đã có.
+Đã có DB persistence/quyền/publish qua server và Preview thật; chi tiết ở E-PW15-DB-01 trong [delivery register](delivery-register.md). Cần bật SSL enforcement ở DB dev và kiểm chặng pooler→PostgreSQL, xử lý/đánh giá [dependency audit](../04-architecture/pw-15-dependency-audit.md), cấp email/password owner riêng, rồi kiểm browser/editor. Không chờ công nghệ, hostname, database mới hoặc quyền đọc GitHub đã có.
 
 Local ban đầu dùng Node portable tương thích; sau lỗi EACCES socket và host unavailable, tiếp tục qua GitHub/Vercel. Không suy giao diện đã chạy từ typecheck hoặc HTTP smoke.
 
 ## Thứ tự sau lát hiện tại
 
-1. Giải và kiểm upstream SSL; bootstrap owner riêng.
+1. Giải và kiểm upstream SSL; xử lý/đánh giá dependency audit, rồi bootstrap owner riêng.
 2. Thử editor với bài “Tổng quan thị trường IT”: bộ định dạng, lưu/mở lại, preview, publish/nháp sửa, lỗi và export/restore đúng phạm vi.
 3. Ghi phản hồi thao tác và kết quả PW-15; ADR chỉ Accepted ở phạm vi có căn cứ và quyết định.
 4. Planning S01 sau khi rõ người/capacity/lịch; chọn lát vừa sức, không tự đặt velocity hoặc lịch của Sơn.

@@ -182,3 +182,11 @@ Snapshot schema native được tạo bằng cùng adapter/config và thu hồi 
 ### Giới hạn / bước tiếp
 
 Không nhận UI/browser/editor/mobile, renderer/private preview, đầy đủ định dạng, lỗi lưu UI, Word/Notion/video/media, full DB/versions/media restore hoặc UAT đã qua. JSON body round-trip cùng DB không thay diễn tập phục hồi kho khác. Owner email/password riêng và upstream SSL còn mở; email delivery/recovery chưa cấu hình. PW-15 In Progress, ADR Selected for PW-15, S01 chưa Active, R1 chưa ra mắt. Kết nối bằng env không phải link Marketplace integration (projects=[]).
+
+### Bản bàn giao cùng lượt — source de2bd34
+
+Source **de2bd34b42751a70063dfa31e2eec17cea19d304** có native schema snapshot, check no-diff, bỏ emitter tạm và guard bootstrap theo Preview/upstream SSL. [CI 45344277727](https://github.com/quangson2809/son-space/actions/runs/45344277727) completed/success.
+
+Deployment **dpl_9STkYjGYPuKNmYi9zNTQUhLWf5Zk**, [Preview bàn giao](https://son-personal-mq9lepq86-quangson2809s-projects.vercel.app/), READY, target null, metadata trùng source SHA. Snapshot no-diff PASS, migration idempotent không chạy lại initial, 10 server checks PASS; import map và Next build qua. HTTP /health 200 (upstreamTLS vẫn false), /api/posts/versions 403, /admin 200 trả HTML; không nhận HTTP này là browser/UAT. Query cuối users/posts/_posts_v đều 0; payload_migrations count 1.
+
+[Npm audit riêng](../04-architecture/pw-15-dependency-audit.md) phát hiện 5 moderate/3 high trên các package liên quan; chưa vá, chưa nhận vulnerability reachability đã kiểm hết. Diagnostic deployment dpl_EcoHp9fw85NGbsdFY1esThqDZ12g trả exit 1 có chủ đích do audit; không có app/migration/test DB và không thay Preview ứng dụng READY. Giữ cổng dữ liệu thật/owner/phát hành cho đến xử lý các điểm còn mở. Bản cập nhật sau de2bd34 chỉ tài liệu, không thay runtime deployment này.
