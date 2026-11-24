@@ -33,7 +33,7 @@ export const publicationFields: Field[] = [
 ];
 
 export function approvedURL(value: unknown): true | string {
-  if (!value) return true;
+  if (!value) return 'Nhập liên kết hợp lệ.';
   try {
     const url = new URL(String(value));
     if (['https:', 'http:', 'mailto:'].includes(url.protocol) && !url.username && !url.password) return true;

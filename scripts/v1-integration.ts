@@ -52,6 +52,7 @@ try {
   const updated = await readPublishedPost(post.slug);
   assert.equal(updated?.publishedAt, firstDate);
   assert.ok(updated?.publicUpdatedAt && updated.publicUpdatedAt !== '2000-01-01T00:00:00.000Z');
+  assert.notEqual(updated?.publicUpdatedAt, firstUpdate, 'Republish must advance the public revision date');
   assert.ok((await listPublishedPosts('bi mat beta ' + suffix)).docs.some(p => p.id === post.id));
   assert.ok(!(await listPublishedPosts('sinh vien dau tu alpha ' + suffix)).docs.some(p => p.id === post.id));
   const pageOne = await listPublishedPosts('', 1, 1), pageTwo = await listPublishedPosts('', 2, 1);
@@ -84,6 +85,9 @@ try {
     await payload.updateGlobal({ slug: 'site-profile', user: owner, overrideAccess: false,
       data: { name: prefix, introduction: prefix, approvedLinks: [{ label: 'Fixture contact', url: 'mailto:fixture@example.invalid' }],
         selectedProjects: [project.id], _status: 'published' } });
+    assert.equal((await readSiteProfile())?.name, prefix);
+    await assert.rejects(payload.updateGlobal({ slug: 'site-profile', user: owner, overrideAccess: false,
+      data: { approvedLinks: [{ label: 'Rejected empty contact', url: '' }], _status: 'published' } }), denied);
     assert.equal((await readSiteProfile())?.name, prefix);
     await payload.updateGlobal({ slug: 'site-profile', user: owner, overrideAccess: false, draft: true,
       data: { name: prefix + ' PRIVATE', approvedLinks: [{ label: 'Private fixture', url: 'https://example.com/private-' + suffix }], _status: 'draft' } });
