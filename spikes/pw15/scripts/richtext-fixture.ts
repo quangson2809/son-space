@@ -11,7 +11,7 @@ export async function createRichTextFixture() {
     '<ul><li>Danh sách gạch đầu dòng</li></ul>' +
     '<ol><li>Danh sách đánh số</li></ol>' +
     '<blockquote><p>Góc nhìn cá nhân dùng để kiểm chứng.</p></blockquote>';
-  return withDOM(window => {
+  const fixture = withDOM(window => {
     class DOMInput {
       window: { document: Document };
       constructor(source: string) {
@@ -20,4 +20,6 @@ export async function createRichTextFixture() {
     }
     return convertHTMLToLexical({ editorConfig, html, JSDOM: DOMInput });
   });
+  // Nội dung qua HTTP/JSONB không có giá trị undefined; chuẩn hóa đúng đầu vào JSON.
+  return JSON.parse(JSON.stringify(fixture)) as typeof fixture;
 }
