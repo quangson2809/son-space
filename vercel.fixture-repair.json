@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm exec -- payload run scripts/cleanup-v1-fixture.ts && node -e 'const fs=require(\"node:fs\");fs.mkdirSync(\"fixture-repair\",{recursive:true});fs.writeFileSync(\"fixture-repair/index.html\",\"V1 fixture repair completed.\");'",
+  "outputDirectory": "fixture-repair",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}
