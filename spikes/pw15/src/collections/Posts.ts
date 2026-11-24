@@ -2,7 +2,10 @@ import type { CollectionConfig } from 'payload';
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
-  admin: { useAsTitle: 'title' },
+  admin: {
+    useAsTitle: 'title',
+    preview: doc => doc.id ? '/xem-truoc/' + encodeURIComponent(String(doc.id)) : null,
+  },
   versions: { drafts: true },
   access: {
     create: ({ req }) => Boolean(req.user),

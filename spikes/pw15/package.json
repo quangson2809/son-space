@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "generate:importmap": "payload generate:importmap",
     "verify:preview": "tsc --noEmit && node scripts/require-preview.ts && payload run scripts/richtext-compatibility.ts && payload run scripts/check-schema-snapshot.ts && payload migrate && payload run scripts/integration-smoke.ts",
-    "bootstrap": "payload run scripts/bootstrap-owner.ts"
+    "bootstrap": "payload run scripts/bootstrap-owner.ts",
+    "verify:http": "payload run scripts/http-smoke.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.1",
@@ -24,9 +25,7 @@
     "react-dom": "19.3.1"
   },
   "overrides": {
-    "@lexical/headless": {
-      "happy-dom": "21.0.4"
-    }
+    "@lexical/headless": { "happy-dom": "21.0.4" }
   },
   "devDependencies": {
     "@types/node": "24.19.2",
