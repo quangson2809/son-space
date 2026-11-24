@@ -19,6 +19,7 @@ export default buildConfig({
   collections: [Users, Posts],
   editor: lexicalEditor(),
   db: postgresAdapter({
+    disableCreateDatabase: true,
     pool: { connectionString: databaseURL, max: 2, connectionTimeoutMillis: 10000 },
     // Chỉ sinh/review migration; không tự đẩy schema lên DB khi chạy dev.
     push: false,
