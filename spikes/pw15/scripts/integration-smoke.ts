@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
+import { checkServerIdentity } from 'node:tls';
 import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import './require-preview';
@@ -38,7 +39,8 @@ try {
 
   const wrongHost = new pg.Client({
     ...payload.db.poolOptions,
-    ssl: { ca: process.env.DATABASE_CA_CERT?.replace(/\\n/g, '\n'), rejectUnauthorized: true, servername: 'invalid.fixture.invalid' },
+    ssl: { ca: process.env.DATABASE_CA_CERT?.replace(/\\n/g, '\n'), rejectUnauthorized: true,
+      checkServerIdentity: (_hostname, certificate) => checkServerIdentity('invalid.fixture.invalid', certificate) },
   });
   try {
     await assert.rejects(wrongHost.connect(), (error: unknown) =>
