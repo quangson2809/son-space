@@ -1,6 +1,6 @@
 # ADR 0003 — Cơ chế nội dung và công nghệ đích
 
-Ngày cập nhật: 22/11/2026. Trạng thái: **Proposed, cần spike PW-15**. Thay thế ghi chú chờ lựa chọn bằng một đề xuất đủ cụ thể để đánh giá; chưa coi là Accepted.
+Ngày cập nhật: 24/11/2026. Trạng thái: **Selected for PW-15 — Sơn đã chọn A; kiểm chứng kỹ thuật còn mở**. Chọn hướng không thay bằng chứng lưu/quyền/renderer hoặc nghiệm thu tích hợp.
 
 ## Vấn đề và ràng buộc
 
@@ -12,9 +12,9 @@ Next.js/React/TypeScript cho web, Payload cho Admin/auth/access/draft/API, Lexic
 
 [Technology stack](../technology-stack.md) ghi phương án thay thế, công nghệ ở từng phần và nguồn chính thức. [Data/API](../api-and-data.md) là mô hình logic dự kiến.
 
-## Vì sao chưa Accepted
+## Vì sao chưa xác minh để tích hợp
 
-Chưa có thử nghiệm tích hợp, chưa chốt bộ phiên bản, Sơn chưa thử editor, chưa có ngân sách/provider DB/media. Không dùng sự tồn tại của tài liệu công cụ làm bằng chứng vận hành của dự án.
+Sơn đã chọn stack và thay provider DB thử sang Supabase PostgreSQL ngày 24/11/2026; chưa có thử nghiệm tích hợp, bộ phiên bản/lockfile, đánh giá editor hoặc DB đã kết nối. Provider/budget production và media vẫn chưa chốt. Không dùng sự tồn tại của tài liệu công cụ làm bằng chứng vận hành của dự án.
 
 ## Phép thử để chốt
 
@@ -48,3 +48,11 @@ Nhu cầu nhập từ nguồn ngoài không tự bao gồm sync hai chiều, tru
 [ADR 0004](0004-content-import.md) chọn Notion trước, internal connection chỉ đọc, nhập theo yêu cầu thành nháp mới; baseline định dạng, xử lý Word/ảnh và thứ tự kỹ thuật A → B → C. [Nghiên cứu](../../02-research/content-input-research.md) phát hiện feature bảng Lexical của Payload hiện là EXPERIMENTAL; nếu giữ stack này, thử block bảng đơn giản của ứng dụng thay vì phụ thuộc feature đó làm nền bắt buộc.
 
 D-27/D-28 có lựa chọn thiết kế, không còn chờ Sơn nêu tên CMS. ADR 0003 vẫn Proposed vì chưa có PW-15, bộ package khóa, test lưu/quyền/renderer hoặc đánh giá thao tác. Không dùng ADR 0004 làm bằng chứng stack đã triển khai/đạt nghiệm thu.
+
+## Lựa chọn trực tiếp ngày 23/11/2026
+
+Sơn trả lời “chọn A”, sau đó chọn Neon Free và GitHub Actions qua câu hỏi công nghệ. Quyết định này cho phép chuẩn bị/tích hợp stack A để kiểm chứng; không suy ra PW-15 Done, quyền mua gói trả phí hoặc đã nghiệm thu editor. [Phép thử và tương thích hiện có](../pw-15-experiment.md) giữ bộ metadata, ranh giới và phụ thuộc kết nối. Các ghi chú Proposed ngày 22/11 ở trên là lịch sử trước lựa chọn hiện tại.
+
+## Provider hiện hành — 24/11/2026
+
+Theo yêu cầu “thay neon bằng supabase”, Supabase PostgreSQL thay Neon; GitHub Actions và stack A không đổi. Project thử son-space-dev đã ACTIVE_HEALTHY và query được, chưa là tích hợp Payload. Chi tiết tại [Supabase PostgreSQL](../supabase-postgres.md). Lựa chọn Neon trong ghi chú ngày 23/11 ở trên là lịch sử đã được thay thế.

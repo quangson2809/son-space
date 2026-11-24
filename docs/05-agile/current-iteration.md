@@ -29,4 +29,12 @@ Backlog PW-02B vẫn chưa Done nếu chưa có CI/rollback; PW-15 chưa Done n�
 
 ## Điểm tiếp tục
 
-PR [#2](https://github.com/quangson2809/son-space/pull/2) có bộ chuẩn bị và preview READY. Bằng chứng phiên bản/kết quả ở E-DELIVERY-PREP-01 và E-VERCEL-PREVIEW-01 trong [delivery register](delivery-register.md). Việc phụ thuộc tiếp theo là Sơn chọn stack/DB thử/CI trong hồ sơ; không cần xin lại quyền đọc GitHub hoặc deploy preview đang hoạt động.
+PR [#2](https://github.com/quangson2809/son-space/pull/2) có bộ chuẩn bị và preview READY. Bằng chứng phiên bản/kết quả ở E-DELIVERY-PREP-01 và E-VERCEL-PREVIEW-01 trong [delivery register](delivery-register.md). Stack A, Supabase PostgreSQL và GitHub Actions đã được Sơn chọn; phần tiếp theo là cấu hình kết nối server Supabase và kiểm chứng PW-15; không cần xin lại quyền đọc GitHub hoặc deploy preview đang hoạt động.
+
+## Chuẩn bị PW-15 sau lựa chọn
+
+Đã xác định Node 24.22.3 tương thích và có runtime portable kiểm checksum; metadata ứng viên ghi tại [PW-15](../04-architecture/pw-15-experiment.md). Chuẩn bị CI kiểm prototype/plan/build bằng quyền tối thiểu; không dùng secret production. Supabase đã có project thử riêng; cần kết nối app qua server env trước kiểm persistence. Chưa có CMS, lockfile hoặc test tích hợp; chưa Active S01 và chưa đổi trạng thái story sang Done.
+
+## Tiếp tục ngày 24/11/2026
+
+Chuyển provider sang Supabase theo D-33; đã tạo DB thử riêng và kiểm query, không có schema ứng dụng. Workflow CI đã được đẩy ở commit cd9f98007c4797c6526e58cfc26081be313cdbeb; kết quả run được kiểm riêng. Không mở lại câu hỏi chọn stack/provider/CI đã có đáp án. Phần cần tiếp theo là app connection và PW-15 thực tế.

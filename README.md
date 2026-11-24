@@ -24,8 +24,10 @@ Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án 
 |---|---|
 | Source đang chạy | Prototype HTML/CSS/JavaScript, 13 trang, không cần dependency |
 | Tạo/định dạng/lưu bài | Chưa triển khai; nội dung mẫu nằm trong HTML |
-| CMS, database, tài khoản quản trị | Chưa triển khai |
-| Next.js + Payload + PostgreSQL | Phương án kiến trúc đề xuất để kiểm chứng ở PW-15; chưa cài hoặc chốt phiên bản |
+| CMS, tài khoản quản trị | Chưa triển khai |
+| PostgreSQL thử | Supabase son-space-dev đã ACTIVE_HEALTHY và query qua connector được; ứng dụng Payload chưa kết nối |
+| GitHub Actions | [Run 1 đã PASS](https://github.com/quangson2809/son-space/actions/runs/45318967274), commit cd9f980; kiểm prototype/plan/build, chưa kiểm CMS |
+| Next.js + Payload + PostgreSQL | Sơn đã chọn A ngày 23/11/2026; Supabase thay Neon ngày 24/11; GitHub Actions đã chọn. Chưa có CMS/DB tích hợp; chuẩn bị [PW-15](docs/04-architecture/pw-15-experiment.md) |
 | SDLC 3.0 | Hồ sơ thiết kế/kế hoạch mới, chưa phải phần mềm R1 đã nghiệm thu |
 | Sprint | Chưa Active; không tự đặt lịch hoặc sức chứa cho Sơn |
 | Vercel | [Preview 23/11/2026](https://son-personal-n8rif0x3o-quangson2809s-projects.vercel.app/) READY tại commit 6d191b1; giữ bảo vệ Vercel/noindex, chưa promote production |

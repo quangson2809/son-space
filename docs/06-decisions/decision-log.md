@@ -77,3 +77,11 @@ Bài đại diện là “Tổng quan thị trường IT”. Danh sách ảnh/co
 Sơn giao Codex nghiên cứu, thiết kế, tiếp tục phần mềm, tổ chức Git để review và triển khai Vercel theo kế hoạch. Công nghệ mới phải trình đầy đủ phương án, vai trò/đánh đổi/chi phí và hỏi Sơn trước tích hợp. Việc cần quyền/kết nối phải kiểm khả năng hiện có rồi nêu đúng phần thiếu. Không suy ra quyền tạo dịch vụ trả phí.
 
 Áp dụng [luồng Git](../../CONTRIBUTING.md), [đợt chuẩn bị](../05-agile/current-iteration.md) và [hồ sơ công nghệ](../04-architecture/technology-decision-brief.md). Stack vẫn Proposed; triển khai prototype dùng nền có sẵn không thay kết quả PW-15, Sprint Active hoặc release gate.
+
+## D-31/D-32 — Chọn A và Neon Free/GitHub Actions, 23/11/2026
+
+D-31: Sơn trả lời “chọn A”: Next.js/Payload/PostgreSQL, gồm React/TypeScript và Lexical theo phương án đã trình. D-32: Sơn chọn “Dùng Neon Free và GitHub Actions” trong câu hỏi tiếp theo. Đây là quyết định công nghệ cho môi trường thử/CI, không là xác nhận kỹ thuật đã đạt hoặc quyền tạo gói trả phí. Còn cần kết nối Neon; media/sanitizer/test runner mới chưa tự được chọn. [ADR 0003](../04-architecture/adr/0003-content-authoring.md), [chuẩn bị PW-15](../04-architecture/pw-15-experiment.md).
+
+## D-33 — Supabase thay Neon, 24/11/2026
+
+Sơn yêu cầu thay Neon bằng Supabase. Provider PostgreSQL hiện hành là Supabase; quyết định A và GitHub Actions giữ nguyên. Neon ở D-32 chỉ còn là lịch sử, không tiếp tục yêu cầu cài/kết nối. Đã dùng organization hiện có duy nhất của tài khoản để tạo project thử riêng son-space-dev tại Singapore; API xác nhận organization gói Free, project ACTIVE_HEALTHY và truy vấn PostgreSQL 17.12 thành công. Project cũ không bị sửa. Chưa có CMS/DB schema, server connection string hoặc test quyền/lưu bài. [Cấu hình và bằng chứng](../04-architecture/supabase-postgres.md).

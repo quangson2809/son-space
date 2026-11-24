@@ -94,3 +94,11 @@ Bằng chứng kỹ thuật được ghi riêng trong [verification](../04-archi
 ## 23/11/2026 — Chuẩn bị giao hàng và quyết định công nghệ
 
 Tổ chức nhánh/PR theo mục tiêu, thêm hướng dẫn đóng góp/mẫu PR; chuẩn bị hồ sơ A/B/C và quyền theo chỉ dẫn mới. Build prototype chỉ xuất runtime vào dist; gắn nhãn thử nghiệm, giữ noindex. Chưa cài CMS/DB/package, kích hoạt CI hoặc nhận PW-15/S01 đã hoàn thành. Bằng chứng thực tế nằm trong delivery register.
+
+## 23/11/2026 — Chọn stack A, DB thử và CI
+
+Ghi nhận lựa chọn trực tiếp Next.js/Payload/PostgreSQL, Neon Free và GitHub Actions; cập nhật tài liệu phân biệt Selected với Verified. Khôi phục 91 tệp đúng SHA ở Windows; chuẩn bị Node portable tương thích và workflow kiểm source/plan/build có action SHA cố định. Chưa tích hợp Neon/CMS hoặc thay preview runtime.
+
+## 24/11/2026 — Supabase thay Neon và CI
+
+Đổi provider DB thử theo Sơn; tạo son-space-dev trên organization Free, xác nhận healthy và PostgreSQL 17.12 bằng query. Không sửa project cũ. Cập nhật hướng dẫn để bỏ yêu cầu cài Neon; giữ lịch sử quyết định cũ. Đẩy workflow GitHub Actions có action SHA và Node cố định; không nhận chỉ cấu hình là CI PASS. App CMS/credential/schema và kiểm persistence vẫn còn mở.

@@ -1,6 +1,6 @@
 # Công nghệ theo từng phần và cách chọn
 
-Ngày khảo sát: 21/11/2026. **Trạng thái: phương án thiết kế khuyến nghị, chưa triển khai/chốt phiên bản.** Stack hiện tại vẫn là HTML/CSS/JavaScript + Node server tĩnh.
+Cập nhật 23/11/2026. **Trạng thái: Sơn đã chọn Next.js/Payload/PostgreSQL để triển khai PW-15, Supabase PostgreSQL cho DB thử và GitHub Actions cho CI; chưa có CMS/DB tích hợp hoặc lockfile.** Stack hiện tại vẫn là HTML/CSS/JavaScript + Node server tĩnh.
 
 ## Tiêu chí lựa chọn
 
@@ -66,4 +66,6 @@ Notion-Version được chọn làm mốc thử là 2026-03-11; package SDK/conv
 
 ## Quyền quyết định cập nhật 23/11/2026
 
-Theo chỉ dẫn mới, Sơn quyết định công nghệ trước tích hợp. Xem [hồ sơ so sánh, chi phí và quyền](technology-decision-brief.md). Next.js/Payload/PostgreSQL, DB provider và CI vẫn chờ lựa chọn; không lấy ủy quyền thiết kế cũ thay quyết định công nghệ. Prototype chỉ dùng Node/CSS/JavaScript và Vercel đã có.
+Theo chỉ dẫn mới, Sơn quyết định công nghệ trước tích hợp. Xem [hồ sơ so sánh, chi phí và quyền](technology-decision-brief.md). Sơn đã chọn Next.js/Payload/PostgreSQL, Supabase PostgreSQL cho DB thử và GitHub Actions cho CI; không lấy ủy quyền thiết kế cũ thay quyết định công nghệ. Prototype chỉ dùng Node/CSS/JavaScript và Vercel đã có.
+
+[PW-15: metadata phiên bản, runtime và phép thử](pw-15-experiment.md). Thực hiện trong bộ công nghệ đã chọn không cần hỏi lại stack; lựa chọn media/sanitizer/test runner mới vẫn trình trước tích hợp.

@@ -5,3 +5,5 @@
 Thiết kế đích chưa triển khai. [Source provenance](source-provenance.md) và [verification lịch sử](verification.md) chỉ chứng minh phần phục hồi prototype. Kết quả của thay đổi mới nằm trong delivery register.
 
 [Hồ sơ lựa chọn công nghệ và quyền, 23/11/2026](technology-decision-brief.md): đối chiếu A/B/C, giá có ngày và quyết định cần Sơn trả lời trước tích hợp.
+
+[Supabase PostgreSQL đã chọn](supabase-postgres.md) và [PW-15](pw-15-experiment.md): DB thử đã healthy/query được; app integration còn phải kiểm.

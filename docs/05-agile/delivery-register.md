@@ -126,3 +126,21 @@ Ngày 22/11/2026. Mốc đầu vào main: 678d1e131d54f422f41932e9b8bda72944023f
 - Không promote/rollback production; không kích hoạt GitHub Actions; không nhận CMS/DB/quyền nội dung đã làm. Browser kiểm trên local tương ứng runtime; chưa browser toàn bộ URL remote/mobile/UAT/hiệu năng.
 
 Đợt chuẩn bị có đầu ra thực tế để review. PW-02B còn CI/rollback và phạm vi đích; PW-15 còn chờ lựa chọn công nghệ và phép thử. Giữ trạng thái story tại backlog, không nhận preview prototype là R1.
+
+## E-A-CHOICE-01 — Lựa chọn A và chuẩn bị môi trường, 23/11/2026
+
+Đầu vào nhánh chore/delivery-foundation tại 2c9219135cf416e2b06531046d4c14507bc314b9. Đã khôi phục 91/91 tệp, so SHA blob trước chỉnh sửa, giữ bản Windows cũ. Sơn chọn A rồi chọn Neon Free và GitHub Actions. Node portable 24.22.3 tải từ nodejs.org, checksum SHA256 đúng manifest chính thức và chạy đúng version; không đổi Node toàn máy. npm view xác nhận metadata Payload/Next/Lexical/React, chưa install/lockfile/build CMS.
+
+Vercel list_integration_configurations(view=account, neon) trả danh sách rỗng. Plugin discovery tìm thấy Neon (installed=false). Chưa có DB/credential được cấp cho ứng dụng. Workflow CI được thêm trong bộ thay đổi; run thực tế được ghi riêng sau khi GitHub trả kết quả. Không nhận cấu hình workflow là CI PASS. Chưa có CMS, test lưu/quyền/restore hoặc UAT. Preview runtime cũ giữ nguyên. [Phép thử](../04-architecture/pw-15-experiment.md).
+
+## E-SUPABASE-01 — Đổi provider và kiểm DB thử, 24/11/2026
+
+D-33 thay Neon bằng Supabase theo chỉ dẫn của Sơn. Connector đọc được organization quangson2809's projects (vercel_icfg_E9tbpMAhBQPkBx5Seo29q6UY), gói free/tier_free; có một project cũ INACTIVE không được thay đổi. Tạo project thử riêng son-space-dev (uozuwvafdlpdupuzgtnb), ap-southeast-1, get_project xác nhận ACTIVE_HEALTHY. select current_database(), server_version và đếm bảng public trả postgres / 17.12 / 0. Không có DDL hoặc dữ liệu ứng dụng được tạo, không bật gói trả phí.
+
+Đã đọc changelog/docs kết nối/giá hiện hành. Tích hợp Payload vẫn NOT_RUN: chưa có server connection string/credential, lockfile, renderer/editor hoặc phép thử lưu/quyền/restore. Hướng dẫn hiện hành ở [Supabase PostgreSQL](../04-architecture/supabase-postgres.md). Workflow CI commit cd9f98007c4797c6526e58cfc26081be313cdbeb được kiểm run riêng, không suy từ cấu hình. Các ghi chú Neon ngày 23/11 ở trên là lịch sử trước thay đổi provider.
+
+## E-CI-01 — GitHub Actions run đầu tiên đã qua, 24/11/2026
+
+Workflow .github/workflows/check.yml và .node-version ở commit cd9f98007c4797c6526e58cfc26081be313cdbeb trên PR #2. [Run 45318967274](https://github.com/quangson2809/son-space/actions/runs/45318967274) completed/success; job 138192549879 Prototype and plan có các bước checkout, setup Node, npm run check, npm run check:plan và npm run build:preview đều completed/success. Actions được khóa SHA, token contents: read, không có secret DB/production. Đây là CI prototype/plan/build; không nhận là kiểm CMS hoặc PW-02B Done (rollback còn thiếu).
+
+Local Windows Node portable 24.22.3 cũng chạy check/check:plan/build:preview PASS trên bộ thay đổi chuẩn bị; kiểm lại hồ sơ sau cập nhật provider trước commit bàn giao. Workflow hiện tại không gọi Supabase và không phụ thuộc DB. Run kế tiếp của commit tài liệu được đối chiếu riêng, không suy từ run trước.

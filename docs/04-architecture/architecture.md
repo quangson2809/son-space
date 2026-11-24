@@ -2,9 +2,9 @@
 
 ## Hiện trạng đã đọc từ source
 
-package.json chỉ chạy server tĩnh và kiểm nguồn. src có 13 HTML dùng styles.css/app.js; nội dung bài nằm trực tiếp trong HTML; tìm kiếm tải search-index.json. Không có backend, database, CMS hay xác thực quản trị. Liên hệ chỉ copy/lưu bản soạn, không gửi email.
+package.json chỉ chạy server tĩnh và kiểm nguồn. src có 13 HTML dùng styles.css/app.js; nội dung bài nằm trực tiếp trong HTML; tìm kiếm tải search-index.json. Prototype chưa tích hợp backend/database/CMS hay xác thực quản trị. DB Supabase thử riêng đã được cấp và query qua connector; chưa là persistence của ứng dụng. Liên hệ chỉ copy/lưu bản soạn, không gửi email.
 
-vercel.json ở root đặt outputDirectory=src, cleanUrls và noindex. Chưa chuyển cấu hình này sang framework trong đợt SDLC 3.0.
+vercel.json ở root đặt outputDirectory=dist qua build runtime-only, cleanUrls và noindex. Chưa chuyển cấu hình này sang framework trong đợt SDLC 3.0.
 
 ## Kiến trúc đích đề xuất
 
@@ -21,7 +21,7 @@ flowchart TD
     CMS --> Media["Kho media theo chính sách"]
 ```
 
-Next.js/Payload/PostgreSQL là phương án khuyến nghị tại [technology stack](technology-stack.md), chưa là quyết định triển khai hoặc dịch vụ đã thuê. PW-15 phải chứng minh lát đầu và cập nhật ADR trước tích hợp nền chính.
+Next.js/Payload/PostgreSQL đã được Sơn chọn để kiểm chứng; Supabase PostgreSQL cho DB thử và GitHub Actions cũng đã chọn. Chưa có CMS/DB tích hợp hoặc dịch vụ production đã thuê. Chi tiết tại [technology stack](technology-stack.md). PW-15 phải chứng minh lát đầu và cập nhật ADR trước tích hợp nền chính.
 
 ## Ranh giới và trách nhiệm
 
