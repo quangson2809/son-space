@@ -51,3 +51,5 @@ jobs:
         run: npm ci --prefix spikes/pw15 --no-audit --no-fund
       - name: Check Payload spike types
         run: npm run typecheck --prefix spikes/pw15
+      - name: Reject high and critical dependency advisories
+        run: npm audit --prefix spikes/pw15 --audit-level=high

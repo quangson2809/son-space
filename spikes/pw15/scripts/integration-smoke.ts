@@ -4,6 +4,7 @@ import { checkServerIdentity } from 'node:tls';
 import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import './require-preview';
+import { createRichTextFixture } from './richtext-fixture';
 
 const payload = await getPayload({ config });
 const pg = payload.db.pg;
@@ -16,17 +17,15 @@ let ownerID: string | number | undefined;
 const checks: string[] = [];
 const forbidden = (error: unknown) => (error as { status?: number }).status === 403;
 const hidden = (error: unknown) => [403, 404].includes((error as { status: number }).status);
-const body = { root: { type: 'root', version: 1, direction: null, format: '', indent: 0, children: [
-  { type: 'paragraph', version: 1, direction: null, format: '', indent: 0, children: [
-    { type: 'text', version: 1, text: 'Fixture PW-15: tổng quan thị trường IT.', format: 0, detail: 0, mode: 'normal', style: '' },
-  ] },
-] } };
+const body = await createRichTextFixture();
 
 try {
-  const connection = await payload.db.pool.query('select current_user, current_database()');
+  const connection = await payload.db.pool.query('select current_user, current_database(), (select ssl from pg_stat_ssl where pid = pg_backend_pid()) as upstream_ssl');
   assert.equal(connection.rows[0].current_user, 'son_space_payload');
   assert.equal(connection.rows[0].current_database, 'postgres');
+  assert.equal(connection.rows[0].upstream_ssl, true);
   checks.push('application-role-connection');
+  checks.push('upstream-tls-required');
 
   const untrusted = new pg.Client({
     ...payload.db.poolOptions, ssl: { rejectUnauthorized: true },
@@ -74,7 +73,7 @@ try {
   checks.push('draft-save-and-reopen');
   await assert.rejects(payload.findByID({ collection: 'posts', id: post.id, overrideAccess: false }), hidden);
   await assert.rejects(payload.findVersions({ collection: 'posts', overrideAccess: false }), forbidden);
-  await assert.rejects(payload.create({ collection: 'posts', data: { title: 'Denied' }, overrideAccess: false }), forbidden);
+  await assert.rejects(payload.create({ collection: 'posts', draft: true, data: { title: 'Denied' }, overrideAccess: false }), forbidden);
   checks.push('anonymous-draft-versions-and-write-denied');
 
   await payload.update({ collection: 'posts', id: post.id, user: owner, overrideAccess: false, data: { _status: 'published' } });

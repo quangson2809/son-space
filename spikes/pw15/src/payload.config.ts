@@ -23,12 +23,19 @@ connectionURL.searchParams.delete('sslmode');
 
 export default buildConfig({
   secret,
+  email: () => ({
+    name: 'pw15-email-disabled',
+    defaultFromAddress: 'disabled@son-space.invalid',
+    defaultFromName: 'Son Space Preview',
+    sendEmail: async () => { throw new Error('Email delivery is disabled during PW-15.'); },
+  }),
   admin: { user: Users.slug, importMap: {
     baseDir: directory,
     importMapFile: path.resolve(directory, 'app/(payload)/admin/importMap.ts'),
   } },
   collections: [Users, Posts],
   editor: lexicalEditor(),
+  typescript: { outputFile: path.resolve(directory, 'payload-types.ts') },
   db: postgresAdapter({
     disableCreateDatabase: true,
     pool: {
