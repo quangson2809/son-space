@@ -1,0 +1,15 @@
+import { notFound } from 'next/navigation';
+import { RichText } from '@payloadcms/richtext-lexical/react';
+import { readPublishedProject } from '../../../../content/read-site';
+export const dynamic = 'force-dynamic';
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  let slug: string;
+  try { slug = decodeURIComponent((await params).slug); } catch (error) { if (error instanceof URIError) notFound(); throw error; }
+  const project = await readPublishedProject(slug);
+  if (!project) notFound();
+  return <main id="main-content" className="page"><a className="back" href="/du-an">← Tất cả dự án</a>
+    <article className="article"><p className="eyebrow">{project.projectState}</p><h1>{project.title}</h1><p className="excerpt">{project.summary}</p>
+      <section className="contribution"><h2>Vai trò & phần đóng góp</h2><p>{project.contribution}</p></section><RichText data={project.body} />
+      {Boolean(project.evidence?.length) && <section className="evidence"><h2>Liên kết & bằng chứng</h2><ul>{project.evidence?.map(link => <li key={link.id || link.url}><a href={link.url} rel="noopener noreferrer">{link.label} ↗</a></li>)}</ul></section>}
+    </article></main>;
+}

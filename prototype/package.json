@@ -1,0 +1,16 @@
+{
+  "name": "son-space",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Son's Space — website cá nhân và tài liệu phát triển",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "check:plan": "node scripts/check-plan.mjs",
+    "build:preview": "node scripts/build-preview.mjs"
+  }
+}

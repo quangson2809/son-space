@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  prototype-and-plan:
-    name: Prototype and plan
+  source-and-plan:
+    name: Application, prototype and plan
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,15 +28,19 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - name: Check prototype source and links
+      - name: Install the locked application dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check application source and document links
         run: npm run check
       - name: Check plan and requirement traceability
         run: npm run check:plan
-      - name: Build runtime-only preview
-        run: npm run build:preview
+      - name: Check preserved prototype
+        run: npm run check:prototype
+      - name: Build preserved prototype
+        run: npm run build:prototype
 
   payload-types:
-    name: Payload spike types
+    name: Application types and dependency audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -47,9 +51,9 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - name: Install the locked spike dependencies
-        run: npm ci --prefix spikes/pw15 --no-audit --no-fund
-      - name: Check Payload spike types
-        run: npm run typecheck --prefix spikes/pw15
+      - name: Install the locked application dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check application types
+        run: npm run typecheck
       - name: Reject high and critical dependency advisories
-        run: npm audit --prefix spikes/pw15 --audit-level=high
+        run: npm audit --audit-level=high

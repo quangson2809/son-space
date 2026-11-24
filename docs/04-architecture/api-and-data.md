@@ -104,3 +104,13 @@ Quy tắc xóa/ẩn, đổi slug và giữ version là D-22; chưa làm chức n
 ## Ánh xạ đã triển khai trong PW-15
 
 /bai-viet/[slug] đọc chỉ published qua projection title/excerpt/body; /xem-truoc/[id] xác thực cookie Payload ở server trước đọc draft bằng user context và overrideAccess=false. Hai đường dùng Article/RichText chung, dynamic/no public cache; tài khoản không đi trong props của renderer. Admin preview dùng ID bài đã lưu. REST gốc Payload được kiểm trực tiếp bằng cookie; type dữ liệu sinh từ collections ở spikes/pw15/src/payload-types.ts. Những phần model đích khác trong tài liệu này vẫn là đề xuất/chưa triển khai.
+
+## Hợp đồng triển khai V1 — trước bước 6
+
+Theo chỉ dẫn triển khai các bước 1–5 ngày 25/11/2026, runtime được đưa về root. Bài viết và dự án dùng draft/publish chuẩn của Payload; slug được giữ sau publish. publishedAt và publicUpdatedAt do hook server quản lý, không nhận mốc do client tự đặt. Dữ liệu cũ được backfill từ phiên bản published có thật, không suy ngày publish từ updatedAt nháp.
+
+searchText là trường dẫn xuất chỉ ở server, không trả trong projection public. Chuẩn hóa dấu và đ/Đ; query tối đa 200 ký tự, page 1–1000, mỗi trang 12 kết quả để giới hạn tài nguyên đầu vào/đầu ra. Các giá trị này là lựa chọn kỹ thuật của lát hiện tại, không phải quota nghiệp vụ. Dùng query contains native, chưa thêm extension/engine tìm kiếm; danh sách/tìm kiếm chỉ xét bản published. Không tải toàn bộ body vào chỉ mục client.
+
+Projects có title/slug/summary/projectState/contribution/body/evidence và mốc publish. projectState là văn bản do chủ nội dung nhập, chưa tạo enum trạng thái nghiệp vụ mới. SiteProfile là một global có name/headline/introduction/body/interests/approvedLinks/selectedProjects; access update/readVersions chỉ owner. afterRead trả projection public khi trạng thái published, trả đối tượng rỗng cho draft từ khách trên cả Local API/REST. Trang chưa có dữ liệu được publish có empty state thật; không lấy dữ kiện mẫu hoặc email đăng nhập để điền.
+
+Migration 20261124_173558_v1_content do Payload sinh, thêm bảng/column/index/FK theo schema và guard RLS/revoke cho 12 bảng mới. Không xóa trường/nội dung cũ; chuẩn hóa dữ liệu tìm kiếm và mốc publish trong cùng native migration. Không thực hiện down/reset trên DB dev chứa bài thật.

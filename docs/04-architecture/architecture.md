@@ -1,10 +1,12 @@
 # Kiến trúc hệ thống
 
-## Hiện trạng đã đọc từ source
+## Hiện trạng source sau tích hợp V1
 
-package.json chỉ chạy server tĩnh và kiểm nguồn. src có 13 HTML dùng styles.css/app.js; nội dung bài nằm trực tiếp trong HTML; tìm kiếm tải search-index.json. Prototype chưa tích hợp backend/database/CMS hay xác thực quản trị. DB Supabase thử riêng đã được cấp và query qua connector; chưa là persistence của ứng dụng. Liên hệ chỉ copy/lưu bản soạn, không gửi email.
+Runtime Next.js/React/Payload nằm ở root: src/app, src/collections, src/globals và src/content. Prototype 13 HTML được giữ tại prototype/src, có lệnh kiểm/build riêng. Root vercel.json dùng Next.js và kiểm Preview; không đổi cấu hình/env hoặc alias Production.
 
-vercel.json ở root đặt outputDirectory=dist qua build runtime-only, cleanUrls và noindex. Chưa chuyển cấu hình này sang framework trong đợt SDLC 3.0.
+Posts giữ draft/publish, slug ổn định, mốc publish và searchText dẫn xuất ở server. Projects là collection có versions/drafts; SiteProfile là global có versions/drafts và projection public, chặn nội dung draft qua afterRead. Server public dùng Local API overrideAccess=false/draft=false và chỉ select trường công khai. Không có email recovery, media provider hoặc importer mới trong đợt này.
+
+Source có chức năng không đồng nghĩa đã nghiệm thu/ra mắt. Kiểm browser được Sơn tạm hoãn; kiểm chứng thực tế/source/Preview nằm tại delivery register.
 
 ## Kiến trúc đích đề xuất
 
@@ -21,7 +23,7 @@ flowchart TD
     CMS --> Media["Kho media theo chính sách"]
 ```
 
-Next.js/Payload/PostgreSQL đã được Sơn chọn để kiểm chứng; Supabase PostgreSQL cho DB thử và GitHub Actions cũng đã chọn. Chưa có CMS/DB tích hợp hoặc dịch vụ production đã thuê. Chi tiết tại [technology stack](technology-stack.md). PW-15 phải chứng minh lát đầu và cập nhật ADR trước tích hợp nền chính.
+Next.js/Payload/PostgreSQL đã được Sơn chọn để kiểm chứng; Supabase PostgreSQL cho DB thử và GitHub Actions cũng đã chọn. CMS/DB dev đã tích hợp; chưa có bằng chứng vận hành Production. Chi tiết tại [technology stack](technology-stack.md). PW-15 phải chứng minh lát đầu và cập nhật ADR trước tích hợp nền chính.
 
 ## Ranh giới và trách nhiệm
 
@@ -47,7 +49,7 @@ Xuất bản: ghi bản public thành công → đồng bộ bề mặt đọc/d
 
 ## Tổ chức source sau khi chốt stack
 
-Đây là bố trí dự kiến, chưa tạo trong src:
+Bố trí dưới đây là thiết kế ban đầu; source hiện thực dùng src/app/(frontend), src/app/(payload), src/collections, src/globals, src/content và src/components. Không tạo thư mục module rỗng để khớp sơ đồ:
 
 | Vị trí dự kiến | Trách nhiệm |
 |---|---|

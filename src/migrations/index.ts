@@ -1,0 +1,15 @@
+import * as migration_20261124_063301_initial_cms from './20261124_063301_initial_cms';
+import * as migration_20261124_173558_v1_content from './20261124_173558_v1_content';
+
+export const migrations = [
+  {
+    up: migration_20261124_063301_initial_cms.up,
+    down: migration_20261124_063301_initial_cms.down,
+    name: '20261124_063301_initial_cms',
+  },
+  {
+    up: migration_20261124_173558_v1_content.up,
+    down: migration_20261124_173558_v1_content.down,
+    name: '20261124_173558_v1_content'
+  },
+];

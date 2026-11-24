@@ -16,7 +16,7 @@ Không bắt đầu sửa chỉ từ memory/tên commit. Chỉ dẫn rõ của S
 
 Quyết định chưa rõ chỉ chặn phần phụ thuộc; tiếp tục việc độc lập. Một người chỉ có một story In Progress. Không thay đổi rule, AC hoặc kết quả mong đợi để hợp thức hóa phần làm chưa đạt.
 
-Source hiện tại vẫn là prototype tĩnh. Sơn đã chọn Next.js/Payload/PostgreSQL cho PW-15, Supabase PostgreSQL cho DB thử và GitHub Actions cho CI theo lựa chọn A ngày 23/11 và cập nhật provider ngày 24/11/2026. Lựa chọn đã rõ; DB Supabase thử đã healthy; bộ thử ở spikes/pw15 đã kết nối/lưu/quyền/publish qua server trên Vercel Preview. Xem PW-15/delivery register để phân biệt phần đã kiểm với editor/browser/renderer/full restore còn mở; upstream SSL đã xác minh và owner Preview đã được tạo qua job riêng. Kiểm lại evidence trước tiếp tục; không bootstrap ghi đè hoặc đưa email/password vào source. Không hỏi lại các lựa chọn này; provider/media/package mới ngoài bộ đã chọn vẫn phải trình trước dùng. Không phát triển kho bài bằng HTML hardcode. Khi đổi nền, đổi checker/config tương ứng; 13 HTML chỉ mô tả prototype.
+Runtime Next/Payload hiện ở root; prototype tĩnh được giữ tại prototype để đối chiếu. Sơn đã chọn Next.js/Payload/PostgreSQL cho PW-15, Supabase PostgreSQL cho DB thử và GitHub Actions cho CI theo lựa chọn A ngày 23/11 và cập nhật provider ngày 24/11/2026. Lựa chọn đã rõ; DB Supabase thử đã healthy; runtime tích hợp ở src đã kết nối/lưu/quyền/publish qua server trên Vercel Preview. Xem PW-15/delivery register để phân biệt phần đã kiểm với editor/browser/renderer/full restore còn mở; upstream SSL đã xác minh và owner Preview đã được tạo qua job riêng. Kiểm lại evidence trước tiếp tục; không bootstrap ghi đè hoặc đưa email/password vào source. Không hỏi lại các lựa chọn này; provider/media/package mới ngoài bộ đã chọn vẫn phải trình trước dùng. Không phát triển kho bài bằng HTML hardcode. Khi đổi nền, đổi checker/config tương ứng; 13 HTML chỉ mô tả prototype được lưu riêng, không phải runtime mới.
 
 ## Kiểm chứng và bàn giao
 
@@ -37,3 +37,7 @@ Rules 1.0 cụ thể hóa các quy định đã có, không thay baseline sản 
 ## Chỉ dẫn công nghệ hiện hành — 23/11/2026
 
 Sơn giao chủ động phát triển/thiết kế và deploy Vercel; công nghệ mới phải được hỏi trước tích hợp. Chuẩn bị vai trò, lựa chọn thay thế, đánh đổi, chi phí và quyền theo [hồ sơ lựa chọn](docs/04-architecture/technology-decision-brief.md). Không dùng ủy quyền nghiên cứu cũ để tự chốt framework/CMS/DB/provider/CI hoặc thư viện mới. Tiếp tục phần độc lập trên nền đã có trong lúc chờ; kiểm kết nối trước khi xin quyền.
+
+## Phạm vi hiện hành — 25/11/2026
+
+Sơn giao làm liên tục các bước 1–5 và dừng khi sang bước 6 chuẩn bị ra mắt V1; kiểm browser/editor/mobile/clipboard được tạm hoãn, giữ NOT_RUN thay vì nhận đã nghiệm thu. Thực hiện theo docs/05-agile/v1-execution.md, không tự kích hoạt Sprint hoặc Production. Không hỏi lại quyền triển khai/Preview trong phạm vi đã giao.
