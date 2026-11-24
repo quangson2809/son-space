@@ -23,13 +23,14 @@ const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'star
 });
 const email = 'pw15-http-' + randomUUID() + '@fixture.invalid';
 const password = randomBytes(36).toString('base64url');
-const slug = 'pw15-http-' + randomUUID();
+const slug = 'pw15-http-' + randomUUID() + '-Sinh viên %2F 100% ';
 const originalTitle = 'Fixture HTTP — Tổng quan thị trường IT';
 const changedTitle = 'Fixture HTTP — Bản sửa chưa công khai';
 const checks: string[] = [];
 let ownerID: string | number | undefined;
 let postID: string | number | undefined;
 let cookie = '';
+const extraPostIDs: (string | number)[] = [];
 
 async function request(path: string, options: { method?: string; data?: unknown; owner?: boolean } = {}) {
   const headers: Record<string, string> = {};
@@ -72,7 +73,7 @@ try {
   assert.ok(postID, 'Saved draft ID');
   checks.push('http-richtext-draft-created');
 
-  const publicDraft = await request('/bai-viet/' + slug);
+  const publicDraft = await request('/bai-viet/' + encodeURIComponent(slug));
   assert.equal(publicDraft.status, 404, 'Draft must not have a public article');
   const privateGuest = await request('/xem-truoc/' + postID);
   assert.equal(privateGuest.status, 404, 'Guest cannot read private preview');
@@ -86,18 +87,19 @@ try {
 
   const published = await request('/api/posts/' + postID, { method: 'PATCH', owner: true, data: { _status: 'published' } });
   assert.equal(published.status, 200, 'Publish through REST');
-  const publicPage = await request('/bai-viet/' + slug);
+  const publicPage = await request('/bai-viet/' + encodeURIComponent(slug));
   assert.equal(publicPage.status, 200, 'Published article');
   const publicHTML = await publicPage.text();
   assert.ok(publicHTML.includes(originalTitle));
   assert.match(publicHTML, /&lt;script&gt;fixture&lt;\/script&gt;/);
   assert.match(publicPage.headers.get('x-robots-tag') ?? '', /noindex/);
   checks.push('http-published-renderer-escapes-code');
+  checks.push('http-unicode-whitespace-and-literal-percent-slug');
 
   const edited = await request('/api/posts/' + postID + '?draft=true', { method: 'PATCH', owner: true,
     data: { title: changedTitle, _status: 'draft' } });
   assert.equal(edited.status, 200, 'Save updated draft through REST');
-  const oldPublicHTML = await (await request('/bai-viet/' + slug)).text();
+  const oldPublicHTML = await (await request('/bai-viet/' + encodeURIComponent(slug))).text();
   assert.ok(oldPublicHTML.includes(originalTitle) && !oldPublicHTML.includes(changedTitle));
   const newPreviewHTML = await (await request('/xem-truoc/' + postID, { owner: true })).text();
   assert.ok(newPreviewHTML.includes(changedTitle));
@@ -110,8 +112,43 @@ try {
   const republished = await request('/api/posts/' + postID, { method: 'PATCH', owner: true,
     data: { title: changedTitle, _status: 'published' } });
   assert.equal(republished.status, 200, 'Republish through REST');
-  assert.ok((await (await request('/bai-viet/' + slug)).text()).includes(changedTitle));
+  assert.ok((await (await request('/bai-viet/' + encodeURIComponent(slug))).text()).includes(changedTitle));
   checks.push('http-republish-updates-public-page');
+
+  const duplicate = await request('/api/posts', { method: 'POST', owner: true,
+    data: { title: originalTitle, slug, excerpt: 'Fixture trùng slug.',
+      body: await createRichTextFixture(), _status: 'published' } });
+  if (duplicate.status === 201) extraPostIDs.push((await duplicate.json()).doc.id);
+  assert.equal(duplicate.status, 400, 'Duplicate published slug must be rejected');
+  checks.push('http-duplicate-slug-rejected');
+
+  const incomplete = await request('/api/posts', { method: 'POST', owner: true,
+    data: { title: '', slug: slug + '-invalid', excerpt: 'Fixture thiếu title.',
+      body: await createRichTextFixture(), _status: 'published' } });
+  if (incomplete.status === 201) extraPostIDs.push((await incomplete.json()).doc.id);
+  assert.equal(incomplete.status, 400, 'Publish requires a title');
+  checks.push('http-incomplete-publish-rejected');
+
+  const validCookie = cookie;
+  cookie = 'payload-token=invalid-fixture-token';
+  try {
+    const invalidSession = await request('/api/posts/' + postID, { method: 'PATCH', owner: true,
+      data: { title: 'Fixture — Không được lưu khi phiên không hợp lệ' } });
+    assert.ok([401, 403].includes(invalidSession.status), 'Invalid session cannot save');
+  } finally { cookie = validCookie; }
+  assert.ok((await (await request('/bai-viet/' + encodeURIComponent(slug))).text()).includes(changedTitle));
+  checks.push('http-invalid-session-save-denied-public-unchanged');
+  const asciiSlug = 'pw15-ascii-' + randomUUID();
+  const ascii = await request('/api/posts', { method: 'POST', owner: true,
+    data: { title: 'Fixture ASCII', slug: asciiSlug, excerpt: 'Fixture URL ASCII.',
+      body: await createRichTextFixture(), _status: 'published' } });
+  assert.equal(ascii.status, 201, 'Create ASCII published fixture');
+  extraPostIDs.push((await ascii.json()).doc.id);
+  assert.equal((await request('/bai-viet/' + asciiSlug)).status, 200, 'ASCII article remains readable');
+  const invalidPath = await request('/bai-viet/%E0%A4%A');
+  assert.ok([400, 404].includes(invalidPath.status), 'Malformed encoding must not produce a server error');
+  assert.equal((await request('/bai-viet/pw15-missing-' + randomUUID())).status, 404);
+  checks.push('http-ascii-missing-and-malformed-url');
 } finally {
   if (server.exitCode === null) {
     const stopped = once(server, 'exit');
@@ -128,6 +165,7 @@ try {
       const leftover = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1, overrideAccess: true });
       ownerID = leftover.docs[0]?.id;
     }
+    for (const id of extraPostIDs) await payload.delete({ collection: 'posts', id, overrideAccess: true });
     if (postID !== undefined) await payload.delete({ collection: 'posts', id: postID, overrideAccess: true });
     if (ownerID !== undefined) await payload.delete({ collection: 'users', id: ownerID, overrideAccess: true });
   } finally { await payload.destroy(); }
