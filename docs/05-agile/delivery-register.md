@@ -233,3 +233,53 @@ Kiểm lại deployment dpl_2n7xtQk9vTsAD3nkkPXAyvhUNoY7 vẫn READY, target nul
 Browser/editor trong lượt này BLOCKED: môi trường không có Playwright dùng được; lần thử khởi chạy Chrome headless qua CDP pipe hết thời gian và không tạo được phiên điều khiển. Không cài thêm package/test runner. Chưa thử đăng nhập CMS, chưa tạo/sửa bài hoặc thay tài khoản/dữ liệu DB trong lượt này. Chuẩn bị [kịch bản thử editor](../04-architecture/pw-15-editor-check.md) từ source collection/renderer và test intent hiện có, phân biệt lớp Vercel với CMS; chờ kết quả thao tác thực tế để kiểm tiếp.
 
 Không thay runtime, env, schema, Production hoặc gói dịch vụ; không bootstrap lại owner, merge PR hoặc nhận PW-15/UAT đã hoàn tất. Full restore vẫn chưa được kiểm chứng.
+
+
+## E-PW15-AUTO-04 — Tiếp tục tự động sau post thật, 24–25/11/2026
+
+Sơn báo đã tạo post và giao tự động thực hiện bước tiếp. Đọc DB xác nhận post ID 9 đã published, có hai version và một owner. Không suy ra toàn bộ thao tác editor/clipboard/mobile đã được nghiệm thu. Lượt này chỉ dùng son-space-dev và Vercel Preview hiện có.
+
+### Lỗi thực tế và source đã sửa
+
+Trang đọc bài thật trả 404 dù REST /api/posts/9 trả published. Native Next production HTTP tái hiện bằng fixture có slug tiếng Việt/khoảng trắng cuối; tham số route quan sát được còn percent-encoding, khác giá trị lưu trong DB.
+
+- **055a8e361b4cfe926d9e7190118e6e6ce18ba091** giải mã URL đúng một lần trước lookup published; giữ nguyên slug/nội dung của Sơn. Hồi quy gồm tiếng Việt, khoảng trắng cuối, literal %2F và %, không double-decode.
+- **a7bcc72f79896ad5ad5d7a71a4635b8202c52f2a** mở rộng disk export/restore một bài thử và đối chiếu fingerprint bài/versions có sẵn trước/sau.
+- **8bbe85386b14f8ca4129a6aa73ac28a0b031ddef** bổ sung xử lý URI error khi lấy params. Trường hợp malformed vẫn phát sinh trước page, nên **28975c839c8ea2e3dd1a141144737e31d75dd504** dùng Proxy Next.js gốc, matcher chỉ /bai-viet/:path*, từ chối mã hóa lỗi trước dynamic route. Không chuyển auth/quyền sang Proxy.
+- Không thêm package, đổi lockfile, schema, migration hoặc provider. Không tạo slug policy mới hay tự sửa dữ liệu để vượt test.
+
+Diagnostic dpl_7o4PcBTm66A2neNPqvpiufqXWVEu và dpl_7QErMrj7kGYQ1Qp5fxqoNZte1ydG có dirty=true so với c9fe7be; HTTP fail 404 dùng để tái hiện, không nhận PASS. Các deployment dpl_6suHDqBAADRB5c9LFrQaaxgtaDBJ tại a7bcc72 và dpl_Ep9ZKcjwKBvKxx4Sj9FG357FfCH6 tại 8bbe853 tiếp tục fail negative malformed URL (500). Regression này được giữ, bản 28975c8 đã qua.
+
+### CI, build và kiểm tích hợp
+
+[CI source 28975c8 — run 45444249622](https://github.com/quangson2809/son-space/actions/runs/45444249622) completed/success. CI kiểm source/plan/build prototype, clean npm ci/typecheck spike và audit high/critical; kiểm DB/HTTP dưới đây chạy ở Vercel, không nhận GitHub CI đã chạy browser hoặc DB.
+
+Deployment **dpl_FvEaedpVqfR39JEsPYstQgBuyr4D**, [Preview hiện hành](https://son-personal-3m71foofr-quangson2809s-projects.vercel.app/), READY, target null; metadata source **28975c839c8ea2e3dd1a141144737e31d75dd504**. Source đóng gói từ thư mục spike đã lưu trong Git, dirty=false; giữ cấu hình project-wide/Production.
+
+- Clean install/typecheck, HTML→Lexical→React cho tám nhóm định dạng và code escaping PASS.
+- Snapshot schema no-diff; migration cũ không chạy lại. Không DDL/migration mới.
+- **14 nhóm server PASS**: app role/upstream TLS, CA/hostname negative, chặn create-user bypass, native bootstrap/login fixture, nháp/lưu/mở lại, quyền khách/versions/write, giữ public cũ/republish, disk export/checksum, restore public + draft, nháp sau restore còn riêng tư và invariant bài/versions có sẵn không đổi.
+- **12 nhóm HTTP/SSR PASS**: first-register bị chặn, cookie login thật, tạo nháp rich text, preview owner-only/no-store/không serialize email, renderer escaping, encoded slug, public cũ khi sửa nháp/quyền khách, republish, slug trùng, thiếu title khi publish, phiên không hợp lệ không lưu/không đổi public, URL ASCII/không tồn tại/malformed.
+- Dọn đúng fixture trong finally. Không đổi/xóa bài hoặc owner thật để chạy test; không bootstrap lại owner.
+- Dependency vẫn 5 moderate/0 high/0 critical; không nhận moderate đã được vá hoặc sản phẩm đủ điều kiện Production.
+
+### Phạm vi phục hồi đã chứng minh
+
+Xuất published + latest draft của fixture thành tệp JSON riêng trong thư mục tạm; đọc lại/so SHA-256; xóa đúng fixture rồi phục hồi qua native Payload vào bản ghi mới có cùng slug. So title/slug/excerpt/body/status của cả hai trạng thái; khách vẫn chỉ đọc bản published. Xóa tệp và fixture sau phép thử.
+
+Đây là **phục hồi nội dung một bài trong cùng DB dev**. Không giữ ID/timestamp/lịch sử phiên bản gốc; không có media trong schema thử. Chưa là backup/restore toàn DB/media hoặc phục hồi sang môi trường biệt lập của PW-21. Chưa triển khai nút export/restore cho sản phẩm.
+
+### Kiểm deployment thật và bảo toàn dữ liệu
+
+Kiểm lúc khoảng **00:07 ngày 25/11/2026 (Asia/Saigon)** qua quyền xem Vercel sẵn có; không lưu share token/cookie:
+
+- [URL bài thật](https://son-personal-3m71foofr-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20) trả **200**, có đúng title và article body; cache private/no-store, noindex/nofollow.
+- /health **200**, ready=true, database=connected, tls=verify-full, upstreamTLS=true, no-store/noindex.
+- /xem-truoc/9 không có cookie CMS trả **404**, không có title bài và không cache public.
+- Query cuối: posts=1, versions=2, users=1, published_id=9. Fingerprint row post ID 9 trước và sau cùng **9beed38d51f7efe6d04cfff15c485588**; invariant server cũng so tất cả bài/versions có sẵn. Không còn fixture.
+
+### Giới hạn và điểm tiếp tục
+
+Browser automation BLOCKED: kết nối loopback tới DevTools Edge bị EACCES, sau đó workspace Windows unavailable. Tiếp tục bằng GitHub/Vercel/Supabase; không cài thêm package để đổi môi trường. HTTP/SSR và kiểm JSON không thay thao tác browser/editor/mobile/clipboard/lỗi lưu UI hoặc đánh giá sự dễ dùng của Sơn. Báo đã tạo post chỉ xác nhận bước người dùng đã nêu, không suy các bước khác đã thử.
+
+[Checklist editor](../04-architecture/pw-15-editor-check.md) và README trỏ Preview hiện hành. PW-15 giữ In Progress, ADR Selected for PW-15; S01 chưa Active. Phần còn lại là kiểm browser/lỗi UI/clipboard và đánh giá thao tác; full restore DB/media tiếp tục theo PW-21. Không tạo DB mới, nâng gói, thay Production, đổi quyền truy cập hoặc merge PR.

@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử theo rủi ro
 
-Baseline 3.0. Đây là **kế hoạch test**, không phải kết quả đã chạy. Nguồn hiện hành mới có npm run check cho prototype và npm run check:plan cho hồ sơ.
+Baseline 3.0. Các kịch bản bên dưới là **test intent**, không tự là kết quả đã chạy. Prototype có check/check:plan/build; spike PW-15 có CI clean install/typecheck/audit, kiểm server/DB và Next production HTTP/SSR trên Vercel Preview. Kết quả theo source/deployment và giới hạn browser/UAT/restore nằm tại [delivery register](delivery-register.md).
 
 ## Mức và môi trường
 
@@ -58,3 +58,9 @@ Không dùng test giả mô phỏng đúng một hàm rồi coi đã chứng min
 Ghi commit, môi trường, dữ liệu, thao tác/lệnh, expected/actual và PASS/FAIL/BLOCKED/NOT_RUN. Liên kết log/ảnh/URL khi có. Lỗi có bước tái hiện và tác động; không xóa test chỉ để xanh.
 
 Sơn xác nhận thao tác và nội dung; nếu chưa thử thì ghi chưa UAT. Không lấy một lần test định tính làm tỷ lệ chuyển đổi thị trường. Kết quả nằm trong delivery register; traceability chỉ chỉ ra **cần test gì**.
+
+## Phạm vi kiểm tự động bổ sung trong PW-15
+
+Hồi quy URL bài gồm tiếng Việt/khoảng trắng/literal percent, ASCII, không tồn tại và mã hóa lỗi; không đổi slug hoặc tiêu chí publish để vượt test. HTTP bổ sung slug trùng/thiếu title và phiên không hợp lệ không lưu được, không nhận các kiểm này là lỗi UI/hết phiên đã được thử trong browser.
+
+T-10 hiện chỉ có phép thử một bài fixture: tệp JSON/checksum, xóa rồi phục hồi public + draft qua Payload trong cùng DB, kiểm quyền và fingerprint dữ liệu có sẵn. Chưa là diễn tập toàn DB/versions/media sang kho khác; giữ nguyên test intent PW-21. Không đổi tiêu chí browser/mobile/clipboard/UAT vì workspace unavailable.

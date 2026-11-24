@@ -65,3 +65,7 @@ Theo yêu cầu “thay neon bằng supabase”, Supabase PostgreSQL thay Neon; 
 ## Kết quả tiếp theo — 24/11/2026
 
 Đã kiểm TLS cả hai chặng, xử lý high bằng bản vá dependency đã có, dựng renderer chung/trang đọc/private preview và bootstrap owner thật. Các kiểm server/HTTP/DOM không thay browser/editor UAT. Giữ Selected for PW-15, không tự chuyển Accepted hoặc kích hoạt Sprint. Bằng chứng chi tiết ở delivery register.
+
+## Bằng chứng bổ sung sau post thật
+
+Lượt tự động tiếp tục kiểm DB sau khi Sơn tạo post, tái hiện/sửa lookup URL ở route Next và kiểm one-article disk export/restore bằng native Payload trong DB dev hiện có. Phục hồi giữ trạng thái public/nháp và quyền, không giữ toàn bộ ID/timestamp/lịch sử gốc và không thay PW-21. Source, Preview, CI và fingerprint trước/sau ở delivery register. Chưa có browser/clipboard/mobile/lỗi UI hoặc đánh giá editor đầy đủ nên giữ Selected for PW-15; không tự nhận người dùng đã nghiệm thu hoặc S01 Active.

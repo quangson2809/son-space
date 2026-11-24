@@ -33,11 +33,11 @@ push=false và disableCreateDatabase=true. Migration do Payload sinh/review, 10 
 | Lưu/rời thao tác/mở lại | PASS Local API: rich text JSON fixture lưu và đọc lại; chưa là thao tác editor/browser |
 | Khách đọc nháp/versions/ghi | PASS Local API; HTTP /api/users trả 403, /api/posts trả danh sách rỗng sau dọn fixture |
 | Publish/nháp sửa/publish cập nhật | PASS Local API: public giữ bản cũ đến publish lại; draft=true không làm lộ bản sửa |
-| Xuất/nhập body JSON | PASS cùng DB, cấu trúc giữ nguyên; chưa là restore DB/phiên bản/media vào kho biệt lập |
+| Xuất/phục hồi một bài | PASS với fixture: ghi JSON ra đĩa/checksum, xóa rồi phục hồi bản public + nháp qua Payload trong cùng DB; chưa giữ ID/timestamp/lịch sử gốc hoặc restore toàn DB/media vào kho biệt lập |
 | RLS/Data API | 10 bảng owner app role, RLS=true, anon/authenticated SELECT=false; 10 INFO no-policy có chủ đích deny-all |
 | Dọn fixture | PASS: users/posts/_posts_v về 0 sau test; sau đó bootstrap một owner thật, posts/versions vẫn 0 |
-| Type/build/CI/HTTP | CI + build Preview qua tại source aab8a1e; URL/commit cụ thể ở delivery register |
-| Browser/editor/mobile/UAT | NOT_RUN; chưa có kiểm thao tác browser; tài khoản owner Preview đã tạo |
+| Type/build/CI/HTTP | Source 28975c8 có CI và build/HTTP Preview; thêm hồi quy URL tiếng Việt/khoảng trắng/dấu %, validation và phiên không hợp lệ. URL/commit cụ thể ở delivery register |
+| Browser/editor/mobile/UAT | Sơn báo đã tạo post; DB xác nhận bài đã publish. Chưa có bằng chứng browser đầy đủ/mobile/clipboard/lỗi UI; workspace hiện unavailable |
 | Định dạng mở rộng, lỗi lưu UI, Word/Notion/media, full restore | NOT_RUN/chưa triển khai trong lát thử này; renderer/private preview đã có HTTP checks |
 
 Fixture “Tổng quan thị trường IT” hiện được chuyển từ HTML sang Lexical, gồm heading, bold/italic, inline code, link, hai kiểu list và quote. Đã thử chuyển đổi/render/lưu/mở lại/publish qua server và HTTP; bảng/code block/media, clipboard và thao tác editor/browser vẫn phải kiểm riêng. Đây là fixture, không phải nghiên cứu nội dung thật đã duyệt.
@@ -65,3 +65,11 @@ Audit trước vá có 5 moderate/3 high. Bản override happy-dom 21.0.4 trong 
 Article.tsx dùng chung cho /bai-viet/[slug] và /xem-truoc/[id]. Public đọc projection published qua Local API overrideAccess=false; private xác thực cookie ở server, truyền user và draft=true, không cache public. Admin preview dẫn tới ID bài đã lưu. Types được Payload sinh từ collections; không dùng declaration giả để vượt strict typecheck.
 
 vercel.json chạy verify:preview → Next build → verify:http. Verifier HTTP mở Next production server chỉ trên loopback, dùng fixture/password ngẫu nhiên riêng, đi qua REST auth cookie/create/save/publish, kiểm trang public/private, escaping, no-store, phiên bản công khai cũ và chặn khách. Dọn đúng fixture và dừng process đã tạo trong finally. Đây là HTTP/SSR, chưa là trình duyệt hoặc UAT.
+
+## Tiếp tục sau khi Sơn tạo post
+
+Source 055a8e3 sửa giải mã tham số URL ở route bài viết; truy vấn quyền/published và dữ liệu đã lưu giữ nguyên. Tham số route thực tế còn percent-encoding, đã tái hiện 404 bằng fixture trên Next production server trước sửa. Regression kiểm decode đúng một lần với tiếng Việt/khoảng trắng/literal percent, ASCII, URL lỗi/không tồn tại; không tự slugify hoặc đổi URL trong DB.
+
+Source a7bcc72 mở rộng phép thử một bài: xuất cả trạng thái public/nháp vào tệp JSON, đọc lại/kiểm SHA-256, xóa đúng fixture và phục hồi bằng native Payload vào bản ghi mới với cùng slug. Đối chiếu các trường nội dung/status và quyền nháp sau phục hồi. ID/timestamp/lịch sử phiên bản gốc không thuộc kết quả này; chưa thay thế diễn tập PW-21. Verifier đối chiếu fingerprint các bài/versions có sẵn trước/sau và dọn fixture. Chi tiết lượt chạy ở delivery register.
+
+Proxy Next.js gốc, giới hạn /bai-viet/:path*, kiểm mã hóa URL trước khi Next phân giải dynamic route; URL malformed bị từ chối 400. Không chuyển toàn bộ auth/quyền sang Proxy hoặc thay rule Payload. Kiểm URI chỉ trong component không đủ vì lỗi có thể phát sinh trước trang; regression malformed vẫn được giữ trong verify:http.

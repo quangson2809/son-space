@@ -33,7 +33,7 @@ Luồng đăng ký đầu tiên của Payload dùng overrideAccess=true; beforeC
 
 20261124_063301_initial_cms do Payload sinh; thêm ENABLE ROW LEVEL SECURITY và REVOKE SELECT/ALL khỏi PUBLIC/anon/authenticated cho 10 bảng. Payload role sở hữu bảng; quyền nghiệp vụ ở Payload. Snapshot Drizzle mô tả schema Payload, không thay security guard SQL; mọi bảng thêm sau phải được review RLS/quyền riêng.
 
-Không chạy down/reset/fresh trên dữ liệu thật: migration down ban đầu xóa các bảng của bộ thử. Không có database mới được tạo. Thử xuất JSON body rồi nhập lại vào cùng DB chỉ chứng minh vòng dữ liệu bài; chưa là backup/restore DB, phiên bản hoặc media.
+Không chạy down/reset/fresh trên dữ liệu thật: migration down ban đầu xóa các bảng của bộ thử. Không có database mới được tạo. Verifier hiện xuất public + draft của một fixture ra tệp JSON, đọc lại/kiểm SHA-256, xóa fixture rồi phục hồi bằng native Payload với cùng slug và bản ghi mới trong cùng DB. Kiểm trường nội dung/status, quyền nháp và fingerprint bài/versions có sẵn trước/sau; dọn đúng fixture. Không giữ ID/timestamp/lịch sử gốc và chưa là full DB/media restore hoặc diễn tập sang kho biệt lập.
 
 ## Bằng chứng và phần còn mở
 
@@ -50,3 +50,7 @@ Override chỉ @lexical/headless → happy-dom 21.0.4; phần còn lại của b
 ## Bootstrap job riêng đã dùng
 
 npm run bootstrap:job gọi bootstrap-owner rồi ghi receipt tĩnh trong .next/owner-bootstrap-receipt. Cấu hình vercel.bootstrap.json được chọn riêng cho lượt vận hành, thay vercel.json trong gói upload với metadata dirty=true/configurationFile rõ; không dùng làm cấu hình web chính. Job chỉ Preview, kiểm đúng DB/upstream SSL/countUsers=0 và không in credential. Receipt tĩnh không chứa email/password hoặc API bootstrap. Khi owner đã tồn tại không chạy lại để thay mật khẩu. Biến PW15_OWNER_PASSWORD có thể được operator xóa sau bootstrap; không nhận đã xóa khi chưa thực hiện.
+
+## URL bài viết và hồi quy HTTP
+
+Route /bai-viet/[slug] giải mã tham số URL đúng một lần trước lookup published; Proxy Next.js giới hạn /bai-viet/:path* từ chối URI mã hóa lỗi với 400 trước bước phân giải route. Không đổi slug/nội dung đã lưu. verify:http kiểm slug tiếng Việt, khoảng trắng cuối, literal %2F và %, URL ASCII/không tồn tại/mã hóa lỗi, slug trùng/thiếu title khi publish và từ chối lưu với phiên không hợp lệ. Đây vẫn là HTTP/SSR, không phải browser/editor UAT.

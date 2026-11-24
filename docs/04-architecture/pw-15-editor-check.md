@@ -4,9 +4,9 @@ Hướng dẫn thực hiện phần browser còn mở của [phép thử PW-15](
 
 ## Mở đúng môi trường
 
-Mở [CMS Preview](https://son-personal-29vp1oq9z-quangson2809s-projects.vercel.app/admin). Nếu Vercel yêu cầu đăng nhập, dùng tài khoản Vercel có quyền xem deployment; sau đó đăng nhập CMS bằng email và mật khẩu đã thiết lập riêng. Hai lớp đăng nhập này độc lập. Không gửi mật khẩu, cookie hoặc đường dẫn có token vào báo cáo.
+Mở [CMS Preview](https://son-personal-3m71foofr-quangson2809s-projects.vercel.app/admin). Nếu Vercel yêu cầu đăng nhập, dùng tài khoản Vercel có quyền xem deployment; sau đó đăng nhập CMS bằng email và mật khẩu đã thiết lập riêng. Hai lớp đăng nhập này độc lập. Không gửi mật khẩu, cookie hoặc đường dẫn có token vào báo cáo.
 
-Deployment thử: dpl_2n7xtQk9vTsAD3nkkPXAyvhUNoY7, runtime aab8a1e2c3aff40812ca0a70d822ccb635e0de23. Chỉ dùng son-space-dev và Preview. Không chạy lại bootstrap để xử lý lỗi đăng nhập; email khôi phục chưa được cấu hình.
+Deployment thử: dpl_FvEaedpVqfR39JEsPYstQgBuyr4D, runtime 28975c839c8ea2e3dd1a141144737e31d75dd504. Chỉ dùng son-space-dev và Preview. Không chạy lại bootstrap để xử lý lỗi đăng nhập; email khôi phục chưa được cấu hình.
 
 ## Chuẩn bị một bài mẫu
 

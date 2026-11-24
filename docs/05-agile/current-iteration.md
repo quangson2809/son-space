@@ -38,3 +38,7 @@ Local ban đầu dùng Node portable tương thích; sau lỗi EACCES socket và
 ## Lát đã bàn giao để Sơn thử
 
 CMS Preview có tài khoản owner, rich text editor chuẩn Payload, trang đọc và preview riêng dùng cùng renderer. Đăng nhập bằng email đã cung cấp và mật khẩu đã đặt qua PW15_OWNER_PASSWORD; tạo bài trong Posts, lưu nháp, Preview, Publish, rồi sửa nháp/publish lại. Chi tiết source/URL/checks ở delivery register. PW-15 vẫn In Progress; không suy từ bootstrap/HTTP PASS thành Sơn đã nghiệm thu hoặc S01 Active.
+
+## Tiếp tục sau bài tạo thật
+
+Sơn đã báo tạo post; đối chiếu DB cho thấy bài đã publish. Lượt tiếp tục xử lý lỗi route đọc slug và bổ sung kiểm xuất/phục hồi public + draft của một bài thử, validation và phiên không hợp lệ. Bằng chứng/source/Preview ở delivery register; bài/versions của Sơn được đối chiếu trước/sau. Chưa coi báo tạo post là đã duyệt toàn bộ editor; browser/mobile/clipboard/lỗi UI và đánh giá thao tác còn phải kiểm. Giữ ranh giới PW-15 và điều kiện Planning S01 ở trên.

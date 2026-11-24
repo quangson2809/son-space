@@ -23,14 +23,14 @@ Trước task mới: đọc [AGENTS.md](AGENTS.md) và [bộ quy tắc dự án 
 | Phần | Trạng thái thực tế |
 |---|---|
 | Source | Prototype 13 trang ở src được giữ; bộ thử Next/Payload có Preview riêng ở spikes/pw15, chưa thay toàn bộ sản phẩm |
-| Tạo/lưu/publish | Có cơ chế Payload trong spike; server test lưu/mở lại/quyền/publish đã qua. Editor/browser và renderer chung chưa nghiệm thu |
+| Tạo/lưu/publish | Sơn đã tạo post, DB xác nhận đã publish; có kiểm server/HTTP và phục hồi một bài thử. Browser/editor đầy đủ chưa nghiệm thu |
 | CMS, tài khoản quản trị | Admin/REST đã có, owner thật đã bootstrap riêng. Fixture đã dọn; mật khẩu không đưa vào source/log |
 | PostgreSQL thử | Payload từ Vercel đã kết nối son-space-dev, chạy migration 10 bảng; TLS client→pooler đã xác minh CA/hostname; upstream SSL=true sau Enforce SSL |
-| GitHub Actions | [CI UI/HTTP](https://github.com/quangson2809/son-space/actions/runs/45361888583) và [CI bootstrap job](https://github.com/quangson2809/son-space/actions/runs/45362805058) PASS; kiểm type/plan/prototype và audit high/critical; không có DB secret trong Actions |
+| GitHub Actions | [CI source 28975c8](https://github.com/quangson2809/son-space/actions/runs/45444249622) PASS: source/plan/build prototype, clean install/typecheck và audit high/critical; kiểm DB/HTTP chạy riêng ở Vercel Preview |
 | Next.js + Payload + PostgreSQL | Đã chọn A, có lockfile và lát tích hợp Preview; [PW-15](docs/04-architecture/pw-15-experiment.md) đang thực hiện, chưa Done |
 | SDLC 3.0 | Hồ sơ thiết kế/kế hoạch mới, chưa phải phần mềm R1 đã nghiệm thu |
 | Sprint | Chưa Active; không tự đặt lịch hoặc sức chứa cho Sơn |
-| Vercel | [CMS Preview kiểm chứng](https://son-personal-29vp1oq9z-quangson2809s-projects.vercel.app/) READY tại aab8a1e; giữ Protection/noindex. Bản tiếp theo và bằng chứng ở delivery register; chưa promote Production |
+| Vercel | [CMS Preview kiểm chứng](https://son-personal-3m71foofr-quangson2809s-projects.vercel.app/) READY tại 28975c8; giữ Protection/noindex. Bản tiếp theo và bằng chứng ở delivery register; chưa promote Production |
 
 ## Chạy và kiểm tra phần hiện có
 
@@ -65,8 +65,10 @@ Lịch sử cũ nằm trong Git; không vận hành nhiều bản kế hoạch s
 
 ## Thử luồng biên tập Preview
 
-Mở [CMS Preview](https://son-personal-29vp1oq9z-quangson2809s-projects.vercel.app/admin), đăng nhập bằng email đã cung cấp và mật khẩu Sơn đặt qua Vercel PW15_OWNER_PASSWORD. Trong Posts tạo bài, nhập title/slug/excerpt/body, lưu nháp và dùng Preview. Publish để đọc tại /bai-viet/<slug>; sửa thành nháp giữ bản public cũ đến khi publish lại. Preview riêng dùng /xem-truoc/<id> và cùng renderer.
+Mở [CMS Preview](https://son-personal-3m71foofr-quangson2809s-projects.vercel.app/admin), đăng nhập bằng email đã cung cấp và mật khẩu Sơn đặt qua Vercel PW15_OWNER_PASSWORD. Trong Posts tạo bài, nhập title/slug/excerpt/body, lưu nháp và dùng Preview. Publish để đọc tại /bai-viet/<slug>; sửa thành nháp giữ bản public cũ đến khi publish lại. Preview riêng dùng /xem-truoc/<id> và cùng renderer.
 
 Source có kiểm server/HTTP/DOM, Sơn chưa nghiệm thu browser/clipboard. Audit hiện 0 high/critical, còn 5 moderate ở tooling; [hồ sơ audit](docs/04-architecture/pw-15-dependency-audit.md). PW-15 In Progress, không phải R1 ra mắt.
 
 [Các bước thử editor trên Preview](docs/04-architecture/pw-15-editor-check.md) hướng dẫn lưu/mở lại, quyền xem trước, publish/nháp sửa, clipboard, lỗi lưu/hết phiên và kiểm tra kích thước/bàn phím. Kết quả thực tế tiếp tục ghi ở delivery register.
+
+Bản Preview hiện hành đã sửa lookup slug: giải mã URL đúng một lần trước truy vấn, giữ nguyên slug đã lưu. Phép thử có slug tiếng Việt/khoảng trắng/dấu %, URL ASCII và URL mã hóa lỗi. Xem bằng chứng hiện hành trong delivery register.
