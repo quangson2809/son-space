@@ -34,3 +34,20 @@ jobs:
         run: npm run check:plan
       - name: Build runtime-only preview
         run: npm run build:preview
+
+  payload-types:
+    name: Payload spike types
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Install the locked spike dependencies
+        run: npm ci --prefix spikes/pw15 --no-audit --no-fund
+      - name: Check Payload spike types
+        run: npm run typecheck --prefix spikes/pw15

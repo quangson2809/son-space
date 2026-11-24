@@ -38,3 +38,7 @@ PR [#2](https://github.com/quangson2809/son-space/pull/2) có bộ chuẩn bị 
 ## Tiếp tục ngày 24/11/2026
 
 Chuyển provider sang Supabase theo D-33; đã tạo DB thử riêng và kiểm query, không có schema ứng dụng. Workflow CI đã được đẩy ở commit cd9f98007c4797c6526e58cfc26081be313cdbeb; kết quả run được kiểm riêng. Không mở lại câu hỏi chọn stack/provider/CI đã có đáp án. Phần cần tiếp theo là app connection và PW-15 thực tế.
+
+## Task tiếp tục PW-15 — 24/11/2026
+
+Đã có mã thử và lockfile trong spikes/pw15; Preview PAYLOAD_SECRET đã cấu hình. Nền source/plan hiện có kiểm qua; mã CMS cần clean-install/typecheck trên CI, DB connection và trọn phép thử PW-15. Blocker cụ thể: thiếu shared-pooler hostname/connection metadata của son-space-dev, công cụ hiện có không đọc được. Không có database mới, paid plan hoặc thay đổi Production trong đợt này.

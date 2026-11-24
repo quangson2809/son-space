@@ -42,3 +42,11 @@ Không cần kết nối lại GitHub/Vercel/Supabase đang hoạt động. Chư
 - [Node distribution/checksums](https://nodejs.org/dist/v24.22.3/SHASUMS256.txt).
 - [GitHub checkout](https://github.com/actions/checkout/tree/d23441a48e516b6c34aea4fa41551a30e30af803), [setup-node](https://github.com/actions/setup-node/tree/249970729cb0ef3589644e2896645e5dc5ba9c38): đã đọc README từ đúng SHA.
 - [ADR 0003](adr/0003-content-authoring.md), [test strategy](../05-agile/test-strategy.md), [delivery register](../05-agile/delivery-register.md).
+
+## Mã thử và Preview configuration — 24/11/2026
+
+Bộ thử cô lập ở spikes/pw15, dùng route Admin/REST chuẩn từ template Payload v3.94.1, collections Users/Posts, Lexical và adapter PostgreSQL. Package khóa phiên bản cùng package-lock; TypeScript 5.9.3 và type declarations được ghi chính xác trong package. push=false tránh tự đổi schema, thiếu DATABASE_URL/PAYLOAD_SECRET thì khởi tạo báo lỗi rõ. Chưa tạo migration/schema hoặc bootstrap owner.
+
+Vercel PAYLOAD_SECRET đã được tạo dạng sensitive chỉ target preview; không lấy/đổi secret Production. DATABASE_URL vẫn thiếu tại lần kiểm. Supabase integration hiện có trên Vercel là Free và projects=[]; các công cụ hiện có không có thao tác link integration resource hoặc đọc pooler config. Cần hostname shared pooler của son-space-dev để tiếp tục cấu hình đúng, không tự ghép host từ region hoặc lấy API URL thay PostgreSQL URL.
+
+Lần install đầy đủ trên Windows bị gián đoạn; đã resolve package-lock thành công bằng package-lock-only. Typecheck trên node_modules chưa hoàn chỉnh báo thiếu declaration của Next; không thêm declaration giả để che lỗi. Workflow bổ sung npm ci sạch và typecheck cho bộ thử; kết quả CI được kiểm riêng. Build/import map/DB persistence/quyền/browser vẫn chưa đạt kiểm chứng.
