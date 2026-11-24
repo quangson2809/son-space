@@ -5,6 +5,8 @@ import config from '../src/payload.config';
 import './require-preview';
 
 const payload = await getPayload({ config });
+const pg = payload.db.pg;
+assert.ok(pg, 'PostgreSQL adapter is required');
 const suffix = randomUUID();
 const email = 'pw15-' + suffix + '@fixture.invalid';
 const password = randomBytes(36).toString('base64url');
@@ -25,7 +27,7 @@ try {
   assert.equal(connection.rows[0].current_database, 'postgres');
   checks.push('application-role-connection');
 
-  const untrusted = new payload.db.pg.Client({
+  const untrusted = new pg.Client({
     ...payload.db.poolOptions, ssl: { rejectUnauthorized: true },
   });
   try {
@@ -34,7 +36,7 @@ try {
   } finally { await untrusted.end(); }
   checks.push('tls-rejects-missing-ca');
 
-  const wrongHost = new payload.db.pg.Client({
+  const wrongHost = new pg.Client({
     ...payload.db.poolOptions,
     ssl: { ca: process.env.DATABASE_CA_CERT?.replace(/\\n/g, '\n'), rejectUnauthorized: true, servername: 'invalid.fixture.invalid' },
   });
@@ -55,6 +57,7 @@ try {
   });
   ownerID = owner.id;
   const login = await payload.login({ collection: 'users', data: { email, password } });
+  assert.ok(login.user);
   assert.equal(login.user.id, owner.id);
   checks.push('private-bootstrap-and-native-login');
 
