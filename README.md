@@ -45,7 +45,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **ca3553f798001653d2a362ff2c4919f1af0114fc**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-INTRO-NAV-12 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-50w45dhhb-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-50w45dhhb-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-50w45dhhb-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **df908fefd182b63fa3f370ce314f9ea683e00862**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-VIDEO-MOTION-13 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 

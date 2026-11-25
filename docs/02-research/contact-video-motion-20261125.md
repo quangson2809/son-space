@@ -51,4 +51,4 @@ Nhãn/đường dẫn ở [site-presentation.ts](../../src/config/site-presentat
 
 Browser QA dùng static export của component thực và snapshot public đã có, không nối DB. Đã kiểm menu desktop/mobile 360/768, Escape/focus trở về nút gọi, menu → Home, nhãn đích Home/Dự án, hover nền/chữ và fallback khi bỏ script ứng dụng. Đã gặp và sửa hydration do nhãn đích đổi trước React, cùng lỗi dọn visibility quá sớm. Kiểm khung chuyển cảnh có bản QA kéo dài thời gian để quan sát; thông số source vẫn 900ms.
 
-CI/build/HTTP và phiên bản bàn giao được lưu trong delivery register sau khi chạy thực tế. Thiết bị touch thật, reduced-motion từ hệ điều hành, browser không hỗ trợ API, protected deployment browser, editor/UAT và Web Vitals vẫn chưa được nhận PASS.
+[Receipt kiểm chứng](../04-architecture/evidence/contact-video-motion-verification.json) và E-VIDEO-MOTION-13 trong [delivery register](../05-agile/delivery-register.md) giữ CI/build/HTTP và phiên bản bàn giao thực tế. Thiết bị touch thật, reduced-motion từ hệ điều hành, browser không hỗ trợ API, protected deployment browser, editor/UAT và Web Vitals vẫn chưa được nhận PASS.

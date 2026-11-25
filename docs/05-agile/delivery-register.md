@@ -573,3 +573,21 @@ Local typecheck/check/check:plan/diff whitespace PASS; static QA export build PA
 [CI 45638125976](https://github.com/quangson2809/son-space/actions/runs/45638125976) completed/success đúng runtime. Deployment **dpl_Fvr8cPYyLByzwsjnwXpqSfr4feNz**, [Preview](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/), READY, target null, lấy source GitHub đúng commit. Clean install/schema snapshot/Next build/HTTP read-only PASS: bảy trang thật200, tám route đã gỡ/guest preview404; fonts/media/published profile/projects/posts theo bộ kiểm hiện có. [Receipt](../04-architecture/evidence/intro-navigation-verification.json) lưu phạm vi và giới hạn.
 
 Chưa kiểm physical touch, OS reduced-motion, browser thiếu native API, Web Vitals, editor/UAT hoặc browser trên protected Preview. Không đổi protection/alias Production, không phát hành hoặc nhận VIS-01 Done.
+
+
+## E-VIDEO-MOTION-13 — Đánh giá lại video Contact và cải thiện motion, 25/11/2026
+
+Sơn giao phân tích video mới rồi cải thiện. [Phân tích theo mốc video](../02-research/contact-video-motion-20261125.md) phân biệt những gì quan sát được với thông số chọn cho Studio; video bắt đầu ở Contact nên không nhận là bằng chứng intro lần đầu. Runtime **df908fefd182b63fa3f370ce314f9ea683e00862**, branch feature/pw15-payload-spike.
+
+Thay chuyển trang 620ms bằng curtain riêng 900ms có tên mục đích, đứng yên trang cũ/mới bên dưới. MotionHead đăng ký pagereveal sớm trong head; giữ visibility tới finished và xử lý vùng nhãn đổi trước hydration. Menu nổi/native dialog có nhịp mở420/đóng280/stagger45; Escape/backdrop/focus dùng hành vi dialog. Mobile giữ anchor khi script chưa sẵn sàng. Magnetic tách nền12×10/chữ6×4px và fill360ms vào từ dưới/thoát lên; vùng bấm cố định. Nhãn và thời gian tiếp tục nằm ở config; font/ảnh/decor chậm hiện có giữ nguyên.
+
+### Bằng chứng
+
+- Local typecheck/check/check:plan/diff whitespace và static QA export build PASS.
+- Browser QA actual components/snapshot: menu desktop và iframe360/768 (inner345/753, không tràn ngang); Escape/backdrop đóng và focus về launcher; menu→Home, Back→Dự án, Forward→Home; nhãn Home/Dự án; surface/content nhận transform khác nhau; fill hover; script-stripped mobile vẫn hiện navigation/SSR content.
+- Đã xem curtain/nhãn Dự án trên bản QA kéo dài để quan sát frame. Đã gỡ override, xác nhận computed duration900ms và trạng thái sau điều hướng không còn active curtain/open dialog. Lỗi hydration nhãn và visibility dọn tại ready đã được tái hiện/sửa trước push.
+- [CI 45643197521](https://github.com/quangson2809/son-space/actions/runs/45643197521) completed/success đúng runtime.
+- Deployment **dpl_4RFuTzosfiLEop3b5thXJWe2B6vQ**, [Preview](https://son-personal-50w45dhhb-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-50w45dhhb-quangson2809s-projects.vercel.app/admin), READY, target null, source GitHub đúng runtime. Clean install/schema snapshot/Next build/HTTP read-only PASS. Bảy trang thật200, tám URL mẫu/guest preview404; media/font/profile/FIDO/Facebook/LinkedIn theo bộ kiểm hiện có.
+- [Receipt](../04-architecture/evidence/contact-video-motion-verification.json) giữ phạm vi/giới hạn. UI QA không nối DB; HTTP trên Next production build không thay protected deployment browser hoặc UAT.
+
+Không thêm package/provider/schema, không ghi CMS/fixture hoặc thêm form liên hệ giả. Không đổi protection/Production. Physical touch, OS reduced-motion, browser không hỗ trợ API, editor/UAT/Web Vitals/full recovery vẫn NOT_RUN; không nhận VIS-01 hoặc cổng ra mắt Done.
