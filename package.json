@@ -13,7 +13,7 @@
     "generate:importmap": "payload generate:importmap",
     "verify:preview": "tsc --noEmit && node scripts/require-preview.ts && payload run scripts/richtext-compatibility.ts && payload run scripts/check-schema-snapshot.ts && payload migrate && payload run scripts/integration-smoke.ts && npm run verify:v1",
     "bootstrap": "payload run scripts/bootstrap-owner.ts",
-    "verify:http": "payload run scripts/http-smoke.ts",
+    "verify:http": "payload run scripts/http-smoke.ts && node scripts/verify-visual-preview.mjs",
     "bootstrap:job": "payload run scripts/bootstrap-job.ts",
     "check": "node scripts/check-app.mjs",
     "check:plan": "node scripts/check-plan.mjs",

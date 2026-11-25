@@ -17,6 +17,7 @@ export function PreviewNotice() {
   return <aside className="preview-notice" aria-label="Thông tin bản xem thử">
     <strong>Bản xem thử có nội dung mẫu.</strong>{' '}
     Nội dung gắn nhãn Mẫu dùng để xem bố cục, chưa phải hồ sơ hay dự án thật của Sơn.{' '}
-    <a href="/ve-son">Xem khung giới thiệu ↗</a>
+    <a href="/ve-son">Xem khung giới thiệu ↗</a>{' '}
+    <a href="/thu-nghiem/studio">So sánh hai phương án giao diện ↗</a>
   </aside>;
 }
