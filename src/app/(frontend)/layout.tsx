@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
+import '../../styles/typography.css';
+import '../../styles/tokens.css';
 import './reading.css';
+import { StudioMotion } from '../../components/studio/StudioMotion';
 import { SiteFooter, SiteHeader } from '../../components/SiteShell';
 
 export const metadata = { title: { default: 'Quang Sơn — Son’s Space', template: '%s · Son’s Space' },
@@ -7,5 +10,5 @@ export const metadata = { title: { default: 'Quang Sơn — Son’s Space', temp
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <html lang="vi"><body><a className="skip-link" href="#main-content">Đến nội dung chính</a>
-    <SiteHeader />{children}<SiteFooter /></body></html>;
+    <StudioMotion><SiteHeader />{children}<SiteFooter /></StudioMotion></body></html>;
 }

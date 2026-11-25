@@ -1,0 +1,30 @@
+# Thay giao diện và tài nguyên
+
+Giao diện Studio dùng các cấu hình tĩnh typed; nội dung thật tiếp tục biên tập qua CMS. Không phải sửa JSX cho mỗi ảnh hoặc thêm bài bằng file HTML.
+
+| Muốn thay | Nguồn chuẩn | Thao tác |
+|---|---|---|
+| Lời chào, tiêu đề section, nhãn link/menu/footer | [site-presentation.ts](../../src/config/site-presentation.ts) | Sửa chuỗi trong object; tên/intro/headline từ CMS có ưu tiên |
+| Chân dung/ảnh ngang | [site-media.ts](../../src/config/site-media.ts) | Đặt ảnh đã được phép dùng trong public/images; sửa src/alt/width/height/position |
+| Ảnh dự án | projectMedia trong cùng file | Dùng slug đã publish làm khóa; trang chủ và chi tiết dùng chung ProjectImage; không có ảnh thì không dựng minh họa giả |
+| Màu, font stack, khoảng lề | [tokens.css](../../src/styles/tokens.css) | Sửa token light/dark; kiểm tương phản và chiều rộng nhỏ |
+| File font/weight/display | [typography.css](../../src/styles/typography.css) và [nguồn font](../../public/fonts/README.md) | Thay file có quyền dùng; kiểm tiếng Việt; cập nhật @font-face và license |
+| Nhịp vào trang, reveal, biên pointer/parallax | [motion.ts](../../src/config/motion.ts) | Sửa giá trị; CSS nhận easing/thời gian từ StudioMotion |
+| Bố cục home | StudioHome/studio.css | Chỉ bố cục; không nhét URL/ảnh hoặc nội dung CMS vào template |
+
+## Thay một ảnh
+
+1. Chuẩn bị ảnh được phép dùng; tối ưu kích thước phù hợp và bỏ metadata vị trí. Không gán ảnh stock thành ảnh cá nhân hoặc bằng chứng dự án.
+2. Thêm file vào public/images, dùng tên ổn định; sửa một entry ở registry. width/height là kích thước file thật, position là object-position để giữ đúng khuôn mặt/chủ thể.
+3. ProjectImage tự tìm theo slug. Không hardcode nhánh FIDO hoặc URL khác trong component. Slug đã publish giữ nguyên theo contract CMS.
+4. Chạy typecheck/check và build+HTTP trên Preview; xem thật ở360/768/1280px, theme và bàn phím. HTTP không thay kiểm crop/bố cục.
+
+Không nhúng URL ảnh ngẫu nhiên vào nhiều component. Nếu muốn dùng URL ngoài thay file local thì cần cấu hình remotePatterns phù hợp trong Next; không tự mở wildcard cho mọi host.
+
+## Biên mã nguồn
+
+- StudioHome/SiteShell/SiteImage/ProjectImage là presentation, không tự fetch CMS hoặc tính quyền.
+- StudioMotion là client boundary cho hiệu ứng; nhận server-rendered children, không chuyển toàn bộ CMS object sang client. Cleanup observer/listener/RAF/animation khi đổi route hoặc media query.
+- read-site/read-post, collections/global và quyền draft/publish giữ nguồn nội dung; đợt visual không đổi schema hoặc ghi DB.
+- JSON fixture kiểm component chỉ ở scratch, không thêm route mẫu vào app. Bộ seed cũ không được phục hồi.
+- Thay nhiều entry ảnh không cần thêm component tương ứng; tránh abstraction/provider mới khi registry hiện có đủ.

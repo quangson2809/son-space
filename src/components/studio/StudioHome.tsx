@@ -1,8 +1,10 @@
 import type { Post, Project, SiteProfile } from '../../payload-types';
 import { PublicationDate } from '../ContentList';
-import { DeskSketch } from './StudioArtwork';
-import { FidoImage } from '../FidoImage';
-import { StudioHello, StudioMotion } from './StudioMotion';
+import { sitePresentation } from '../../config/site-presentation';
+import { siteMedia, projectMedia } from '../../config/site-media';
+import { SiteImage } from '../media/SiteImage';
+import { ProjectImage } from '../media/ProjectImage';
+import { StudioHello } from './StudioMotion';
 import './studio.css';
 
 type Props = {
@@ -10,54 +12,78 @@ type Props = {
   posts: Pick<Post, 'id' | 'slug' | 'title' | 'excerpt' | 'publishedAt'>[];
   projects: Pick<Project, 'id' | 'slug' | 'title' | 'summary' | 'projectState' | 'contribution'>[];
 };
+const copy = sitePresentation.home;
 
 export function StudioHome({ profile, posts, projects }: Props) {
-  return <StudioMotion><main id="main-content" className="studio-home" data-visual-direction="studio">
+  return <main id="main-content" className="studio-home" data-visual-direction="studio">
     <section className="studio-hero" aria-labelledby="studio-name">
-      <div className="studio-greeting" data-studio-enter><span>Chào bạn, mình là</span><span className="studio-spark" aria-hidden="true">✳</span></div>
-      <h1 id="studio-name" data-studio-enter>{profile?.name || 'Quang Sơn'}<span className="studio-dot">.</span>
-        <svg className="studio-underline" viewBox="0 0 410 38" aria-hidden="true"><path d="M7 27Q192 4 401 18M44 34Q199 14 361 28" /></svg>
-      </h1>
-      <div className="studio-hero-note" data-studio-enter><DeskSketch /><p>Một góc nhỏ,<br /><em>nhiều ý tưởng mở.</em></p></div>
-      <div className="studio-intro" data-studio-enter>
-        <p>{profile?.introduction || 'Ghi chép, dự án và những điều mình muốn chia sẻ.'}</p>
-        <a className="studio-text-link" href="/ve-son">Một chút về mình</a>
+      <div className="studio-hero-copy">
+        <p className="studio-greeting" data-studio-enter="1"><span className="studio-spark" aria-hidden="true">✳</span>{copy.greeting}</p>
+        <h1 id="studio-name" data-studio-enter="0">{profile?.name || sitePresentation.identity.fallbackName}<span className="studio-dot">.</span></h1>
+        {profile?.headline && <p className="studio-role" data-studio-enter="2">{profile.headline}</p>}
+        <div className="studio-intro" data-studio-enter="3">
+          <p>{profile?.introduction}</p>
+          <a className="studio-text-link" href="/ve-son">{copy.aboutLink}<span aria-hidden="true">↗</span></a>
+        </div>
+        <StudioHello />
       </div>
-      <StudioHello />
-      <a className="studio-scroll" href="#studio-work"><span aria-hidden="true">↓</span> Ghé xem mình đang làm gì</a>
+      <figure className="studio-portrait" data-studio-enter="2">
+        <div className="studio-portrait-window"><div className="studio-portrait-drift" data-studio-parallax>
+          <SiteImage image={siteMedia.portrait} sizes="(max-width: 768px) 90vw, 46vw" priority />
+        </div></div>
+        <figcaption><span className="studio-hand-line" aria-hidden="true">↗</span>{copy.portraitNote}</figcaption>
+        <span className="studio-portrait-stamp" aria-hidden="true">chào bạn<br />rất vui được gặp.</span>
+      </figure>
+      <a className="studio-scroll" href="#studio-work"><span aria-hidden="true">↓</span>{copy.scroll}</a>
     </section>
 
     <section className="studio-work" id="studio-work" aria-labelledby="studio-work-heading">
-      <header className="studio-section-head" data-studio-reveal><div><p className="studio-margin-note">Từ những ý tưởng nhỏ</p>
-        <h2 id="studio-work-heading">Những điều<br /><em>mình đang làm.</em></h2></div>
-        <div><p>Phát triển phần mềm, quản trị rủi ro tài chính và những trải nghiệm mình muốn chia sẻ.</p>
-          <a className="studio-text-link" href="/du-an">Xem tất cả dự án</a></div>
+      <header className="studio-section-head" data-studio-reveal>
+        <div><p className="studio-margin-note">{copy.work.eyebrow}</p><h2 id="studio-work-heading">{copy.work.title}<br /><em>{copy.work.accent}</em></h2></div>
+        <div><p>{copy.work.introduction}</p><a className="studio-text-link" href="/du-an">{copy.work.all}<span aria-hidden="true">↗</span></a></div>
       </header>
       {projects.length ? <div className="studio-projects">{projects.map(project =>
         <article className="studio-project" key={project.id} data-studio-reveal data-project-id={project.id}>
-          <a href={'/du-an/' + encodeURIComponent(project.slug)} className="studio-project-link" data-studio-card aria-labelledby={'studio-project-' + project.id}>
-            {project.slug === 'fido' && <div className="studio-art-frame"><div className="studio-cover-art"><FidoImage /></div><span className="studio-open-note" aria-hidden="true">Xem dự án</span></div>}
+          <a href={'/du-an/' + encodeURIComponent(project.slug)} className="studio-project-link" aria-labelledby={'studio-project-' + project.id}>
+            {projectMedia[project.slug] && <div className="studio-project-media" data-studio-card>
+              <div className="studio-project-visual"><ProjectImage slug={project.slug} /></div>
+              <span className="studio-open-note" aria-hidden="true">{copy.work.open}<span>↗</span></span>
+            </div>}
             <div className="studio-project-copy"><p className="studio-project-state">{project.projectState}</p>
-              <h3 id={'studio-project-' + project.id}>{project.title}</h3><p>{project.summary}</p>
-              <p className="studio-contribution">{project.contribution}</p><span className="studio-case-link">Đọc câu chuyện</span>
+              <h3 id={'studio-project-' + project.id}>{project.title}<span aria-hidden="true">↗</span></h3>
+              <p>{project.summary}</p><p className="studio-contribution">{project.contribution}</p>
+              <span className="studio-case-link">{copy.work.detail}</span>
             </div>
           </a>
-        </article>)}</div> : <p className="studio-empty">Chưa có dự án công khai. Những câu chuyện mới sẽ xuất hiện khi được xuất bản.</p>}
+        </article>)}</div> : <p className="studio-empty">{copy.work.empty}</p>}
     </section>
 
-    <section className="studio-journal" aria-labelledby="studio-journal-heading" data-studio-reveal>
-      <header className="studio-section-head"><div><p className="studio-margin-note">Có những điều cần viết ra</p><h2 id="studio-journal-heading">Ghi lại để<br /><em>hiểu thêm một chút.</em></h2></div>
-        <a className="studio-text-link" href="/bai-viet">Mở những trang ghi chép</a></header>
-      {posts.length ? <div className="studio-posts">{posts.map(post => <article key={post.id} className="studio-post">
+    <section className="studio-journal" aria-labelledby="studio-journal-heading">
+      <header className="studio-section-head" data-studio-reveal>
+        <div><p className="studio-margin-note">{copy.journal.eyebrow}</p><h2 id="studio-journal-heading">{copy.journal.title}<br /><em>{copy.journal.accent}</em></h2></div>
+        <a className="studio-text-link" href="/bai-viet">{copy.journal.all}<span aria-hidden="true">↗</span></a>
+      </header>
+      {posts.length ? <div className="studio-posts">{posts.map(post => <article key={post.id} className="studio-post" data-studio-reveal>
         <div className="studio-post-date"><PublicationDate value={post.publishedAt} /></div>
         <div><h3><a href={'/bai-viet/' + encodeURIComponent(post.slug)}>{post.title}</a></h3><p>{post.excerpt}</p></div>
-      </article>)}</div> : <p className="studio-empty">Trang giấy này còn mở. Những ghi chép mới sẽ xuất hiện khi được xuất bản.</p>}
+        <a className="studio-post-arrow" href={'/bai-viet/' + encodeURIComponent(post.slug)} aria-label={'Đọc ' + post.title}>↗</a>
+      </article>)}</div> : <p className="studio-empty">{copy.journal.empty}</p>}
+    </section>
+
+    <section className="studio-personal" aria-labelledby="studio-personal-heading">
+      <div className="studio-landscape" data-studio-reveal><SiteImage image={siteMedia.landscape} sizes="(max-width: 768px) 100vw, 60vw" /></div>
+      <div className="studio-personal-copy" data-studio-reveal><p className="studio-margin-note">{copy.personal.eyebrow}</p>
+        <h2 id="studio-personal-heading">{copy.personal.title}<br /><em>{copy.personal.accent}</em></h2>
+        <a className="studio-text-link" href="/ve-son">{copy.personal.link}<span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
     <section className="studio-connect" aria-labelledby="studio-connect-heading" data-studio-reveal>
-      <span className="studio-connect-mark" aria-hidden="true">✳</span><p className="studio-margin-note">Và nếu bạn có một ý tưởng…</p>
-      <h2 id="studio-connect-heading">Mình bắt đầu<br /><em>bằng một cuộc trò chuyện.</em></h2>
-      <a className="studio-contact-link" href="/lien-he"><span>Cùng trao đổi</span><span className="studio-contact-dot" aria-hidden="true">✳</span></a>
+      <p className="studio-margin-note">{copy.contact.eyebrow}</p>
+      <h2 id="studio-connect-heading">{copy.contact.title}<br /><em>{copy.contact.accent}</em></h2>
+      <div className="studio-contact-line"><span aria-hidden="true" /><a className="studio-contact-link" href="/lien-he" data-studio-magnetic>
+        <span className="studio-magnetic-content">{copy.contact.link}<span aria-hidden="true">↗</span></span>
+      </a></div>
     </section>
-  </main></StudioMotion>;
+  </main>;
 }

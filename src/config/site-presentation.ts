@@ -1,0 +1,27 @@
+export const sitePresentation = {
+  identity: { fallbackName: 'Quang Sơn', brand: 'quang sơn', homeLabel: 'Quang Sơn — Trang chủ' },
+  navigation: [
+    { href: '/du-an', label: 'Dự án' },
+    { href: '/bai-viet', label: 'Ghi chép' },
+    { href: '/ve-son', label: 'Về mình' },
+    { href: '/lien-he', label: 'Kết nối' },
+  ],
+  home: {
+    greeting: 'Chào bạn, mình là',
+    portraitNote: 'Một người đang trên hành trình.',
+    aboutLink: 'Một chút về mình',
+    scroll: 'Ghé xem mình đang làm gì',
+    work: { eyebrow: 'Từ ý tưởng đến điều có thể chạm vào', title: 'Làm bằng tư duy.', accent: 'Giữ lại cảm xúc.',
+      introduction: 'Phát triển phần mềm, quản trị rủi ro tài chính và những trải nghiệm mình muốn chia sẻ.',
+      all: 'Khám phá dự án', open: 'Xem dự án', detail: 'Câu chuyện phía sau', empty: 'Dự án mới sẽ xuất hiện khi được xuất bản.' },
+    journal: { eyebrow: 'Ghi lại để hiểu thêm một chút', title: 'Những điều mình nghĩ.', accent: 'Và học được.',
+      all: 'Tất cả ghi chép', empty: 'Những ghi chép mới sẽ xuất hiện khi được xuất bản.' },
+    personal: { eyebrow: 'Phía sau những dòng code', title: 'Công nghệ là công việc.', accent: 'Con người là điều mình quan tâm.',
+      link: 'Gặp mình ở đây' },
+    contact: { eyebrow: 'Một ý tưởng, một câu hỏi, hoặc chỉ là lời chào', title: 'Mình bắt đầu bằng', accent: 'một cuộc trò chuyện.', link: 'Cùng trao đổi' },
+    hello: { action: 'Vẫy tay chào', idle: 'Rất vui vì bạn ghé qua.', greeted: 'Chào bạn! Cứ thong thả xem nhé.' },
+  },
+  contactPage: { eyebrow: 'MỘT CUỘC TRÒ CHUYỆN MỚI', title: 'Cùng kết nối',
+    introduction: 'Mình nhận freelancer phát triển phần mềm và tư vấn quản trị rủi ro tài chính. Bạn cũng có thể ghé để trò chuyện, kết nối và học hỏi cùng mình.' },
+  footer: { text: 'Một góc nhỏ để viết, chia sẻ và kết nối.', link: 'Khám phá ghi chép' },
+} as const;

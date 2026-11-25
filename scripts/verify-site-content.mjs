@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { siteMedia, projectMedia } from '../src/config/site-media.ts';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
@@ -40,6 +41,21 @@ try {
     assert.ok(text.includes('Quang Sơn') || path === '/du-an/fido');
     checks.push({ path, status: response.status });
   }
+  const home = await get('/');
+  for (const asset of Object.values(siteMedia)) {
+    assert.ok(home.text.includes(asset.src), 'Home renders configured personal media');
+    const response = await fetch(base + asset.src);
+    assert.equal(response.status, 200, asset.src);
+    assert.match(response.headers.get('content-type') || '', /image\/webp/);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    assert.equal(new TextDecoder().decode(bytes.slice(0,4)), 'RIFF');
+    assert.equal(new TextDecoder().decode(bytes.slice(8,12)), 'WEBP');
+  }
+  for (const path of ['/fonts/Manrope.ttf','/fonts/NewsreaderItalic.ttf']) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, 200, path);
+    assert.ok((await response.arrayBuffer()).byteLength > 10000);
+  }
   const profileResponse = await fetch(base + '/api/globals/site-profile?depth=0');
   assert.equal(profileResponse.status, 200);
   const profile = await profileResponse.json(); clean(JSON.stringify(profile));
@@ -73,13 +89,13 @@ try {
   }
   const versions = await fetch(base + '/api/globals/site-profile/versions');
   assert.ok([403,404].includes(versions.status), 'Guest cannot read profile versions');
-  const image = await fetch(base + '/images/fido-home.png');
+  const image = await fetch(base + projectMedia.fido.src);
   assert.equal(image.status, 200);
   assert.match(image.headers.get('content-type') || '', /image\/png/);
   const imageBytes = new Uint8Array(await image.arrayBuffer());
   assert.deepEqual(Array.from(imageBytes.slice(0,8)), [137,80,78,71,13,10,26,10]);
-  console.log(JSON.stringify({ result: 'PASS', scope: 'Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT, portrait verification or Production release',
-    checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true,
+  console.log(JSON.stringify({ result: 'PASS', scope: 'Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release',
+    checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true, personalMedia: true, localFonts: true,
     removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
 } finally {
   if (!exited) {
