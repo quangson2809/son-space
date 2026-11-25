@@ -591,3 +591,21 @@ Thay chuyển trang 620ms bằng curtain riêng 900ms có tên mục đích, đ�
 - [Receipt](../04-architecture/evidence/contact-video-motion-verification.json) giữ phạm vi/giới hạn. UI QA không nối DB; HTTP trên Next production build không thay protected deployment browser hoặc UAT.
 
 Không thêm package/provider/schema, không ghi CMS/fixture hoặc thêm form liên hệ giả. Không đổi protection/Production. Physical touch, OS reduced-motion, browser không hỗ trợ API, editor/UAT/Web Vitals/full recovery vẫn NOT_RUN; không nhận VIS-01 hoặc cổng ra mắt Done.
+
+
+## E-HOME-MOTION-14 — Intro lần đầu, chữ chạy hero và hệ nút, 25/11/2026
+
+Sơn giao phân tích video Home mới rồi cải thiện intro lần đầu, hiệu ứng/hình dạng nút, hover tên và chữ chạy hero. [Phân tích video](../02-research/home-intro-buttons-marquee-20261125.md) phân biệt quan sát khi reload với chính sách một lần/tab của Studio; đối chiếu initLoaderHome/initScrollLetters/CSS tên từ source Dennis. Runtime **8d59a78e503c7a5896bdb1a43c224b5a282ce7da**, branch feature/pw15-payload-spike.
+
+Intro ba lời chào1900ms, getIntroTimeline tính theo số lời chào và phối hợp nội dung bắt đầu1380ms; CSS tự mở nền, animationend/pagehide dọn trạng thái. Hero có tên chạy linear26s, bản đọc h1/giới thiệu đứng yên và vòng lặp aria-hidden. useAmbientMotion dùng chung decor/marquee nhưng có khóa pause riêng; dừng theo viewport/tab và reduced-motion. MagneticLink dùng chung CTA tab bất đối xứng/capsule/tròn, nền/chữ tách biên độ, ellipse fill lớn phủ kín, arrow SVG; hover tên trong mask giữ link Home. Không thêm package hoặc dữ kiện cá nhân.
+
+### Bằng chứng
+
+- Local typecheck/check/check:plan/diff whitespace và static QA export build PASS.
+- Browser QA actual components/snapshot: tab mới thấy Xin chào, curtain tự kết thúc và dataset được dọn; reload cùng tab không lặp. Bản QA chậm6× được dùng để xem lời chào, source vẫn1900ms.
+- Loop26s chạy; pause giữ transform đứng yên qua hai lần đọc; marquee/decor giữ lựa chọn riêng qua Dự án/Back, intro không bật lại. Khuất hero: data-visible=false và animation-play-state paused.
+- Hover thương hiệu có lớp cũ/mới đổi transform/opacity; magnetic capsule/tròn có transform nền/chữ riêng và fill đủ mép. Đã quan sát tab shape cuối; bàn phím có outline3px/fill0 tức thời. Light/dark; iframe360/768 inner345/753 không tràn ngang; menu mobile mở/Escape; bản bỏ application scripts vẫn hiện SSR/nav/chữ tĩnh và ẩn pause control chưa hoạt động.
+- [CI 45649072930](https://github.com/quangson2809/son-space/actions/runs/45649072930) completed/success đúng runtime. Deployment **dpl_FYGp2fJi3CuBGzfVFdMRdMtS9QYP**, [Preview](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/admin), READY, target null, GitHub source đúng runtime.
+- Clean install/schema snapshot/Next build/HTTP read-only PASS: bảy trang thật200, tám route mẫu/guest preview404; profile/FIDO/posts/media/font/kênh liên hệ theo bộ kiểm hiện có. [Receipt](../04-architecture/evidence/home-intro-hero-verification.json) giữ kết quả và giới hạn.
+
+Không ghi CMS/fixture, không đổi schema/provider/protection/Production. UI QA dùng snapshot, không nhận thành browser/editor trên deployment. Chưa kiểm touch thật, OS reduced-motion, tab-hidden độc lập, protected deployment browser, UAT/Web Vitals/full recovery. Các cổng ra mắt/VIS-01 giữ nguyên.

@@ -43,4 +43,4 @@ Hover tên Studio dùng trượt dọc thay trượt ngang của nguồn để p
 
 UI QA dùng static export của component thật và snapshot public, không nối DB. Đã quan sát intro ở tab mới, trạng thái sau khi tự kết thúc và không phát lại khi reload; bản chậm6× chỉ phục vụ nhìn khung lời chào. Đã kiểm loop/pause, transform đứng yên khi dừng, trạng thái dừng được giữ qua Dự án/Back; ra khỏi hero thì animation-play-state paused; hover tên; magnetic/fill trên capsule và tròn; light/dark; layout iframe360/768 không tràn ngang (inner345/753); bản bỏ script ứng dụng vẫn hiện nội dung/link và chữ tĩnh, không hiện nút dừng chưa hoạt động.
 
-CI/build/HTTP và phiên bản được bổ sung vào delivery register sau khi thực sự chạy. OS reduced-motion, thiết bị touch thật, browser deployment có bảo vệ, UAT/editor và Web Vitals vẫn chưa được nhận PASS.
+[Receipt](../04-architecture/evidence/home-intro-hero-verification.json) và E-HOME-MOTION-14 trong [delivery register](../05-agile/delivery-register.md) giữ CI/build/HTTP và phiên bản đã kiểm thực tế. OS reduced-motion, thiết bị touch thật, browser deployment có bảo vệ, UAT/editor và Web Vitals vẫn chưa được nhận PASS.

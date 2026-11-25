@@ -2,13 +2,13 @@
 
 **Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đã yêu cầu chuyển sang bước 6 sau bàn giao 802a9cc. Đây không phải quyết định D-07 hoặc xác nhận UAT.
 
-[Xem candidate Preview](https://son-personal-50w45dhhb-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-50w45dhhb-quangson2809s-projects.vercel.app/admin). Source **df908fefd182b63fa3f370ce314f9ea683e00862**, deployment **dpl_4RFuTzosfiLEop3b5thXJWe2B6vQ**, READY, target null.
+[Xem candidate Preview](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/admin). Source **8d59a78e503c7a5896bdb1a43c224b5a282ce7da**, deployment **dpl_FYGp2fJi3CuBGzfVFdMRdMtS9QYP**, READY, target null.
 
 ## Candidate và bằng chứng
 
 Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Hai ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
 
-E-VIDEO-MOTION-13 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/contact-video-motion-verification.json) giữ kết quả visual/CI/build/HTTP hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
+E-HOME-MOTION-14 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/home-intro-hero-verification.json) giữ kết quả visual/CI/build/HTTP hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
 
 ## Cổng còn lại
 
@@ -17,7 +17,7 @@ E-VIDEO-MOTION-13 trong [delivery register](delivery-register.md) và [receipt](
 | Nền nội dung và quyền | Đợt này: native update/manifest cleanup và invariant bài 9/hai versions/tài khoản PASS; 15 route checks cùng guest API, quyền profile versions và ảnh FIDO PASS. Các bộ fixture nền/V1/HTTP trước đây là lịch sử E-STUDIO-MOTION-09, không chạy lại trong đợt này. Default web build chỉ đọc DB, fixture giữ để gọi riêng. |
 | URL/metadata | Sửa title/description/OpenGraph/Twitter theo published; canonical chỉ từ SITE_URL được cấu hình hoặc hostname Preview Vercel. SITE_URL chưa được đặt và không tự chốt tên miền public. Giữ robots/noindex. |
 | Nội dung thật | Hồ sơ Quang Sơn/ba lĩnh vực/lời lắng nghe, Facebook thật, FIDO cá nhân và bài thật được bảo toàn; không còn seed trên website. LinkedIn ẩn; URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. D-04/D-05 đã có phạm vi xác nhận; hai ảnh thật đã tích hợp. |
-| Visual | Studio có hai ảnh thật, typography local, ProjectCard dùng chung, curtain nhãn đích 900ms, menu nổi/mobile và magnetic nền/chữ riêng. Decor quỹ đạo chậm có pause. Đã quan sát component thật trên browser QA với snapshot public; chưa nghiệm thu cảm xúc hoặc browser trên deployment được bảo vệ. |
+| Visual | Studio có hai ảnh thật, typography local, ProjectCard dùng chung, curtain nhãn đích 900ms, menu nổi/mobile và magnetic nền/chữ riêng. Intro ba lời chào1900ms, tên chạy26s có pause và hover tên đã bổ sung theo video Home. Decor quỹ đạo chậm có pause. Đã quan sát component thật trên browser QA với snapshot public; chưa nghiệm thu cảm xúc hoặc browser trên deployment được bảo vệ. |
 | Browser/editor/mobile/clipboard | Browser QA component: desktop, khung 360/768, pointer/focus, lời chào bằng Enter và light/dark đã kiểm. Đã sửa tràn ngang ở khối cong. QA dùng static export/snapshot, không nối DB; chưa là editor, touch trên thiết bị thật, reduced-motion hệ điều hành, browser của deployment hoặc UAT. |
 | Quyền xem deployment | Tạo liên kết xem Vercel bị automatic approval review từ chối vì có thể chia sẻ deployment được bảo vệ. Không tạo link, thay protection hoặc dùng đường vòng. Cần quyền rõ cho hành động này nếu tiếp tục bằng share link. |
 | Hiệu năng | Baseline lịch sử trước seed tại E-V1-LAUNCH-06, một lượt warm SSR loopback: / 2287ms, /bai-viet 461ms, /du-an 462ms, /ve-son 239ms, /lien-he 238ms. Trang chủ là điểm cần đo tiếp trên deployment/thiết bị trước chọn tối ưu; chưa có Core Web Vitals/Lighthouse, không tự coi các mẫu này là pass browser performance. |
