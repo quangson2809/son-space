@@ -1,7 +1,8 @@
+import { publicMetadata } from '../../../content/metadata';
 import { RichText } from '@payloadcms/richtext-lexical/react';
 import { readSiteProfile } from '../../../content/read-site';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Về Sơn' };
+export const metadata = publicMetadata({ title: 'Về Sơn', description: 'Thông tin và những điều Sơn chọn chia sẻ.', path: '/ve-son' });
 export default async function AboutPage() {
   const profile = await readSiteProfile();
   return <main id="main-content" className="page"><header className="page-heading"><p className="eyebrow">PHÍA SAU NHỮNG GHI CHÉP</p>

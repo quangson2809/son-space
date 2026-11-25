@@ -1,7 +1,8 @@
+import { publicMetadata } from '../../../content/metadata';
 import { readSiteProfile } from '../../../content/read-site';
 import { EmptyState } from '../../../components/ContentList';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Liên hệ' };
+export const metadata = publicMetadata({ title: 'Liên hệ', description: 'Các kênh kết nối được Sơn công khai.', path: '/lien-he' });
 export default async function ContactPage() {
   const profile = await readSiteProfile();
   const links = profile?.approvedLinks ?? [];

@@ -1,8 +1,9 @@
+import { publicMetadata } from '../../../content/metadata';
 import { listPublishedProjects } from '../../../content/read-site';
 import { pageNumber } from '../../../content/search';
 import { EmptyState, Pagination, ProjectList } from '../../../components/ContentList';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Dự án' };
+export const metadata = publicMetadata({ title: 'Dự án', description: 'Các dự án công khai, bối cảnh và phần đóng góp của Sơn.', path: '/du-an' });
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ page?: string | string[] }> }) {
   const page = pageNumber((await searchParams).page);
   return <main id="main-content" className="page"><header className="page-heading"><p className="eyebrow">TỪ Ý TƯỞNG ĐẾN THỰC HIỆN</p><h1>Dự án<span>.</span></h1>

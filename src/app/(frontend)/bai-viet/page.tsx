@@ -1,8 +1,9 @@
+import { publicMetadata } from '../../../content/metadata';
 import { listPublishedPosts } from '../../../content/read-post';
 import { pageNumber, searchQuery } from '../../../content/search';
 import { EmptyState, Pagination, PostList } from '../../../components/ContentList';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Bài viết' };
+export const metadata = publicMetadata({ title: 'Bài viết', description: 'Những ghi chép và chia sẻ đã xuất bản của Sơn.', path: '/bai-viet' });
 
 export default async function PostsPage({ searchParams }: { searchParams: Promise<{ q?: string | string[]; page?: string | string[] }> }) {
   const params = await searchParams;

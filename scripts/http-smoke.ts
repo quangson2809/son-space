@@ -96,6 +96,9 @@ try {
   assert.ok(publicHTML.includes(originalTitle));
   assert.match(publicHTML, /&lt;script&gt;fixture&lt;\/script&gt;/);
   assert.match(publicPage.headers.get('x-robots-tag') ?? '', /noindex/);
+  assert.ok(publicHTML.includes('<title>' + originalTitle + ' · Son’s Space</title>'), 'Article title comes from published content');
+  assert.ok(publicHTML.includes('property="og:title" content="' + originalTitle + '"'), 'Published share title');
+  assert.ok(publicHTML.includes('name="description" content="Fixture HTTP, không phải nội dung thật."'), 'Published description');
   checks.push('http-published-renderer-escapes-code');
   checks.push('http-unicode-whitespace-and-literal-percent-slug');
 
@@ -192,7 +195,11 @@ try {
   const publishProject = await request('/api/projects/' + projectID, { method: 'PATCH', owner: true, data: { _status: 'published' } });
   assert.equal(publishProject.status, 200);
   const publicProject = await request('/du-an/' + encodeURIComponent(projectSlug));
-  assert.equal(publicProject.status, 200); assert.ok((await publicProject.text()).includes(projectTitle));
+  assert.equal(publicProject.status, 200);
+  const projectHTML = await publicProject.text();
+  assert.ok(projectHTML.includes(projectTitle));
+  assert.ok(projectHTML.includes('<title>' + projectTitle + ' · Son’s Space</title>'), 'Project title comes from published content');
+  assert.ok(projectHTML.includes('property="og:description" content="Fixture dự án."'));
   assert.ok((await (await request('/du-an')).text()).includes(projectTitle));
   await request('/api/projects/' + projectID + '?draft=true', { method: 'PATCH', owner: true, data: { title: projectTitle + ' PRIVATE', _status: 'draft' } });
   assert.ok(!(await (await request('/du-an')).text()).includes(projectTitle + ' PRIVATE'));
