@@ -6,6 +6,7 @@ export const sitePresentation = {
     { href: '/ve-son', label: 'Về mình' },
     { href: '/lien-he', label: 'Kết nối' },
   ],
+  motion: { intro: 'Xin chào.', pause: 'Dừng trang trí', resume: 'Tiếp tục trang trí' },
   home: {
     greeting: 'Chào bạn, mình là',
     portraitNote: 'Một người đang trên hành trình.',

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import '../../styles/typography.css';
 import '../../styles/tokens.css';
 import './reading.css';
+import { MotionChrome } from '../../components/studio/MotionChrome';
 import { StudioMotion } from '../../components/studio/StudioMotion';
 import { SiteFooter, SiteHeader } from '../../components/SiteShell';
 
@@ -9,6 +10,6 @@ export const metadata = { title: { default: 'Quang Sơn — Son’s Space', temp
   description: 'Bài viết, dự án và những chia sẻ của Quang Sơn.', robots: { index: false, follow: false } };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="vi"><body><a className="skip-link" href="#main-content">Đến nội dung chính</a>
+  return <html lang="vi" suppressHydrationWarning><body><MotionChrome /><a className="skip-link" href="#main-content">Đến nội dung chính</a>
     <StudioMotion><SiteHeader />{children}<SiteFooter /></StudioMotion></body></html>;
 }

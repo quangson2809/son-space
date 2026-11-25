@@ -1,9 +1,10 @@
+import { SiteNavigation } from './SiteNavigation';
 import { ThemeControl } from './ThemeControl';
 import { sitePresentation as site } from '../config/site-presentation';
 
 export function SiteHeader() {
   return <header className="site-header"><a className="brand" href="/" aria-label={site.identity.homeLabel}>{site.identity.brand}<span>.</span></a>
-    <nav aria-label="Điều hướng chính">{site.navigation.map(link => <a key={link.href} href={link.href}>{link.label}<span aria-hidden="true" /></a>)}</nav>
+    <SiteNavigation />
     <ThemeControl />
   </header>;
 }

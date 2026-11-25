@@ -38,3 +38,12 @@ StudioMotion chỉ điều phối effect; motion-effects.ts giữ pointer/scroll
 Khối kết nối có palette contact riêng trong tokens.css; phần nền rộng dùng container query width để không tính thêm độ rộng scrollbar. Curve là trang trí, không chứa thông tin hoặc thao tác. Không đổi chữ/ảnh/CMS để thử giảm motion.
 
 [Nghiên cứu và quyết định áp dụng](../02-research/reference-motion-applied-20261125.md) nối nguồn tham khảo với vị trí triển khai và giới hạn kiểm chứng.
+
+## Intro, chuyển mục và decor
+
+- MotionChrome giữ câu chào/curtain một lần trong tab và opt-in native transition cho frontend. Đổi câu chào tại sitePresentation.motion; đổi nhịp tại motion.intro/route. Không đưa trạng thái tải hoặc dữ liệu CMS vào màn intro.
+- StudioDecor là đồ họa nguyên gốc, chu kỳ tại motion.decor.orbitDuration; SVG/style nằm riêng. Nút pause giữ lựa chọn trong tab, dừng khi không nhìn thấy và khi tab bị ẩn; reduced-motion dùng hình tĩnh.
+- SiteNavigation chỉ đọc pathname để đánh dấu mục hiện tại; anchor vẫn giữ hành vi mặc định. Không thêm preventDefault/fetch/router để sửa hiệu ứng.
+- Native transition là progressive enhancement, cần giữ fallback. Đường draft/editor/quyền không được thay vì muốn animation chạy.
+
+[Phân tích intro/chuyển trang/hover](../02-research/intro-navigation-hover-20261125.md) giữ nguồn, thông số và ranh giới triển khai.

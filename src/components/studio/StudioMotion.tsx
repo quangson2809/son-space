@@ -28,13 +28,16 @@ export function StudioMotion({ children }: { children: ReactNode }) {
         animations.add(animation);
         animation.addEventListener('finish', () => animations.delete(animation), { once: true });
       }
-      element.querySelectorAll<HTMLElement>('[data-studio-enter]').forEach(item => {
+      const nativeTransition = 'activeViewTransition' in document && document.activeViewTransition;
+      const introDelay = document.documentElement.hasAttribute('data-studio-intro') ? motion.intro.contentDelay : 0;
+      element.querySelectorAll<HTMLElement>('[data-studio-enter], #main-content h1:not([data-studio-enter])').forEach(item => {
         if (entered.has(item)) return;
         entered.add(item);
+        if (nativeTransition) return;
         const beat = clamp(Number(item.dataset.studioEnter) || 0, 0, motion.enter.delays.length - 1);
-        const distance = motion.enter.distances[beat];
-        animate(item, [{ opacity: .15, transform: 'translateY(' + distance + 'px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: motion.enter.duration, delay: motion.enter.delays[beat], easing: motion.ease, fill: 'backwards' });
+        const distance = item.hasAttribute('data-studio-title') ? '110%' : motion.enter.distances[beat] + 'px';
+        animate(item, [{ opacity: .15, transform: 'translateY(' + distance + ')' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: motion.enter.duration, delay: introDelay + motion.enter.delays[beat], easing: motion.ease, fill: 'backwards' });
       });
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {

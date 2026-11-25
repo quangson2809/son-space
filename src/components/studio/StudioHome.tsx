@@ -4,6 +4,7 @@ import { sitePresentation } from '../../config/site-presentation';
 import { siteMedia } from '../../config/site-media';
 import { SiteImage } from '../media/SiteImage';
 import { ProjectCard } from './ProjectCard';
+import { StudioDecor } from './StudioDecor';
 import { StudioHello } from './StudioMotion';
 import './studio.css';
 
@@ -18,8 +19,8 @@ export function StudioHome({ profile, posts, projects }: Props) {
   return <main id="main-content" className="studio-home" data-visual-direction="studio">
     <section className="studio-hero" aria-labelledby="studio-name">
       <div className="studio-hero-copy">
-        <p className="studio-greeting" data-studio-enter="1"><span className="studio-spark" aria-hidden="true">✳</span>{copy.greeting}</p>
-        <h1 id="studio-name" data-studio-enter="0">{profile?.name || sitePresentation.identity.fallbackName}<span className="studio-dot">.</span></h1>
+        <p className="studio-greeting" data-studio-enter="1"><span className="studio-spark" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28" fill="none"><path d="M14 2v24M2 14h24M5.5 5.5l17 17M5.5 22.5l17-17" stroke="currentColor" strokeWidth="1.5" /></svg></span>{copy.greeting}</p>
+        <div className="studio-title-mask"><h1 id="studio-name" data-studio-enter="0" data-studio-title>{profile?.name || sitePresentation.identity.fallbackName}<span className="studio-dot">.</span></h1></div>
         {profile?.headline && <p className="studio-role" data-studio-enter="2">{profile.headline}</p>}
         <div className="studio-intro" data-studio-enter="3">
           <p>{profile?.introduction}</p>
@@ -28,6 +29,7 @@ export function StudioHome({ profile, posts, projects }: Props) {
         <StudioHello />
       </div>
       <figure className="studio-portrait" data-studio-enter="2">
+        <StudioDecor />
         <div className="studio-portrait-window"><div className="studio-portrait-drift" data-studio-parallax>
           <SiteImage image={siteMedia.portrait} sizes="(max-width: 768px) 90vw, 46vw" priority />
         </div></div>

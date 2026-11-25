@@ -15,3 +15,7 @@ Thiết kế đề xuất, chưa phải đặc tả đã đo trên website tham 
 Luồng R1 dùng CSS transitions/transform/opacity khi đủ. Chưa chọn GSAP, Three.js, WebGL, scroll hijacking hoặc bộ chuyển cảnh toàn site. Chỉ bổ sung qua thử riêng có tác dụng rõ và phép đo trước/sau.
 
 Tôn trọng prefers-reduced-motion, không tạo animation lặp phân tán việc đọc. Không animate layout khiến đổi chỗ nút lưu/publish. Nội dung và thao tác vẫn dùng được khi hiệu ứng tắt hoặc JavaScript cho phần trang trí lỗi.
+
+## Cập nhật theo yêu cầu 25/11: intro và chuyển mục
+
+Đã chọn native cross-document transition cho các anchor frontend, không thêm motion library hoặc router. Intro một lần/tab, choreography tên/ảnh và decor quỹ đạo có pause theo [bản phân tích](../02-research/intro-navigation-hover-20261125.md). Các cổng kiểm browser/performance/UAT vẫn giữ theo evidence; không nhận tuyên bố hỗ trợ API là nghiệm thu toàn site.

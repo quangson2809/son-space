@@ -75,3 +75,15 @@
   .studio-contact-link:hover{color:var(--contact-paper)}
 }
 @media(prefers-reduced-motion:reduce){.studio-connect-curve{transform:scaleY(.12)!important}}
+
+.studio-title-mask{overflow:hidden;padding-block:.12em;margin-bottom:14px}
+.studio-title-mask h1{margin-bottom:0}
+.studio-spark{display:inline-flex}
+.studio-hand-line path{stroke-dasharray:68;stroke-dashoffset:0;animation:studio-line-trace var(--decor-trace-duration) var(--motion-ease) both}
+@keyframes studio-line-trace{from{stroke-dashoffset:68}to{stroke-dashoffset:0}}
+@media(hover:hover) and (pointer:fine){
+  .studio-post{transition:transform var(--motion-fast) var(--motion-ease)}
+  .studio-post:hover{transform:translateX(6px)}
+  .studio-portrait-window img{transition:transform var(--motion-slow) var(--motion-ease)}
+  .studio-portrait-window:hover img{transform:scale(1.025)}
+}
