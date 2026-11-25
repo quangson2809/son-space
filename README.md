@@ -45,7 +45,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **4a7669290cd9e2f35475e6b685ef026fe2c0c935**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-VISUAL-APPLIED-11 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **ca3553f798001653d2a362ff2c4919f1af0114fc**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-INTRO-NAV-12 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 
@@ -67,3 +67,5 @@ Email recovery, provider media, nhập Word/Notion và public launch chưa đư�
 ## Thay giao diện và motion
 
 [Nghiên cứu và cách áp dụng](docs/02-research/reference-motion-applied-20261125.md) đối chiếu video Dennis, typography, showcase, pointer/reveal/parallax và khối kết nối. [Hướng dẫn bảo trì](docs/03-design/presentation-maintenance.md) chỉ vị trí thay copy, ảnh, palette, font và cấu hình hiệu ứng; dữ liệu publish vẫn lấy từ CMS.
+
+Intro một lần/tab, chuyển mục native 620ms và decor quỹ đạo có pause theo [phân tích intro/hover](docs/02-research/intro-navigation-hover-20261125.md). Các thông số nằm trong motion.ts; không bổ sung thư viện hoặc đổi CMS.

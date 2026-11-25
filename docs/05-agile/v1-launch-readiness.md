@@ -2,13 +2,13 @@
 
 **Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đã yêu cầu chuyển sang bước 6 sau bàn giao 802a9cc. Đây không phải quyết định D-07 hoặc xác nhận UAT.
 
-[Xem candidate Preview](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/admin). Source **4a7669290cd9e2f35475e6b685ef026fe2c0c935**, deployment **dpl_AJmSkeajT4opHgkda8xy1M8JCVS1**, READY, target null.
+[Xem candidate Preview](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/admin). Source **ca3553f798001653d2a362ff2c4919f1af0114fc**, deployment **dpl_Fvr8cPYyLByzwsjnwXpqSfr4feNz**, READY, target null.
 
 ## Candidate và bằng chứng
 
 Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Hai ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
 
-E-VISUAL-APPLIED-11 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/visual-applied-verification.json) giữ kết quả visual/CI/build/HTTP hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
+E-INTRO-NAV-12 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/intro-navigation-verification.json) giữ kết quả visual/CI/build/HTTP hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
 
 ## Cổng còn lại
 
@@ -46,3 +46,5 @@ E-VISUAL-APPLIED-11 trong [delivery register](delivery-register.md) và [receipt
 - D-07: chỉ bàn khi có candidate và cổng còn lại đủ bằng chứng. Đợt chuẩn bị này chưa tự phát hành.
 
 [Esbuild advisory](https://github.com/evanw/esbuild/security/advisories/GHSA-67mh-4wv8-2f99) · [RLS no-policy INFO](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy) · [Unused-index INFO](https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index).
+
+Cập nhật intro/chuyển mục 25/11: native transition giữ anchor/history, decor có pause và reduced-motion fallback. QA snapshot đã quan sát intro, chuyển mục/Back và pause qua lượt điều hướng; không đóng các cổng thiết bị thật, OS reduced-motion, editor/UAT hoặc hiệu năng.

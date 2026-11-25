@@ -559,3 +559,17 @@ Thẻ ProjectCard dùng chung Home và /du-an, đúng heading h3/h2; nhãn bám 
 - [Receipt](../04-architecture/evidence/visual-applied-verification.json): bảy trang thật 200, tám URL đã gỡ/guest preview 404; published profile/project/post, Facebook/LinkedIn, asset FIDO, personalMedia và localFonts PASS theo bộ kiểm hiện có.
 
 Không đổi package/lockfile/schema/provider, không ghi CMS/fixture, không thay protection hoặc phát hành Production. Không suy snapshot QA thành browser/editor trên deployment. OS reduced-motion, touch thật, editor/clipboard, Web Vitals và UAT còn NOT_RUN; các cổng phục hồi/ra mắt giữ nguyên. Browser bị mất khi môi trường được khởi động lại ở cuối phiên; phần bàn giao tiếp tục qua GitHub/Vercel, không chạy lại kiểm đã có đủ bằng chứng.
+
+## E-INTRO-NAV-12 — Intro, chuyển mục, hover và decor trưởng thành, 25/11/2026
+
+Yêu cầu mới: phân tích lại Dennis về vào trang/chuyển mục/hover, thêm decor động không trẻ con. [Phân tích](../02-research/intro-navigation-hover-20261125.md) ghi browser Home/Work và source index-new.js của Dennis, phân biệt thời gian tween với tổng timeline. [Hướng dẫn bảo trì](../03-design/presentation-maintenance.md) cập nhật nơi thay thông số/copy/SVG.
+
+Runtime **ca3553f798001653d2a362ff2c4919f1af0114fc**, cùng branch feature/pw15-payload-spike. MotionChrome mở câu Xin chào trong 1100ms một lần/tab; title mask/entry900ms/stagger60. Native cross-document transition620ms, không intercept click/fetch hoặc thêm router. SiteNavigation đánh dấu mục hiện tại. Hover ảnh/row/underline và decor nguyên gốc quỹ đạo24s, nét vẽ1400ms; pause ghi nhớ trong tab, IntersectionObserver/document visibility/reduced-motion có fallback. Không thêm package/schema hoặc ghi CMS.
+
+### Bằng chứng
+
+Local typecheck/check/check:plan/diff whitespace PASS; static QA export build PASS. Browser QA actual components/snapshot: intro hiện rồi tự rút; nội dung cuối đầy đủ; Home→Dự án/Back/brand→Home; mục Dự án có aria-current; intro không lặp ở trang đích; pause toggle và lựa chọn được giữ khi về Home; layout 360/768 trong iframe không tràn ngang (inner345/753); dark decor. Bản QA copy được bỏ app script vẫn hiện SSR heading/nav và không có curtain armed. Đây không phải tắt JS của browser hoặc một phép thử editor/DB.
+
+[CI 45638125976](https://github.com/quangson2809/son-space/actions/runs/45638125976) completed/success đúng runtime. Deployment **dpl_Fvr8cPYyLByzwsjnwXpqSfr4feNz**, [Preview](https://son-personal-2x2j30x0l-quangson2809s-projects.vercel.app/), READY, target null, lấy source GitHub đúng commit. Clean install/schema snapshot/Next build/HTTP read-only PASS: bảy trang thật200, tám route đã gỡ/guest preview404; fonts/media/published profile/projects/posts theo bộ kiểm hiện có. [Receipt](../04-architecture/evidence/intro-navigation-verification.json) lưu phạm vi và giới hạn.
+
+Chưa kiểm physical touch, OS reduced-motion, browser thiếu native API, Web Vitals, editor/UAT hoặc browser trên protected Preview. Không đổi protection/alias Production, không phát hành hoặc nhận VIS-01 Done.

@@ -1,0 +1,158 @@
+{
+  "runtime": "ca3553f798001653d2a362ff2c4919f1af0114fc",
+  "branch": "feature/pw15-payload-spike",
+  "deployment": {
+    "id": "dpl_Fvr8cPYyLByzwsjnwXpqSfr4feNz",
+    "name": "son-personal-web",
+    "url": "son-personal-2x2j30x0l-quangson2809s-projects.vercel.app",
+    "type": "LAMBDAS",
+    "state": "READY",
+    "createdAt": 1795618123009,
+    "creator": {
+      "uid": "BANVTH0n98IGnSXdjFa3LGZE",
+      "username": "quangson2809"
+    },
+    "project": {
+      "id": "prj_lnfSfadHlkDS365PLcxLhFs0Hoks",
+      "name": "son-personal-web",
+      "framework": null
+    },
+    "meta": {
+      "githubCommitRef": "ca3553f798001653d2a362ff2c4919f1af0114fc",
+      "githubCommitSha": "ca3553f798001653d2a362ff2c4919f1af0114fc",
+      "githubCommitMessage": "feat(studio): choreograph intro, native page transitions and restrained motion decor",
+      "githubRepo": "son-space",
+      "githubOrg": "quangson2809"
+    },
+    "alias": [
+      "son-personal-web-git-ca3553f79800-793655-quangson2809s-projects.vercel.app"
+    ],
+    "target": null,
+    "regions": [
+      "iad1"
+    ],
+    "buildingAt": 1795618124875,
+    "ready": 1795618230726,
+    "readyState": "READY",
+    "aliasError": null
+  },
+  "ci": [
+    {
+      "id": 45638125976,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/quangson2809/son-space/actions/runs/45638125976"
+    }
+  ],
+  "http": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "personalMedia": true,
+    "localFonts": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "local": {
+    "typecheck": "PASS",
+    "sourceAndDocumentationLinks": "PASS",
+    "plan": "PASS",
+    "diffWhitespace": "PASS",
+    "qaExportBuild": "PASS"
+  },
+  "browserQA": {
+    "scope": "Isolated static export of actual shared components, previously published snapshot, no live DB",
+    "checks": [
+      "Intro Xin chào visible on first tab entry, full content visible afterwards",
+      "Home → Dự án / Back / brand link → Home",
+      "No intro replay on subsequent page, aria-current Dự án",
+      "Pause toggles and persists after navigating away and returning",
+      "360/768 iframe clientWidth=scrollWidth (345/753 with scrollbars)",
+      "Dark theme decor and final hero observed",
+      "Application script tags stripped from a QA copy: SSR heading and navigation remain visible without armed curtain"
+    ],
+    "limits": [
+      "Physical touch device NOT_RUN",
+      "OS reduced-motion setting NOT_RUN",
+      "Unsupported browser transition fallback NOT_RUN",
+      "Editor/UAT/Web Vitals NOT_RUN",
+      "Protected Vercel browser NOT_RUN; HTTP build checks are separate"
+    ]
+  },
+  "newDependencies": false,
+  "dataWrites": false,
+  "productionRelease": false
+}
