@@ -60,7 +60,7 @@ await withServer('preview', async base => {
     assert.ok(html.includes('id="main-content"'), 'Skip link target');
     assert.ok(html.includes('aria-label="So sánh phương án giao diện"'), 'Named comparison navigation');
     assert.ok(html.includes('href="/thu-nghiem/' + direction + '" aria-current="page"'), 'Current direction announced');
-    assert.ok(html.includes('chưa được chọn'), 'Unapproved design notice');
+    assert.ok(html.includes(direction === 'studio' ? 'Studio — hướng đã chọn' : 'chưa được chọn'), 'User-selected Studio; Notebook remains a proposal');
     assert.ok(html.includes('Bản xem thử có nội dung mẫu'), 'Sample notice');
     assert.ok(html.includes('chưa phải ảnh sản phẩm'), 'Original cover disclosure');
     assert.ok(html.includes('href="/du-an"') && html.includes('href="/bai-viet"') && html.includes('href="/lien-he"'));
@@ -93,7 +93,7 @@ await withServer('production', async base => {
     const { response, html } = await request(base, path);
     assert.equal(response.status, 404);
     assert.ok(!html.includes('data-visual-direction='));
-    assert.ok(!html.includes('So sánh hai phương án giao diện'));
+    assert.ok(!html.includes('Xem bản Studio'));
     results.push({ environment: 'production-child-only', path, status: response.status });
   }
 });

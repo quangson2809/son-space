@@ -15,9 +15,11 @@ export function SiteFooter() {
 export function PreviewNotice() {
   if (process.env.VERCEL_ENV !== 'preview') return null;
   return <aside className="preview-notice" aria-label="Thông tin bản xem thử">
-    <strong>Bản xem thử có nội dung mẫu.</strong>{' '}
-    Nội dung gắn nhãn Mẫu dùng để xem bố cục, chưa phải hồ sơ hay dự án thật của Sơn.{' '}
-    <a href="/ve-son">Xem khung giới thiệu ↗</a>{' '}
-    <a href="/thu-nghiem/studio">So sánh hai phương án giao diện ↗</a>
+    <details><summary>Bản xem thử có nội dung mẫu.</summary>
+      <p>Nội dung gắn nhãn Mẫu dùng để xem bố cục, chưa phải hồ sơ hay dự án thật của Sơn.{' '}
+        <a href="/ve-son">Xem khung giới thiệu</a>{' · '}
+        <a href="/thu-nghiem/studio">Xem bản Studio</a>
+      </p>
+    </details>
   </aside>;
 }
