@@ -9,7 +9,7 @@ Giao diện Studio dùng các cấu hình tĩnh typed; nội dung thật tiếp 
 | Ảnh dự án | projectMedia trong cùng file | Dùng slug đã publish làm khóa; trang chủ và chi tiết dùng chung ProjectImage; không có ảnh thì không dựng minh họa giả |
 | Màu, font stack, khoảng lề | [tokens.css](../../src/styles/tokens.css) | Sửa token light/dark; kiểm tương phản và chiều rộng nhỏ |
 | File font/weight/display | [typography.css](../../src/styles/typography.css) và [nguồn font](../../public/fonts/README.md) | Thay file có quyền dùng; kiểm tiếng Việt; cập nhật @font-face và license |
-| Nhịp vào trang, reveal, biên pointer/parallax | [motion.ts](../../src/config/motion.ts) | Sửa giá trị; CSS nhận easing/thời gian từ StudioMotion |
+| Nhịp vào trang, reveal, biên pointer/parallax/curve, cỡ nhãn | [motion.ts](../../src/config/motion.ts) | Sửa giá trị; CSS nhận easing/thời gian từ StudioMotion |
 | Bố cục home | StudioHome/studio.css | Chỉ bố cục; không nhét URL/ảnh hoặc nội dung CMS vào template |
 
 ## Thay một ảnh
@@ -28,3 +28,13 @@ Không nhúng URL ảnh ngẫu nhiên vào nhiều component. Nếu muốn dùng
 - read-site/read-post, collections/global và quyền draft/publish giữ nguồn nội dung; đợt visual không đổi schema hoặc ghi DB.
 - JSON fixture kiểm component chỉ ở scratch, không thêm route mẫu vào app. Bộ seed cũ không được phục hồi.
 - Thay nhiều entry ảnh không cần thêm component tương ứng; tránh abstraction/provider mới khi registry hiện có đủ.
+
+## Dùng chung thẻ dự án và hiệu ứng
+
+ProjectCard/project-card.css được Home và ProjectList dùng chung; headingLevel chọn h3/h2 theo màn hình. Thêm dự án và registry ảnh không cần thêm nhánh JSX theo tên dự án. ProjectImage nhận sizes theo vị trí hiển thị.
+
+StudioMotion chỉ điều phối effect; motion-effects.ts giữ pointer/scroll và trả cleanup. Tọa độ dùng transform trực tiếp, không cập nhật left/top hoặc React state theo frame. Khi thêm component trong Suspense, giữ data-studio-card/reveal/visual/pointer đúng vai trò để controller nhận nội dung đến sau.
+
+Khối kết nối có palette contact riêng trong tokens.css; phần nền rộng dùng container query width để không tính thêm độ rộng scrollbar. Curve là trang trí, không chứa thông tin hoặc thao tác. Không đổi chữ/ảnh/CMS để thử giảm motion.
+
+[Nghiên cứu và quyết định áp dụng](../02-research/reference-motion-applied-20261125.md) nối nguồn tham khảo với vị trí triển khai và giới hạn kiểm chứng.

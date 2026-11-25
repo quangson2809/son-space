@@ -1,3 +1,4 @@
+import { ProjectCard } from './studio/ProjectCard';
 type PostSummary = { id: number; slug: string; title: string; excerpt: string; publishedAt?: string | null };
 type ProjectSummary = { id: number; slug: string; title: string; summary: string; projectState: string; contribution: string };
 
@@ -15,12 +16,7 @@ export function PostList({ posts }: { posts: PostSummary[] }) {
 }
 
 export function ProjectList({ projects }: { projects: ProjectSummary[] }) {
-  return <div className="project-list">{projects.map((project, index) => <article className="project-row" key={project.id}>
-    <span className="project-number">{String(index + 1).padStart(2, '0')}</span><div><p className="eyebrow">{project.projectState}</p>
-      <h2><a href={'/du-an/' + encodeURIComponent(project.slug)}>{project.title}</a></h2><p>{project.summary}</p>
-      <p className="project-contribution">{project.contribution}</p></div>
-    <a className="row-arrow" href={'/du-an/' + encodeURIComponent(project.slug)} aria-label={'Xem dự án ' + project.title}>↗</a>
-  </article>)}</div>;
+  return <div className="studio-projects">{projects.map(project => <ProjectCard headingLevel="h2" key={project.id} project={project} />)}</div>;
 }
 
 export function EmptyState({ title, children }: { title: string; children: React.ReactNode }) {

@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { motionSettings as motion } from '../../config/motion';
 import { sitePresentation } from '../../config/site-presentation';
-
-const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+import { clamp, connectPointerMotion, connectScrollMotion } from './motion-effects';
 
 export function StudioMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -20,6 +19,7 @@ export function StudioMotion({ children }: { children: ReactNode }) {
     let dispose = () => {};
     function setup() {
       dispose();
+      dispose = () => {};
       if (!element || reduced.matches || typeof element.animate !== 'function') return;
       const animations = new Set<Animation>();
       const cleanups: (() => void)[] = [];
@@ -51,79 +51,30 @@ export function StudioMotion({ children }: { children: ReactNode }) {
         cleanups.push(() => observer.disconnect());
       }
 
-      if (pointer.matches) {
-        element.querySelectorAll<HTMLElement>('[data-studio-card], [data-studio-magnetic]').forEach(target => {
-          let frame = 0;
-          let latest: PointerEvent | null = null;
-          const magnetic = target.hasAttribute('data-studio-magnetic');
-          const reset = () => {
-            cancelAnimationFrame(frame); frame = 0; latest = null;
-            for (const name of ['--art-x','--art-y','--pointer-x','--pointer-y','--magnetic-x','--magnetic-y']) target.style.removeProperty(name);
-            delete target.dataset.pointerActive;
-          };
-          const move = (event: PointerEvent) => {
-            if (event.pointerType !== 'mouse') return;
-            latest = event;
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-              frame = 0;
-              if (!latest) return;
-              const rect = target.getBoundingClientRect();
-              const px = clamp(latest.clientX - rect.left, 0, rect.width);
-              const py = clamp(latest.clientY - rect.top, 0, rect.height);
-              const x = rect.width ? px / rect.width * 2 - 1 : 0;
-              const y = rect.height ? py / rect.height * 2 - 1 : 0;
-              if (magnetic) {
-                target.style.setProperty('--magnetic-x', (x * motion.pointer.magneticX).toFixed(1) + 'px');
-                target.style.setProperty('--magnetic-y', (y * motion.pointer.magneticY).toFixed(1) + 'px');
-              } else {
-                const inset = Math.min(motion.pointer.labelInset, rect.width / 2, rect.height / 2);
-                target.style.setProperty('--art-x', (x * motion.pointer.imageX).toFixed(1) + 'px');
-                target.style.setProperty('--art-y', (y * motion.pointer.imageY).toFixed(1) + 'px');
-                target.style.setProperty('--pointer-x', clamp(px, inset, rect.width - inset).toFixed(1) + 'px');
-                target.style.setProperty('--pointer-y', clamp(py, inset, rect.height - inset).toFixed(1) + 'px');
-              }
-              target.dataset.pointerActive = 'true';
-            });
-          };
-          target.addEventListener('pointermove', move);
-          target.addEventListener('pointerleave', reset);
-          target.addEventListener('pointercancel', reset);
-          cleanups.push(() => {
-            target.removeEventListener('pointermove', move); target.removeEventListener('pointerleave', reset);
-            target.removeEventListener('pointercancel', reset); reset();
-          });
-        });
-      }
-      if (wide.matches && pointer.matches) {
-        const items = Array.from(element.querySelectorAll<HTMLElement>('[data-studio-parallax]'));
-        let frame = 0;
-        const update = () => {
-          frame = 0;
-          for (const item of items) {
-            const rect = item.parentElement?.getBoundingClientRect();
-            if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) continue;
-            const progress = clamp((window.innerHeight / 2 - rect.top - rect.height / 2) / window.innerHeight, -1, 1);
-            item.style.setProperty('--portrait-shift', (progress * motion.parallax.distance).toFixed(1) + 'px');
-          }
-        };
-        const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-        if (items.length) {
-          schedule(); window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule);
-          cleanups.push(() => {
-            cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule);
-            items.forEach(item => item.style.removeProperty('--portrait-shift'));
-          });
-        }
-      }
+      if (pointer.matches) cleanups.push(connectPointerMotion(element));
+      if (wide.matches && pointer.matches) cleanups.push(connectScrollMotion(element));
       dispose = () => { animations.forEach(animation => animation.cancel()); cleanups.forEach(cleanup => cleanup()); };
     }
     setup();
+    // Các danh sách trong Suspense có thể đến sau effect đầu tiên.
+    let refreshFrame = 0;
+    const observer = new MutationObserver(records => {
+      const selector = '[data-studio-reveal], [data-studio-card], [data-studio-enter]';
+      const added = records.some(record => Array.from(record.addedNodes).some(node =>
+        node instanceof Element && (node.matches(selector) || node.querySelector(selector))));
+      if (added && !refreshFrame) refreshFrame = requestAnimationFrame(() => { refreshFrame = 0; setup(); });
+    });
+    observer.observe(element, { childList: true, subtree: true });
     for (const media of [reduced,pointer,wide]) media.addEventListener('change', setup);
-    return () => { dispose(); for (const media of [reduced,pointer,wide]) media.removeEventListener('change', setup); };
+    return () => {
+      cancelAnimationFrame(refreshFrame);
+      observer.disconnect();
+      dispose();
+      for (const media of [reduced,pointer,wide]) media.removeEventListener('change', setup);
+    };
   }, [pathname]);
   return <div ref={root} className="studio-motion" style={{ '--motion-ease': motion.ease,
-    '--motion-fast': motion.feedback.fast + 'ms', '--motion-slow': motion.feedback.slow + 'ms' } as CSSProperties}>{children}</div>;
+    '--motion-fast': motion.feedback.fast + 'ms', '--pointer-label-size': motion.pointer.labelSize + 'px', '--motion-slow': motion.feedback.slow + 'ms' } as CSSProperties}>{children}</div>;
 }
 
 export function StudioHello() {
@@ -136,9 +87,9 @@ export function StudioHello() {
     media.addEventListener('change', stop);
     return () => { stop(); media.removeEventListener('change', stop); };
   }, []);
-  function greet() {
+  function greet(event: MouseEvent<HTMLButtonElement>) {
     setGreeted(true); animation.current?.cancel();
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (event.detail > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       animation.current = hand.current?.animate(
         [{ transform: 'rotate(0deg)' }, { transform: 'rotate(24deg)' }, { transform: 'rotate(-14deg)' },
           { transform: 'rotate(18deg)' }, { transform: 'rotate(0deg)' }],

@@ -3,3 +3,7 @@
 :root[data-theme=dark]{--paper:#1d2722;--ink:#e9eee8;--muted:#b2beb4;--line:#3c4e42;--accent:#c6d7a0;--on-accent:#233127;--surface:#2b3930;color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}
 @media(max-width:1000px){:root{--site-gutter:32px}}@media(max-width:768px){:root{--site-gutter:20px}}
+
+:root{--contact-paper:#23362c;--contact-ink:#f5f2eb;--contact-muted:#bdcbbf;--contact-accent:#d0dfb3;--contact-line:#617567}
+:root[data-theme=dark]{--contact-paper:#15231b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--contact-paper:#15231b}}

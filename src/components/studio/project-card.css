@@ -1,0 +1,23 @@
+.studio-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 32px}
+.studio-project:first-child{grid-column:1/-1}.studio-project-link{display:block;text-decoration:none}
+.studio-project-media{position:relative;overflow:hidden;aspect-ratio:1.66;background:var(--surface);padding:50px 8% 0}
+.studio-project-visual{transition:transform var(--motion-fast) var(--motion-ease);box-shadow:0 20px 55px #18231c22}
+.studio-project-media>div>div{aspect-ratio:1.4}
+.studio-open-note{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:var(--pointer-label-size,96px);height:var(--pointer-label-size,96px);border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.875rem;pointer-events:none;opacity:0;scale:.95;transition:opacity var(--motion-fast),scale var(--motion-fast) var(--motion-ease)}
+.studio-project-copy{padding:24px 0 8px}.studio-project-state{font-size:.875rem;color:var(--muted);margin:0 0 10px}
+.studio-project .studio-project-title{display:flex;align-items:start;justify-content:space-between;gap:28px;font:450 clamp(1.5rem,2.6vw,2.5rem)/1.3 var(--sans);letter-spacing:-.04em;margin:0 0 16px}
+.studio-project-copy>p:not(.studio-project-state){font-size:1rem;line-height:1.8;max-width:70ch;color:var(--muted);margin-bottom:12px}
+.studio-project-copy .studio-contribution{font-size:.875rem!important}.studio-case-link{display:inline-block;padding:8px 0;border-bottom:1px solid var(--line);font-size:.875rem}
+.studio-project-link:focus-visible .studio-open-note{left:50%;top:50%;opacity:1;scale:1;transform:translate(-50%,-50%)!important}
+.studio-project-link:focus-visible .studio-project-title{text-decoration:underline;text-underline-offset:6px}
+@media(hover:hover) and (pointer:fine){.studio-project-media[data-pointer-active] .studio-open-note{opacity:1;scale:1}.studio-project-link:hover .studio-project-title{color:var(--accent)}}
+
+@media(max-width:768px){
+  .studio-projects{grid-template-columns:1fr;gap:32px}
+  .studio-project-media{aspect-ratio:1.35;padding:26px 6% 0}
+  .studio-project .studio-project-title{font-size:1.65rem;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio-project-visual{transform:none!important}
+  .studio-open-note{display:none}
+}
