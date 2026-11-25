@@ -35,9 +35,9 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-19 | Chạm/bàn phím/focus dùng được ở luồng chính | Story | Next | Refinement | UI của lát tương ứng; không đợi cuối dự án |
 | PW-20 | Có đo hiệu năng và xử lý cản trở được phát hiện | Enabler | Next | Refinement | PW-02B và bản tích hợp để đo |
 | PW-21 | Diễn tập rollback code và restore DB/media | Enabler | Next | Refinement | PW-02B, PW-15; D-08/21/23 |
-| PW-22 | URL/metadata/chia sẻ đúng bản công khai | Story | Next | Refinement | PW-16C |
+| PW-22 | URL/metadata/chia sẻ đúng bản công khai | Story | Next | Review | PW-16C |
 | PW-23 | Thử hành trình với người phù hợp, ghi phản hồi thật | Enabler | Next | Refinement | PW-02B và lát có thể dùng |
-| PW-06 | R1 ra mắt qua cổng nội dung/sản phẩm/vận hành | Enabler | Next | Refinement | PW-03, PW-05, PW-11, PW-31, PW-19, PW-20, PW-21, PW-22, PW-23; D-07 |
+| PW-06 | R1 ra mắt qua cổng nội dung/sản phẩm/vận hành | Enabler | Next | Verify | PW-03, PW-05, PW-11, PW-31, PW-19, PW-20, PW-21, PW-22, PW-23; D-07 |
 | PW-26 | Review kết quả và chọn Product Goal tiếp | Enabler | Next | Refinement | PW-06 |
 | PW-08 | Công cụ đọc bài dài theo nội dung thật | Story | Later | Inbox | PW-07; mục lục/code/bảng theo nhu cầu |
 | PW-10 | Chủ đề/series có hành trình biên tập | Story | Later | Inbox | Có đủ chất liệu; không fix taxonomy |
@@ -133,3 +133,7 @@ Các hàng Next/Later cần refinement thành story nhỏ và AC cụ thể trư
 - Lỗi nguồn/quyền/credential/định dạng không được báo thành công; không để lộ secret hoặc đọc tùy ý tài nguyên ngoài phạm vi nguồn.
 - Không suy ra sync nền/hai chiều, ghi ngược hoặc nhập mọi CMS từ yêu cầu nhập.
 - T-16, T-03 là test intent; D-27/D-28 có quyết định thiết kế nhưng chưa có importer/endpoint ứng dụng hoặc live connection đã chạy. Nhập lại không đổi bản public, xử lý 429/quyền/unknown block/ảnh tạm theo ADR 0004.
+
+## Bắt đầu bước 6 — 25/11/2026
+
+Sơn đã yêu cầu tiếp tục chuẩn bị ra mắt. PW-06 ở Verify vì đang đối chiếu candidate với release gate, chưa là release được duyệt; PW-22 có metadata/canonical trên source để review. Browser, nội dung được phép public, performance/recovery và môi trường Production vẫn còn cổng chưa đạt. Không tự đổi các story thành Done. [Readiness](v1-launch-readiness.md) giữ giới hạn và quyết định cần giải, delivery register giữ bằng chứng theo source.

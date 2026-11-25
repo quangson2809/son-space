@@ -1,26 +1,21 @@
-# Đợt triển khai V1 đến trước bước 6 — 25/11/2026
+# Bước 6 — chuẩn bị ra mắt V1, 25/11/2026
 
-Sơn giao làm liên tục các bước 1–5, giải quyết vấn đề phát sinh và dừng khi bước sang **6 — chuẩn bị ra mắt V1**. Đây là task trực tiếp; chưa kích hoạt S01 hoặc đặt capacity/lịch cho Sơn. Người thực hiện: Codex trong phiên đang hoạt động. Trạng thái story chỉ ở [backlog](product-backlog.md).
+Sơn đã yêu cầu chuyển sang bước 6 sau bản bàn giao bước 1–5 tại 802a9cc. Đây là task chuẩn bị được giao trực tiếp, không tự kích hoạt Sprint. Story status chỉ ở [backlog](product-backlog.md).
 
-## Phạm vi và đầu ra
+## Mục tiêu
 
-| Bước | Đầu ra có thể review |
+Rà soát candidate theo [release gate](quality-and-release.md), sửa phần kỹ thuật đã rõ, thu bằng chứng và làm rõ quyết định còn thiếu trước ra mắt. Không tự public thông tin cá nhân, bật index, merge, promote Production hoặc thêm provider/DB trả phí.
+
+| Việc | Đầu ra / nơi ghi |
 |---|---|
-| 1. Đối chiếu nền và phạm vi | Đọc source d7720fd, requirements/use cases/screens; giữ các quyết định công nghệ đã có, không dựng lại auth/API riêng |
-| 2. Biên tập, lưu và quyền | Đưa Next/React/Payload về root; native Posts/Projects/SiteProfile, draft/version/access; giữ prototype riêng |
-| 3. Xuất bản và trang đọc | Preview riêng kiểm phiên, shared renderer, giữ public khi sửa nháp; slug ổn định và mốc public do server quản lý |
-| 4. Tìm nội dung | Danh sách published, tìm tiếng Việt có/không dấu, phân trang, empty/error/loading/404; không lộ nháp hoặc index nội bộ |
-| 5. Website cá nhân | Trang chủ, dự án/case study, giới thiệu, liên hệ, điều hướng và theme; lấy dữ liệu đã publish, không tự điền tiểu sử/thành tích/kênh liên hệ |
-| 6. Chuẩn bị ra mắt | Điểm dừng theo yêu cầu; [bàn giao](v1-launch-handoff.md) giữ đầu vào còn lại, chưa tiến hành ra mắt |
+| Đối chiếu source, cổng phát hành và tài nguyên | [Readiness](v1-launch-readiness.md), nguồn đầu vào 802a9cc |
+| Metadata public | Title/description/OpenGraph theo published, giữ slug và noindex; CI/HTTP kiểm thật |
+| Quyền/nháp/dữ liệu | Giữ test nền/V1/HTTP; đối chiếu bài thật và cleanup fixture |
+| Browser/mobile/clipboard | Thử các công cụ sẵn có; ghi đúng kết quả, không nhận kết nối CDP là UI đã kiểm |
+| Hiệu năng | Chưa có kết quả browser đủ điều kiện; không tự đặt điểm số hoặc đánh PASS |
+| Phụ thuộc/DB/vận hành | Review audit/advisors, đối chiếu Production settings và khả năng restore; không drop index/đổi RLS chỉ vì thông báo INFO |
+| Nội dung và phát hành | D-04/D-05/D-07/D-08/D-23 còn cần quyết định; candidate cụ thể và checklist để Sơn review |
 
-Chi tiết ở [v1-execution](v1-execution.md). Kết quả kiểm/commit/Preview tại E-V1-IMPLEMENT-05 trong [delivery register](delivery-register.md). Browser/editor/mobile/clipboard NOT_RUN theo chỉ dẫn tạm hoãn; không đổi thành PASS từ HTTP/SSR. Các đầu ra story ở Review, không nhận đã Done/nghiệm thu.
+Source/Preview/checks thực tế tại E-V1-LAUNCH-06 trong [delivery register](delivery-register.md). [Readiness](v1-launch-readiness.md) giữ cổng PASS/chưa đạt và đầu vào còn thiếu. Mốc [bàn giao đầu bước 6](v1-launch-handoff.md) giữ lịch sử bước 1–5.
 
-## Bảo toàn và môi trường
-
-Dùng Supabase son-space-dev và Vercel son-personal-web Preview hiện có. Migration native được review và giữ RLS/revoke, không reset dữ liệu; checkpoint bài thật trước migration và fixture riêng khi kiểm. Kiểm cuối xác nhận bài thật và hai phiên bản không đổi; không còn profile/project fixture. Không bootstrap lại owner, tạo DB/provider/package mới, merge PR hoặc thay Production/env/alias/index.
-
-## Điểm tiếp tục
-
-Bắt đầu từ [bước 6](v1-launch-handoff.md) khi có chỉ dẫn tiếp theo: nội dung thật, browser/UAT, thiết bị/kênh liên hệ, hiệu năng/metadata và vận hành/phục hồi theo release gate. Không tự chạy tiếp ngầm khi kết thúc phiên.
-
-Bằng chứng chuẩn bị/PW-15 cũ giữ nguyên ngày/phạm vi trong delivery register; các Preview trước chuyển nền là lịch sử. Dùng URL CMS hiện hành được ghi ở README và bản bàn giao mới.
+Không tự đánh Done/UAT hoặc hứa tác vụ tiếp tục chạy ngầm sau phiên.

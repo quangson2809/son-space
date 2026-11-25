@@ -72,3 +72,9 @@ scripts/v1-integration.ts kiểm nháp chưa đủ trường không publish, tì
 Global không được giả định trả ID như collection: fixture dùng nhãn UUID riêng, chỉ ghi khi bảng ban đầu rỗng; finally dọn đúng nhãn và xác nhận global/versions về rỗng. Nếu đã có hồ sơ owner thì không sửa hồ sơ thật để thử. Lần bỏ qua global không được ghi là đã kiểm global. Lỗi fixture cũ và job sửa có guard được ghi tại E-V1-IMPLEMENT-05.
 
 Loading chỉ bao phần danh sách có thể streaming; route chi tiết/preview phải xác định quyền/tồn tại trước trả status. Giữ hồi quy nháp/URL không tồn tại phải 404. Browser/editor/mobile/clipboard NOT_RUN theo chỉ dẫn tạm hoãn; T-14/15/16 chưa được nhận PASS từ phép thử rich text fixture.
+
+## Metadata chia sẻ và quan sát SSR — bước 6
+
+Dùng User-Agent facebookexternalhit/1.1 để kiểm HTML-limited share bot: head phải có title/description/OpenGraph theo bản published; canonical giữ đúng slug Unicode/khoảng trắng/%2F và %. Khi lưu nháp sửa, metadata cho bot vẫn là public cũ. Giữ kiểm Node HTTP thường, URL 404 và preview riêng; không hạ tiêu chí vì metadata có thể streaming trên client thường.
+
+scripts/http-smoke.ts còn ghi thời gian chờ hoàn tất HTML và kích thước HTML cho một warm loopback GET mỗi route public trên Vercel build machine. Đây là baseline trên fixture, không phải Core Web Vitals, người dùng thật hoặc ngưỡng nghiệm thu. Không suy kết nối CDP Browser.getVersion thành renderer/navigation/mobile/editor đã đạt.

@@ -116,3 +116,11 @@ Projects có title/slug/summary/projectState/contribution/body/evidence và mố
 Migration 20261124_173558_v1_content do Payload sinh, thêm bảng/column/index/FK theo schema và guard RLS/revoke cho 12 bảng mới. Không xóa trường/nội dung cũ; chuẩn hóa dữ liệu tìm kiếm và mốc publish trong cùng native migration. Không thực hiện down/reset trên DB dev chứa bài thật.
 
 Payload chặn query trên field không có read access. Hàm tìm kiếm public dùng context Local API riêng v1PublicSearch để query searchText nhưng vẫn overrideAccess=false, draft=false và select projection public. Context này chỉ do server đặt, không lấy từ query/body REST; field không được trả qua API public. Kiểm hồi quy gồm giả mạo context bằng query REST phải bị từ chối, cùng các kiểm không lộ working copy.
+
+## Metadata và canonical trong bước 6
+
+publicMetadata tạo title/description/OpenGraph/Twitter từ trường public. Bài dùng title/excerpt/mốc public, dự án dùng title/summary; không đọc draft hoặc account để tạo metadata. generateMetadata và page dùng reader published chung, theo đúng params của từng bề mặt trong Next 16.4.6: page giữ xử lý URL đã kiểm trước đó, metadata nhận slug đã được giải mã và không decode lần nữa.
+
+SITE_URL là origin server tùy chọn, chỉ đặt sau khi chọn domain; không nhận credentials/query/path. Production yêu cầu HTTPS nếu cấu hình origin. Preview có thể dùng hostname VERCEL_URL; khi chưa có origin thì không tự tạo canonical localhost. Index vẫn bị chặn bởi robots/noindex hiện có, biến SITE_URL không bật index.
+
+Kiểm SSR cho bot facebookexternalhit xác nhận title/description trong head, canonical giữ slug Unicode/khoảng trắng/literal percent và public revision khi sửa nháp. Đây là test bot trong production server loopback, không phải trình duyệt thực hoặc crawler Internet đã truy cập deployment được bảo vệ.

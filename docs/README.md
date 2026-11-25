@@ -16,7 +16,7 @@ Ngày lập lại: 21/11/2026. Hồ sơ này liên kết từ nhu cầu đến t
 | Dữ liệu và giao tiếp giữa các phần? | [Data/API](04-architecture/api-and-data.md), [ADR](04-architecture/adr/README.md) |
 | Phát triển theo quy trình gì? | [SDLC](05-agile/sdlc-plan.md), [Agile](05-agile/agile-plan.md), [working agreement](05-agile/working-agreement.md) |
 | Làm việc gì, trạng thái nào? | [Product Backlog](05-agile/product-backlog.md) — nguồn duy nhất của trạng thái story |
-| Kỳ gần làm gì? | [Task hiện hành](05-agile/current-iteration.md), [triển khai V1](05-agile/v1-execution.md), [điểm dừng bước 6](05-agile/v1-launch-handoff.md); [S01](05-agile/sprints/S01.md)/[S02](05-agile/sprints/S02.md) chưa Active |
+| Kỳ gần làm gì? | [Task hiện hành](05-agile/current-iteration.md), [triển khai V1](05-agile/v1-execution.md), [chuẩn bị bước 6](05-agile/v1-launch-readiness.md); [S01](05-agile/sprints/S01.md)/[S02](05-agile/sprints/S02.md) chưa Active |
 | Thử gì, đạt bằng cách nào? | [Test strategy](05-agile/test-strategy.md), [traceability](05-agile/traceability.json), [DoD](05-agile/definition-of-done.md) |
 | Đã chạy và kiểm chứng gì? | [Delivery register](05-agile/delivery-register.md); báo cáo lịch sử giữ nguyên ngày/phạm vi |
 | Deploy, backup, rollback, bảo trì? | [Runbook](04-architecture/deployment-and-operations.md), [release gate](05-agile/quality-and-release.md) |

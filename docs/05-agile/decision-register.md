@@ -57,3 +57,11 @@ Sơn chọn A và GitHub Actions ngày 23/11; provider thử hiện hành là Su
 ## D-33 — Provider hiện hành là Supabase
 
 24/11/2026: Supabase PostgreSQL thay lựa chọn Neon trước đó. Project thử đã có; không cần cài Neon. Còn cấu hình app connection, thử quyền/persistence và backup theo [Supabase PostgreSQL](../04-architecture/supabase-postgres.md). Production/media/chi phí trả phí chưa được chốt.
+
+## Cập nhật khi bắt đầu bước 6 — 25/11/2026
+
+Sơn đã giao tiếp tục chuẩn bị sau mốc dừng bước 1–5. Stack/DB dev/CI đã tích hợp và có bằng chứng tại E-V1-IMPLEMENT-05; những dòng lịch sử còn ghi “cần cấu hình app connection” không mở lại lựa chọn đã hoàn tất. Quyết định Production chưa tự được suy ra từ kết nối dev.
+
+D-04/D-05 còn cần nội dung/kênh được phép public; D-08/D-23 cần môi trường dữ liệu, phục hồi và vận hành; D-07 chỉ được chốt sau cổng candidate. SITE_URL là biến server cho canonical, Preview dùng hostname tự cấp, chưa chọn domain Production. [Readiness](v1-launch-readiness.md) ghi cấu hình thực tế và phương án chuyển để review.
+
+Tạo share link xem deployment bị automatic approval review từ chối vì có thể chia sẻ nội dung được bảo vệ. Chưa có link mới/quyền mới; không coi việc giao chuẩn bị bước 6 là chấp thuận riêng cho thao tác chia sẻ này. Tiếp tục phần độc lập và xin quyền cụ thể nếu cần thực hiện lại.

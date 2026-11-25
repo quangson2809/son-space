@@ -41,3 +41,7 @@ Sơn giao chủ động phát triển/thiết kế và deploy Vercel; công ngh�
 ## Phạm vi hiện hành — 25/11/2026
 
 Sơn giao làm liên tục các bước 1–5 và dừng khi sang bước 6 chuẩn bị ra mắt V1; kiểm browser/editor/mobile/clipboard được tạm hoãn, giữ NOT_RUN thay vì nhận đã nghiệm thu. Thực hiện theo docs/05-agile/v1-execution.md, không tự kích hoạt Sprint hoặc Production. Không hỏi lại quyền triển khai/Preview trong phạm vi đã giao.
+
+## Chuẩn bị ra mắt — 25/11/2026
+
+Sơn đã yêu cầu chuyển sang bước 6. Chỉ dẫn dừng ở đầu bước 6 bên trên là mốc bàn giao lịch sử, không chặn task chuẩn bị mới. Thực hiện theo docs/05-agile/v1-launch-readiness.md: kiểm/fix trên candidate và Preview, giữ bằng chứng; chưa có quyết định D-07 để phát hành Production. Không suy yêu cầu chuẩn bị thành quyền tạo DB/provider trả phí hoặc công khai dữ kiện chưa duyệt.

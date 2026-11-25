@@ -4,7 +4,7 @@ Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase Post
 
 ## Phạm vi hiện hành
 
-Sơn giao triển khai các bước 1–5 và **dừng khi sang bước 6 — chuẩn bị ra mắt V1**. Chi tiết: [v1-execution](docs/05-agile/v1-execution.md). Kiểm browser/editor/mobile/clipboard được tạm hoãn; không tự ghi đã nghiệm thu hoặc kích hoạt Sprint khi chưa có lịch/capacity.
+Bước 1–5 đã được bàn giao; Sơn đã yêu cầu **bắt đầu bước 6 — chuẩn bị ra mắt V1**. [Readiness hiện hành](docs/05-agile/v1-launch-readiness.md) giữ cổng còn lại, nguồn/bằng chứng và quyết định cần chốt. Chưa có quyết định phát hành Production; không tự ghi browser/UAT đã đạt hoặc kích hoạt Sprint.
 
 Trước thay đổi, đọc [AGENTS](AGENTS.md), [project rules](docs/06-decisions/project-rules.md), [requirements](docs/01-product/requirements.md), [use cases](docs/01-product/use-cases.md), [screen specifications](docs/03-design/screen-specifications.md) và source liên quan.
 
@@ -39,9 +39,9 @@ npm run verify:preview chỉ chạy với DB dev son-space-dev và VERCEL_ENV=pr
 
 Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu hình phát hành Production. Không chạy down/reset/fresh trên dữ liệu thật hoặc bootstrap lại owner đã tồn tại. Không thêm DB/provider/package ngoài phạm vi đã giao.
 
-## Bản bàn giao tại bước 6
+## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **b5c112e8e941aa4ded309e64167a4c6a78716d43**; head tài liệu có thể mới hơn runtime. [Điểm dừng bước 6](docs/05-agile/v1-launch-handoff.md) và E-V1-IMPLEMENT-05 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **6f4791fc8621f632756018369a12841227eae465**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-V1-LAUNCH-06 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 

@@ -348,3 +348,60 @@ Trước migration đã lưu checkpoint riêng bài thật và hai versions tron
 Đầu ra source bước 1–5 chuyển Review trong backlog, không tự ghi Done. [Bàn giao bước 6](v1-launch-handoff.md) giữ nội dung thật/kênh được phép public, browser/editor/mobile/clipboard/UAT, hiệu năng/metadata, phục hồi đầy đủ/rollback code, vận hành và quyết định ra mắt. Word/Notion importer, media/video provider và email recovery chưa được triển khai trong đợt này; không tự mở rộng phạm vi.
 
 **Dừng khi bước sang 6 — chuẩn bị ra mắt V1.** Không merge PR, mở index, đổi Production/env/alias, tạo DB/provider mới hoặc ghi Sơn đã nghiệm thu.
+
+## E-V1-LAUNCH-06 — Bắt đầu chuẩn bị ra mắt V1, 25/11/2026
+
+Sơn yêu cầu chuyển sang bước 6 sau mốc dừng tại 802a9cc. Đọc lại AGENTS/rules, handoff, release gate, decisions/runbook/test strategy và source thực tế. Đây là chuẩn bị candidate, chưa là D-07 hoặc thay Production. S01 chưa Active. [Readiness](v1-launch-readiness.md) giữ cổng còn lại và phương án cấu hình cần chốt.
+
+### Thay đổi thực tế
+
+**24b10cb** bổ sung helper publicMetadata và metadata các trang; title/excerpt/mốc public từ Posts, title/summary từ Projects, canonical từ SITE_URL được chọn hoặc VERCEL_URL của Preview. Không lấy draft/account hoặc tự công khai email/profile. Thêm .env.example cho SITE_URL server-only, không đặt env thật, không bật indexing. Không thay package, lockfile, migration hoặc DB/provider.
+
+**951de0f** thêm quan sát title khi regression fail; **ed9777b** kiểm social bot theo cơ chế Next, public revision khi có nháp sửa/canonical và ghi baseline SSR. **6f4791f** sửa giải mã slug metadata: params metadata đã decode, không decode thêm như page. Trang đọc giữ xử lý URL đã được kiểm trước; hai bề mặt dùng cùng reader published có quyền.
+
+### Lỗi và cách xác minh
+
+- **dpl_9uQKtcRsvFBwMsi3nPB29fiZhWwp** tại 24b10cb fail assertion title từ HTML Node; **dpl_4fJSa8UtUkhyfJzM917mupAfgtZi** tại 951de0f ghi observed title còn mặc định Sơn — Son’s Space.
+- Đối chiếu [Next generateMetadata/streaming](https://nextjs.org/docs/app/api-reference/functions/generate-metadata#streaming-metadata): client thường và HTML-limited bot có cách nhận metadata khác nhau. Không nhận test Node HTML là toàn bộ hành vi trình duyệt, không vô hiệu streaming toàn cục.
+- **dpl_kx5MtR9j4pBAFWYUjU26Ze1tHRJB** tại ed9777b thử facebookexternalhit, phát hiện **404** trên fixture slug Unicode/literal percent. Đây là lỗi thật ở metadata decode; không xóa ca %2F/%/khoảng trắng hoặc đổi slug của Sơn để làm xanh.
+- 6f4791f đọc params metadata đúng dạng đã giải mã, page vẫn giải mã URL đúng một lần. Candidate sau sửa qua cả body/metadata/canonical, ASCII/malformed/missing URL và quyền. Hồi quy khi lưu draft mới vẫn chỉ cho bot metadata của public cũ.
+
+### Candidate và kiểm cuối
+
+Source **6f4791fc8621f632756018369a12841227eae465**, [Preview](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/admin), deployment **dpl_Be79RoEvBooGFRTfirew8KtsUCML**, READY, target null, Git metadata đúng source, dirty=false. Đây là candidate chuẩn bị, không phải Production; chưa kiểm trực tiếp URL deployment mới qua browser vì ràng buộc quyền/capability bên dưới.
+
+[CI runtime 45533847105](https://github.com/quangson2809/son-space/actions/runs/45533847105) completed/success. Clean install/source/plan/typecheck/audit/prototype check/build qua; audit 5 moderate/0 high/0 critical. Vercel chạy verify:preview → build → verify:http, snapshot no-diff; **14 nhóm nền + 6 V1 + 16 HTTP/SSR PASS**, gồm các assertion share metadata/canonical/published revision mới. Không nhận các kiểm này là browser/UAT.
+
+[Receipt chuẩn bị](../04-architecture/evidence/v1-launch-verification.json) lưu phạm vi và kết quả. DB cuối posts=1, versions=2, users=1; projects/project versions/profile/profile versions=0; fingerprint nội dung bài ID9 vẫn **233ded1e7db75cd7c33c62d80217bbd2**; không còn fixture hoặc bảng app thiếu RLS. Không bootstrap/reset/restore ghi đè owner.
+
+### Baseline SSR, chưa phải nghiệm thu performance
+
+Mỗi route chỉ một warm loopback GET trên Vercel build machine với fixture; đo từ trước request đến khi đọc xong HTML, không tải JS/assets/paint hoặc đo thiết bị người dùng:
+
+| Route | HTML ready (ms) | HTML bytes |
+|---|---:|---:|
+| / | 2287 | 18024 |
+| /bai-viet | 461 | 17985 |
+| /du-an | 462 | 13630 |
+| /ve-son | 239 | 12865 |
+| /lien-he | 238 | 12404 |
+
+Trang chủ là điểm cần đo lại theo deployment/thiết bị và chọn xử lý có căn cứ. Không gán một ngưỡng đạt tự tạo, không chuyển các số này thành LCP/INP/CLS hoặc nhận T-12 đã đạt. Chưa đổi region/caching chỉ từ một mẫu.
+
+### Browser và tài nguyên bị chặn
+
+Windows có Node portable 24.22.3 và Chrome/Edge, nhưng Playwright loader lỗi export/default, Python shim không chạy. Chrome headless crashpad thất bại; Edge pipe hết thời gian; chuyển sang CDP port thì Browser.getVersion trả Edg/158.0.4370.33, nhưng navigation/Runtime không hoàn tất. Probe độc lập single-process trả ECONNRESET. Chỉ chứng minh browser process/CDP version, **không có screenshot hoặc UI/editor/mobile/clipboard pass**. Không cài package/provider mới để đổi công cụ.
+
+Local dùng env app-role hiện có để thử DB, chỉ query metadata/count, nhận **EACCES**; không in credential. Docker daemon không chạy, không tìm được pg_dump/psql; chưa thực hiện full DB/auth/versions/media restore trong kho biệt lập. Không tạo Supabase branch tính phí hoặc restore đè project thật. Native restore một bài từ pha trước vẫn giữ đúng giới hạn.
+
+Tạo share link xem Vercel bị **automatic approval review từ chối** vì link có thể mở deployment được bảo vệ cho người cầm link, chưa có chấp thuận riêng. Không có link mới; không thay protection/grants/Production hoặc dùng web fetch/cách khác để lách sự từ chối. Có thể tiếp tục bằng tài khoản Vercel đã có của Sơn và checklist, hoặc xin quyền cụ thể cho cách chia sẻ nếu thật sự cần. Browser/performance/UAT còn mở.
+
+### Review advisories và Production
+
+Supabase security chỉ trả 22 INFO RLS-enabled/no-policy trên bảng app; giữ mô hình server-only với revoke, không thêm allow policy. Performance có 31 unused-index INFO trên DB ít dữ liệu; không coi là code/index thừa hoặc drop index. [RLS explanation](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy), [index explanation](https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index).
+
+5 moderate nằm trong chuỗi esbuild/core-utils/esm-loader/drizzle-kit/db-postgres. [Advisory gốc](https://github.com/evanw/esbuild/security/advisories/GHSA-67mh-4wv8-2f99) nói về serve API; xem trực tiếp core-utils local có hai transform call, không có serve call, nhưng không nhận đây là chứng minh reachability toàn bộ runtime hoặc đã vá. Giữ audit gate; không force override toolchain chưa kiểm tương thích.
+
+Đọc project metadata: project defaults Node 26.x/framework null; candidate file/deployment dùng Next/24.x đã kiểm. Domain son-personal-web.vercel.app đã có/verified, chưa tự được chọn làm domain public. Root pipeline hiện gọi require-preview và từ chối Production; cần phương án Production không ghi fixture/DB dev trước D-07. [Readiness](v1-launch-readiness.md) có bảng thực tế/phương án chuyển, chưa apply project-wide/env/alias.
+
+**Đang chuẩn bị, chưa đủ điều kiện ra mắt.** Cần nội dung/kênh public, môi trường dữ liệu/backup/recovery và kiểm browser/UAT/performance; không tự nhận Done, merge, promote, đổi Production hoặc mở index.

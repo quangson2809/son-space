@@ -1,4 +1,6 @@
-# Điểm dừng — bước 6: chuẩn bị ra mắt V1
+# Bàn giao đầu bước 6 — lịch sử ngày 25/11/2026
+
+**Cập nhật:** Sơn đã yêu cầu bắt đầu bước 6. Trạng thái chuẩn bị hiện hành ở [readiness](v1-launch-readiness.md); bên dưới giữ bản bàn giao bước 1–5 và không tự là quyết định Production.
 
 Theo chỉ dẫn của Sơn ngày 25/11/2026, đợt triển khai làm các bước 1–5 và dừng khi bước sang bước 6. Đây là bản bàn giao để tiếp tục sau, không phải thông báo đã ra mắt hoặc phê duyệt Production.
 

@@ -1,0 +1,185 @@
+{
+  "verifiedAt": "2026-11-25T02:38:53.539Z",
+  "phase": "6: launch preparation; not launch approval",
+  "candidateSource": "6f4791fc8621f632756018369a12841227eae465",
+  "deployment": {
+    "id": "dpl_Be79RoEvBooGFRTfirew8KtsUCML",
+    "url": "https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null
+  },
+  "ci": {
+    "runId": 45533847105,
+    "conclusion": "success",
+    "scope": "Clean locked install, type/source/plan/audit and preserved prototype; DB/HTTP checked separately on Vercel"
+  },
+  "buildReceipts": [
+    {
+      "result": "PASS",
+      "scope": "Next production HTTP/SSR with native Payload auth and DB; excludes browser and UAT",
+      "checks": [
+        "http-first-register-denied",
+        "http-native-login-cookie",
+        "http-richtext-draft-created",
+        "http-private-preview-owner-only-no-store",
+        "http-published-renderer-escapes-code",
+        "http-unicode-whitespace-and-literal-percent-slug",
+        "http-draft-keeps-public-revision-and-denies-guest",
+        "http-republish-updates-public-page",
+        "http-duplicate-slug-rejected",
+        "http-incomplete-publish-rejected",
+        "http-invalid-session-save-denied-public-unchanged",
+        "http-ascii-missing-and-malformed-url",
+        "http-site-pages-search-empty-and-404",
+        "http-search-index-projection-and-context-forgery-denied",
+        "http-project-admin-preview-publish-and-private-working-copy",
+        "http-global-profile-contact-published-only-rest-and-ssr"
+      ],
+      "fixturesRemoved": true,
+      "publicSSRObservations": [
+        {
+          "path": "/",
+          "bodyReadyMs": 2287,
+          "htmlBytes": 18024
+        },
+        {
+          "path": "/bai-viet",
+          "bodyReadyMs": 461,
+          "htmlBytes": 17985
+        },
+        {
+          "path": "/du-an",
+          "bodyReadyMs": 462,
+          "htmlBytes": 13630
+        },
+        {
+          "path": "/ve-son",
+          "bodyReadyMs": 239,
+          "htmlBytes": 12865
+        },
+        {
+          "path": "/lien-he",
+          "bodyReadyMs": 238,
+          "htmlBytes": 12404
+        }
+      ],
+      "measurementScope": "One warm loopback GET per public route on the Vercel build machine with fixtures; not field or browser Web Vitals"
+    },
+    {
+      "result": "PASS",
+      "scope": "V1 server integration; browser/editor UAT remains deferred",
+      "checks": [
+        "incomplete-draft-saves-but-cannot-publish",
+        "accent-insensitive-search-published-revision-only",
+        "stable-slug-server-dates-republish-and-pagination",
+        "project-draft-publish-public-snapshot-and-url-validation",
+        "global-profile-draft-private-published-links-and-versions",
+        "existing-owner-posts-unchanged-and-fixtures-removed"
+      ]
+    },
+    {
+      "result": "PASS",
+      "scope": "PW-15 server integration; includes one-article disk export/restore in the same approved DB; excludes browser, editor UAT, historical IDs/timestamps, full DB/media backup/restore",
+      "checks": [
+        "application-role-connection",
+        "upstream-tls-required",
+        "tls-rejects-missing-ca",
+        "tls-rejects-wrong-hostname",
+        "first-user-create-bypass-blocked",
+        "private-bootstrap-and-native-login",
+        "draft-save-and-reopen",
+        "anonymous-draft-versions-and-write-denied",
+        "public-keeps-published-revision",
+        "republish-updates-public-revision",
+        "article-json-file-export-and-checksum",
+        "article-restore-after-delete-preserves-public-and-draft",
+        "restored-draft-remains-private",
+        "existing-articles-and-versions-unchanged"
+      ],
+      "fixturesRemoved": true
+    },
+    {
+      "result": "PASS",
+      "scope": "Payload HTML-to-Lexical and React renderer compatibility; no browser or DB test",
+      "formats": [
+        "heading",
+        "bold",
+        "italic",
+        "inline-code",
+        "link",
+        "unordered-list",
+        "ordered-list",
+        "quote"
+      ],
+      "codeEscaped": true
+    }
+  ],
+  "metadataAssertions": [
+    "Share-bot article title and description in head",
+    "Project share title/description",
+    "Canonical keeps Unicode/whitespace/literal percent slug",
+    "Unpublished working revision does not change share metadata"
+  ],
+  "productionChanges": false,
+  "browser": {
+    "status": "NOT_PASSED",
+    "attempts": [
+      "Playwright module loader failed",
+      "Chrome crashpad startup failed",
+      "Edge Browser.getVersion succeeded, renderer/navigation did not finish",
+      "Standalone Edge CDP probe ended ECONNRESET"
+    ],
+    "scope": "Capability probes only; no UI screenshot/interaction pass"
+  },
+  "localDB": {
+    "status": "BLOCKED",
+    "code": "EACCES"
+  },
+  "fullRestore": {
+    "status": "NOT_RUN",
+    "reasons": [
+      "No running Docker daemon or usable pg_dump/psql found",
+      "No new charged Supabase branch or Production restore authorized"
+    ]
+  },
+  "access": {
+    "shareLinkCreated": false,
+    "status": "AUTO_REVIEW_REJECTED",
+    "reason": "New share link can expose protected deployment to anyone holding the URL; explicit sharing authorization is missing"
+  },
+  "advisories": {
+    "security": {
+      "info": 22,
+      "name": "RLS enabled without policies",
+      "interpretation": "Intentional server-only model; grants revoked; no allow policy added"
+    },
+    "performance": {
+      "info": 31,
+      "name": "Unused indexes",
+      "interpretation": "Not proof of unused code on a small new DB; no indexes dropped"
+    },
+    "dependencies": {
+      "moderate": 5,
+      "high": 0,
+      "critical": 0,
+      "patched": false
+    }
+  },
+  "database": {
+    "posts": 1,
+    "versions": 2,
+    "users": 1,
+    "projects": 0,
+    "projectVersions": 0,
+    "profiles": 0,
+    "profileVersions": 0,
+    "post9ContentFingerprint": "233ded1e7db75cd7c33c62d80217bbd2",
+    "unprotectedTables": 0
+  },
+  "openDecisions": [
+    "Approved public profile/project/contact content and V1 scope",
+    "Production data environment/budget/recovery operations",
+    "Browser/UAT/performance validation",
+    "D-07 public release and indexing"
+  ]
+}
