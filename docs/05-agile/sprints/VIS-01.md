@@ -93,3 +93,22 @@ Không khẳng định các hiệu ứng ứng viên đã được chạy trên 
 ## Phân công và kiểm soát
 
 Codex: nghiên cứu, đề xuất thiết kế, source/verify và bằng chứng trong phiên được giao. Sơn: quyết định hướng trên bản cụ thể, nội dung được công khai và feedback/UAT; chưa gán lịch cho Sơn hoặc ghi đã review. Chốt start/end/capacity ở Planning mới đổi Forecast sang Active; mọi phần còn mở giữ tại [current iteration](../current-iteration.md) và [backlog](../product-backlog.md).
+
+## Thực hiện bản thử theo yêu cầu tiếp tục — 25/11/2026
+
+Sơn yêu cầu tiếp tục sau bản kế hoạch. Đã dựng hai composition read-only T03 trên Preview để có kết quả cụ thể chọn hướng; [bảng so sánh và bản chạy](../../03-design/visual-proposals-20261125.md), bằng chứng E-VIS-PROTOTYPE-08 trong [delivery register](../delivery-register.md).
+
+| Task | Phần có đầu ra / phần còn thiếu |
+|---|---|
+| VIS01-T01 | BLOCKED browser: môi trường local unavailable trước khi capture; chưa có bộ before 360/768/1280 |
+| VIS01-T02 | Có desk research/case/CSS và bổ sung đối chiếu; tương tác live của nguồn chưa kiểm browser |
+| VIS01-T03 | Có hai home composition bằng CMS và token chung để review; chưa chốt hướng hoặc nghiệm thu responsive/visual |
+| VIS01-T09 | Source/build/HTTP route/guard được kiểm theo receipt; không thay keyboard/touch/zoom/theme/reduced-motion/browser performance |
+
+Đây là tiến hành phần độc lập của T03 theo task trực tiếp, không đổi phụ thuộc/cổng nghiệm thu để nhận các bước trước đã đạt. VIS-01 vẫn Forecast, chưa gán ngày/capacity của Sơn. T04–T07 tích hợp hướng chủ đạo chờ lựa chọn trên hai bản thử; chưa nhận toàn site đã redesign hoặc Done.
+
+## Studio đã chọn và phản hồi cảm xúc — 25/11/2026
+
+Sơn chọn A/Studio, đồng thời yêu cầu sửa cảm giác AI, bổ sung cảm xúc con người và motion/hover. T03 đã có lựa chọn hướng; không hỏi lại A/B. T04/T05 đã có Studio tích hợp homepage, artwork nguyên gốc và motion theo [đặc tả](../../03-design/studio-motion-20261125.md). T06/T07 toàn bộ trang còn lại và T01/T02/T09 browser/UAT chưa nhận hoàn tất. Lựa chọn hướng không là nghiệm thu bản sửa.
+
+Giữ Forecast vì chưa có lịch/capacity; thực hiện theo task trực tiếp, không tự đổi story thành Done. Source/CI/HTTP và giới hạn mới ở E-STUDIO-MOTION-09 trong delivery register.

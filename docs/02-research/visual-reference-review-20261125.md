@@ -51,3 +51,11 @@ Ghi screenshot/clip tại 360/768/1280px, hover lẫn touch/focus, chuyển tran
 | https://lynnandtonic.com/assets/css/main.css | 200 | f58f5136398933e60442a499714e9695147c5c7a2cf550eac5326d62a556989f |
 
 Hash dùng đối chiếu phiên bản source; không lưu/copy toàn bộ CSS/font/ảnh của nguồn vào sản phẩm.
+
+## Bổ sung khi dựng composition — 25/11/2026
+
+Đọc lại Home Dennis, case Lynn và Home Code Dạo từ nguồn công khai. Dennis còn ghi “2022 © Edition” ở footer dù danh sách công việc có mốc 2024; không đổi nhãn phiên bản chỉ vì ngày truy cập là 2026. Case Lynn mô tả cột 436px cho hiệu ứng resize và trở lại responsive thông thường dưới 500px; đó là quyết định theo ý tưởng riêng của tác giả, không là breakpoint/khổ đọc chuẩn cho Sơn.
+
+T03 chuyển nguyên tắc tuyển chọn và phân cấp thành A, chất liệu giấy/chương thành B; không mang cột cố định, squash/stretch, font thương mại hay cơ chế chuyển trang từ nguồn sang. Code Dạo có nhiều chủ đề và bài dài ngay Home; với kho ba bài hiện tại, dùng title/excerpt/date rồi dẫn trang đọc thay vì sao chép lượng menu hoặc toàn bài lên Home.
+
+[Hai phương án trên bản chạy](../03-design/visual-proposals-20261125.md) ghi khác biệt và token đang dùng. Đây vẫn là desk research/author-described; hover, touch, menu và resize live của nguồn chưa có browser pass. T01 baseline và T02 tương tác giữ mở; bản thử T03 được dựng độc lập để có thứ cụ thể review, không hợp thức hóa việc các cổng trước đã đạt.

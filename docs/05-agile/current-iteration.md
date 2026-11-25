@@ -1,21 +1,15 @@
-# Ưu tiên hiện hành — khung mẫu và kế hoạch visual, 25/11/2026
+# Ưu tiên hiện hành — Studio có cá tính và motion, 25/11/2026
 
-Sơn yêu cầu làm khung giới thiệu, tự seed nội dung mẫu, sau đó lập sprint nghiên cứu các tham chiếu đã chọn và cải thiện visual trước khi tiếp tục các bước ra mắt. Đây là task trực tiếp trong bước 6; không tự kích hoạt Sprint. Story status chỉ ở [backlog](product-backlog.md).
+Sơn đã chọn Studio và phản hồi prototype ban đầu có cảm giác AI, thiếu cảm xúc, quá tĩnh và thiếu hover. Không hỏi lại A/B. Hướng source hiện hành: [Studio/motion](../03-design/studio-motion-20261125.md); story status chỉ ở [backlog](product-backlog.md), VIS-01 vẫn Forecast.
 
-## Mục tiêu và đầu ra
+## Đầu ra đã có
 
-| Việc | Kết quả / nơi giữ |
-|---|---|
-| Khung giới thiệu có thể biên tập | [Khung mẫu](../01-product/sample-content-frame.md): mở đầu, năm mục About, chủ đề quan tâm, tuyển chọn dự án và kênh minh họa |
-| Seed qua Native CMS trên Preview | Một profile, ba projects, hai posts và ba kênh có nhãn mẫu; không ghi đè bài thật, versions hoặc owner |
-| Đối chiếu tham chiếu | [Nghiên cứu visual](../02-research/visual-reference-review-20261125.md): Dennis, Lynn, Code Dạo; Wecommit bổ sung. Nguồn công khai/CSS/case tác giả, chưa browser tương tác |
-| Sprint tiếp theo để review | [VIS-01](sprints/VIS-01.md), Forecast hai tuần đề xuất: baseline → nghiên cứu sâu → composition/token → hero/work → đọc/About/contact → kiểm/demo |
-| Kiểm và bằng chứng | E-SAMPLE-VIS-07 trong [delivery register](delivery-register.md), [receipt](../04-architecture/evidence/sample-seed-verification.json) |
+Homepage đã dùng Studio, phần mở đầu với artwork nguyên gốc/nét mực, giọng copy gần gũi, bìa dự án phản hồi pointer/focus, reveal khi cuộn và lời chào tương tác. CMS published readers, dữ kiện mẫu, thứ tự dự án, bài thật/quyền/slug giữ nguyên. Không thêm library/provider hoặc dựng tính năng gửi tin giả.
 
-VIS-01 chưa Active; chưa có ngày/capacity hoặc hướng composition được Sơn chốt. Nghiên cứu ban đầu và seed đã có; redesign, screenshot before/after, hover/touch/focus và UAT chưa được nhận hoàn thành. Khi Planning, chọn lát vừa capacity từ Forecast; giữ S01/S02 là hồ sơ cũ chưa Active.
+E-STUDIO-MOTION-09 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/studio-motion-verification.json) giữ commit/Preview/check thực tế. [Hai prototype ban đầu](../03-design/visual-proposals-20261125.md) giữ bối cảnh; Notebook không phải lựa chọn cần hỏi lại.
 
-## Sau ưu tiên này
+## Việc tiếp theo
 
-Tiếp tục các cổng [readiness](v1-launch-readiness.md) theo yêu cầu tiếp theo: nội dung thật được phép public, browser/editor/mobile/clipboard, performance, backup/restore/recovery và cấu hình Production. Không dùng sample để đóng D-04/D-05, không tự merge/promote/index hoặc thêm provider/DB/package mới. Mốc [bàn giao đầu bước 6](v1-launch-handoff.md) và E-V1-LAUNCH-06 giữ lịch sử trước ưu tiên mới.
+Kiểm trực tiếp candidate tại 360/768/1280px: chuyển động, hover, bàn phím/focus, lời chào, theme và reduced motion; chụp trước/sau, sửa lỗi rồi lấy phản hồi cảm xúc thật của Sơn. Browser mới tới màn hình Vercel login, chưa có phiên xem Preview; local fixture chưa có browser render pass. HTTP/SSR và source có motion không thay kiểm trực tiếp.
 
-Không tự đánh Done/UAT hoặc hứa tác vụ tiếp tục chạy ngầm sau phiên.
+Không đánh toàn bộ VIS-01/visual/UAT Done. Các cổng [readiness](v1-launch-readiness.md) về nội dung thật/public, browser/editor/performance, recovery và Production còn mở; chưa merge/promote/index hoặc thêm dịch vụ. Không hứa tiếp tục chạy nền sau phiên.

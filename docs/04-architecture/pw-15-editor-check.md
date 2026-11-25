@@ -6,9 +6,9 @@ Bước 6 đã được Sơn yêu cầu bắt đầu; checklist này đang mở 
 
 ## Mở đúng môi trường
 
-Mở [CMS Preview](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/admin). Nếu Vercel yêu cầu đăng nhập, dùng tài khoản Vercel có quyền xem deployment; sau đó đăng nhập CMS bằng email và mật khẩu đã thiết lập riêng. Hai lớp đăng nhập này độc lập. Không gửi mật khẩu, cookie hoặc đường dẫn có token vào báo cáo.
+Mở [CMS Preview](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/admin). Nếu Vercel yêu cầu đăng nhập, dùng tài khoản Vercel có quyền xem deployment; sau đó đăng nhập CMS bằng email và mật khẩu đã thiết lập riêng. Hai lớp đăng nhập này độc lập. Không gửi mật khẩu, cookie hoặc đường dẫn có token vào báo cáo.
 
-Deployment thử: dpl_7s9j7EAXActQPhCkZciQAVHw3PCN, runtime e72448f5300f1f826e51a65e8a68c2cf86d798ec. Chỉ dùng son-space-dev và Preview. Không chạy lại bootstrap để xử lý lỗi đăng nhập; email khôi phục chưa được cấu hình.
+Deployment thử: dpl_DD7XtjGbshmd1seiCUFtjJ4WELEX, runtime d3f94a50c23281cf25d53ee5a1cb9296624b9aca. Chỉ dùng son-space-dev và Preview. Không chạy lại bootstrap để xử lý lỗi đăng nhập; email khôi phục chưa được cấu hình.
 
 ## Chuẩn bị một bài mẫu
 

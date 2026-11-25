@@ -2,23 +2,25 @@
 
 **Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đã yêu cầu chuyển sang bước 6 sau bàn giao 802a9cc. Đây không phải quyết định D-07 hoặc xác nhận UAT.
 
-[Xem candidate Preview](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/admin). Source **e72448f5300f1f826e51a65e8a68c2cf86d798ec**, deployment **dpl_7s9j7EAXActQPhCkZciQAVHw3PCN**, READY, target null.
+[Xem candidate Preview](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/admin). Source **d3f94a50c23281cf25d53ee5a1cb9296624b9aca**, deployment **dpl_DD7XtjGbshmd1seiCUFtjJ4WELEX**, READY, target null.
 
 ## Candidate và bằng chứng
 
-Ưu tiên mới của Sơn là khung nội dung mẫu rồi kế hoạch visual: [khung mẫu](../01-product/sample-content-frame.md) đã seed trên Preview; [VIS-01](sprints/VIS-01.md) giữ Forecast, chưa Active/chưa redesign. E-SAMPLE-VIS-07 và [receipt](../04-architecture/evidence/sample-seed-verification.json) ghi kiểm mới; sample không thay duyệt hồ sơ thật.
+Ưu tiên mới của Sơn là khung nội dung mẫu rồi kế hoạch visual: [khung mẫu](../01-product/sample-content-frame.md) đã seed trên Preview; [VIS-01](sprints/VIS-01.md) giữ Forecast, chưa Active; homepage đã dùng Studio theo lựa chọn của Sơn. E-SAMPLE-VIS-07 và [receipt](../04-architecture/evidence/sample-seed-verification.json) ghi kiểm mới; sample không thay duyệt hồ sơ thật.
 
-Source/bản chạy hiện hành được ghi tại E-SAMPLE-VIS-07; metadata và các cổng bước 6 trước đó tại E-V1-LAUNCH-06 trong [delivery register](delivery-register.md). Các kết quả cũ tại [handoff](v1-launch-handoff.md) giữ đúng phạm vi bước 1–5. Trạng thái story chỉ ở [backlog](product-backlog.md).
+Source/bản chạy hiện hành được ghi tại E-STUDIO-MOTION-09; mốc seed tại E-SAMPLE-VIS-07; metadata và các cổng bước 6 trước đó tại E-V1-LAUNCH-06 trong [delivery register](delivery-register.md). Các kết quả cũ tại [handoff](v1-launch-handoff.md) giữ đúng phạm vi bước 1–5. Trạng thái story chỉ ở [backlog](product-backlog.md).
+
+Sơn đã chọn Studio và phản hồi bản cũ quá lạnh/tĩnh. [Studio/motion](../03-design/studio-motion-20261125.md) đã vào homepage, [receipt hiện hành](../04-architecture/evidence/studio-motion-verification.json) giữ kiểm source/build/HTTP; hai prototype lịch sử và receipt cũ ở E-VIS-PROTOTYPE-08. Không thay mốc seed/metadata lịch sử thành phép kiểm mới.
 
 ## Cổng còn lại
 
 | Nhóm | Kết quả thực tế / công việc còn cần |
 |---|---|
-| Nền nội dung và quyền | Candidate qua 14 nhóm nền + 6 V1 + 16 HTTP/SSR, có assertion metadata/canonical và public revision khi sửa nháp; fixture đã dọn. Không dùng bài thật để thử lỗi. |
+| Nền nội dung và quyền | Candidate hiện qua 14 checks nền, 5 nhóm V1 hành vi/cleanup cùng nhánh giữ profile có sẵn, 15 HTTP hồi quy và 5 checks route visual. Global draft-write/HTTP fixture được bỏ qua có chủ đích để giữ profile; lần đầy đủ trước seed ở E-SAMPLE-VIS-07. Fixture đã dọn, không dùng bài thật để thử lỗi. |
 | URL/metadata | Sửa title/description/OpenGraph/Twitter theo published; canonical chỉ từ SITE_URL được cấu hình hoặc hostname Preview Vercel. SITE_URL chưa được đặt và không tự chốt tên miền public. Giữ robots/noindex. |
 | Nội dung thật | Có một bài thật đã publish được bảo toàn; thêm một hồ sơ, ba dự án và hai bài mẫu có nhãn trên Preview. Ba kênh dùng domain dự phòng, không nhận liên hệ thật. D-04/D-05 cho thông tin thật vẫn cần quyết định trước ra mắt; không lấy email đăng nhập làm liên hệ. |
-| Visual | [Nghiên cứu cập nhật](../02-research/visual-reference-review-20261125.md) và VIS-01 đã có kế hoạch; chưa thực hiện redesign/before-after/browser. Dùng cùng bộ seed để đo cải thiện. |
-| Browser/editor/mobile/clipboard | Chưa đạt. Native Edge CDP nhận được version, nhưng không hoàn tất renderer/navigation; Chrome crashpad không khởi động, Playwright loader không dùng được. Không có ảnh hoặc thao tác browser PASS. |
+| Visual | Studio đã chọn và tích hợp homepage, có artwork/motion/hover/lời chào theo source. Chưa có screenshot before-after hoặc browser pass để kết luận chuyển động/cảm xúc đã đạt; Notebook chỉ còn là tham khảo. |
+| Browser/editor/mobile/clipboard | Chưa đạt. Các probe Windows cũ không hoàn tất; browser mới mở được nhưng Preview về Vercel login. Local component fixture build được, server loopback không tới được từ phiên kiểm. Không có screenshot/hover/touch/phím/theme/reduced-motion hoặc editor/clipboard PASS. |
 | Quyền xem deployment | Tạo liên kết xem Vercel bị automatic approval review từ chối vì có thể chia sẻ deployment được bảo vệ. Không tạo link, thay protection hoặc dùng đường vòng. Cần quyền rõ cho hành động này nếu tiếp tục bằng share link. |
 | Hiệu năng | Baseline lịch sử trước seed tại E-V1-LAUNCH-06, một lượt warm SSR loopback: / 2287ms, /bai-viet 461ms, /du-an 462ms, /ve-son 239ms, /lien-he 238ms. Trang chủ là điểm cần đo tiếp trên deployment/thiết bị trước chọn tối ưu; chưa có Core Web Vitals/Lighthouse, không tự coi các mẫu này là pass browser performance. |
 | Phụ thuộc | Còn 5 moderate trong chuỗi esbuild/core-utils/esm-loader/drizzle-kit/db-postgres. Nguồn chính thức nêu phạm vi esbuild serve; chưa vá hoặc nhận toàn bộ reachability đã chứng minh. CI high/critical vẫn bắt buộc. |

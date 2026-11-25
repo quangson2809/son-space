@@ -4,7 +4,7 @@ Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase Post
 
 ## Phạm vi hiện hành
 
-Ưu tiên mới trước các bước ra mắt: Sơn yêu cầu tự seed khung giới thiệu/nội dung mẫu rồi lập sprint nghiên cứu tham chiếu và cải thiện visual. [Khung mẫu](docs/01-product/sample-content-frame.md) đã có trên Preview; [nghiên cứu cập nhật](docs/02-research/visual-reference-review-20261125.md) và [VIS-01](docs/05-agile/sprints/VIS-01.md) là đầu vào tiếp theo. VIS-01 giữ Forecast, chưa Active; chưa triển khai redesign từ bản kế hoạch này.
+Ưu tiên mới trước các bước ra mắt: Sơn yêu cầu tự seed khung giới thiệu/nội dung mẫu rồi lập sprint nghiên cứu tham chiếu và cải thiện visual. [Khung mẫu](docs/01-product/sample-content-frame.md) đã có trên Preview; [nghiên cứu cập nhật](docs/02-research/visual-reference-review-20261125.md) và [VIS-01](docs/05-agile/sprints/VIS-01.md) là đầu vào tiếp theo. VIS-01 giữ Forecast, chưa Active. Sơn đã chọn Studio và yêu cầu bớt cảm giác AI/tĩnh. [Studio và motion](docs/03-design/studio-motion-20261125.md) đã tích hợp vào homepage; [hai phương án](docs/03-design/visual-proposals-20261125.md) giữ bối cảnh lựa chọn. Browser/mobile/hover/reduced-motion và cảm xúc vẫn cần kiểm trực tiếp.
 
 Bước 1–5 đã được bàn giao; Sơn đã yêu cầu **bắt đầu bước 6 — chuẩn bị ra mắt V1**. [Readiness hiện hành](docs/05-agile/v1-launch-readiness.md) giữ cổng còn lại, nguồn/bằng chứng và quyết định cần chốt. Chưa có quyết định phát hành Production; không tự ghi browser/UAT đã đạt hoặc kích hoạt Sprint.
 
@@ -19,6 +19,7 @@ Trước thay đổi, đọc [AGENTS](AGENTS.md), [project rules](docs/06-decisi
 | /bai-viet/:slug | Trang đọc bản published; slug được giải mã đúng một lần |
 | /du-an, /du-an/:slug | Danh sách/case study có trạng thái, phần đóng góp và bằng chứng |
 | /ve-son, /lien-he | Hồ sơ và các kênh được chủ nội dung publish |
+| /thu-nghiem/studio, /thu-nghiem/notebook | Studio đã chọn và Notebook tham khảo, bằng CMS; các route thử chỉ Preview, ngoài Preview trả 404 |
 | /admin | Native Payload Admin, Posts, Projects và global Hồ sơ và liên hệ |
 | /xem-truoc/:id, /xem-truoc/du-an/:id | Bản lưu gần nhất, kiểm phiên/quyền ở server |
 
@@ -43,7 +44,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **e72448f5300f1f826e51a65e8a68c2cf86d798ec**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-SAMPLE-VIS-07 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **d3f94a50c23281cf25d53ee5a1cb9296624b9aca**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-STUDIO-MOTION-09 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 

@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "scope": "User-selected Studio integrated on homepage; original artwork and motion implemented; no browser/motion/UAT acceptance or Production release",
+  "source": {
+    "runtime": "d3f94a50c23281cf25d53ee5a1cb9296624b9aca",
+    "parent": "3643f2d723bfefd416a769496817f8faa555a060",
+    "branch": "feature/pw15-payload-spike"
+  },
+  "decision": {
+    "direction": "Studio",
+    "userFeedback": "AI-like, lacks human emotion, static and no hover",
+    "implementation": "Warmer composition/copy, original desk/cover drawings, entry/reveal, pointer/focus feedback and local hello response"
+  },
+  "deployment": {
+    "id": "dpl_DD7XtjGbshmd1seiCUFtjJ4WELEX",
+    "url": "https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app",
+    "readyState": "READY",
+    "target": null,
+    "dirty": false
+  },
+  "localTypecheck": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "result": "PASS",
+    "scope": "Node24.22.3 with existing dependency install; not clean npm ci or browser"
+  },
+  "ci": {
+    "runId": 45568110210,
+    "url": "https://github.com/quangson2809/son-space/actions/runs/45568110210",
+    "conclusion": "success",
+    "commit": "d3f94a50c23281cf25d53ee5a1cb9296624b9aca"
+  },
+  "buildReceipts": [
+    {
+      "result": "PASS",
+      "scope": "Read-only Next production-build loopback: Preview-only design routes, published guest projection, selection/order, labels and Production-environment 404; not browser, screenshot, UAT or Production deployment",
+      "checks": [
+        {
+          "environment": "preview",
+          "path": "/thu-nghiem/studio",
+          "status": 200
+        },
+        {
+          "environment": "preview",
+          "path": "/thu-nghiem/notebook",
+          "status": 200
+        },
+        {
+          "environment": "preview",
+          "path": "/thu-nghiem/unknown",
+          "status": 404
+        },
+        {
+          "environment": "production-child-only",
+          "path": "/thu-nghiem/studio",
+          "status": 404
+        },
+        {
+          "environment": "production-child-only",
+          "path": "/thu-nghiem/notebook",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "result": "PASS",
+      "scope": "Next production HTTP/SSR with native Payload auth and DB; excludes browser and UAT",
+      "checks": [
+        "http-first-register-denied",
+        "http-native-login-cookie",
+        "http-richtext-draft-created",
+        "http-private-preview-owner-only-no-store",
+        "http-published-renderer-escapes-code",
+        "http-unicode-whitespace-and-literal-percent-slug",
+        "http-draft-keeps-public-revision-and-denies-guest",
+        "http-republish-updates-public-page",
+        "http-duplicate-slug-rejected",
+        "http-incomplete-publish-rejected",
+        "http-invalid-session-save-denied-public-unchanged",
+        "http-ascii-missing-and-malformed-url",
+        "http-site-pages-search-empty-and-404",
+        "http-search-index-projection-and-context-forgery-denied",
+        "http-project-admin-preview-publish-and-private-working-copy"
+      ],
+      "fixturesRemoved": true,
+      "publicSSRObservations": [
+        {
+          "path": "/",
+          "bodyReadyMs": 2179,
+          "htmlBytes": 36840
+        },
+        {
+          "path": "/bai-viet",
+          "bodyReadyMs": 445,
+          "htmlBytes": 21991
+        },
+        {
+          "path": "/du-an",
+          "bodyReadyMs": 444,
+          "htmlBytes": 19260
+        },
+        {
+          "path": "/ve-son",
+          "bodyReadyMs": 231,
+          "htmlBytes": 19046
+        },
+        {
+          "path": "/lien-he",
+          "bodyReadyMs": 230,
+          "htmlBytes": 14292
+        }
+      ],
+      "measurementScope": "One warm loopback GET per public route on the Vercel build machine with fixtures; not field or browser Web Vitals"
+    },
+    {
+      "result": "PASS",
+      "scope": "V1 server integration; browser/editor UAT remains deferred",
+      "checks": [
+        "incomplete-draft-saves-but-cannot-publish",
+        "accent-insensitive-search-published-revision-only",
+        "stable-slug-server-dates-republish-and-pagination",
+        "project-draft-publish-public-snapshot-and-url-validation",
+        "global-fixture-write-skipped-existing-owner-profile-preserved",
+        "existing-owner-posts-unchanged-and-fixtures-removed"
+      ]
+    },
+    {
+      "result": "PASS",
+      "scope": "PW-15 server integration; includes one-article disk export/restore in the same approved DB; excludes browser, editor UAT, historical IDs/timestamps, full DB/media backup/restore",
+      "checks": [
+        "application-role-connection",
+        "upstream-tls-required",
+        "tls-rejects-missing-ca",
+        "tls-rejects-wrong-hostname",
+        "first-user-create-bypass-blocked",
+        "private-bootstrap-and-native-login",
+        "draft-save-and-reopen",
+        "anonymous-draft-versions-and-write-denied",
+        "public-keeps-published-revision",
+        "republish-updates-public-revision",
+        "article-json-file-export-and-checksum",
+        "article-restore-after-delete-preserves-public-and-draft",
+        "restored-draft-remains-private",
+        "existing-articles-and-versions-unchanged"
+      ],
+      "fixturesRemoved": true
+    },
+    {
+      "result": "PASS",
+      "scope": "Payload HTML-to-Lexical and React renderer compatibility; no browser or DB test",
+      "formats": [
+        "heading",
+        "bold",
+        "italic",
+        "inline-code",
+        "link",
+        "unordered-list",
+        "ordered-list",
+        "quote"
+      ],
+      "codeEscaped": true
+    }
+  ],
+  "globalCoverage": "Existing owner profile preserved; global draft-write/HTTP fixture skipped this run; pre-seed full coverage remains historical evidence",
+  "databaseReadOnly": {
+    "posts": 3,
+    "postVersions": 4,
+    "projects": 3,
+    "projectVersions": 3,
+    "profiles": 1,
+    "profileVersions": 1,
+    "users": 1,
+    "originalPostID": 9,
+    "originalPostVersions": 2,
+    "originalPostFingerprint": "233ded1e7db75cd7c33c62d80217bbd2"
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "observed": "Vercel sign-in wall on protected Preview; local fixture server unavailable from the checking session",
+    "passed": [],
+    "notRun": [
+      "Actual Studio motion and hover",
+      "360/768/1280 responsive",
+      "keyboard/touch/zoom/theme/reduced-motion",
+      "screenshots, browser performance and user acceptance"
+    ]
+  },
+  "constraints": {
+    "schemaChanged": false,
+    "packageVersionsChanged": false,
+    "newProvider": false,
+    "reseed": false,
+    "ownerBootstrap": false,
+    "productionRelease": false
+  }
+}

@@ -446,3 +446,74 @@ Read-only DB đối chiếu cuối: **posts=3, post versions=4, projects=3, proj
 VIS-01 có mười task và cổng chuyển: baseline → kiểm sâu tham chiếu → hai composition/token → hero/work → reading/About/contact → kiểm trước/sau/demo. Hero/work và reading là Must; polish About/contact là Should, một chi tiết cá tính là Could. Chưa triển khai redesign, chưa chọn hướng hoặc nhận feedback/UAT của Sơn. [Current iteration](current-iteration.md) ghi ưu tiên này trước các cổng ra mắt còn lại.
 
 Giữ browser/editor/mobile/clipboard/performance/full restore/recovery và quyết định Production mở ở [readiness](v1-launch-readiness.md). Không dùng mẫu để đóng D-04/D-05/D-07; không thêm package/provider, tạo share link, merge/promote/đổi env/alias/index hoặc tự Active Sprint.
+
+## E-VIS-PROTOTYPE-08 — Hai phương án visual bằng CMS để chọn hướng, 25/11/2026
+
+### Outcome và phạm vi
+
+Sơn yêu cầu tiếp tục sau khung mẫu/kế hoạch VIS-01. Đọc lại AGENTS/rules, README/VIS-01/current iteration, source readers/template/types/styles, screens/UI/motion, working agreement/DoD/test strategy và nghiên cứu hiện hành từ **87ab4554935cf3018422853c41b40c7d1ce44886**. Không suy “tiếp tục” thành Sơn đã chọn A hoặc B.
+
+Source **3643f2d723bfefd416a769496817f8faa555a060** dựng hai home composition độc lập, [A — Editorial studio](https://son-personal-ml9bentz0-quangson2809s-projects.vercel.app/thu-nghiem/studio) và [B — Notebook](https://son-personal-ml9bentz0-quangson2809s-projects.vercel.app/thu-nghiem/notebook); [bảng so sánh](../03-design/visual-proposals-20261125.md) giữ token/đánh đổi và phần cần chọn. Homepage hiện hành còn dùng để đối chiếu, chưa tích hợp hướng chủ đạo hoặc nhận toàn site đã redesign.
+
+A có tên lớn/system sans, intro lệch cột và dự án đầu toàn hàng; B dùng serif, khung giấy, dấu chương và SVG sổ tay nguyên gốc. Ba cover minh họa nguyên gốc có nhãn, không phải ảnh/bằng chứng dự án. Tất cả dữ liệu profile/project/post lấy published reader hiện có; giữ selectedProjects order và nhãn Mẫu. Link mở các route thật; không có nút chọn/ghi cấu hình giả.
+
+Không thay schema, version package/lockfile, CMS/auth/owner hoặc seed lại. Route chỉ cho VERCEL_ENV=preview; direction sai hoặc môi trường khác trả 404 trước đọc dữ liệu. PreviewNotice thêm lối vào so sánh; CSS riêng cho các class bản thử, dùng token/theme sẵn có.
+
+### Runtime, CI và kiểm thực tế
+
+Deployment **dpl_3mjVVPvFG3tshGSsSn3CDzsHoMrp**, [Preview](https://son-personal-ml9bentz0-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-ml9bentz0-quangson2809s-projects.vercel.app/admin), READY, target null, source metadata **3643f2d723bfefd416a769496817f8faa555a060**, dirty=false. Đóng gói 69 runtime files từ Git commit, root vercel.json thường lệ; không dùng cấu hình seed/job receipt, không đổi project-wide/env/alias/Production/protection/share link.
+
+[CI runtime 45549588936](https://github.com/quangson2809/son-space/actions/runs/45549588936) completed/success: clean npm ci/source/link/plan/types/audit/prototype. Build Vercel clean install/typecheck/schema no-diff/migration/Next compile qua; audit giữ 5 moderate, 0 high/critical.
+
+[Receipt](../04-architecture/evidence/visual-prototype-verification.json) giữ JSON thực tế:
+
+- Rich text: tám nhóm định dạng/escaping PASS.
+- Nền server: 14 checks PASS, cleanup fixture và invariant bài/versions có sẵn.
+- V1: năm nhóm hành vi/cleanup PASS và một nhánh **skip global fixture write** để giữ profile đã có. Không nhận đã thử lại global draft-write trên hồ sơ mẫu/owner.
+- HTTP hồi quy: **15 checks PASS**, fixturesRemoved=true. Global HTTP fixture không chạy vì đã có profile; lần đầy đủ trước seed vẫn giữ ở E-SAMPLE-VIS-07, không thay bằng count mới.
+- HTTP visual read-only: A/B **200**, direction sai **404**; nhãn, named navigation/current page, anchor target, noindex/no-store và published guest project selection/order PASS.
+- Cùng Next production build chạy child với VERCEL_ENV=production: A/B **404**, không có nội dung bản thử hoặc link so sánh. Đây là phép thử loopback trong Preview, không phải deploy/thay Production.
+
+Cặp màu solid tính theo luminance: light ink/muted/accent trên paper lần lượt 13.43/5.54/5.36:1; dark 13.95/8/7.9:1. Không nhận đây là accessibility/theme/browser pass toàn trang. Baseline SSR có trong receipt chỉ là một warm loopback GET trên fixture, chưa đo performance của hai bản visual hoặc Web Vitals.
+
+### Bảo toàn dữ liệu và giới hạn
+
+Read-only DB cuối: posts=3, post versions=4, projects=3, project versions=3, profile=1, profile versions=1, users=1. Post IDs **9/89/90**, project IDs **15/16/17**; bài thật ID9 giữ hai versions và fingerprint nội dung **233ded1e7db75cd7c33c62d80217bbd2**, khớp trước. Không còn fixture transient; không reset/bootstrap/restore đè dữ liệu thật.
+
+Môi trường Windows mất kết nối khi đọc chuẩn bị browser; exec-server recovery timeout, sau đó environment unavailable. Tiếp tục qua GitHub/Vercel/Supabase thay vì dừng toàn bộ task. Chưa có screenshot baseline, hover/touch/keyboard/zoom/theme/reduced-motion thực hoặc UAT; HTTP không thay renderer. Không tạo Vercel share link hoặc dùng đường vòng protected deployment.
+
+Đọc lại trang công khai Dennis, case Lynn và Home Code Dạo; bổ sung phân biệt edition/footer và quyết định responsive riêng của tác giả. [Research](../02-research/visual-reference-review-20261125.md) giữ source/giới hạn; không copy font/ảnh/CSS vào sản phẩm.
+
+### Bước phụ thuộc còn lại
+
+VIS-01 giữ Forecast; T01/browser và T02 tương tác nguồn chưa hoàn tất. T03 có hai bản thử cụ thể để Sơn xem/chọn, chưa chốt hướng. Sau lựa chọn mới tích hợp một nền cho homepage và các trang còn lại; không hạ cổng before/after/mobile/phím/performance để nhận Done. [Current iteration](current-iteration.md) và [readiness](v1-launch-readiness.md) đã cập nhật; chưa ra mắt Production hoặc tự ghi Sơn đã review.
+
+## E-STUDIO-MOTION-09 — Studio đã chọn, sửa cảm giác lạnh/tĩnh, 25/11/2026
+
+### Chỉ dẫn và thay đổi
+
+Sơn chọn **Studio** và phản hồi prototype có cảm giác AI, thiếu cảm xúc con người, tĩnh và thiếu hover. Không hỏi lại A/B. Đối chiếu source **3643f2d723bfefd416a769496817f8faa555a060**, AGENTS/rules, VIS-01, style/data readers/types và bộ kiểm đang có; giữ stack/provider đã chọn.
+
+Source **d3f94a50c23281cf25d53ee5a1cb9296624b9aca** thay homepage bằng StudioHome. Lời chào, tên serif/nét mực, SVG sổ/bút/cốc và ba bìa phác thảo nguyên gốc thay cách thể hiện cũ; giảm nhãn in hoa/đánh số. Copy giao diện gần gũi hơn, không bịa dữ kiện cá nhân. Reader/quyền/public revision/slug/selectedProjects order không đổi; nội dung mẫu và bài thật không bị viết lại.
+
+[Đặc tả Studio/motion](../03-design/studio-motion-20261125.md) giữ trigger/thời gian/fallback: entry 620ms/stagger65, nét mực950 một lượt, reveal520 một lần/khối, pointer cover RAF với biên7px/5px/1.3°, focus-visible tương đương, lời chào local620ms, menu/contact hover. Không có vòng lặp tự chạy, scroll hijack hoặc custom cursor bắt buộc. Reduced-motion đổi là cancel/reset/cleanup; HTML hiện sẵn nếu JS không chạy.
+
+StudioMotion là client boundary nhỏ cho animation/listener, không nhận full CMS object hoặc tự fetch server state; StudioHello chỉ phản hồi local qua status, không báo gửi tin. Artwork/StudioHome là presentation server. PreviewNotice dùng native details, giữ summary/nhãn mẫu. /thu-nghiem/studio cùng Studio mới, Notebook giữ tham khảo. Test nhận biết Studio đã chọn thay tiêu chí “chưa chọn” theo chỉ dẫn thực tế; không giảm test quyền/404.
+
+### Kiểm và bản chạy
+
+Local **node node_modules/typescript/bin/tsc --noEmit PASS**, Node24.22.3/React19.3.1/TSC5.9.3 từ bộ cài có sẵn; không nhận là clean install. [CI 45568110210](https://github.com/quangson2809/son-space/actions/runs/45568110210) completed/success: clean install/source/link/plan/types/audit/prototype, audit vẫn 5 moderate/0 high/0 critical.
+
+Deployment **dpl_DD7XtjGbshmd1seiCUFtjJ4WELEX**, [Preview](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/admin), READY, target null, metadata đúng source, dirty=false. Đóng gói 73 runtime files từ Git source; root pipeline thường lệ, không đổi project-wide/env/alias/protection/share/Production.
+
+[Receipt](../04-architecture/evidence/studio-motion-verification.json) giữ JSON gốc: tám định dạng rich text PASS; 14 nhóm nền; năm nhóm V1 hành vi/cleanup và nhánh giữ profile có sẵn; 15 HTTP hồi quy PASS với fixture dọn; năm kiểm visual route PASS (Studio/Notebook200, direction sai404, child mang Production env404). Global draft-write/HTTP fixture không chạy trên profile đã có; lần đầy đủ trước seed giữ ở E-SAMPLE-VIS-07.
+
+HTTP gồm homepage/metadata, published guest project projection/order, nhãn, named nav/current direction/noindex/no-store và các hồi quy URL/search/draft/access. Không nhận source có animate hoặc HTTP200 thành motion đã nhìn thấy. Thời gian SSR trong receipt là một warm loopback GET trên build machine/fixture, chưa là browser performance hoặc phép so hiệu quả cảm xúc.
+
+### Dữ liệu và giới hạn
+
+Read-only DB cuối: posts3/post versions4, projects3/project versions3, profile1/profile versions1, users1. Bài thật ID9 giữ hai versions; fingerprint nội dung **233ded1e7db75cd7c33c62d80217bbd2** không đổi. Không seed lại, reset/bootstrap, thay schema/package version/provider hoặc Production.
+
+Môi trường Linux mới có bộ dependency phù hợp, local component fixture build được từ source/seed AI, không kết nối live DB hoặc tự đăng nhập. HTTP server loopback không truy cập được từ phiên kiểm; không nhận screenshot/interaction PASS. Browser Chrome mới mở được nhưng Preview chuyển tới **Vercel login**; không có phiên xem deployment. Không mở share token, hạ protection hoặc dùng alternate browser/đường vòng để đọc trang bị policy chặn. Bước auth chỉ dùng capability an toàn hoặc user takeover phù hợp; không đọc/ghi credential qua model.
+
+Chưa có screenshot, mobile/focus/hover/touch/theme/reduced-motion/editor/clipboard/UAT hoặc xác nhận bản mới có cảm xúc tốt hơn. Chỉ ghi lựa chọn Studio và phản hồi của Sơn với bản cũ, không nhận Sơn đã nghiệm thu bản sửa. Tiếp tục kiểm browser khi có quyền xem và sửa theo bằng chứng; các cổng V1/readiness, full restore/recovery và Production vẫn mở. VIS-01 chưa Active hoặc Done.
