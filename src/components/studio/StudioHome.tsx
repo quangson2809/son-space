@@ -75,6 +75,7 @@ export function StudioHome({ profile, posts, projects }: Props) {
         <h2 id="studio-connect-heading">{copy.contact.title}<br /><em>{copy.contact.accent}</em></h2>
         <div className="studio-contact-line"><span aria-hidden="true" />
           <a className="studio-contact-link" href="/lien-he" data-studio-magnetic>
+            <span className="studio-magnetic-surface" data-studio-surface aria-hidden="true"><span className="studio-magnetic-fill" data-studio-fill /></span>
             <span className="studio-magnetic-content">{copy.contact.link}</span>
           </a>
         </div>

@@ -2,6 +2,8 @@
 
 Yêu cầu mới của Sơn ngày 25/11/2026: phân tích lại lần đầu vào trang, chuyển sang mục khác, hover; thêm decor động nhưng trưởng thành. Thực hiện trên branch feature/pw15-payload-spike, nền bf4537d. Đây là phần nối tiếp Studio đã chọn, không tạo website khác.
 
+**Cập nhật tiếp:** [phân tích video Contact](contact-video-motion-20261125.md) thay chuyển mục 620ms ở bảng lịch sử bên dưới bằng curtain độc lập có tên đích 900ms, menu nổi và magnetic nền/chữ riêng. Intro/decor và nguyên tắc dữ liệu tiếp tục giữ.
+
 ## Nguồn kiểm lại
 
 Đã mở [Home](https://www.dennissnellenberg.com/) bằng browser, chọn Work và quan sát màn chào/tên trang cùng nội dung đích. Đọc trực tiếp [JavaScript đang được website phân phối](https://www.dennissnellenberg.com/assets/js/index-new.js) và danh sách script trong HTML Home. GSAP, Barba, ScrollTrigger và Locomotive là dependency của nguồn tham khảo; không tự đưa chúng vào dự án Sơn.

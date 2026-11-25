@@ -48,10 +48,11 @@
 .studio-connect a:focus-visible{outline-color:var(--contact-accent)}
 .studio-connect h2{font-size:clamp(2.3rem,5.3vw,5.3rem);max-width:23ch}
 .studio-contact-line{display:flex;align-items:center;gap:32px;margin-top:20px}.studio-contact-line>span{height:1px;background:var(--contact-line);flex:1}
-.studio-contact-link{position:relative;display:grid;place-items:center;flex:none;width:148px;height:148px;border:1px solid var(--contact-accent);border-radius:50%;overflow:hidden;background:var(--contact-accent);color:var(--contact-paper);text-decoration:none;font-size:.875rem}
-.studio-contact-link::before{content:"";position:absolute;inset:-2px;background:var(--contact-ink);border-radius:50%;transform:translateY(105%);transition:transform var(--motion-slow) var(--motion-ease)}
-.studio-magnetic-content{position:relative;display:flex;align-items:center;gap:16px;transition:transform var(--motion-slow) var(--motion-ease)}
-.studio-contact-link:focus-visible::before{transform:translateY(0);transition:none}
+.studio-contact-link{position:relative;display:grid;place-items:center;flex:none;width:148px;height:148px;border-radius:50%;color:var(--contact-paper);text-decoration:none;font-size:.875rem}
+.studio-magnetic-surface{position:absolute;inset:0;overflow:hidden;border-radius:50%;border:1px solid var(--contact-accent);background:var(--contact-accent);transition:transform var(--motion-fast) var(--motion-ease)}
+.studio-magnetic-fill{position:absolute;inset:-2px;background:var(--contact-ink);border-radius:50%;transform:translateY(105%)}
+.studio-magnetic-content{position:relative;display:flex;align-items:center;gap:16px;transition:transform var(--motion-fast) var(--motion-ease);pointer-events:none}
+.studio-contact-link:focus-visible .studio-magnetic-fill{transform:translateY(0)!important}
 .studio-contact-link:focus-visible{color:var(--contact-paper)}.studio-empty{padding:30px 0;color:var(--muted)}
 @media(max-width:1000px){.studio-home{width:calc(100% - 64px)}.studio-hero{gap:42px}.studio-hero h1{font-size:clamp(4.5rem,9vw,7rem)}.studio-personal{gap:36px}}
 @media(max-width:768px){.studio-home{width:calc(100% - 40px)}.studio-hero{grid-template-columns:1fr;gap:34px;padding:36px 0 24px}.studio-hero-copy{max-width:100%}.studio-greeting{margin-bottom:20px}
@@ -64,14 +65,13 @@
 .studio-personal{grid-template-columns:1fr;gap:26px;margin:58px 0}.studio-landscape{aspect-ratio:1.15}.studio-personal-copy .studio-text-link{margin-top:12px}
 .studio-connect{padding-top:38px;margin-top:72px}.studio-connect h2{font-size:clamp(2.3rem,8vw,3.5rem)}.studio-contact-link{width:124px;height:124px}.studio-contact-line{gap:20px}
 }
-@media(prefers-reduced-motion:reduce){.studio-motion *,.studio-motion *::before,.studio-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.studio-project-visual,.studio-magnetic-content,.studio-portrait-drift{transform:none!important}.studio-landscape:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.studio-motion *,.studio-motion *::before,.studio-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.studio-project-visual,.studio-magnetic-content,.studio-magnetic-surface,.studio-portrait-drift{transform:none!important}.studio-landscape:hover img{transform:none}}
 
 @media(hover:hover) and (pointer:fine){
   .studio-greeting:hover .studio-spark{transform:rotate(90deg)}
   .studio-scroll:hover>span{transform:translateY(4px)}
   .studio-post-arrow:hover{background:var(--ink);color:var(--paper);transform:rotate(8deg)}
   .studio-landscape:hover img{transform:scale(1.035)}
-  .studio-contact-link:hover::before{transform:translateY(0)}
   .studio-contact-link:hover{color:var(--contact-paper)}
 }
 @media(prefers-reduced-motion:reduce){.studio-connect-curve{transform:scaleY(.12)!important}}

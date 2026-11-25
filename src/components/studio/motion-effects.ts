@@ -9,14 +9,33 @@ export function connectPointerMotion(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>('[data-studio-card], [data-studio-magnetic]').forEach(target => {
     const visual = target.querySelector<HTMLElement>('[data-studio-visual]');
     const label = target.querySelector<HTMLElement>('[data-studio-pointer]');
+    const surface = target.querySelector<HTMLElement>('[data-studio-surface]');
+    const fill = target.querySelector<HTMLElement>('[data-studio-fill]');
+    let fillAnimation: Animation | null = null;
+    let fillAtRest = true;
     const content = target.querySelector<HTMLElement>('.studio-magnetic-content');
     let frame = 0;
     let latest: PointerEvent | null = null;
+    function fillTo(inside: boolean) {
+      if (!fill) return;
+      const from = inside && fillAtRest ? 'translateY(105%)' : getComputedStyle(fill).transform;
+      fillAnimation?.cancel();
+      fill.style.transform = inside ? 'translateY(0)' : 'translateY(-105%)';
+      fillAnimation = fill.animate([{ transform: from }, { transform: fill.style.transform }], { duration: motion.pointer.fillDuration, easing: motion.ease });
+      fillAtRest = false;
+      fillAnimation.onfinish = () => { fillAtRest = !inside; };
+    }
+    const enter = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !fill) return;
+      target.dataset.pointerActive = 'true';
+      fillTo(true);
+    };
     const reset = () => {
       cancelAnimationFrame(frame);
       frame = 0;
       latest = null;
-      for (const item of [visual, label, content]) item?.style.removeProperty('transform');
+      for (const item of [visual, label, content, surface]) item?.style.removeProperty('transform');
+      if (target.dataset.pointerActive) fillTo(false);
       delete target.dataset.pointerActive;
     };
     const move = (event: PointerEvent) => {
@@ -32,6 +51,7 @@ export function connectPointerMotion(root: HTMLElement) {
         const x = rect.width ? px / rect.width * 2 - 1 : 0;
         const y = rect.height ? py / rect.height * 2 - 1 : 0;
         // Transform đặt trực tiếp lên phần tử chuyển động, không lan style xuống cây con.
+        if (surface) surface.style.transform = `translate3d(${x * motion.pointer.surfaceX}px,${y * motion.pointer.surfaceY}px,0)`;
         if (content) content.style.transform = `translate3d(${x * motion.pointer.magneticX}px,${y * motion.pointer.magneticY}px,0)`;
         if (visual) visual.style.transform = `translate3d(${x * motion.pointer.imageX}px,${y * motion.pointer.imageY}px,0)`;
         if (label) {
@@ -41,17 +61,21 @@ export function connectPointerMotion(root: HTMLElement) {
         target.dataset.pointerActive = 'true';
       });
     };
+    target.addEventListener('pointerenter', enter);
     target.addEventListener('pointermove', move);
     target.addEventListener('pointerleave', reset);
     target.addEventListener('pointercancel', reset);
     target.addEventListener('focusin', reset);
     resets.push(reset);
     cleanups.push(() => {
+      target.removeEventListener('pointerenter', enter);
       target.removeEventListener('pointermove', move);
       target.removeEventListener('pointerleave', reset);
       target.removeEventListener('pointercancel', reset);
       target.removeEventListener('focusin', reset);
       reset();
+      fillAnimation?.cancel();
+      fill?.style.removeProperty('transform');
     });
   });
   const resetAll = () => resets.forEach(reset => reset());

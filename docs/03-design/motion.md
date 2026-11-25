@@ -19,3 +19,5 @@ Tôn trọng prefers-reduced-motion, không tạo animation lặp phân tán vi�
 ## Cập nhật theo yêu cầu 25/11: intro và chuyển mục
 
 Đã chọn native cross-document transition cho các anchor frontend, không thêm motion library hoặc router. Intro một lần/tab, choreography tên/ảnh và decor quỹ đạo có pause theo [bản phân tích](../02-research/intro-navigation-hover-20261125.md). Các cổng kiểm browser/performance/UAT vẫn giữ theo evidence; không nhận tuyên bố hỗ trợ API là nghiệm thu toàn site.
+
+Đánh giá tiếp từ [video Contact](../02-research/contact-video-motion-20261125.md): curtain độc lập 900ms có tên mục đích, trang cũ/mới đứng yên bên dưới; menu native dialog mở 420ms/đóng 280ms/stagger 45ms; magnetic nền 12×10px, chữ 6×4px và fill 360ms. Giá trị chọn cho Studio, không phải thời lượng suy từ video. Script head đăng ký pagereveal trước capture; visibility chỉ được dọn tại finished. Mobile chưa có client vẫn hiện liên kết thường. Decor giữ quỹ đạo chậm có pause, không thêm chuyển động lặp trên body bài.

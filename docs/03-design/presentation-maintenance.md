@@ -41,9 +41,12 @@ Khối kết nối có palette contact riêng trong tokens.css; phần nền r�
 
 ## Intro, chuyển mục và decor
 
-- MotionChrome giữ câu chào/curtain một lần trong tab và opt-in native transition cho frontend. Đổi câu chào tại sitePresentation.motion; đổi nhịp tại motion.intro/route. Không đưa trạng thái tải hoặc dữ liệu CMS vào màn intro.
+- MotionHead đặt script classic và token trong head; MotionChrome giữ intro một lần/tab và curtain riêng có nhãn trang đích. Đổi nhãn tại sitePresentation.motion/navigation; đổi nhịp tại motion.intro/route. Giữ curtain tới transition.finished; không ẩn tại ready vì snapshot mới còn sống. Không đưa trạng thái tải hoặc dữ liệu CMS vào màn intro.
 - StudioDecor là đồ họa nguyên gốc, chu kỳ tại motion.decor.orbitDuration; SVG/style nằm riêng. Nút pause giữ lựa chọn trong tab, dừng khi không nhìn thấy và khi tab bị ẩn; reduced-motion dùng hình tĩnh.
-- SiteNavigation chỉ đọc pathname để đánh dấu mục hiện tại; anchor vẫn giữ hành vi mặc định. Không thêm preventDefault/fetch/router để sửa hiệu ứng.
+- SiteNavigation đọc pathname để đánh dấu mục hiện tại; inline ở header desktop, native dialog ở mobile/khi cuộn mất header. Nhãn tại sitePresentation.menu, nhịp tại motion.menu. Giữ fallback anchor khi client chưa sẵn sàng, Escape/backdrop/focus của dialog và hành vi mặc định của liên kết. Không thêm preventDefault/fetch/router để sửa hiệu ứng.
+- Magnetic CTA có vùng bấm cố định; data-studio-surface và data-studio-fill giữ nền/fill, studio-magnetic-content giữ chữ. motion.pointer.surfaceX/Y và magneticX/Y là hai biên riêng; fillDuration điều khiển nhịp nền vào từ dưới/thoát lên. Không transform anchor chứa toàn bộ vùng bấm.
 - Native transition là progressive enhancement, cần giữ fallback. Đường draft/editor/quyền không được thay vì muốn animation chạy.
 
 [Phân tích intro/chuyển trang/hover](../02-research/intro-navigation-hover-20261125.md) giữ nguồn, thông số và ranh giới triển khai.
+
+[Đánh giá lại từ video Contact](../02-research/contact-video-motion-20261125.md) thay phần chuyển trang 620ms trước đó bằng curtain nhãn đích 900ms; bổ sung menu nổi và magnetic hai lớp.
