@@ -1,5 +1,7 @@
 # Studio — giọng điệu và chuyển động, 25/11/2026
 
+**Cập nhật nội dung sau tài liệu này:** [hồ sơ thật](../01-product/confirmed-profile.md) thay mẫu, banner/trang so sánh đã gỡ và ảnh giao diện FIDO thay bìa mẫu. Giữ cơ chế motion ở dưới; các đoạn mô tả nhãn mẫu/route so sánh là lịch sử. Hai ảnh chân dung chưa tích hợp do môi trường tệp unavailable.
+
 Sơn đã chọn **Studio** và phản hồi bản cũ có cảm giác AI, lạnh và quá tĩnh. Quyết định hướng đã rõ; không hỏi lại A/B. Bản sửa đưa Studio vào homepage, giữ CMS/public revision và các cổng ra mắt.
 
 ## Hướng thể hiện

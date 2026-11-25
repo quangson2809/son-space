@@ -1,5 +1,7 @@
 # Khung nội dung mẫu để xem Preview
 
+**Tài liệu lịch sử đã bị thay thế bởi [hồ sơ thật](confirmed-profile.md). Bộ mẫu/route/seeder đã gỡ; không chạy lại hoặc dùng nội dung dưới đây làm dữ kiện hiện hành.**
+
 Sơn yêu cầu tự seed dữ liệu mẫu trước khi tiếp tục các cổng ra mắt. Đây là nội dung do AI soạn để xem bố cục và lập VIS-01, không phải hồ sơ/thành tích/kênh liên hệ thật đã được xác nhận.
 
 ## Khung giới thiệu đã soạn

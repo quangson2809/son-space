@@ -4,7 +4,7 @@ Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase Post
 
 ## Phạm vi hiện hành
 
-Ưu tiên mới trước các bước ra mắt: Sơn yêu cầu tự seed khung giới thiệu/nội dung mẫu rồi lập sprint nghiên cứu tham chiếu và cải thiện visual. [Khung mẫu](docs/01-product/sample-content-frame.md) đã có trên Preview; [nghiên cứu cập nhật](docs/02-research/visual-reference-review-20261125.md) và [VIS-01](docs/05-agile/sprints/VIS-01.md) là đầu vào tiếp theo. VIS-01 giữ Forecast, chưa Active. Sơn đã chọn Studio và yêu cầu bớt cảm giác AI/tĩnh. [Studio và motion](docs/03-design/studio-motion-20261125.md) đã tích hợp vào homepage; [hai phương án](docs/03-design/visual-proposals-20261125.md) giữ bối cảnh lựa chọn. Browser/mobile/hover/reduced-motion và cảm xúc vẫn cần kiểm trực tiếp.
+Ưu tiên hiện hành: thay nội dung mẫu bằng [hồ sơ Quang Sơn đã xác nhận](docs/01-product/confirmed-profile.md), Facebook thật và FIDO cá nhân. LinkedIn để trống; gỡ banner mẫu và hai trang thử giao diện. Studio/motion giữ hướng Sơn đã chọn; ảnh giao diện FIDO là ảnh thật từ dự án. Hai ảnh chân dung đã nhận còn chờ xử lý do môi trường tệp chưa hoạt động. [VIS-01](docs/05-agile/sprints/VIS-01.md) giữ Forecast, chưa Active; browser/mobile/hover/reduced-motion và phản hồi cảm xúc còn cần kiểm trực tiếp.
 
 Bước 1–5 đã được bàn giao; Sơn đã yêu cầu **bắt đầu bước 6 — chuẩn bị ra mắt V1**. [Readiness hiện hành](docs/05-agile/v1-launch-readiness.md) giữ cổng còn lại, nguồn/bằng chứng và quyết định cần chốt. Chưa có quyết định phát hành Production; không tự ghi browser/UAT đã đạt hoặc kích hoạt Sprint.
 
@@ -17,13 +17,12 @@ Trước thay đổi, đọc [AGENTS](AGENTS.md), [project rules](docs/06-decisi
 | / | Giới thiệu ngắn từ hồ sơ đã publish, bài mới và dự án công khai |
 | /bai-viet | Danh sách từ CMS, tìm tiếng Việt có/không dấu và phân trang |
 | /bai-viet/:slug | Trang đọc bản published; slug được giải mã đúng một lần |
-| /du-an, /du-an/:slug | Danh sách/case study có trạng thái, phần đóng góp và bằng chứng |
+| /du-an, /du-an/:slug | Danh sách/case study có mô tả, phần đóng góp và liên kết đã được xác minh |
 | /ve-son, /lien-he | Hồ sơ và các kênh được chủ nội dung publish |
-| /thu-nghiem/studio, /thu-nghiem/notebook | Studio đã chọn và Notebook tham khảo, bằng CMS; các route thử chỉ Preview, ngoài Preview trả 404 |
 | /admin | Native Payload Admin, Posts, Projects và global Hồ sơ và liên hệ |
 | /xem-truoc/:id, /xem-truoc/du-an/:id | Bản lưu gần nhất, kiểm phiên/quyền ở server |
 
-Bài/dự án giữ slug sau lần publish đầu. Ngày publish/cập nhật public và trường tìm kiếm do server quản lý; lưu nháp mới không đổi bản công khai. Nội dung mẫu/fixture không phải thành tích hoặc tiểu sử đã được duyệt. Hồ sơ/dự án/liên hệ chưa có dữ liệu public thì hiển thị trạng thái rỗng; không tự lấy email quản trị làm kênh liên hệ.
+Bài/dự án giữ slug sau lần publish đầu. Ngày publish/cập nhật public và trường tìm kiếm do server quản lý; lưu nháp mới không đổi bản công khai. Nội dung mẫu đã gỡ khỏi bề mặt website. Không tự đưa fixture hoặc dữ kiện chưa được duyệt lên trang. Hồ sơ/dự án/liên hệ chưa có dữ liệu public thì hiển thị trạng thái rỗng; không tự lấy email quản trị làm kênh liên hệ.
 
 ## Chạy và kiểm tra
 
@@ -38,17 +37,19 @@ npm run typecheck
 npm run check:prototype
 ```
 
-npm run verify:preview chỉ chạy với DB dev son-space-dev và VERCEL_ENV=preview: guard → type/định dạng/snapshot → native migration → kiểm server → kiểm V1. npm run build sinh import map và Next build. npm run verify:http kiểm production server loopback với fixture riêng sau build. Các lệnh ghi dữ liệu thử dọn đúng ID trong finally, không reset DB.
+Pipeline web mặc định hiện chỉ đọc DB: typecheck → guard Preview → đối chiếu schema snapshot → Next build → npm run verify:http. Bộ HTTP này kiểm trang thật, dữ liệu đã publish, các route mẫu đã bị gỡ, quyền guest và asset FIDO; không tạo fixture.
+
+npm run verify:preview và npm run verify:http:fixtures giữ phép kiểm tích hợp có ghi fixture để chạy riêng khi cần, chỉ với DB dev son-space-dev và VERCEL_ENV=preview; không tự chạy trên kho nội dung khi deploy thường lệ. Các lệnh fixture dọn đúng ID trong finally, không reset DB. Native migration được thực hiện riêng có review khi schema thay đổi, không tự áp migration trong đợt nội dung này.
 
 Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu hình phát hành Production. Không chạy down/reset/fresh trên dữ liệu thật hoặc bootstrap lại owner đã tồn tại. Không thêm DB/provider/package ngoài phạm vi đã giao.
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-i990i2mkm-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **d3f94a50c23281cf25d53ee5a1cb9296624b9aca**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-STUDIO-MOTION-09 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **625e541b13045ad1051941d3f27b4cc8812d0344**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-REAL-CONTENT-10 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 
-Preview hiện có một hồ sơ, ba dự án, hai bài mẫu và ba kênh minh họa được gắn nhãn; một bài thật được giữ nguyên. Các kênh example.com/example.invalid không phải địa chỉ nhận liên hệ của Sơn. Thay nội dung tại CMS theo [khung mẫu](docs/01-product/sample-content-frame.md). Seed là job riêng, không tự chạy khi deploy web thường lệ; xem [receipt](docs/04-architecture/evidence/sample-seed-verification.json).
+Preview có hồ sơ Quang Sơn, Facebook thật, FIDO cá nhân và một bài thật được bảo toàn. Hai bài mẫu, ba dự án mẫu và ba kênh minh họa đã gỡ. LinkedIn không xuất hiện; URL FIDO tìm thấy trả 404 nên chưa có nút Production. Bằng chứng tại [receipt](docs/04-architecture/evidence/real-content-verification.json). Cập nhật tiếp bằng CMS; job chuyển nội dung một lần không tự chạy khi deploy.
 
 - Posts: tạo bài, lưu nháp, xem trước rồi publish có chủ đích. Sửa nháp giữ bản public cũ.
 - Projects: nhập tên/slug/tóm tắt/trạng thái, vai trò/đóng góp, phần nội dung và liên kết bằng chứng được phép công khai; dùng Draft/Preview/Publish chuẩn.

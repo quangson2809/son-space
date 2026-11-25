@@ -512,8 +512,32 @@ HTTP gồm homepage/metadata, published guest project projection/order, nhãn, n
 
 ### Dữ liệu và giới hạn
 
-Read-only DB cuối: posts3/post versions4, projects3/project versions3, profile1/profile versions1, users1. Bài thật ID9 giữ hai versions; fingerprint nội dung **233ded1e7db75cd7c33c62d80217bbd2** không đổi. Không seed lại, reset/bootstrap, thay schema/package version/provider hoặc Production.
+Read-only DB cuối: posts3/post versions4, projects3/project versions3, profile 1/profile versions 1, users 1. Bài thật ID9 giữ hai versions; fingerprint nội dung **233ded1e7db75cd7c33c62d80217bbd2** không đổi. Không seed lại, reset/bootstrap, thay schema/package version/provider hoặc Production.
 
 Môi trường Linux mới có bộ dependency phù hợp, local component fixture build được từ source/seed AI, không kết nối live DB hoặc tự đăng nhập. HTTP server loopback không truy cập được từ phiên kiểm; không nhận screenshot/interaction PASS. Browser Chrome mới mở được nhưng Preview chuyển tới **Vercel login**; không có phiên xem deployment. Không mở share token, hạ protection hoặc dùng alternate browser/đường vòng để đọc trang bị policy chặn. Bước auth chỉ dùng capability an toàn hoặc user takeover phù hợp; không đọc/ghi credential qua model.
 
 Chưa có screenshot, mobile/focus/hover/touch/theme/reduced-motion/editor/clipboard/UAT hoặc xác nhận bản mới có cảm xúc tốt hơn. Chỉ ghi lựa chọn Studio và phản hồi của Sơn với bản cũ, không nhận Sơn đã nghiệm thu bản sửa. Tiếp tục kiểm browser khi có quyền xem và sửa theo bằng chứng; các cổng V1/readiness, full restore/recovery và Production vẫn mở. VIS-01 chưa Active hoặc Done.
+
+## E-REAL-CONTENT-10 — Hồ sơ Quang Sơn, FIDO và dọn mẫu, 25/11/2026
+
+Sơn đã xác nhận [hồ sơ thật](../01-product/confirmed-profile.md), Facebook, LinkedIn để trống và FIDO cá nhân do Sơn thiết kế/gia công; không hiển thị giai đoạn hoặc tự bịa thành tích. Đối chiếu source FIDO demo1 c5018491defcd85d73e93483040382480901dae0 để mô tả Spring Boot/React/TypeScript/MySQL. Ảnh trang chủ FIDO thật blob 20ef5f231ddb340eadfc5d96cce0564b4d5c7716, 1440×3426/668019 bytes, sao sang public/images/fido-home.png và hiển thị phần đầu bằng CSS. URL trong metadata FIDO trả 404, không đặt nút Production; không kết luận không có bản chạy khác.
+
+### CMS và bảo toàn
+
+Job native Payload **dpl_8x1tv3DvfbYjfbhKs7NuAGPfxYuK**, READY/target null, source **625e541b13045ad1051941d3f27b4cc8812d0344** với override vercel.content-update.json, dirty=true; receipt riêng, không phải website. Guard đúng DB dev/Preview, kiểm toàn bộ ID/slug/updatedAt/title manifest trước ghi; không thay schema, reset/bootstrap, env hoặc owner. Cập nhật profile 11/chọn FIDO 22, xóa posts 89/90 và projects 15/16/17 qua trusted Local API; không mở quyền xóa Admin/REST.
+
+Hash toàn bộ hàng posts/versions ngoài seed, dự án ngoài manifest và danh sách tài khoản trước/sau khớp. SQL đọc sau: **posts 1/post versions 2, projects 1/project versions 1, profile 1/profile versions 2, users 1**; không còn seed IDs. Bài thật9 giữ title/slug dấu cách cuối/updated_at, hai versions và tài khoản được bảo toàn. Không nhận kiểm hash là full restore.
+
+### Source, CI và Preview
+
+Runtime **625e541b13045ad1051941d3f27b4cc8812d0344**, [CI 45586686821](https://github.com/quangson2809/son-space/actions/runs/45586686821) completed/success. Gỡ banner, hai route thử, component so sánh và seeder/config mẫu. Giữ StudioMotion, core bản nháp/quyền và kiểm chất lượng. Default web build chuyển sang typecheck/guard/schema snapshot/Next build/HTTP chỉ đọc; verify:preview và verify:http:fixtures giữ để kiểm riêng có chủ đích. Không áp migration hoặc tự ghi fixture vào kho nội dung thật trong đợt này.
+
+Deployment **dpl_661Dt7RCdh7AR7LHmthnjEyguXKk**, [Preview](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/admin), READY/target null, đúng source metadata/dirty=false, Node 24.x/framework nextjs theo override từng deployment. Không đổi project defaults, protection/share/index/alias hoặc promote/merge Production.
+
+[Receipt](../04-architecture/evidence/real-content-verification.json) giữ JSON thực tế: bảy trang chính/bài thật/FIDO 200; hai trang thử, năm slug seed và guest draft-preview 404. API profile/projects/posts, Facebook/LinkedIn/selectedProjects, guest không đọc profile versions, noindex và PNG FIDO PASS. Đây là Next production build/SSR loopback trên máy build, không tạo fixture; không nhận là browser/UAT.
+
+### Phần chưa hoàn tất
+
+**IMG_1854.JPG** và **IMG_2709.jpg** đã nhận/được phép dùng nhưng executor tệp hiện unavailable; chưa xử lý byte hoặc đưa lên Git/bản chạy. Không dựng ảnh thay thế/gắn URL hỏng; tiếp tục từ ảnh đã có khi môi trường trở lại, không hỏi gửi lại hoặc xin lại quyền.
+
+Browser/mobile/hover/phím/theme/reduced-motion/editor/clipboard/UAT, hiệu năng ngoài baseline và full restore còn NOT_RUN. Không thay protection/share sau auto-review rejection lịch sử. Nội dung được xác nhận không tự là nghiệm thu UI hoặc D-07. VIS-01 giữ Forecast; [readiness](v1-launch-readiness.md) giữ cổng còn lại.

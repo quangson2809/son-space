@@ -1,15 +1,15 @@
-# Ưu tiên hiện hành — Studio có cá tính và motion, 25/11/2026
+# Ưu tiên hiện hành — nội dung thật của Quang Sơn, 25/11/2026
 
-Sơn đã chọn Studio và phản hồi prototype ban đầu có cảm giác AI, thiếu cảm xúc, quá tĩnh và thiếu hover. Không hỏi lại A/B. Hướng source hiện hành: [Studio/motion](../03-design/studio-motion-20261125.md); story status chỉ ở [backlog](product-backlog.md), VIS-01 vẫn Forecast.
+Sơn yêu cầu lấy thông tin thật, đưa lên trang rồi loại bỏ phần thử nghiệm/test/seed trên website. Câu trả lời đã xác nhận tên, lĩnh vực, giọng giới thiệu, mục đích liên hệ, Facebook và FIDO cá nhân; [hồ sơ nguồn](../01-product/confirmed-profile.md) ghi phạm vi, ảnh và quyết định còn mở. Không hỏi lại LinkedIn/FIDO; không bịa thành tích.
 
-## Đầu ra đã có
+## Đầu ra hiện có
 
-Homepage đã dùng Studio, phần mở đầu với artwork nguyên gốc/nét mực, giọng copy gần gũi, bìa dự án phản hồi pointer/focus, reveal khi cuộn và lời chào tương tác. CMS published readers, dữ kiện mẫu, thứ tự dự án, bài thật/quyền/slug giữ nguyên. Không thêm library/provider hoặc dựng tính năng gửi tin giả.
+Hồ sơ Quang Sơn và FIDO đã cập nhật qua native Payload trên DB Preview. LinkedIn ẩn, Facebook dùng URL được cung cấp. Hai bài mẫu và ba dự án mẫu được xóa theo manifest có guard; bài thật 9, hai versions và tài khoản được giữ. Banner, hai route thử và seeder cũ được gỡ; giữ Studio/motion và bổ sung ảnh giao diện FIDO.
 
-E-STUDIO-MOTION-09 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/studio-motion-verification.json) giữ commit/Preview/check thực tế. [Hai prototype ban đầu](../03-design/visual-proposals-20261125.md) giữ bối cảnh; Notebook không phải lựa chọn cần hỏi lại.
+URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. Hai ảnh chân dung Sơn gửi còn chờ xử lý vì môi trường tệp không sử dụng được; đây là phần chưa hoàn tất, không phải thiếu quyền dùng ảnh.
 
-## Việc tiếp theo
+E-REAL-CONTENT-10 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/real-content-verification.json) giữ nguồn/bản chạy/check cụ thể. Web deploy thường lệ chỉ đọc DB, các bộ fixture giữ để kiểm riêng khi có nhu cầu.
 
-Kiểm trực tiếp candidate tại 360/768/1280px: chuyển động, hover, bàn phím/focus, lời chào, theme và reduced motion; chụp trước/sau, sửa lỗi rồi lấy phản hồi cảm xúc thật của Sơn. Browser mới tới màn hình Vercel login, chưa có phiên xem Preview; local fixture chưa có browser render pass. HTTP/SSR và source có motion không thay kiểm trực tiếp.
+## Tiếp theo
 
-Không đánh toàn bộ VIS-01/visual/UAT Done. Các cổng [readiness](v1-launch-readiness.md) về nội dung thật/public, browser/editor/performance, recovery và Production còn mở; chưa merge/promote/index hoặc thêm dịch vụ. Không hứa tiếp tục chạy nền sau phiên.
+Hoàn tất ảnh chân dung từ hai tệp đã có khi môi trường trở lại; kiểm trực tiếp candidate ở 360/768/1280px, hover/phím/lời chào/theme/reduced-motion và lấy phản hồi cảm xúc của Sơn. Không nhận HTTP/SSR là browser/UAT hoặc đã nghiệm thu visual. [Readiness](v1-launch-readiness.md) giữ cổng editor/mobile/performance/recovery/Production; VIS-01 vẫn Forecast, story status chỉ ở [backlog](product-backlog.md).

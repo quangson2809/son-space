@@ -53,3 +53,11 @@ Sơn yêu cầu tự tạo/seed khung giới thiệu và nội dung mẫu trư�
 ## Studio và cảm xúc con người — 25/11/2026
 
 Sơn đã chọn Studio và yêu cầu sửa cảm giác AI/lạnh/tĩnh, bổ sung motion/hover. Hướng đã rõ, không hỏi lại A/B. Homepage dùng Studio với minh họa nguyên gốc, copy gần gũi và tương tác theo docs/03-design/studio-motion-20261125.md. Giữ dữ kiện CMS/nhãn mẫu, quyền, slug và bài thật. Không tự bịa tiểu sử/ảnh chân dung hoặc thêm library/provider. Browser mới còn bị chặn bởi đăng nhập Vercel; kiểm motion/mobile/phím/theme/reduced-motion và nghiệm thu cảm xúc chưa được nhận PASS từ source/HTTP. Không đổi protection/share link/Production; VIS-01 giữ Forecast.
+
+## Nội dung thật và dọn mẫu — 25/11/2026
+
+Chỉ dẫn mới thay ưu tiên seed/giữ nhãn mẫu ở các đoạn lịch sử: dùng [hồ sơ đã xác nhận](docs/01-product/confirmed-profile.md), tên Quang Sơn/ba lĩnh vực/lời lắng nghe; Facebook đúng URL Sơn cung cấp, LinkedIn ẩn. FIDO là cá nhân, “Thiết kế và gia công dự án.”, mô tả ngắn/ảnh; không hiển thị giai đoạn. Link Production chỉ khi xác minh được URL đúng còn hoạt động; URL tìm thấy hiện 404 nên không đặt nút.
+
+Đã chuyển hồ sơ/chọn FIDO ID22 và xóa đúng seed posts 89/90, projects 15/16/17; giữ bài thật 9 cùng hai versions/tài khoản. Gỡ banner mẫu, hai route /thu-nghiem, component so sánh và seeder mẫu khỏi runtime. Không tái seed từ tài liệu lịch sử hoặc tự chạy job apply-confirmed-content để ghi đè CMS đã được Sơn sửa.
+
+Web Preview mặc định chỉ đọc DB; verify:preview/verify:http:fixtures là kiểm tích hợp riêng có ghi fixture, không tự chạy lại khi deploy. Không xóa kiểm chất lượng hoặc core draft preview chỉ vì tên có “test/preview”. Source/HTTP không thay browser/UAT. Hai ảnh chân dung đã nhận nhưng chưa tích hợp vì môi trường tệp unavailable; không bịa ảnh, gắn src hỏng hoặc hỏi tải lại. Tiếp tục xử lý ảnh đã có khi môi trường trở lại. Giữ cổng Production/protection như trước.

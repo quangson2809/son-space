@@ -1,0 +1,208 @@
+{
+  "id": "E-REAL-CONTENT-10",
+  "date": "2026-11-25",
+  "source": {
+    "repository": "quangson2809/son-space",
+    "branch": "feature/pw15-payload-spike",
+    "commit": "625e541b13045ad1051941d3f27b4cc8812d0344",
+    "pr": 3
+  },
+  "deployment": {
+    "id": "dpl_661Dt7RCdh7AR7LHmthnjEyguXKk",
+    "url": "https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app",
+    "status": "READY",
+    "target": null,
+    "sourceDirty": false,
+    "node": "24.x",
+    "framework": "nextjs",
+    "rootConfig": "vercel.json",
+    "projectDefaultsChanged": false,
+    "productionReleased": false
+  },
+  "ci": {
+    "run": 45586686821,
+    "url": "https://github.com/quangson2809/son-space/actions/runs/45586686821",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "contentUpdate": {
+    "deploymentID": "dpl_8x1tv3DvfbYjfbhKs7NuAGPfxYuK",
+    "status": "READY",
+    "target": null,
+    "sourceConfigOverride": "vercel.content-update.json",
+    "sourceDirty": true,
+    "isWebsite": false,
+    "nativePayloadReceipt": {
+      "result": "PASS",
+      "scope": "User-confirmed profile/FIDO and exact known seed removal on approved Preview DB; no Production release or portrait processing",
+      "version": "quang-son-real-content-v1",
+      "profile": "updated",
+      "fidoID": 22,
+      "deletedPosts": [
+        89,
+        90
+      ],
+      "deletedProjects": [
+        15,
+        16,
+        17
+      ],
+      "originalContentAndAccountsPreserved": true,
+      "productionLink": {
+        "candidate": "https://fido-rosy.vercel.app",
+        "status": 404,
+        "linked": false
+      }
+    }
+  },
+  "readOnlyHTTP": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT, portrait verification or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "postUpdateReadOnlyDB": {
+    "posts": [
+      {
+        "id": 9,
+        "slug": "Sinh viên ",
+        "title": "Sinh viên cần đầu tư vào gì trong thời loạn AI",
+        "status": "published",
+        "updated_at": "2026-11-24T16:41:14.912+00:00"
+      }
+    ],
+    "counts": {
+      "posts": 1,
+      "users": 1,
+      "projects": 1,
+      "post_versions": 2,
+      "site_profiles": 1,
+      "profile_versions": 2,
+      "project_versions": 1
+    },
+    "profile": {
+      "id": 11,
+      "name": "Quang Sơn",
+      "status": "published",
+      "headline": "Phát triển phần mềm · Quản trị rủi ro tài chính · Phát triển con người",
+      "introduction": "Mình đang lặn lội trên hành trình trở thành một developer, đồng thời nhìn nhận cuộc sống dưới góc độ tài chính. Mình luôn ở đây để lắng nghe những điều bạn muốn chia sẻ."
+    },
+    "projects": [
+      {
+        "id": 22,
+        "slug": "fido",
+        "title": "FIDO — Hệ thống thương mại điện tử thời trang",
+        "status": "published",
+        "summary": "Hệ thống thương mại điện tử thời trang với backend Spring Boot, frontend React/TypeScript và cơ sở dữ liệu MySQL.",
+        "contribution": "Thiết kế và gia công dự án.",
+        "classification": "Dự án cá nhân"
+      }
+    ],
+    "seed_posts_remaining": 0,
+    "seed_projects_remaining": 0
+  },
+  "image": {
+    "file": "public/images/fido-home.png",
+    "width": 1440,
+    "height": 3426,
+    "bytes": 668019,
+    "sha": "20ef5f231ddb340eadfc5d96cce0564b4d5c7716",
+    "originRepository": "quangson2809/FIDO",
+    "originCommit": "c5018491defcd85d73e93483040382480901dae0",
+    "scope": "Actual storefront screenshot, top displayed by CSS; not proof of a live production service"
+  },
+  "removedSourceFiles": [
+    "src/app/(frontend)/thu-nghiem/[direction]/page.tsx",
+    "src/app/(frontend)/thu-nghiem/[direction]/visual-preview.css",
+    "src/components/visual/VisualComposition.tsx",
+    "scripts/sample-content.ts",
+    "scripts/seed-sample-content.ts",
+    "scripts/verify-sample-pages.ts",
+    "scripts/write-sample-receipt.mjs",
+    "scripts/verify-visual-preview.mjs",
+    "vercel.sample-seed.json"
+  ],
+  "notRun": {
+    "portraits": "BLOCKED: IMG_1854.JPG and IMG_2709.jpg supplied/approved; file executor unavailable. Neither asset processed nor added.",
+    "browser": "NOT_RUN; protection/share settings unchanged",
+    "mobileHoverFocusThemeReducedMotion": "NOT_RUN; source/HTTP is not visual or interaction verification",
+    "editorClipboardUAT": "NOT_RUN",
+    "fixtureWriteRegression": "NOT_RERUN; retained as explicit commands; default build now read-only",
+    "fullRestore": "NOT_RUN; preserved-row hashes do not constitute a recovery drill",
+    "production": "NOT_RELEASED"
+  }
+}

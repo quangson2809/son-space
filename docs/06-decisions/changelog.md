@@ -102,3 +102,7 @@ Ghi nhận lựa chọn trực tiếp Next.js/Payload/PostgreSQL, Neon Free và 
 ## 24/11/2026 — Supabase thay Neon và CI
 
 Đổi provider DB thử theo Sơn; tạo son-space-dev trên organization Free, xác nhận healthy và PostgreSQL 17.12 bằng query. Không sửa project cũ. Cập nhật hướng dẫn để bỏ yêu cầu cài Neon; giữ lịch sử quyết định cũ. Đẩy workflow GitHub Actions có action SHA và Node cố định; không nhận chỉ cấu hình là CI PASS. App CMS/credential/schema và kiểm persistence vẫn còn mở.
+
+## 25/11/2026 Hồ sơ Quang Sơn và gỡ mẫu
+
+Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có mô tả ngắn và ảnh thực, không hiển thị giai đoạn hoặc link chạy 404. Gỡ hai bài/ba dự án mẫu, banner/trang so sánh/seeder; bảo toàn bài thật 9/hai versions/tài khoản. Default web deploy chỉ đọc, fixture giữ làm lệnh riêng. Hai ảnh chân dung còn chờ môi trường tệp; chưa nhận browser/UAT hoặc ra mắt. [E-REAL-CONTENT-10](../05-agile/delivery-register.md) và [receipt](../04-architecture/evidence/real-content-verification.json) giữ bằng chứng.
