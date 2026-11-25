@@ -4,12 +4,8 @@
 .studio-orbit-line,.studio-orbit-cross{stroke:currentColor;stroke-width:.8}
 .studio-orbit-line{opacity:.55}.studio-orbit-dot{fill:currentColor}
 .studio-orbit-rotor{transform-origin:90px 90px;animation:studio-orbit var(--orbit-duration) linear infinite;animation-play-state:paused}
-.studio-decor[data-visible=true]:not([data-paused=true]):not([data-hidden=true]) .studio-orbit-rotor{animation-play-state:running}
-.studio-decor button{position:absolute;right:0;bottom:-8px;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;padding:0;background:var(--paper);color:var(--muted)}
-.studio-decor button[hidden]{display:none}
-.studio-decor button:hover{background:var(--surface);color:var(--ink)}
-.studio-decor-control{display:block;width:2px;height:10px;background:currentColor;box-shadow:5px 0 0 currentColor;transform:translateX(-2px)}
-.studio-decor button[aria-pressed=true] .studio-decor-control{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid currentColor;background:none;box-shadow:none;transform:translateX(1px)}
+.studio-decor[data-visible=true]:not([data-hidden=true]) .studio-orbit-rotor{animation-play-state:running}
 @keyframes studio-orbit{to{transform:rotate(360deg)}}
 @media(max-width:768px){.studio-decor{width:112px;right:-6px;top:12px}}
-@media(prefers-reduced-motion:reduce){.studio-orbit-rotor{animation:none!important}.studio-decor button{display:none}}
+
+@media(prefers-reduced-motion:reduce){.studio-orbit-rotor{animation:none!important}}

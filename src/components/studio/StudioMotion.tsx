@@ -16,12 +16,13 @@ export function StudioMotion({ children }: { children: ReactNode }) {
     const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const wide = window.matchMedia('(min-width: ' + motion.parallax.minimumWidth + 'px)');
     const entered = new WeakSet<Element>();
+    const animations = new Set<Animation>();
+    const cancelAnimations = () => { animations.forEach(animation => animation.cancel()); animations.clear(); };
     let dispose = () => {};
     function setup() {
       dispose();
       dispose = () => {};
-      if (!element || reduced.matches || typeof element.animate !== 'function') return;
-      const animations = new Set<Animation>();
+      if (!element || reduced.matches || typeof element.animate !== 'function') { cancelAnimations(); return; }
       const cleanups: (() => void)[] = [];
       function animate(item: Element, frames: Keyframe[], options: KeyframeAnimationOptions) {
         const animation = item.animate(frames, options);
@@ -29,14 +30,18 @@ export function StudioMotion({ children }: { children: ReactNode }) {
         animation.addEventListener('finish', () => animations.delete(animation), { once: true });
       }
       const nativeTransition = 'activeViewTransition' in document && document.activeViewTransition;
-      const introDelay = document.documentElement.hasAttribute('data-studio-intro') ? getIntroTimeline(sitePresentation.motion.introWords.length).contentDelay : 0;
+      const introStart = document.documentElement.dataset.studioIntroStart;
+      const introDelay = introStart === undefined ? 0 : Math.max(0,
+        getIntroTimeline(sitePresentation.motion.introWords.length).contentDelay - (performance.now() - Number(introStart)));
+      const imageFrames: Keyframe[] = [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }];
       element.querySelectorAll<HTMLElement>('[data-studio-enter], #main-content h1:not([data-studio-enter]):not(.sr-only)').forEach(item => {
         if (entered.has(item)) return;
         entered.add(item);
         if (nativeTransition) return;
         const beat = clamp(Number(item.dataset.studioEnter) || 0, 0, motion.enter.delays.length - 1);
         const distance = item.hasAttribute('data-studio-title') ? '110%' : motion.enter.distances[beat] + 'px';
-        animate(item, [{ opacity: .15, transform: 'translateY(' + distance + ')' }, { opacity: 1, transform: 'translateY(0)' }],
+        animate(item, item.hasAttribute('data-studio-image-reveal') ? imageFrames :
+          [{ opacity: .15, transform: 'translateY(' + distance + ')' }, { opacity: 1, transform: 'translateY(0)' }],
           { duration: motion.enter.duration, delay: introDelay + motion.enter.delays[beat], easing: motion.ease, fill: 'backwards' });
       });
       if ('IntersectionObserver' in window) {
@@ -44,7 +49,8 @@ export function StudioMotion({ children }: { children: ReactNode }) {
           for (const entry of entries) if (entry.isIntersecting) {
             if (!entered.has(entry.target)) {
               entered.add(entry.target);
-              animate(entry.target, [{ opacity: .2, transform: 'translateY(' + motion.reveal.distance + 'px)' }, { opacity: 1, transform: 'translateY(0)' }],
+              animate(entry.target, entry.target.hasAttribute('data-studio-image-reveal') ? imageFrames :
+                [{ opacity: .2, transform: 'translateY(' + motion.reveal.distance + 'px)' }, { opacity: 1, transform: 'translateY(0)' }],
                 { duration: motion.reveal.duration, easing: motion.ease });
             }
             observer.unobserve(entry.target);
@@ -56,7 +62,7 @@ export function StudioMotion({ children }: { children: ReactNode }) {
 
       if (pointer.matches) cleanups.push(connectPointerMotion(element));
       if (wide.matches && pointer.matches) cleanups.push(connectScrollMotion(element));
-      dispose = () => { animations.forEach(animation => animation.cancel()); cleanups.forEach(cleanup => cleanup()); };
+      dispose = () => { cleanups.forEach(cleanup => cleanup()); };
     }
     setup();
     // Các danh sách trong Suspense có thể đến sau effect đầu tiên.
@@ -73,6 +79,7 @@ export function StudioMotion({ children }: { children: ReactNode }) {
       cancelAnimationFrame(refreshFrame);
       observer.disconnect();
       dispose();
+      cancelAnimations();
       for (const media of [reduced,pointer,wide]) media.removeEventListener('change', setup);
     };
   }, [pathname]);

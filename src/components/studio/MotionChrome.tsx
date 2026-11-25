@@ -5,17 +5,27 @@ import './motion-chrome.css';
 
 // Chạy trước phần nội dung; CSS tự kết thúc kể cả bundle client chưa sẵn sàng.
 const introScript = `(function(){try{
-  if(location.pathname.startsWith('/xem-truoc') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(sessionStorage.getItem('studio-intro-seen')) return;
-  sessionStorage.setItem('studio-intro-seen','1');
-  document.documentElement.dataset.studioIntro='true';
+  if(location.pathname!=='/' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var navigation=performance.getEntriesByType('navigation')[0];
+  var sameSite=document.referrer && new URL(document.referrer).origin===location.origin;
+  if(navigation && (navigation.type==='back_forward' || (sameSite && navigation.type==='navigate'))) return;
+  var root=document.documentElement;
+  root.dataset.studioIntro='true';
+  root.dataset.studioIntroStart=String(performance.now());
+  var timer=setTimeout(cleanup,${getIntroTimeline(sitePresentation.motion.introWords.length).duration + 1000});
+  function cleanup(){
+    clearTimeout(timer);
+    delete root.dataset.studioIntro;
+    delete root.dataset.studioIntroStart;
+    document.removeEventListener('animationend',finished);
+    removeEventListener('pagehide',cleanup);
+  }
   function finished(event){
     if(event.animationName!=='studio-curtain-exit') return;
-    delete document.documentElement.dataset.studioIntro;
-    document.removeEventListener('animationend',finished);
+    cleanup();
   }
   document.addEventListener('animationend',finished);
-  addEventListener('pagehide',function(){delete document.documentElement.dataset.studioIntro;document.removeEventListener('animationend',finished)},{once:true});
+  addEventListener('pagehide',cleanup,{once:true});
 }catch{}})();`;
 
 const routeLabels = JSON.stringify([
@@ -33,7 +43,7 @@ const routeScript = `(function(){
     var root=document.documentElement;
     var panel=document.querySelector('[data-studio-route-panel]');
     var label=document.querySelector('[data-studio-route-label]');
-    if(!panel || !label || matchMedia('(prefers-reduced-motion: reduce)').matches || location.pathname.startsWith('/xem-truoc')){
+    if(root.hasAttribute('data-studio-intro') || !panel || !label || matchMedia('(prefers-reduced-motion: reduce)').matches || location.pathname.startsWith('/xem-truoc')){
       transition.skipTransition();return;
     }
     var path=location.pathname.replace(/\\/+$/,'') || '/';
@@ -56,7 +66,7 @@ const routeScript = `(function(){
 export function MotionHead() {
   const intro = getIntroTimeline(sitePresentation.motion.introWords.length);
   return <>
-    <style>{`:root{--intro-exit-delay:${intro.exitDelay}ms;--intro-exit-duration:${motion.intro.exitDuration}ms;--route-duration:${motion.route.duration}ms;--decor-trace-duration:${motion.decor.traceDuration}ms;--motion-ease:${motion.ease};--motion-fast:${motion.feedback.fast}ms}`}</style>
+    <style>{`:root{--intro-exit-delay:${intro.exitDelay}ms;--intro-exit-duration:${motion.intro.exitDuration}ms;--route-duration:${motion.route.duration}ms;--decor-trace-duration:${motion.decor.traceDuration}ms;--motion-ease:${motion.ease};--motion-fast:${motion.feedback.fast}ms;--motion-slow:${motion.feedback.slow}ms;--motion-fill:${motion.pointer.fillDuration}ms}`}</style>
     <script dangerouslySetInnerHTML={{ __html: introScript + routeScript }} />
   </>;
 }

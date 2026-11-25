@@ -13,6 +13,7 @@ export function connectPointerMotion(root: HTMLElement) {
     const fill = target.querySelector<HTMLElement>('[data-studio-fill]');
     let fillAnimation: Animation | null = null;
     let fillAtRest = true;
+    if (fill) target.dataset.fillManaged = 'true';
     const content = target.querySelector<HTMLElement>('[data-studio-content]');
     let frame = 0;
     let latest: PointerEvent | null = null;
@@ -23,14 +24,15 @@ export function connectPointerMotion(root: HTMLElement) {
       fill.style.transform = inside ? 'translateY(0)' : 'translateY(-105%)';
       fillAnimation = fill.animate([{ transform: from }, { transform: fill.style.transform }], { duration: motion.pointer.fillDuration, easing: motion.ease });
       fillAtRest = false;
-      fillAnimation.onfinish = () => { fillAtRest = !inside; };
+      fillAnimation.onfinish = () => { fillAtRest = !inside; fillAnimation = null; };
     }
     const enter = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || !fill) return;
+      if (event.pointerType !== 'mouse' || target.dataset.pointerActive) return;
       target.dataset.pointerActive = 'true';
       fillTo(true);
     };
     const reset = () => {
+      if (!frame && !target.dataset.pointerActive) return;
       cancelAnimationFrame(frame);
       frame = 0;
       latest = null;
@@ -40,6 +42,7 @@ export function connectPointerMotion(root: HTMLElement) {
     };
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
+      enter(event);
       latest = event;
       if (frame) return;
       frame = requestAnimationFrame(() => {
@@ -56,7 +59,9 @@ export function connectPointerMotion(root: HTMLElement) {
         if (visual) visual.style.transform = `translate3d(${x * motion.pointer.imageX}px,${y * motion.pointer.imageY}px,0)`;
         if (label) {
           const radius = motion.pointer.labelSize / 2;
-          label.style.transform = `translate3d(${clamp(px, radius, rect.width - radius) - radius}px,${clamp(py, radius, rect.height - radius) - radius}px,0)`;
+          const labelX = clamp(px - radius, 0, Math.max(0, rect.width - 2 * radius));
+          const labelY = clamp(py - radius, 0, Math.max(0, rect.height - 2 * radius));
+          label.style.transform = `translate3d(${labelX}px,${labelY}px,0)`;
         }
         target.dataset.pointerActive = 'true';
       });
@@ -76,6 +81,7 @@ export function connectPointerMotion(root: HTMLElement) {
       reset();
       fillAnimation?.cancel();
       fill?.style.removeProperty('transform');
+      delete target.dataset.fillManaged;
     });
   });
   const resetAll = () => resets.forEach(reset => reset());

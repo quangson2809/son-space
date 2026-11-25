@@ -26,3 +26,6 @@
 .studio-case-link::after{content:"";position:absolute;bottom:3px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform var(--motion-fast) var(--motion-ease)}
 .studio-project-link:focus-visible .studio-case-link::after{transform:scaleX(1);transition:none}
 @media(hover:hover) and (pointer:fine){.studio-project-link:hover .studio-case-link::after{transform:scaleX(1)}}
+
+.studio-project-title,.studio-case-link{transition:color var(--motion-fast) var(--motion-ease)}
+@media(hover:hover) and (pointer:fine){.studio-project-link:hover .studio-case-link{color:var(--accent)}}

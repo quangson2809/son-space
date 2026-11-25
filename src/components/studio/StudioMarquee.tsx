@@ -2,14 +2,12 @@
 
 import type { CSSProperties } from 'react';
 import { motionSettings } from '../../config/motion';
-import { sitePresentation } from '../../config/site-presentation';
 import { useAmbientMotion } from './useAmbientMotion';
 import './studio-marquee.css';
 
 export function StudioMarquee({ name }: { name: string }) {
-  const { root, paused, ready, toggle } = useAmbientMotion('studio-marquee-paused');
-  const copy = sitePresentation.home.marquee;
-  return <div ref={root} className="studio-marquee" data-paused={paused}
+  const root = useAmbientMotion();
+  return <div ref={root} className="studio-marquee"
     style={{ '--marquee-duration': motionSettings.hero.marqueeDuration + 'ms' } as CSSProperties}>
     <div className="studio-marquee-mask" aria-hidden="true">
       <div data-studio-enter="0" data-studio-title>
@@ -20,9 +18,5 @@ export function StudioMarquee({ name }: { name: string }) {
         </div>
       </div>
     </div>
-    <button type="button" hidden={!ready} onClick={toggle} aria-pressed={paused}
-      aria-label={paused ? copy.resume : copy.pause} title={paused ? copy.resume : copy.pause}>
-      <span className="studio-marquee-control" aria-hidden="true" />
-    </button>
   </div>;
 }

@@ -32,7 +32,7 @@ export function StudioHome({ profile, posts, projects }: Props) {
       </div>
       <figure className="studio-portrait" data-studio-enter="2">
         <StudioDecor />
-        <div className="studio-portrait-window"><div className="studio-portrait-drift" data-studio-parallax>
+        <div className="studio-portrait-window" data-studio-enter="2" data-studio-image-reveal><div className="studio-portrait-drift" data-studio-parallax>
           <SiteImage image={siteMedia.portrait} sizes="(max-width: 768px) 90vw, 46vw" priority />
         </div></div>
         <figcaption><svg className="studio-hand-line" aria-hidden="true" viewBox="0 0 48 48" width="48" height="48"><path d="M5 40Q42 42 34 7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>{copy.portraitNote}</figcaption>
@@ -64,7 +64,7 @@ export function StudioHome({ profile, posts, projects }: Props) {
     </section>
 
     <section className="studio-personal" aria-labelledby="studio-personal-heading">
-      <div className="studio-landscape" data-studio-reveal><SiteImage image={siteMedia.landscape} sizes="(max-width: 768px) 100vw, 60vw" /></div>
+      <div className="studio-landscape" data-studio-reveal data-studio-image-reveal><div className="studio-landscape-drift" data-studio-parallax><SiteImage image={siteMedia.landscape} sizes="(max-width: 768px) 100vw, 60vw" /></div></div>
       <div className="studio-personal-copy" data-studio-reveal><p className="studio-margin-note">{copy.personal.eyebrow}</p>
         <h2 id="studio-personal-heading">{copy.personal.title}<br /><em>{copy.personal.accent}</em></h2>
         <a className="studio-text-link" href="/ve-son">{copy.personal.link}</a>

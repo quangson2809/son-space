@@ -26,3 +26,9 @@
 .site-header nav a::after{transform-origin:right}
 .site-header nav a:hover::after{transform-origin:left}
 .site-header nav a:focus-visible::after,.site-header nav a:focus-visible>span{transition:none}
+
+/* Phản hồi liên kết; không chuyển động bố cục của nội dung bài viết. */
+.site-footer a,.text-link,.back,.pagination a,.about-aside a,.contact-links a,.content-row h2 a,.row-arrow,.article a{transition:color var(--motion-fast) var(--motion-ease),text-decoration-color var(--motion-fast) var(--motion-ease)}
+.contact-links a span:last-child,.row-arrow{transition:transform var(--motion-fast) var(--motion-ease),color var(--motion-fast)}
+@media(hover:hover) and (pointer:fine){.site-footer a:hover,.text-link:hover,.back:hover,.pagination a:hover,.about-aside a:hover,.content-row h2 a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.contact-links a:hover span:last-child,.row-arrow:hover{transform:translate(4px,-4px)}}
