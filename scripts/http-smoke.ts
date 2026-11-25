@@ -178,7 +178,7 @@ try {
     const html = await response.text();
     publicSSRObservations.push({ path, bodyReadyMs: Math.round(performance.now() - started), htmlBytes: Buffer.byteLength(html) });
     assert.ok(html.includes('main-content') && html.includes('Điều hướng chính'));
-    assert.ok(html.includes('Bản xem thử có nội dung mẫu.'), 'Preview explains sample labels');
+    assert.ok(!html.includes('Bản xem thử có nội dung mẫu.'), 'Public pages have no obsolete sample banner');
     assert.ok(!html.includes(email), 'Public pages must not serialize an account');
   }
   const accentedSearch = await request('/bai-viet?q=' + encodeURIComponent('ban sua chua cong khai'));

@@ -3,7 +3,7 @@ import { listPublishedPosts } from '../../content/read-post';
 import { listPublishedProjects, readSiteProfile } from '../../content/read-site';
 import { StudioHome } from '../../components/studio/StudioHome';
 export const dynamic = 'force-dynamic';
-export const metadata = publicMetadata({ title: 'Sơn', description: 'Bài viết, dự án và những chia sẻ của Sơn.', path: '/' });
+export const metadata = publicMetadata({ title: 'Quang Sơn', description: 'Phát triển phần mềm, quản trị rủi ro tài chính và những trải nghiệm của Quang Sơn.', path: '/' });
 
 export default async function HomePage() {
   const [posts, profile] = await Promise.all([listPublishedPosts('', 1, 3), readSiteProfile()]);

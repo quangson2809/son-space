@@ -29,7 +29,7 @@ export function publicMetadata({ title, description, path, article }: PublicMeta
     title, description,
     ...(canonical ? { alternates: { canonical } } : {}),
     openGraph: {
-      title, description, siteName: 'Son’s Space', locale: 'vi_VN',
+      title, description, siteName: 'Quang Sơn — Son’s Space', locale: 'vi_VN',
       ...(canonical ? { url: canonical } : {}),
       ...(article ? { type: 'article',
         ...(article.publishedAt ? { publishedTime: article.publishedAt } : {}),

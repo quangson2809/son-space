@@ -13,14 +13,15 @@
     "generate:importmap": "payload generate:importmap",
     "verify:preview": "tsc --noEmit && node scripts/require-preview.ts && payload run scripts/richtext-compatibility.ts && payload run scripts/check-schema-snapshot.ts && payload migrate && payload run scripts/integration-smoke.ts && npm run verify:v1",
     "bootstrap": "payload run scripts/bootstrap-owner.ts",
-    "verify:http": "payload run scripts/http-smoke.ts && node scripts/verify-visual-preview.mjs",
+    "verify:http": "node scripts/verify-site-content.mjs",
     "bootstrap:job": "payload run scripts/bootstrap-job.ts",
     "check": "node scripts/check-app.mjs",
     "check:plan": "node scripts/check-plan.mjs",
     "check:prototype": "node prototype/scripts/check.mjs",
     "build:prototype": "node prototype/scripts/build-preview.mjs",
     "dev:prototype": "node prototype/scripts/serve.mjs",
-    "verify:v1": "payload run scripts/v1-integration.ts"
+    "verify:v1": "payload run scripts/v1-integration.ts",
+    "verify:http:fixtures": "payload run scripts/http-smoke.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.1",

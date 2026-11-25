@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createServer } from 'node:net';
+import { setTimeout as pause } from 'node:timers/promises';
+
+if (process.env.VERCEL_ENV !== 'preview') throw new Error('Verification is restricted to the approved Preview build.');
+const listener = createServer();
+listener.listen(0, '127.0.0.1');
+await once(listener, 'listening');
+const address = listener.address();
+assert.ok(address && typeof address !== 'string');
+await new Promise((resolve, reject) => listener.close(error => error ? reject(error) : resolve()));
+const base = 'http://127.0.0.1:' + address.port;
+const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(address.port)], {
+  stdio: 'ignore', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' },
+});
+let exited = false;
+server.once('exit', () => { exited = true; });
+const checks = [];
+async function get(path) {
+  const response = await fetch(base + path, { signal: AbortSignal.timeout(30000), redirect: 'manual' });
+  return { response, text: await response.text() };
+}
+function clean(text) {
+  assert.ok(!/Mẫu —|Hồ sơ mẫu|Mẫu giới thiệu|Bản xem thử có nội dung mẫu|\/thu-nghiem\//.test(text), 'No sample content or experimental links on public surfaces');
+}
+try {
+  let ready = false;
+  for (let attempt = 0; attempt < 60; attempt++) {
+    if (exited) throw new Error('Next server exited before readiness');
+    try { const result = await get('/__content-readiness-missing'); if (result.response.status === 404) { ready = true; break; } } catch {}
+    await pause(500);
+  }
+  assert.ok(ready);
+  for (const path of ['/', '/ve-son', '/lien-he', '/du-an', '/du-an/fido', '/bai-viet', '/bai-viet/Sinh%20vi%C3%AAn%20']) {
+    const { response, text } = await get(path);
+    assert.equal(response.status, 200, path); clean(text);
+    assert.match(response.headers.get('x-robots-tag') || '', /noindex/);
+    assert.ok(text.includes('Quang Sơn') || path === '/du-an/fido');
+    checks.push({ path, status: response.status });
+  }
+  const profileResponse = await fetch(base + '/api/globals/site-profile?depth=0');
+  assert.equal(profileResponse.status, 200);
+  const profile = await profileResponse.json(); clean(JSON.stringify(profile));
+  assert.equal(profile.name, 'Quang Sơn');
+  assert.ok(profile.introduction.includes('lặn lội') && profile.introduction.includes('lắng nghe'));
+  assert.ok(profile.approvedLinks.some(link => link.label === 'Facebook' && link.url === 'https://web.facebook.com/profile.php?id=61576088054147&sk=directory_category'));
+  assert.ok(profile.approvedLinks.every(link => !/example\.(com|invalid)/.test(link.url)), 'No placeholder contact URLs');
+  assert.ok(!profile.approvedLinks.some(link => /linkedin/i.test(link.label)), 'LinkedIn remains omitted until a real URL is supplied');
+  const projectsResponse = await fetch(base + '/api/projects?depth=0&limit=100');
+  assert.equal(projectsResponse.status, 200);
+  const projects = await projectsResponse.json(); clean(JSON.stringify(projects));
+  const fido = projects.docs.find(project => project.slug === 'fido');
+  assert.ok(fido); assert.equal(fido.contribution, 'Thiết kế và gia công dự án.');
+  assert.equal(fido.projectState, 'Dự án cá nhân');
+  assert.deepEqual(profile.selectedProjects, [fido.id]);
+
+  const postsResponse = await fetch(base + '/api/posts?depth=0&limit=100');
+  assert.equal(postsResponse.status, 200);
+  const posts = await postsResponse.json(); clean(JSON.stringify(posts));
+  assert.ok(posts.docs.some(post => post.id === 9));
+  assert.ok(!posts.docs.some(post => [89,90].includes(post.id)));
+  for (const path of [
+    '/thu-nghiem/studio','/thu-nghiem/notebook',
+    '/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien','/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke',
+    '/du-an/mau-khong-gian-ghi-chep','/du-an/mau-bang-dieu-hanh-cong-viec','/du-an/mau-danh-muc-san-pham',
+    '/xem-truoc/9',
+  ]) {
+    const result = await get(path);
+    assert.equal(result.response.status, 404, path);
+    checks.push({ path, status: result.response.status });
+  }
+  const versions = await fetch(base + '/api/globals/site-profile/versions');
+  assert.ok([403,404].includes(versions.status), 'Guest cannot read profile versions');
+  const image = await fetch(base + '/images/fido-home.png');
+  assert.equal(image.status, 200);
+  assert.match(image.headers.get('content-type') || '', /image\/png/);
+  const imageBytes = new Uint8Array(await image.arrayBuffer());
+  assert.deepEqual(Array.from(imageBytes.slice(0,8)), [137,80,78,71,13,10,26,10]);
+  console.log(JSON.stringify({ result: 'PASS', scope: 'Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT, portrait verification or Production release',
+    checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true,
+    removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
+} finally {
+  if (!exited) {
+    const closed = once(server, 'exit'); server.kill('SIGTERM');
+    await Promise.race([closed, pause(5000)]);
+    if (!exited) server.kill('SIGKILL');
+  }
+}
