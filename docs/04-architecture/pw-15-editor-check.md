@@ -6,11 +6,13 @@ Bước 6 đã được Sơn yêu cầu bắt đầu; checklist này đang mở 
 
 ## Mở đúng môi trường
 
-Mở [CMS Preview](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/admin). Nếu Vercel yêu cầu đăng nhập, dùng tài khoản Vercel có quyền xem deployment; sau đó đăng nhập CMS bằng email và mật khẩu đã thiết lập riêng. Hai lớp đăng nhập này độc lập. Không gửi mật khẩu, cookie hoặc đường dẫn có token vào báo cáo.
+Mở [CMS Preview](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/admin). Nếu Vercel yêu cầu đăng nhập, dùng tài khoản Vercel có quyền xem deployment; sau đó đăng nhập CMS bằng email và mật khẩu đã thiết lập riêng. Hai lớp đăng nhập này độc lập. Không gửi mật khẩu, cookie hoặc đường dẫn có token vào báo cáo.
 
-Deployment thử: dpl_Be79RoEvBooGFRTfirew8KtsUCML, runtime 6f4791fc8621f632756018369a12841227eae465. Chỉ dùng son-space-dev và Preview. Không chạy lại bootstrap để xử lý lỗi đăng nhập; email khôi phục chưa được cấu hình.
+Deployment thử: dpl_7s9j7EAXActQPhCkZciQAVHw3PCN, runtime e72448f5300f1f826e51a65e8a68c2cf86d798ec. Chỉ dùng son-space-dev và Preview. Không chạy lại bootstrap để xử lý lỗi đăng nhập; email khôi phục chưa được cấu hình.
 
 ## Chuẩn bị một bài mẫu
+
+Preview đã có [bộ mẫu nội dung](../01-product/sample-content-frame.md) để xem bố cục. Không dùng các bài/dự án đó hoặc bài thật để thử lỗi; tạo fixture riêng theo các bước dưới, ghi ID để dọn đúng phạm vi.
 
 Trong Posts, tạo bài có nhãn rõ là dữ liệu thử. Gợi ý title: `Fixture PW-15 — Tổng quan thị trường IT`; slug: `pw15-editor-` nối mã riêng của lượt thử; excerpt ghi `Dữ liệu kiểm chứng editor, không phải nội dung đã duyệt.` Không dùng bài thật để thử lỗi.
 

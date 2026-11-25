@@ -405,3 +405,44 @@ Supabase security chỉ trả 22 INFO RLS-enabled/no-policy trên bảng app; gi
 Đọc project metadata: project defaults Node 26.x/framework null; candidate file/deployment dùng Next/24.x đã kiểm. Domain son-personal-web.vercel.app đã có/verified, chưa tự được chọn làm domain public. Root pipeline hiện gọi require-preview và từ chối Production; cần phương án Production không ghi fixture/DB dev trước D-07. [Readiness](v1-launch-readiness.md) có bảng thực tế/phương án chuyển, chưa apply project-wide/env/alias.
 
 **Đang chuẩn bị, chưa đủ điều kiện ra mắt.** Cần nội dung/kênh public, môi trường dữ liệu/backup/recovery và kiểm browser/UAT/performance; không tự nhận Done, merge, promote, đổi Production hoặc mở index.
+
+## E-SAMPLE-VIS-07 — Khung mẫu, seed Preview và kế hoạch visual, 25/11/2026
+
+### Phạm vi và kết quả
+
+Sơn yêu cầu tạo khung giới thiệu, tự seed nội dung mẫu rồi lập sprint nghiên cứu các tham chiếu đã chọn để cải thiện visual trước các bước ra mắt. Đọc AGENTS/rules, source Posts/Projects/SiteProfile, các trang đang chạy, research/UI và working agreement/backlog. Chỉ dẫn mới cho phép AI soạn mẫu có nhãn trên Preview; không suy thành dữ kiện cá nhân được phép phát hành.
+
+[Khung mẫu](../01-product/sample-content-frame.md) giữ nội dung có thể thay; [nghiên cứu cập nhật](../02-research/visual-reference-review-20261125.md) giữ nguồn/giới hạn; [VIS-01](sprints/VIS-01.md) là Forecast hai tuần đề xuất, chưa Active. Không đổi trạng thái story hoặc chốt lịch/capacity của Sơn.
+
+### Source và bản chạy
+
+- Backend **a772d4e902ddd0269c2320ee96cd7108ffef5a02** thêm bộ mẫu/Native Payload seed có guard, helper rich text dùng lại, HTTP readback và cấu hình job riêng.
+- Runtime **e72448f5300f1f826e51a65e8a68c2cf86d798ec** thêm thông báo nội dung mẫu trên Preview, dùng token sẵn có và giữ hồi quy HTTP. Không thay package/schema/provider hoặc thêm endpoint/bootstrap.
+- [Website Preview](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/admin), deployment **dpl_7s9j7EAXActQPhCkZciQAVHw3PCN**, READY, target null, dirty=false, source metadata đúng runtime.
+- [CI runtime 45544533534](https://github.com/quangson2809/son-space/actions/runs/45544533534) completed/success. Source/link/plan/types/audit/prototype đã qua; audit vẫn 5 moderate/0 high/0 critical, không nhận các moderate đã vá.
+
+Web build trước seed qua schema no-diff, **14 nhóm nền + 6 V1 + 16 HTTP/SSR**, có kiểm global đầy đủ khi bảng chưa có profile. Fixture dọn đúng phạm vi. Helper HTML→Lexical dùng lại vẫn qua tám nhóm định dạng. Không gọi lại toàn bộ bộ fixture sau seed để ghi đè hồ sơ; lượt sau seed kiểm riêng dữ liệu persistent qua 12 route.
+
+### Seed và tính toàn vẹn
+
+Job riêng **dpl_B9FWdXwRnN764CktokXnZzaswAPg**, READY, target null, dùng source runtime trên với vercel.sample-seed.json được map thành root config **chỉ cho job này**, ghi rõ dirty=true. Output là receipt tĩnh, không dùng URL job làm website demo, không thay project-wide/Production. Web deployment vẫn dùng root config thường lệ.
+
+Native Payload chạy seed hai lần: lượt đầu tạo posts **89/90**, projects **15/16/17** và profile; lượt hai tái dùng cùng ID, không tạo thêm/ghi đè, profile preserved. Guard chỉ cho Preview/son-space-dev; không tạo account. Seed không tự chạy mỗi lần deploy web.
+
+Mẫu gồm một hồ sơ năm mục, ba dự án, hai bài và ba kênh dự phòng. Title/headline/body/contact và banner đều có nhãn; không seed số năm, khách hàng, học vị, doanh thu hoặc thành tích giả. mailto:son@example.invalid và example.com là minh họa, không nhận liên hệ thật.
+
+Hai lượt so hash non-sample posts/versions/projects và account IDs trước/sau đều PASS. Native publish/draft/access không đổi. Global chỉ tạo khi cả dữ liệu/version rỗng; giữ hồ sơ/draft đã có và phần owner sửa khi chạy lại.
+
+### Kiểm sau seed và DB
+
+[Receipt](../04-architecture/evidence/sample-seed-verification.json) lưu hai seed run, baseline trước seed và kiểm Next production HTTP/SSR sau seed. **12 route PASS/200**: home/About/contact, list/ba project detail, list/hai sample post detail, bài thật slug Unicode/khoảng trắng cuối và tìm “mau”. Assertion có nội dung mẫu/heading/nhãn/contact href, published guest readback, không còn fixture transient. Đây là loopback trong job Preview, không nhận là browser hoặc đã kiểm trực tiếp protected deployment bằng renderer.
+
+Read-only DB đối chiếu cuối: **posts=3, post versions=4, projects=3, project versions=3, profile=1, profile versions=1, users=1**. Bài thật ID9 vẫn có hai versions; fingerprint title/slug/excerpt/body/status **233ded1e7db75cd7c33c62d80217bbd2**, khớp mốc trước seed. Không bootstrap/reset/xóa/restore đè dữ liệu thật.
+
+### Research và phần tiếp theo
+
+Đọc lại trang công khai Dennis/Lynn/Code Dạo/Wecommit, case tác giả và CSS Dennis/Lynn (HTTP200/hash trong research). Phân biệt author-described/observed/proposed và tư liệu Dennis2022 với live. Chưa có screenshot/hover/touch/mobile pass; không sao chép asset/font/CSS vào sản phẩm.
+
+VIS-01 có mười task và cổng chuyển: baseline → kiểm sâu tham chiếu → hai composition/token → hero/work → reading/About/contact → kiểm trước/sau/demo. Hero/work và reading là Must; polish About/contact là Should, một chi tiết cá tính là Could. Chưa triển khai redesign, chưa chọn hướng hoặc nhận feedback/UAT của Sơn. [Current iteration](current-iteration.md) ghi ưu tiên này trước các cổng ra mắt còn lại.
+
+Giữ browser/editor/mobile/clipboard/performance/full restore/recovery và quyết định Production mở ở [readiness](v1-launch-readiness.md). Không dùng mẫu để đóng D-04/D-05/D-07; không thêm package/provider, tạo share link, merge/promote/đổi env/alias/index hoặc tự Active Sprint.

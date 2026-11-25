@@ -45,3 +45,7 @@ Sơn giao làm liên tục các bước 1–5 và dừng khi sang bước 6 chu�
 ## Chuẩn bị ra mắt — 25/11/2026
 
 Sơn đã yêu cầu chuyển sang bước 6. Chỉ dẫn dừng ở đầu bước 6 bên trên là mốc bàn giao lịch sử, không chặn task chuẩn bị mới. Thực hiện theo docs/05-agile/v1-launch-readiness.md: kiểm/fix trên candidate và Preview, giữ bằng chứng; chưa có quyết định D-07 để phát hành Production. Không suy yêu cầu chuẩn bị thành quyền tạo DB/provider trả phí hoặc công khai dữ kiện chưa duyệt.
+
+## Ưu tiên nội dung mẫu và visual — 25/11/2026
+
+Sơn yêu cầu tự tạo/seed khung giới thiệu và nội dung mẫu trước, sau đó lập sprint nghiên cứu các website tham chiếu cũ để cải thiện visual. Nội dung AI mẫu được phép hiển thị trên Preview có bảo vệ và nhãn rõ; không coi là dữ kiện, thành tích hoặc kênh thật đã được duyệt. Giữ bài thật/versions/owner, không seed lại để ghi đè phần Sơn đã sửa. Nguồn khung tại docs/01-product/sample-content-frame.md, kế hoạch VIS-01 Forecast tại docs/05-agile/sprints/VIS-01.md. Chưa có lệnh kích hoạt sprint/redesign hoặc phát hành Production; kế hoạch mới không tự đóng browser/UAT/performance/recovery và cổng ra mắt.

@@ -1,21 +1,21 @@
-# Bước 6 — chuẩn bị ra mắt V1, 25/11/2026
+# Ưu tiên hiện hành — khung mẫu và kế hoạch visual, 25/11/2026
 
-Sơn đã yêu cầu chuyển sang bước 6 sau bản bàn giao bước 1–5 tại 802a9cc. Đây là task chuẩn bị được giao trực tiếp, không tự kích hoạt Sprint. Story status chỉ ở [backlog](product-backlog.md).
+Sơn yêu cầu làm khung giới thiệu, tự seed nội dung mẫu, sau đó lập sprint nghiên cứu các tham chiếu đã chọn và cải thiện visual trước khi tiếp tục các bước ra mắt. Đây là task trực tiếp trong bước 6; không tự kích hoạt Sprint. Story status chỉ ở [backlog](product-backlog.md).
 
-## Mục tiêu
+## Mục tiêu và đầu ra
 
-Rà soát candidate theo [release gate](quality-and-release.md), sửa phần kỹ thuật đã rõ, thu bằng chứng và làm rõ quyết định còn thiếu trước ra mắt. Không tự public thông tin cá nhân, bật index, merge, promote Production hoặc thêm provider/DB trả phí.
-
-| Việc | Đầu ra / nơi ghi |
+| Việc | Kết quả / nơi giữ |
 |---|---|
-| Đối chiếu source, cổng phát hành và tài nguyên | [Readiness](v1-launch-readiness.md), nguồn đầu vào 802a9cc |
-| Metadata public | Title/description/OpenGraph theo published, giữ slug và noindex; CI/HTTP kiểm thật |
-| Quyền/nháp/dữ liệu | Giữ test nền/V1/HTTP; đối chiếu bài thật và cleanup fixture |
-| Browser/mobile/clipboard | Thử các công cụ sẵn có; ghi đúng kết quả, không nhận kết nối CDP là UI đã kiểm |
-| Hiệu năng | Chưa có kết quả browser đủ điều kiện; không tự đặt điểm số hoặc đánh PASS |
-| Phụ thuộc/DB/vận hành | Review audit/advisors, đối chiếu Production settings và khả năng restore; không drop index/đổi RLS chỉ vì thông báo INFO |
-| Nội dung và phát hành | D-04/D-05/D-07/D-08/D-23 còn cần quyết định; candidate cụ thể và checklist để Sơn review |
+| Khung giới thiệu có thể biên tập | [Khung mẫu](../01-product/sample-content-frame.md): mở đầu, năm mục About, chủ đề quan tâm, tuyển chọn dự án và kênh minh họa |
+| Seed qua Native CMS trên Preview | Một profile, ba projects, hai posts và ba kênh có nhãn mẫu; không ghi đè bài thật, versions hoặc owner |
+| Đối chiếu tham chiếu | [Nghiên cứu visual](../02-research/visual-reference-review-20261125.md): Dennis, Lynn, Code Dạo; Wecommit bổ sung. Nguồn công khai/CSS/case tác giả, chưa browser tương tác |
+| Sprint tiếp theo để review | [VIS-01](sprints/VIS-01.md), Forecast hai tuần đề xuất: baseline → nghiên cứu sâu → composition/token → hero/work → đọc/About/contact → kiểm/demo |
+| Kiểm và bằng chứng | E-SAMPLE-VIS-07 trong [delivery register](delivery-register.md), [receipt](../04-architecture/evidence/sample-seed-verification.json) |
 
-Source/Preview/checks thực tế tại E-V1-LAUNCH-06 trong [delivery register](delivery-register.md). [Readiness](v1-launch-readiness.md) giữ cổng PASS/chưa đạt và đầu vào còn thiếu. Mốc [bàn giao đầu bước 6](v1-launch-handoff.md) giữ lịch sử bước 1–5.
+VIS-01 chưa Active; chưa có ngày/capacity hoặc hướng composition được Sơn chốt. Nghiên cứu ban đầu và seed đã có; redesign, screenshot before/after, hover/touch/focus và UAT chưa được nhận hoàn thành. Khi Planning, chọn lát vừa capacity từ Forecast; giữ S01/S02 là hồ sơ cũ chưa Active.
+
+## Sau ưu tiên này
+
+Tiếp tục các cổng [readiness](v1-launch-readiness.md) theo yêu cầu tiếp theo: nội dung thật được phép public, browser/editor/mobile/clipboard, performance, backup/restore/recovery và cấu hình Production. Không dùng sample để đóng D-04/D-05, không tự merge/promote/index hoặc thêm provider/DB/package mới. Mốc [bàn giao đầu bước 6](v1-launch-handoff.md) và E-V1-LAUNCH-06 giữ lịch sử trước ưu tiên mới.
 
 Không tự đánh Done/UAT hoặc hứa tác vụ tiếp tục chạy ngầm sau phiên.

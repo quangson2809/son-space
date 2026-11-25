@@ -4,6 +4,8 @@ Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase Post
 
 ## Phạm vi hiện hành
 
+Ưu tiên mới trước các bước ra mắt: Sơn yêu cầu tự seed khung giới thiệu/nội dung mẫu rồi lập sprint nghiên cứu tham chiếu và cải thiện visual. [Khung mẫu](docs/01-product/sample-content-frame.md) đã có trên Preview; [nghiên cứu cập nhật](docs/02-research/visual-reference-review-20261125.md) và [VIS-01](docs/05-agile/sprints/VIS-01.md) là đầu vào tiếp theo. VIS-01 giữ Forecast, chưa Active; chưa triển khai redesign từ bản kế hoạch này.
+
 Bước 1–5 đã được bàn giao; Sơn đã yêu cầu **bắt đầu bước 6 — chuẩn bị ra mắt V1**. [Readiness hiện hành](docs/05-agile/v1-launch-readiness.md) giữ cổng còn lại, nguồn/bằng chứng và quyết định cần chốt. Chưa có quyết định phát hành Production; không tự ghi browser/UAT đã đạt hoặc kích hoạt Sprint.
 
 Trước thay đổi, đọc [AGENTS](AGENTS.md), [project rules](docs/06-decisions/project-rules.md), [requirements](docs/01-product/requirements.md), [use cases](docs/01-product/use-cases.md), [screen specifications](docs/03-design/screen-specifications.md) và source liên quan.
@@ -41,9 +43,11 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-l1q3r4pb2-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **6f4791fc8621f632756018369a12841227eae465**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-V1-LAUNCH-06 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **e72448f5300f1f826e51a65e8a68c2cf86d798ec**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-SAMPLE-VIS-07 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
+
+Preview hiện có một hồ sơ, ba dự án, hai bài mẫu và ba kênh minh họa được gắn nhãn; một bài thật được giữ nguyên. Các kênh example.com/example.invalid không phải địa chỉ nhận liên hệ của Sơn. Thay nội dung tại CMS theo [khung mẫu](docs/01-product/sample-content-frame.md). Seed là job riêng, không tự chạy khi deploy web thường lệ; xem [receipt](docs/04-architecture/evidence/sample-seed-verification.json).
 
 - Posts: tạo bài, lưu nháp, xem trước rồi publish có chủ đích. Sửa nháp giữ bản public cũ.
 - Projects: nhập tên/slug/tóm tắt/trạng thái, vai trò/đóng góp, phần nội dung và liên kết bằng chứng được phép công khai; dùng Draft/Preview/Publish chuẩn.

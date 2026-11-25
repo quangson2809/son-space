@@ -10,6 +10,7 @@ Ngày lập lại: 21/11/2026. Hồ sơ này liên kết từ nhu cầu đến t
 | Sản phẩm cho ai, giá trị và giới hạn? | [Product brief](01-product/product-brief.md), [khả thi](01-product/feasibility.md) |
 | Yêu cầu nào đã được Sơn nêu? Giải pháp nào đang đề xuất? | [Requirements](01-product/requirements.md) |
 | Luồng, lỗi và quyền ra sao? | [Use cases](01-product/use-cases.md), [cơ chế nội dung](01-product/content-authoring.md) |
+| Khung nội dung mẫu và sprint visual mới? | [Khung mẫu](01-product/sample-content-frame.md), [đối chiếu visual 25/11](02-research/visual-reference-review-20261125.md), [VIS-01 Forecast](05-agile/sprints/VIS-01.md) |
 | Chất liệu cũ nào được giữ? | [Audit](02-research/baseline-audit.md), [nghiên cứu](02-research/reference-study.md), [catalog](02-research/pattern-catalog.md) |
 | Bố cục, trạng thái và tương tác? | [Màn hình](03-design/screen-specifications.md), [wireframe](03-design/wireframes.svg), [UX](03-design/ux.md), [UI](03-design/ui-and-design-system.md), [motion](03-design/motion.md) |
 | Thành phần nào dùng công nghệ nào? | [Architecture](04-architecture/architecture.md), [technology stack](04-architecture/technology-stack.md) |
@@ -31,4 +32,4 @@ Nghiên cứu ngày 20/11 và báo cáo phục hồi nguồn là chất liệu c
 
 ## Đợt chuẩn bị 23/11/2026
 
-[Luồng Git/review](../CONTRIBUTING.md), [task hiện tại](05-agile/current-iteration.md) và [hồ sơ lựa chọn công nghệ/quyền](04-architecture/technology-decision-brief.md). Sơn đã chọn stack/provider; đợt hiện hành tích hợp V1 theo chỉ dẫn trực tiếp và dừng khi sang bước 6. Chưa Active S01.
+[Luồng Git/review](../CONTRIBUTING.md), [task hiện tại](05-agile/current-iteration.md) và [hồ sơ lựa chọn công nghệ/quyền](04-architecture/technology-decision-brief.md). Sơn đã chọn stack/provider; bước 6 đang chuẩn bị, chưa ra mắt. Ưu tiên hiện hành là khung mẫu đã seed và kế hoạch VIS-01 theo chỉ dẫn mới; S01/S02/VIS-01 chưa Active.

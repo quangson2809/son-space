@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "timezone": "Asia/Saigon",
+  "scope": "Authorized persistent Preview sample content and reference/sprint planning; no Production release or visual/browser acceptance",
+  "source": {
+    "backend": "a772d4e902ddd0269c2320ee96cd7108ffef5a02",
+    "runtime": "e72448f5300f1f826e51a65e8a68c2cf86d798ec",
+    "branch": "feature/pw15-payload-spike"
+  },
+  "web": {
+    "deploymentId": "dpl_7s9j7EAXActQPhCkZciQAVHw3PCN",
+    "url": "https://son-personal-4ak0ns9w0-quangson2809s-projects.vercel.app",
+    "readyState": "READY",
+    "target": null,
+    "dirty": false
+  },
+  "runtimeCI": {
+    "runId": 45544533534,
+    "status": "completed",
+    "conclusion": "success",
+    "commit": "e72448f5300f1f826e51a65e8a68c2cf86d798ec",
+    "url": "https://github.com/quangson2809/son-space/actions/runs/45544533534"
+  },
+  "beforeSeedWebChecks": [
+    {
+      "result": "PASS",
+      "scope": "Next production HTTP/SSR with native Payload auth and DB; excludes browser and UAT",
+      "checks": [
+        "http-first-register-denied",
+        "http-native-login-cookie",
+        "http-richtext-draft-created",
+        "http-private-preview-owner-only-no-store",
+        "http-published-renderer-escapes-code",
+        "http-unicode-whitespace-and-literal-percent-slug",
+        "http-draft-keeps-public-revision-and-denies-guest",
+        "http-republish-updates-public-page",
+        "http-duplicate-slug-rejected",
+        "http-incomplete-publish-rejected",
+        "http-invalid-session-save-denied-public-unchanged",
+        "http-ascii-missing-and-malformed-url",
+        "http-site-pages-search-empty-and-404",
+        "http-search-index-projection-and-context-forgery-denied",
+        "http-project-admin-preview-publish-and-private-working-copy",
+        "http-global-profile-contact-published-only-rest-and-ssr"
+      ],
+      "fixturesRemoved": true,
+      "publicSSRObservations": [
+        {
+          "path": "/",
+          "bodyReadyMs": 2225,
+          "htmlBytes": 18749
+        },
+        {
+          "path": "/bai-viet",
+          "bodyReadyMs": 453,
+          "htmlBytes": 18710
+        },
+        {
+          "path": "/du-an",
+          "bodyReadyMs": 455,
+          "htmlBytes": 14355
+        },
+        {
+          "path": "/ve-son",
+          "bodyReadyMs": 236,
+          "htmlBytes": 13590
+        },
+        {
+          "path": "/lien-he",
+          "bodyReadyMs": 236,
+          "htmlBytes": 13129
+        }
+      ],
+      "measurementScope": "One warm loopback GET per public route on the Vercel build machine with fixtures; not field or browser Web Vitals"
+    },
+    {
+      "result": "PASS",
+      "scope": "V1 server integration; browser/editor UAT remains deferred",
+      "checks": [
+        "incomplete-draft-saves-but-cannot-publish",
+        "accent-insensitive-search-published-revision-only",
+        "stable-slug-server-dates-republish-and-pagination",
+        "project-draft-publish-public-snapshot-and-url-validation",
+        "global-profile-draft-private-published-links-and-versions",
+        "existing-owner-posts-unchanged-and-fixtures-removed"
+      ]
+    },
+    {
+      "result": "PASS",
+      "scope": "PW-15 server integration; includes one-article disk export/restore in the same approved DB; excludes browser, editor UAT, historical IDs/timestamps, full DB/media backup/restore",
+      "checks": [
+        "application-role-connection",
+        "upstream-tls-required",
+        "tls-rejects-missing-ca",
+        "tls-rejects-wrong-hostname",
+        "first-user-create-bypass-blocked",
+        "private-bootstrap-and-native-login",
+        "draft-save-and-reopen",
+        "anonymous-draft-versions-and-write-denied",
+        "public-keeps-published-revision",
+        "republish-updates-public-revision",
+        "article-json-file-export-and-checksum",
+        "article-restore-after-delete-preserves-public-and-draft",
+        "restored-draft-remains-private",
+        "existing-articles-and-versions-unchanged"
+      ],
+      "fixturesRemoved": true
+    },
+    {
+      "result": "PASS",
+      "scope": "Payload HTML-to-Lexical and React renderer compatibility; no browser or DB test",
+      "formats": [
+        "heading",
+        "bold",
+        "italic",
+        "inline-code",
+        "link",
+        "unordered-list",
+        "ordered-list",
+        "quote"
+      ],
+      "codeEscaped": true
+    }
+  ],
+  "seedJob": {
+    "deploymentId": "dpl_B9FWdXwRnN764CktokXnZzaswAPg",
+    "readyState": "READY",
+    "target": null,
+    "dirty": true,
+    "configuration": "vercel.sample-seed.json mapped to root vercel.json for this operations job only",
+    "notWebsitePreview": true
+  },
+  "seedRuns": [
+    {
+      "result": "PASS",
+      "scope": "Authorized persistent Preview sample seed; excludes Production and factual biography approval",
+      "version": "preview-samples-v1",
+      "createdPosts": [
+        89,
+        90
+      ],
+      "createdProjects": [
+        15,
+        16,
+        17
+      ],
+      "reusedPosts": [],
+      "reusedProjects": [],
+      "profile": "created",
+      "nonSampleContentUnchanged": true,
+      "publishedPosts": 2,
+      "publishedProjects": 3
+    },
+    {
+      "result": "PASS",
+      "scope": "Authorized persistent Preview sample seed; excludes Production and factual biography approval",
+      "version": "preview-samples-v1",
+      "createdPosts": [],
+      "createdProjects": [],
+      "reusedPosts": [
+        89,
+        90
+      ],
+      "reusedProjects": [
+        15,
+        16,
+        17
+      ],
+      "profile": "preserved",
+      "nonSampleContentUnchanged": true,
+      "publishedPosts": 2,
+      "publishedProjects": 3
+    }
+  ],
+  "afterSeedNextHTTP": {
+    "result": "PASS",
+    "version": "preview-samples-v1",
+    "scope": "Persistent sample content via production Next HTTP/SSR with guest access; not browser, visual approval or real contact delivery",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 200
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 200
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet?q=mau",
+        "status": 200
+      }
+    ],
+    "reservedContactDomains": true
+  },
+  "databaseReadOnlyVerification": {
+    "counts": {
+      "posts": 3,
+      "postVersions": 4,
+      "projects": 3,
+      "projectVersions": 3,
+      "profiles": 1,
+      "profileVersions": 1,
+      "users": 1
+    },
+    "samplePostIDs": [
+      89,
+      90
+    ],
+    "sampleProjectIDs": [
+      15,
+      16,
+      17
+    ],
+    "originalPost": {
+      "id": 9,
+      "versions": 2,
+      "contentFingerprint": "233ded1e7db75cd7c33c62d80217bbd2",
+      "fingerprintSQL": "md5(jsonb_build_object('title',title,'slug',slug,'excerpt',excerpt,'body',body,'status',_status)::text)",
+      "unchanged": true
+    }
+  },
+  "limitations": [
+    "Sample contact URLs are reserved placeholders, not real delivery channels",
+    "No screenshot, hover/touch, editor, mobile or UAT pass",
+    "HTTP readback ran on the Next production build loopback inside the Preview job; not direct visual verification of the protected deployment",
+    "No visual redesign implemented by this planning task",
+    "No full DB/media restore, Production setting change, merge, index or new service",
+    "VIS-01 remains Forecast; no invented capacity or calendar commitment"
+  ]
+}

@@ -137,3 +137,9 @@ Các hàng Next/Later cần refinement thành story nhỏ và AC cụ thể trư
 ## Bắt đầu bước 6 — 25/11/2026
 
 Sơn đã yêu cầu tiếp tục chuẩn bị ra mắt. PW-06 ở Verify vì đang đối chiếu candidate với release gate, chưa là release được duyệt; PW-22 có metadata/canonical trên source để review. Browser, nội dung được phép public, performance/recovery và môi trường Production vẫn còn cổng chưa đạt. Không tự đổi các story thành Done. [Readiness](v1-launch-readiness.md) giữ giới hạn và quyết định cần giải, delivery register giữ bằng chứng theo source.
+
+## Ưu tiên mới — mẫu nội dung và Forecast visual, 25/11/2026
+
+Theo yêu cầu mới của Sơn, [khung giới thiệu mẫu](../01-product/sample-content-frame.md) đã được seed có nhãn trên Preview trước khi lập [VIS-01](sprints/VIS-01.md). [Đối chiếu visual cập nhật](../02-research/visual-reference-review-20261125.md) là đầu vào, chưa là kiểm hover/mobile hoặc cải thiện giao diện đã nghiệm thu.
+
+VIS-01 đề xuất các lát PW-03/04/13/34 và PW-07/11/18/19/20; PW-05 polish là Should, PW-17 vẫn Later/Could. Chưa chọn toàn bộ các story vào commitment, chưa Active S01/S02/VIS-01 và không đổi story status/AC trong bảng chỉ vì có seed/kế hoạch. Nội dung thật, UI/browser/performance và release gates vẫn cần bằng chứng; D-04/D-05 chưa được coi đã đóng bằng dữ liệu mẫu. Bằng chứng mới tại E-SAMPLE-VIS-07 trong [delivery register](delivery-register.md).
