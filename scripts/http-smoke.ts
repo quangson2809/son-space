@@ -27,6 +27,7 @@ const slug = 'pw15-http-' + randomUUID() + '-Sinh viên %2F 100% ';
 const originalTitle = 'Fixture HTTP — Tổng quan thị trường IT';
 const changedTitle = 'Fixture HTTP — Bản sửa chưa công khai';
 const checks: string[] = [];
+const publicSSRObservations: { path: string; bodyReadyMs: number; htmlBytes: number }[] = [];
 let ownerID: string | number | undefined;
 let postID: string | number | undefined;
 let cookie = '';
@@ -35,10 +36,11 @@ const profileMarker = 'Fixture HTTP profile ' + randomUUID();
 const profileEmpty = Number((await payload.db.pool.query('SELECT count(*) n FROM site_profile')).rows[0].n) === 0;
 const extraPostIDs: (string | number)[] = [];
 
-async function request(path: string, options: { method?: string; data?: unknown; owner?: boolean } = {}) {
+async function request(path: string, options: { method?: string; data?: unknown; owner?: boolean; userAgent?: string } = {}) {
   const headers: Record<string, string> = {};
   if (options.data !== undefined) headers['Content-Type'] = 'application/json';
   if (options.owner) headers.Cookie = cookie;
+  if (options.userAgent) headers['User-Agent'] = options.userAgent;
   return fetch(base + path, {
     method: options.method ?? 'GET', headers, redirect: 'manual',
     body: options.data === undefined ? undefined : JSON.stringify(options.data),
@@ -96,9 +98,16 @@ try {
   assert.ok(publicHTML.includes(originalTitle));
   assert.match(publicHTML, /&lt;script&gt;fixture&lt;\/script&gt;/);
   assert.match(publicPage.headers.get('x-robots-tag') ?? '', /noindex/);
-  assert.ok(publicHTML.includes('<title>' + originalTitle + ' · Son’s Space</title>'), 'Article title comes from published content; observed=' + JSON.stringify([...publicHTML.matchAll(new RegExp('<title[^>]*>(.*?)</title>', 'gs'))].map(match => match[1])));
-  assert.ok(publicHTML.includes('property="og:title" content="' + originalTitle + '"'), 'Published share title');
-  assert.ok(publicHTML.includes('name="description" content="Fixture HTTP, không phải nội dung thật."'), 'Published description');
+  const shareResponse = await request('/bai-viet/' + encodeURIComponent(slug), { userAgent: 'facebookexternalhit/1.1' });
+  assert.equal(shareResponse.status, 200);
+  const shareHead = (await shareResponse.text()).split('</head>')[0];
+  assert.ok(shareHead.includes('<title>' + originalTitle + ' · Son’s Space</title>'), 'HTML-limited share bot receives the published title in head; observed=' + JSON.stringify([...shareHead.matchAll(new RegExp('<title[^>]*>(.*?)</title>', 'gs'))].map(match => match[1])));
+  assert.ok(shareHead.includes('property="og:title" content="' + originalTitle + '"'), 'Published share title');
+  assert.ok(shareHead.includes('name="description" content="Fixture HTTP, không phải nội dung thật."'), 'Published description');
+  const canonicalTag = [...shareHead.matchAll(new RegExp('<link[^>]+>', 'g'))].map(match => match[0]).find(tag => tag.includes('rel="canonical"'));
+  const canonicalHref = canonicalTag?.match(new RegExp('href="([^"]+)"'))?.[1];
+  assert.ok(canonicalHref, 'Preview article exposes a canonical URL');
+  assert.equal(new URL(canonicalHref).pathname, '/bai-viet/' + encodeURIComponent(slug), 'Canonical preserves encoded Unicode, percent and whitespace slug');
   checks.push('http-published-renderer-escapes-code');
   checks.push('http-unicode-whitespace-and-literal-percent-slug');
 
@@ -107,6 +116,8 @@ try {
   assert.equal(edited.status, 200, 'Save updated draft through REST');
   const oldPublicHTML = await (await request('/bai-viet/' + encodeURIComponent(slug))).text();
   assert.ok(oldPublicHTML.includes(originalTitle) && !oldPublicHTML.includes(changedTitle));
+  const oldShare = await (await request('/bai-viet/' + encodeURIComponent(slug), { userAgent: 'facebookexternalhit/1.1' })).text();
+  assert.ok(oldShare.includes('property="og:title" content="' + originalTitle + '"') && !oldShare.includes(changedTitle), 'Share metadata keeps the published revision while editing a draft');
   const newPreviewHTML = await (await request('/xem-truoc/' + postID, { owner: true })).text();
   assert.ok(newPreviewHTML.includes(changedTitle));
   const versions = await request('/api/posts/versions');
@@ -161,9 +172,11 @@ try {
   checks.push('http-ascii-missing-and-malformed-url');
 
   for (const path of ['/', '/bai-viet', '/du-an', '/ve-son', '/lien-he']) {
+    const started = performance.now();
     const response = await request(path);
     assert.equal(response.status, 200, 'Public route ' + path);
     const html = await response.text();
+    publicSSRObservations.push({ path, bodyReadyMs: Math.round(performance.now() - started), htmlBytes: Buffer.byteLength(html) });
     assert.ok(html.includes('main-content') && html.includes('Điều hướng chính'));
     assert.ok(!html.includes(email), 'Public pages must not serialize an account');
   }
@@ -198,8 +211,11 @@ try {
   assert.equal(publicProject.status, 200);
   const projectHTML = await publicProject.text();
   assert.ok(projectHTML.includes(projectTitle));
-  assert.ok(projectHTML.includes('<title>' + projectTitle + ' · Son’s Space</title>'), 'Project title comes from published content');
-  assert.ok(projectHTML.includes('property="og:description" content="Fixture dự án."'));
+  const projectShare = await request('/du-an/' + encodeURIComponent(projectSlug), { userAgent: 'facebookexternalhit/1.1' });
+  assert.equal(projectShare.status, 200);
+  const projectHead = (await projectShare.text()).split('</head>')[0];
+  assert.ok(projectHead.includes('<title>' + projectTitle + ' · Son’s Space</title>'), 'Project title comes from published content');
+  assert.ok(projectHead.includes('property="og:description" content="Fixture dự án."'));
   assert.ok((await (await request('/du-an')).text()).includes(projectTitle));
   await request('/api/projects/' + projectID + '?draft=true', { method: 'PATCH', owner: true, data: { title: projectTitle + ' PRIVATE', _status: 'draft' } });
   assert.ok(!(await (await request('/du-an')).text()).includes(projectTitle + ' PRIVATE'));
@@ -257,4 +273,4 @@ try {
     if (ownerID !== undefined) await payload.delete({ collection: 'users', id: ownerID, overrideAccess: true });
   } finally { await payload.destroy(); }
 }
-console.log(JSON.stringify({ result: 'PASS', scope: 'Next production HTTP/SSR with native Payload auth and DB; excludes browser and UAT', checks, fixturesRemoved: true }));
+console.log(JSON.stringify({ result: 'PASS', scope: 'Next production HTTP/SSR with native Payload auth and DB; excludes browser and UAT', checks, fixturesRemoved: true, publicSSRObservations, measurementScope: 'One warm loopback GET per public route on the Vercel build machine with fixtures; not field or browser Web Vitals' }));
