@@ -1,0 +1,133 @@
+{
+  "sourceCommit": "4a7669290cd9e2f35475e6b685ef026fe2c0c935",
+  "branch": "feature/pw15-payload-spike",
+  "deployment": {
+    "id": "dpl_AJmSkeajT4opHgkda8xy1M8JCVS1",
+    "url": "https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/",
+    "state": "READY",
+    "target": null,
+    "gitSource": "GitHub exact commit"
+  },
+  "ci": [
+    {
+      "id": 45600754205,
+      "sha": "4a7669290cd9e2f35475e6b685ef026fe2c0c935",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/quangson2809/son-space/actions/runs/45600754205"
+    }
+  ],
+  "http": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "personalMedia": true,
+    "localFonts": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "localChecks": {
+    "typecheck": "PASS",
+    "sourceAndLinks": "PASS",
+    "planConsistency": "PASS",
+    "diffWhitespace": "PASS",
+    "staticQAExportBuild": "PASS"
+  },
+  "browserQA": {
+    "scope": "Actual shared React components rendered in isolated static Next export with previously published content snapshot; no DB connection",
+    "observed": [
+      "Desktop hero, real images, Vietnamese text and final state after entry animation",
+      "Project pointer label follows drag-induced pointer movement; transform inline observed",
+      "Project and contact focus visible",
+      "Light/dark theme selection",
+      "Enter on greeting gives expected role=status text",
+      "Iframe widths 360 and 768; inner client/scroll widths 345/345 and 753/753",
+      "Desktop clientWidth/scrollWidth 1348/1348 after fixing curve overflow"
+    ],
+    "limits": [
+      "Iframe layouts are not physical mobile/touch tests",
+      "OS reduced-motion switch NOT_RUN",
+      "Editor/clipboard NOT_RUN",
+      "Protected deployment browser/UAT NOT_RUN",
+      "Web Vitals NOT_RUN",
+      "Screenshots observed in tool session; no persistent screenshot artifact recorded"
+    ]
+  },
+  "dataWrites": false,
+  "newPackages": false,
+  "schemaChanges": false,
+  "productionRelease": false
+}

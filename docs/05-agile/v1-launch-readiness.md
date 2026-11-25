@@ -2,13 +2,13 @@
 
 **Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đã yêu cầu chuyển sang bước 6 sau bàn giao 802a9cc. Đây không phải quyết định D-07 hoặc xác nhận UAT.
 
-[Xem candidate Preview](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/admin). Source **625e541b13045ad1051941d3f27b4cc8812d0344**, deployment **dpl_661Dt7RCdh7AR7LHmthnjEyguXKk**, READY, target null.
+[Xem candidate Preview](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/admin). Source **4a7669290cd9e2f35475e6b685ef026fe2c0c935**, deployment **dpl_AJmSkeajT4opHgkda8xy1M8JCVS1**, READY, target null.
 
 ## Candidate và bằng chứng
 
-Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Hai ảnh chân dung đã nhận còn chờ xử lý do môi trường tệp unavailable.
+Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Hai ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
 
-E-REAL-CONTENT-10 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/real-content-verification.json) giữ kết quả mới. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
+E-VISUAL-APPLIED-11 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/visual-applied-verification.json) giữ kết quả visual/CI/build/HTTP hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
 
 ## Cổng còn lại
 
@@ -16,9 +16,9 @@ E-REAL-CONTENT-10 trong [delivery register](delivery-register.md) và [receipt](
 |---|---|
 | Nền nội dung và quyền | Đợt này: native update/manifest cleanup và invariant bài 9/hai versions/tài khoản PASS; 15 route checks cùng guest API, quyền profile versions và ảnh FIDO PASS. Các bộ fixture nền/V1/HTTP trước đây là lịch sử E-STUDIO-MOTION-09, không chạy lại trong đợt này. Default web build chỉ đọc DB, fixture giữ để gọi riêng. |
 | URL/metadata | Sửa title/description/OpenGraph/Twitter theo published; canonical chỉ từ SITE_URL được cấu hình hoặc hostname Preview Vercel. SITE_URL chưa được đặt và không tự chốt tên miền public. Giữ robots/noindex. |
-| Nội dung thật | Hồ sơ Quang Sơn/ba lĩnh vực/lời lắng nghe, Facebook thật, FIDO cá nhân và bài thật được bảo toàn; không còn seed trên website. LinkedIn ẩn; URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. D-04/D-05 đã có phạm vi xác nhận; hai ảnh chân dung còn chờ tích hợp. |
-| Visual | Giữ Studio/motion/hover, ảnh giao diện FIDO thật thay bìa mẫu; hai route thử và banner đã gỡ. Ảnh chân dung chưa tích hợp; chưa có screenshot hoặc interaction pass trên browser cho candidate này. |
-| Browser/editor/mobile/clipboard | Chưa đạt. Các probe Windows cũ không hoàn tất; browser mới mở được nhưng Preview về Vercel login. Local component fixture build được, server loopback không tới được từ phiên kiểm. Không có screenshot/hover/touch/phím/theme/reduced-motion hoặc editor/clipboard PASS. |
+| Nội dung thật | Hồ sơ Quang Sơn/ba lĩnh vực/lời lắng nghe, Facebook thật, FIDO cá nhân và bài thật được bảo toàn; không còn seed trên website. LinkedIn ẩn; URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. D-04/D-05 đã có phạm vi xác nhận; hai ảnh thật đã tích hợp. |
+| Visual | Studio có hai ảnh thật, typography local, ProjectCard dùng chung, nhãn bám chuột bằng transform và khối kết nối tối/đường cong. Đã quan sát component thật trên browser QA với snapshot public; chưa nghiệm thu cảm xúc hoặc browser trên deployment được bảo vệ. |
+| Browser/editor/mobile/clipboard | Browser QA component: desktop, khung 360/768, pointer/focus, lời chào bằng Enter và light/dark đã kiểm. Đã sửa tràn ngang ở khối cong. QA dùng static export/snapshot, không nối DB; chưa là editor, touch trên thiết bị thật, reduced-motion hệ điều hành, browser của deployment hoặc UAT. |
 | Quyền xem deployment | Tạo liên kết xem Vercel bị automatic approval review từ chối vì có thể chia sẻ deployment được bảo vệ. Không tạo link, thay protection hoặc dùng đường vòng. Cần quyền rõ cho hành động này nếu tiếp tục bằng share link. |
 | Hiệu năng | Baseline lịch sử trước seed tại E-V1-LAUNCH-06, một lượt warm SSR loopback: / 2287ms, /bai-viet 461ms, /du-an 462ms, /ve-son 239ms, /lien-he 238ms. Trang chủ là điểm cần đo tiếp trên deployment/thiết bị trước chọn tối ưu; chưa có Core Web Vitals/Lighthouse, không tự coi các mẫu này là pass browser performance. |
 | Phụ thuộc | Còn 5 moderate trong chuỗi esbuild/core-utils/esm-loader/drizzle-kit/db-postgres. Nguồn chính thức nêu phạm vi esbuild serve; chưa vá hoặc nhận toàn bộ reachability đã chứng minh. CI high/critical vẫn bắt buộc. |

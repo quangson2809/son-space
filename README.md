@@ -4,7 +4,7 @@ Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase Post
 
 ## Phạm vi hiện hành
 
-Ưu tiên hiện hành: thay nội dung mẫu bằng [hồ sơ Quang Sơn đã xác nhận](docs/01-product/confirmed-profile.md), Facebook thật và FIDO cá nhân. LinkedIn để trống; gỡ banner mẫu và hai trang thử giao diện. Studio/motion giữ hướng Sơn đã chọn; ảnh giao diện FIDO là ảnh thật từ dự án. Hai ảnh chân dung đã nhận còn chờ xử lý do môi trường tệp chưa hoạt động. [VIS-01](docs/05-agile/sprints/VIS-01.md) giữ Forecast, chưa Active; browser/mobile/hover/reduced-motion và phản hồi cảm xúc còn cần kiểm trực tiếp.
+Ưu tiên hiện hành: thay nội dung mẫu bằng [hồ sơ Quang Sơn đã xác nhận](docs/01-product/confirmed-profile.md), Facebook thật và FIDO cá nhân. LinkedIn để trống; gỡ banner mẫu và hai trang thử giao diện. Studio/motion giữ hướng Sơn đã chọn; ảnh giao diện FIDO là ảnh thật từ dự án. Hai ảnh thật đã tích hợp qua registry; thẻ dự án dùng chung Home/danh sách, motion và font có cấu hình riêng. [VIS-01](docs/05-agile/sprints/VIS-01.md) giữ Forecast, chưa Active; đã kiểm component thật trên browser QA với snapshot public (desktop, khung 360/768, pointer/focus/theme/lời chào). Thiết bị mobile thật, reduced-motion hệ điều hành, editor và UAT còn cần kiểm.
 
 Bước 1–5 đã được bàn giao; Sơn đã yêu cầu **bắt đầu bước 6 — chuẩn bị ra mắt V1**. [Readiness hiện hành](docs/05-agile/v1-launch-readiness.md) giữ cổng còn lại, nguồn/bằng chứng và quyết định cần chốt. Chưa có quyết định phát hành Production; không tự ghi browser/UAT đã đạt hoặc kích hoạt Sprint.
 
@@ -45,7 +45,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-8ah8r6z1m-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **625e541b13045ad1051941d3f27b4cc8812d0344**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-REAL-CONTENT-10 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **4a7669290cd9e2f35475e6b685ef026fe2c0c935**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-VISUAL-APPLIED-11 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 
@@ -63,3 +63,7 @@ Email recovery, provider media, nhập Word/Notion và public launch chưa đư�
 [Product Backlog](docs/05-agile/product-backlog.md) giữ trạng thái story; [current iteration](docs/05-agile/current-iteration.md) giữ task; [delivery register](docs/05-agile/delivery-register.md) giữ kết quả theo commit/Preview; [test strategy](docs/05-agile/test-strategy.md) giữ test intent. [Kiến trúc](docs/04-architecture/architecture.md) và [data/API](docs/04-architecture/api-and-data.md) mô tả ranh giới đã triển khai và phần còn đề xuất.
 
 [Checklist editor](docs/04-architecture/pw-15-editor-check.md), [release gate](docs/05-agile/quality-and-release.md), [runbook](docs/04-architecture/deployment-and-operations.md). Dừng trước các thao tác ra mắt; dữ liệu thật, browser/UAT và phục hồi đầy đủ cần được kiểm ở bước 6.
+
+## Thay giao diện và motion
+
+[Nghiên cứu và cách áp dụng](docs/02-research/reference-motion-applied-20261125.md) đối chiếu video Dennis, typography, showcase, pointer/reveal/parallax và khối kết nối. [Hướng dẫn bảo trì](docs/03-design/presentation-maintenance.md) chỉ vị trí thay copy, ảnh, palette, font và cấu hình hiệu ứng; dữ liệu publish vẫn lấy từ CMS.

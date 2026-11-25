@@ -541,3 +541,21 @@ Deployment **dpl_661Dt7RCdh7AR7LHmthnjEyguXKk**, [Preview](https://son-personal-
 **IMG_1854.JPG** và **IMG_2709.jpg** đã nhận/được phép dùng nhưng executor tệp hiện unavailable; chưa xử lý byte hoặc đưa lên Git/bản chạy. Không dựng ảnh thay thế/gắn URL hỏng; tiếp tục từ ảnh đã có khi môi trường trở lại, không hỏi gửi lại hoặc xin lại quyền.
 
 Browser/mobile/hover/phím/theme/reduced-motion/editor/clipboard/UAT, hiệu năng ngoài baseline và full restore còn NOT_RUN. Không thay protection/share sau auto-review rejection lịch sử. Nội dung được xác nhận không tự là nghiệm thu UI hoặc D-07. VIS-01 giữ Forecast; [readiness](v1-launch-readiness.md) giữ cổng còn lại.
+
+
+## E-VISUAL-APPLIED-11 — Nghiên cứu và áp dụng Studio, 25/11/2026
+
+Sơn yêu cầu tiếp tục nghiên cứu kỹ thuật thiết kế/motion/font từ website tham khảo và video Dennis đã gửi, rồi áp dụng vào website hiện có với dữ liệu tĩnh/config dễ thay. Nền source c401d9e; runtime mới **4a7669290cd9e2f35475e6b685ef026fe2c0c935**, cùng branch feature/pw15-payload-spike. [Nghiên cứu](../02-research/reference-motion-applied-20261125.md) phân biệt video, CSS phân phối và quyết định của Studio; [hướng dẫn bảo trì](../03-design/presentation-maintenance.md) chỉ nguồn thay copy/ảnh/font/motion.
+
+Thẻ ProjectCard dùng chung Home và /du-an, đúng heading h3/h2; nhãn bám chuột đổi từ left/top sang transform trực tiếp, giới hạn trong ảnh. StudioMotion điều phối cleanup/route/media/Suspense; motion-effects giữ listener pointer/scroll. Tăng chữ phụ, chỉnh tracking, giữ Manrope/Newsreader và hai ảnh thật từ bản nguồn trước. Khối kết nối xanh tối toàn chiều ngang có đường cong theo cuộn, nội dung nút magnetic; mobile/reduced-motion có fallback. Các ký tự mũi tên trang trí bị lỗi fallback trên browser QA được gỡ khỏi các phần vừa sửa; thông tin/link có nhãn chữ.
+
+### Kiểm chứng
+
+- Local typecheck/source+links/plan/diff whitespace PASS. Static QA export build PASS, chỉ dùng snapshot public, không nối hoặc ghi DB.
+- Browser QA thực tế: desktop 1348px; light/dark; pointer label; focus dự án/kết nối; Enter lời chào báo đúng status. Khung iframe 360/768px có inner clientWidth/scrollWidth 345/345 và 753/753. Đây là kiểm bố cục hẹp, không là điện thoại/touch thật.
+- Tràn ngang do nền cong dùng viewport width đã tái hiện và sửa sang container width; desktop clientWidth/scrollWidth cuối 1348/1348.
+- [CI 45600754205](https://github.com/quangson2809/son-space/actions/runs/45600754205) completed/success, đúng runtime commit.
+- Deployment **dpl_AJmSkeajT4opHgkda8xy1M8JCVS1**, [Preview](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-jve15uni5-quangson2809s-projects.vercel.app/admin), READY, target null, lấy GitHub source đúng commit. Clean npm ci, schema snapshot no-diff, Next build và HTTP read-only PASS.
+- [Receipt](../04-architecture/evidence/visual-applied-verification.json): bảy trang thật 200, tám URL đã gỡ/guest preview 404; published profile/project/post, Facebook/LinkedIn, asset FIDO, personalMedia và localFonts PASS theo bộ kiểm hiện có.
+
+Không đổi package/lockfile/schema/provider, không ghi CMS/fixture, không thay protection hoặc phát hành Production. Không suy snapshot QA thành browser/editor trên deployment. OS reduced-motion, touch thật, editor/clipboard, Web Vitals và UAT còn NOT_RUN; các cổng phục hồi/ra mắt giữ nguyên. Browser bị mất khi môi trường được khởi động lại ở cuối phiên; phần bàn giao tiếp tục qua GitHub/Vercel, không chạy lại kiểm đã có đủ bằng chứng.

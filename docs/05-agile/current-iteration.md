@@ -6,10 +6,10 @@ Sơn yêu cầu lấy thông tin thật, đưa lên trang rồi loại bỏ ph�
 
 Hồ sơ Quang Sơn và FIDO đã cập nhật qua native Payload trên DB Preview. LinkedIn ẩn, Facebook dùng URL được cung cấp. Hai bài mẫu và ba dự án mẫu được xóa theo manifest có guard; bài thật 9, hai versions và tài khoản được giữ. Banner, hai route thử và seeder cũ được gỡ; giữ Studio/motion và bổ sung ảnh giao diện FIDO.
 
-URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. Hai ảnh chân dung Sơn gửi còn chờ xử lý vì môi trường tệp không sử dụng được; đây là phần chưa hoàn tất, không phải thiếu quyền dùng ảnh.
+URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. Hai ảnh thật đã tích hợp trong registry; website dùng Manrope/Newsreader local và motion cấu hình riêng. ProjectCard được Home/danh sách dùng chung; khối kết nối tối có đường cong và phản hồi theo chuột.
 
-E-REAL-CONTENT-10 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/real-content-verification.json) giữ nguồn/bản chạy/check cụ thể. Web deploy thường lệ chỉ đọc DB, các bộ fixture giữ để kiểm riêng khi có nhu cầu.
+E-VISUAL-APPLIED-11 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/visual-applied-verification.json) giữ source/Preview/CI/HTTP và phạm vi browser QA mới. E-REAL-CONTENT-10 giữ bằng chứng thao tác CMS lịch sử. Web deploy thường lệ chỉ đọc DB, các bộ fixture giữ để kiểm riêng khi có nhu cầu.
 
 ## Tiếp theo
 
-Hoàn tất ảnh chân dung từ hai tệp đã có khi môi trường trở lại; kiểm trực tiếp candidate ở 360/768/1280px, hover/phím/lời chào/theme/reduced-motion và lấy phản hồi cảm xúc của Sơn. Không nhận HTTP/SSR là browser/UAT hoặc đã nghiệm thu visual. [Readiness](v1-launch-readiness.md) giữ cổng editor/mobile/performance/recovery/Production; VIS-01 vẫn Forecast, story status chỉ ở [backlog](product-backlog.md).
+Component thật đã kiểm trên browser QA dùng snapshot public: desktop 1348px, khung 360/768px, pointer, focus, lời chào bằng Enter và light/dark. Tiếp theo kiểm trên candidate có quyền xem, thiết bị mobile thật, thay reduced-motion hệ điều hành, editor/clipboard và lấy phản hồi cảm xúc của Sơn. Không nhận HTTP/SSR là browser/UAT hoặc đã nghiệm thu visual. [Readiness](v1-launch-readiness.md) giữ cổng editor/mobile/performance/recovery/Production; VIS-01 vẫn Forecast, story status chỉ ở [backlog](product-backlog.md).
