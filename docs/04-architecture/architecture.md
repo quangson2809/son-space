@@ -23,7 +23,7 @@ flowchart TD
     CMS --> Media["Kho media theo chính sách"]
 ```
 
-Next.js/Payload/PostgreSQL đã được Sơn chọn để kiểm chứng; Supabase PostgreSQL cho DB thử và GitHub Actions cũng đã chọn. CMS/DB dev đã tích hợp; chưa có bằng chứng vận hành Production. Chi tiết tại [technology stack](technology-stack.md). PW-15 phải chứng minh lát đầu và cập nhật ADR trước tích hợp nền chính.
+Next.js/Payload/PostgreSQL đã được Sơn chọn để kiểm chứng; Supabase PostgreSQL cho DB thử và GitHub Actions cũng đã chọn. CMS/DB dev đã tích hợp; chưa có bằng chứng vận hành Production. Chi tiết tại [technology stack](technology-stack.md). Sơn giao tiếp tục tích hợp bước 1–5 trong khi hoãn browser PW-15; không tự đổi ADR thành Accepted hoặc đánh dấu UAT đã qua.
 
 ## Ranh giới và trách nhiệm
 

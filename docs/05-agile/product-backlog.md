@@ -13,25 +13,25 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-34 | IA, màn hình, wireframe, UI/motion cho lát gần | Enabler | Now | Review | PW-33; chưa có UAT |
 | PW-35 | Kiến trúc, stack đề xuất, data/API và ADR | Enabler | Now | Review | PW-33; quyết định tích hợp qua PW-15 |
 | PW-36 | Test intent, deploy/backup/maintenance và cổng chất lượng | Enabler | Now | Review | PW-35; chưa diễn tập vận hành |
-| PW-15 | Spike cơ chế soạn/lưu/preview/publish/quyền và chốt giải pháp | Enabler | Now | In Progress | PW-02A; thiết kế đề xuất PW-34/35 là đầu vào thử |
-| PW-02B | Có check tự động, preview từ Git và thử rollback code | Enabler | Now | Refinement | PW-02A; quyền môi trường, stack sau spike |
-| PW-16A | Tạo và định dạng bài qua cơ chế đã chọn | Story | Now | Refinement | PW-15 |
-| PW-16B | Lưu bền và mở lại bản nháp | Story | Now | Refinement | PW-16A |
-| PW-32 | Quyền ghi và bảo vệ nháp trên mọi bề mặt | Story | Now | Refinement | PW-15; đi cùng lát đọc/ghi |
-| PW-07 | Preview/trang đọc dùng mẫu chung từ dữ liệu đã lưu | Story | Now | Refinement | PW-16B, PW-32; chia phần private/public khi chọn lát |
-| PW-16C | Xuất bản/cập nhật bản public có chủ đích | Story | Next | Refinement | PW-07, PW-32 |
-| PW-11 | List/search phản ánh nội dung công khai | Story | Next | Refinement | PW-16C |
+| PW-15 | Spike cơ chế soạn/lưu/preview/publish/quyền và chốt giải pháp | Enabler | Now | Review | PW-02A; thiết kế đề xuất PW-34/35 là đầu vào thử |
+| PW-02B | Có check tự động, preview từ Git và thử rollback code | Enabler | Now | Review | PW-02A; quyền môi trường, stack sau spike |
+| PW-16A | Tạo và định dạng bài qua cơ chế đã chọn | Story | Now | Review | PW-15 |
+| PW-16B | Lưu bền và mở lại bản nháp | Story | Now | Review | PW-16A |
+| PW-32 | Quyền ghi và bảo vệ nháp trên mọi bề mặt | Story | Now | Review | PW-15; đi cùng lát đọc/ghi |
+| PW-07 | Preview/trang đọc dùng mẫu chung từ dữ liệu đã lưu | Story | Now | Review | PW-16B, PW-32; chia phần private/public khi chọn lát |
+| PW-16C | Xuất bản/cập nhật bản public có chủ đích | Story | Next | Review | PW-07, PW-32 |
+| PW-11 | List/search phản ánh nội dung công khai | Story | Next | Review | PW-16C |
 | PW-37 | Dán nội dung Word/Notion/CMS và tiếp tục biên tập theo cấu trúc hỗ trợ | Story | Chưa xếp | Refinement | PW-16A; baseline/chuyển đổi theo ADR 0004 |
 | PW-38 | Nhập file Word .docx vào luồng biên tập chung | Story | Chưa xếp | Refinement | PW-16B, PW-32; ADR 0004; D-21 tài nguyên media |
 | PW-39 | Nhập Notion API block qua kết nối nội bộ chỉ đọc, rà soát và lưu nháp mới | Story | Chưa xếp | Refinement | PW-16B, PW-32; ADR 0004; cần workspace/trang thử có quyền khi test live |
 | PW-01 | Chọn phạm vi, capacity và lịch kỳ gần | Enabler | Now | Refinement | Sơn/người làm; không chặn task chuẩn bị độc lập |
-| PW-13 | Hồ sơ/giới thiệu đúng vai trò và thông tin cho phép | Story | Next | Refinement | D-04; template dùng fixture |
-| PW-04 | Dự án đã làm/đang làm có đóng góp và bằng chứng | Story | Next | Refinement | D-04; dữ liệu/credit thật |
-| PW-03 | Trang chủ/điều hướng dẫn đến nội dung và năng lực | Story | Next | Refinement | PW-07, PW-13, PW-04 |
+| PW-13 | Hồ sơ/giới thiệu đúng vai trò và thông tin cho phép | Story | Next | Review | D-04; template dùng fixture |
+| PW-04 | Dự án đã làm/đang làm có đóng góp và bằng chứng | Story | Next | Review | D-04; dữ liệu/credit thật |
+| PW-03 | Trang chủ/điều hướng dẫn đến nội dung và năng lực | Story | Next | Review | PW-07, PW-13, PW-04 |
 | PW-31 | Video có nguồn, ngữ cảnh và fallback dùng được | Story | Next | Refinement | D-19/D-21 khi cần media |
-| PW-05 | Kênh kết nối được chọn hoạt động đúng mô tả | Story | Next | Refinement | D-05/D-04 |
+| PW-05 | Kênh kết nối được chọn hoạt động đúng mô tả | Story | Next | Review | D-05/D-04 |
 | PW-09 | Có đường đọc tiếp đúng ngữ cảnh | Story | Next | Refinement | PW-07, PW-04; cần quan hệ nội dung thật |
-| PW-18 | Theme/reduced motion nhất quán ở phần UI ảnh hưởng | Story | Next | Refinement | Thiết kế UI; thực hiện theo từng lát |
+| PW-18 | Theme/reduced motion nhất quán ở phần UI ảnh hưởng | Story | Next | Review | Thiết kế UI; thực hiện theo từng lát |
 | PW-19 | Chạm/bàn phím/focus dùng được ở luồng chính | Story | Next | Refinement | UI của lát tương ứng; không đợi cuối dự án |
 | PW-20 | Có đo hiệu năng và xử lý cản trở được phát hiện | Enabler | Next | Refinement | PW-02B và bản tích hợp để đo |
 | PW-21 | Diễn tập rollback code và restore DB/media | Enabler | Next | Refinement | PW-02B, PW-15; D-08/21/23 |
@@ -54,7 +54,7 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-02 | Nguồn và release; gồm PW-02A/PW-02B | Epic | Nền | Epic | Epic chưa Done |
 | PW-16 | Biên tập; gồm PW-16A/B/C/D | Epic | Nội dung | Epic | Không kéo nguyên epic vào Sprint |
 
-Bằng chứng lịch sử và thay đổi mới ở [delivery register](delivery-register.md). Review nghĩa là có đầu ra để xem, không phải đã được Sơn duyệt. PW-15 In Progress: đang kiểm chứng trên DB dev/Vercel Preview theo ủy quyền; kết quả và phần chưa đạt ở E-PW15-DB-01. Chưa Done và chưa kích hoạt S01.
+Bằng chứng lịch sử và thay đổi mới ở [delivery register](delivery-register.md). Review nghĩa là có đầu ra để xem, không phải đã được Sơn duyệt. Theo chỉ dẫn triển khai bước 1–5 ngày 25/11/2026, các đầu ra source/CMS/template có thể review đã chuyển Review. Bằng chứng hiện hành ở E-V1-IMPLEMENT-05; PW-15 còn thiếu browser/editor và đánh giá thao tác; PW-02B còn thiếu diễn tập rollback code. Hồ sơ/dự án/liên hệ cần nội dung thật được phép công khai; theme cần kiểm browser. Không hàng nào được tự ghi Done thay UAT; S01 chưa Active. Phần còn lại được giữ tại [điểm dừng bước 6](v1-launch-handoff.md).
 
 ## Làm rõ ngày 22/11/2026 — Nguồn nhập nội dung
 

@@ -283,3 +283,68 @@ Kiểm lúc khoảng **00:07 ngày 25/11/2026 (Asia/Saigon)** qua quyền xem Ve
 Browser automation BLOCKED: kết nối loopback tới DevTools Edge bị EACCES, sau đó workspace Windows unavailable. Tiếp tục bằng GitHub/Vercel/Supabase; không cài thêm package để đổi môi trường. HTTP/SSR và kiểm JSON không thay thao tác browser/editor/mobile/clipboard/lỗi lưu UI hoặc đánh giá sự dễ dùng của Sơn. Báo đã tạo post chỉ xác nhận bước người dùng đã nêu, không suy các bước khác đã thử.
 
 [Checklist editor](../04-architecture/pw-15-editor-check.md) và README trỏ Preview hiện hành. PW-15 giữ In Progress, ADR Selected for PW-15; S01 chưa Active. Phần còn lại là kiểm browser/lỗi UI/clipboard và đánh giá thao tác; full restore DB/media tiếp tục theo PW-21. Không tạo DB mới, nâng gói, thay Production, đổi quyền truy cập hoặc merge PR.
+
+## E-V1-IMPLEMENT-05 — Tích hợp bước 1–5, dừng trước chuẩn bị ra mắt V1, 25/11/2026
+
+### Phạm vi và nguồn chuẩn
+
+Sơn giao làm liên tục các bước 1–5 và dừng khi bước sang **6 — chuẩn bị ra mắt V1**; browser/editor/mobile/clipboard đã được tạm hoãn. Đợt này là task trực tiếp, không tự kích hoạt S01 hoặc ghi lịch/capacity. Đọc source đầu vào **d7720fd49ed8c58e33dd51e577294518d05702e1**, requirements/use cases/screens, architecture/data/API, working agreement và rules. Dùng stack/provider đã chọn; không mở lại quyết định hoặc thêm package.
+
+Commit tích hợp **0df8261ce3714b47e376d0ace758a4ac6eb66470** đưa Next/React/Payload từ spikes/pw15 về root; giữ 13 trang cũ tại prototype, cập nhật checker/CI/lockfile/config cùng đợt. Không rewrite lịch sử hoặc merge PR. Các sửa tiếp theo **1b5073e**, **66517e4**, **cfb263b**, **5e34d50** và **b5c112e** giữ lỗi và cách sửa trong lịch sử. Runtime bàn giao cuối là **b5c112e8e941aa4ded309e64167a4c6a78716d43**; các commit chỉ tài liệu sau đó không đổi runtime.
+
+### Đầu ra các bước 1–5
+
+- Native Posts/Projects và global Hồ sơ và liên hệ, draft/version/auth/access dùng cơ chế Payload. Owner đã có, không bootstrap lại.
+- Preview riêng kiểm phiên trước đọc; shared renderer, public giữ revision cũ khi có nháp sửa; slug giữ sau publish. Ngày publish/cập nhật public do server quản lý.
+- Danh sách/tìm kiếm tiếng Việt có/không dấu và phân trang chỉ đọc published. Index dẫn xuất searchText không trả qua API public; server context riêng cho query, không lấy context từ request REST.
+- Homepage, trang đọc, dự án/case study, giới thiệu, liên hệ, điều hướng và theme hệ thống/sáng/tối. CSS có responsive/focus/reduced motion; chưa nhận đã qua browser.
+- Nội dung lấy từ CMS đã publish. Không seed tiểu sử, thành tích, project hoặc email quản trị làm kênh liên hệ. Hồ sơ/dự án/liên hệ chưa có dữ liệu public thì hiện empty state thật; việc duyệt nội dung tiếp tục ở bước 6.
+- Native migration **20261124_173558_v1_content** thêm 12 bảng và các cột/index/FK; RLS/revoke cho bảng mới. Bảng cũ/nội dung không bị drop; không chạy down/reset/fresh. Ngày bài cũ backfill từ published versions có thật, index tìm kiếm từ nội dung có sẵn.
+
+### Vấn đề phát hiện và xử lý, không bỏ hồi quy
+
+1. Deployment **dpl_F73qQEL69VCMA7DdM1FfivEdCanq** tại 0df8261 đã áp dụng migration, nhưng V1 test FAIL vì Payload không cho query searchText khi field read access luôn false. **1b5073e** cho Local API context riêng quyền query field, giữ overrideAccess=false/draft=false/select public; REST giả mạo context vẫn bị từ chối.
+2. Deployment **dpl_2dkvgE916YTdYccURvqyK3GoWFvc** tại 1b5073e qua server nhưng HTTP FAIL: nháp trả 200 vì loading chung bắt đầu streaming trước notFound. **66517e4** giới hạn Suspense/loading vào phần kết quả danh sách, giữ route chi tiết/preview trả đúng 404 trước streaming. Đồng thời giữ regression URL tiếng Việt/khoảng trắng/literal percent.
+3. Kiểm DB sau test phát hiện global fixture còn sót: native global không trả ID như collection, nên finally kiểm ID không chạy. **cfb263b** dọn bằng nhãn UUID riêng khi bảng ban đầu rỗng, xác nhận global/versions về rỗng; không sửa/xóa hồ sơ owner để thử. Các lượt còn fixture hoặc bỏ qua global không được tính là đã kiểm đầy đủ global.
+4. Kết nối Supabase connector chỉ đọc, trả permission denied khi thử DML dọn fixture; không đổi grants. Dùng app role hiện có qua job Preview riêng. Vercel ưu tiên vercel.json trong source nên buildCommand override không chạy preflight; không nhận deployment **dpl_GZV5caCBW3RLseStyqFDSXtwWfiy** là đã sửa fixture.
+5. **5e34d50/b5c112e** lưu script sửa và vercel.fixture-repair.json riêng. Job **dpl_CgLKzZP6wWwmwjdMDAjYDhmGsj5S** READY, target null, receipt: xóa đúng một hồ sơ mẫu và ba version. Guard so ID/tên/giới thiệu/thời điểm tạo; SQL transaction rollback khi không khớp. Không chạm owner/bài thật. Job chọn config riêng được ghi rõ dirty=true so với root config, không phải website bàn giao.
+6. Môi trường Linux ngắt kết nối rồi khởi động thất bại; tiếp tục qua GitHub/Vercel/Supabase. Không dùng lỗi môi trường để nhận thiếu kiểm đã đạt. Source được đọc theo SHA, cập nhật ref có lease, không ghi đè thay đổi khác.
+
+### Preview và kiểm tự động cuối
+
+[Website Preview](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/admin), deployment **dpl_4LjpQTCDGiuR515V1DbSG9tKh2rF**, **READY**, target null, metadata Git **b5c112e8e941aa4ded309e64167a4c6a78716d43**, dirty=false. Đóng gói runtime từ source đã lưu trong Git; không dùng job receipt làm bản demo.
+
+[CI runtime — run 45463996959](https://github.com/quangson2809/son-space/actions/runs/45463996959) completed/success: clean npm ci, source/link/plan, typecheck/audit và prototype check/build. DB/HTTP chạy riêng ở Vercel, không ghi CI đã chạy browser hoặc DB. Dependency audit 5 moderate, 0 high/critical; không nhận moderate đã được vá hoặc toàn bộ security review đã xong.
+
+Build Vercel chạy clean npm ci → verify:preview → build → verify:http; các cổng thực tế:
+
+| Phần kiểm | Kết quả / giới hạn |
+|---|---|
+| Type và rich text | Typecheck PASS; HTML→Lexical→React cho tám nhóm định dạng, code escaping PASS; không thay clipboard/editor browser |
+| Schema/migration | Native snapshot no-diff PASS; migration đã journal, chạy lại không tạo schema mới |
+| Nền server | **14 nhóm PASS**: role/TLS/upstream, negative CA/hostname, bootstrap/login fixture, draft/access/versions/write, publish/republish, disk export/checksum/restore public+draft và invariant bài/versions có sẵn |
+| V1 server | **6 nhóm PASS**, có global thật được chạy: nháp thiếu trường không publish; tìm không dấu chỉ public; slug/ngày/republish/phân trang; project/evidence URL; global profile/link/draft/versions; bảo toàn dữ liệu/dọn fixture |
+| Next production HTTP/SSR | **16 nhóm PASS**, gồm REST/cookie/preview/publish, slug/URL/404, search/context giả, dự án và global profile/contact trên REST/SSR; không có nhánh global bị bỏ qua trong lượt cuối |
+| Browser/UAT | **NOT_RUN** theo chỉ dẫn tạm hoãn; không nhận HTTP/SSR thành thao tác người dùng đã đạt |
+
+[Receipt kiểm chứng](../04-architecture/evidence/v1-verification.json) giữ các JSON PASS nguyên phạm vi và kiểm URL cuối; không có cookie/token/credential hoặc body riêng tư. Local trước khi mất môi trường có type/source/plan/prototype check/build PASS; dependency local dùng lại từ workspace nên không nhận là clean npm ci. CI/Vercel là bằng chứng clean install chính.
+
+### Kiểm URL thật và bảo toàn dữ liệu
+
+Kiểm lại lúc **08:51:07 25/11/26 (Asia/Saigon)** qua connector Vercel có quyền xem; không dùng browser và không lưu share token:
+
+- /, /bai-viet, tìm q=sinh+vien, không kết quả, /du-an, /ve-son, /lien-he đều **200**, đúng bài/empty state dự kiến, không còn fixture.
+- [Bài thật](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20) **200**, đúng title. Slug Unicode/khoảng trắng cuối được giữ nguyên, không tự sửa dữ liệu để lookup.
+- /xem-truoc/9 không có cookie CMS **404**, không có title bài. /SOURCE.json **404**. /admin **200** không được tính là đã login/thử editor.
+- /api/globals/site-profile?draft=true từ khách **200** nhưng không có dữ liệu mẫu/private; quyền nháp và versions còn có native/HTTP tests riêng.
+- /health **200**, database=connected, tls=verify-full, upstreamTLS=true, no-store/noindex. Trang public/preview giữ noindex/nofollow và no public cache; không coi noindex thay quyền.
+
+DB cuối: **posts=1, users=1, _posts_v=2; projects/_projects_v/site_profile/_site_profile_v đều 0**. Fingerprint nội dung post ID 9 trên title/slug/excerpt/body/status trước/sau migration và cuối cùng **233ded1e7db75cd7c33c62d80217bbd2**, không đổi. Đây là fingerprint phần nội dung; whole-row fingerprint cũ không so trực tiếp sau thêm cột. Mốc public backfill **2026-11-24T16:41:15.137Z**; không dùng ngày sửa nháp. Journal có initial_cms và v1_content; **22 bảng app-owned, 0 bảng thiếu RLS**.
+
+Trước migration đã lưu checkpoint riêng bài thật và hai versions trong posts-before-v1-migration.json; không đưa body riêng tư vào Git. Checkpoint này không phải full DB/media backup hoặc diễn tập phục hồi sang môi trường biệt lập.
+
+### Điểm dừng và phần chưa nhận hoàn tất
+
+Đầu ra source bước 1–5 chuyển Review trong backlog, không tự ghi Done. [Bàn giao bước 6](v1-launch-handoff.md) giữ nội dung thật/kênh được phép public, browser/editor/mobile/clipboard/UAT, hiệu năng/metadata, phục hồi đầy đủ/rollback code, vận hành và quyết định ra mắt. Word/Notion importer, media/video provider và email recovery chưa được triển khai trong đợt này; không tự mở rộng phạm vi.
+
+**Dừng khi bước sang 6 — chuẩn bị ra mắt V1.** Không merge PR, mở index, đổi Production/env/alias, tạo DB/provider mới hoặc ghi Sơn đã nghiệm thu.

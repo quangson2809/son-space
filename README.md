@@ -39,6 +39,10 @@ npm run verify:preview chỉ chạy với DB dev son-space-dev và VERCEL_ENV=pr
 
 Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu hình phát hành Production. Không chạy down/reset/fresh trên dữ liệu thật hoặc bootstrap lại owner đã tồn tại. Không thêm DB/provider/package ngoài phạm vi đã giao.
 
+## Bản bàn giao tại bước 6
+
+[Website Preview](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **b5c112e8e941aa4ded309e64167a4c6a78716d43**; head tài liệu có thể mới hơn runtime. [Điểm dừng bước 6](docs/05-agile/v1-launch-handoff.md) và E-V1-IMPLEMENT-05 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+
 ## Quản trị nội dung
 
 - Posts: tạo bài, lưu nháp, xem trước rồi publish có chủ đích. Sửa nháp giữ bản public cũ.

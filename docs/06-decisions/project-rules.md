@@ -116,8 +116,8 @@ Bản bàn giao: diff/commit/preview nếu có
 |---|---|---|
 | Chỉ dẫn làm việc | AGENTS yêu cầu đọc rules và tự đối chiếu trước/trong/sau task | Có trong repo; cần thực sự đọc phiên bản đang làm |
 | Kiểm tra source/hồ sơ | JSON/JS/link/ID và consistency của requirement/backlog/traceability | Có npm run check và npm run check:plan, hiện chạy local |
-| Test chức năng/tích hợp/browser | Hành vi dữ liệu/quyền/luồng trên phần mềm | Viết/chạy theo phần triển khai; CMS chưa tồn tại để coi đã kiểm |
-| CI và bảo vệ nhánh | Tự chạy check, chặn merge khi required check không đạt | Chưa thiết lập; thuộc PW-02B, không tự nhận đã được bảo vệ |
+| Test chức năng/tích hợp/browser | Hành vi dữ liệu/quyền/luồng trên phần mềm | CMS có kiểm server/HTTP thật; browser/UAT được hoãn, xem delivery register |
+| CI và bảo vệ nhánh | Tự chạy check, chặn merge khi required check không đạt | Actions source/plan/types/audit đã chạy; chưa nhận required branch protection hoặc rollback code đã được kiểm |
 | Review nghiệp vụ/thao tác | Tính đúng của nhu cầu, sự dễ dùng, thông tin cá nhân được công khai | Cần đánh giá thật của Sơn/người phù hợp; máy kiểm không thay được |
 
 Một tệp rules không tự bảo đảm AI luôn làm đúng hoặc GitHub tự chặn vi phạm. Kiểm tự động chỉ bảo vệ điều đã được mã hóa; các rule về hiểu yêu cầu/thiết kế phải được review bằng căn cứ và kết quả thực tế.

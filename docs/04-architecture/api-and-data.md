@@ -1,6 +1,6 @@
 # Thiết kế dữ liệu và hợp đồng giao tiếp dự kiến
 
-**Mô hình đích đề xuất; bộ thử Users/Posts đã có schema/API trong spikes/pw15.** Bằng chứng và phần còn mở ở [PW-15](pw-15-experiment.md); không coi toàn bộ hợp đồng bên dưới đã triển khai. Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận. Nếu PW-15 chọn công cụ khác, giữ hợp đồng hành vi và thay chi tiết adapter.
+**Users/Posts/Projects/SiteProfile đã có schema/API ở src root; hợp đồng triển khai V1 được ghi cuối tài liệu.** Các mục media/import và những phần đích khác vẫn là đề xuất. Bằng chứng và phần còn mở ở [delivery register](../05-agile/delivery-register.md); không coi toàn bộ hợp đồng bên dưới đã triển khai. Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận.
 
 ## Mô hình logic
 
@@ -50,7 +50,7 @@ Nếu chọn Payload, ưu tiên Admin UI và API chuẩn; server website đọc 
 | Search | Truy vấn/projection nội dung công khai | Không chứa nháp/field admin; tìm tiếng Việt được thử trên dữ liệu đại diện |
 | Login/logout/current user | API auth chuẩn của CMS | Cookie/session bảo vệ phù hợp; không tự lưu credential trong client |
 | Bootstrap owner | Quy trình local/private trước mở quản trị ra Internet | Tạo chủ ban đầu, đóng khả năng tạo quản trị công khai và thử trực tiếp |
-| Projects/profile | Collection/global sau S01 | Quyền ghi như chủ nội dung, projection public có chọn trường |
+| Projects/profile | Collection projects / global site-profile chuẩn Payload, đã tích hợp | Quyền ghi như chủ nội dung, projection public có chọn trường |
 
 Với Payload, Local API phải xem rõ overrideAccess, user context, draft option và select/populate. Mặc định bỏ qua quyền phía server không được đi theo một đường nhận ID/slug từ người ngoài. Test cả REST và server-render, không chỉ ẩn Admin UI.
 
@@ -103,7 +103,7 @@ Quy tắc xóa/ẩn, đổi slug và giữ version là D-22; chưa làm chức n
 
 ## Ánh xạ đã triển khai trong PW-15
 
-/bai-viet/[slug] đọc chỉ published qua projection title/excerpt/body; /xem-truoc/[id] xác thực cookie Payload ở server trước đọc draft bằng user context và overrideAccess=false. Hai đường dùng Article/RichText chung, dynamic/no public cache; tài khoản không đi trong props của renderer. Admin preview dùng ID bài đã lưu. REST gốc Payload được kiểm trực tiếp bằng cookie; type dữ liệu sinh từ collections ở spikes/pw15/src/payload-types.ts. Những phần model đích khác trong tài liệu này vẫn là đề xuất/chưa triển khai.
+/bai-viet/[slug] đọc chỉ published qua projection title/excerpt/body; /xem-truoc/[id] xác thực cookie Payload ở server trước đọc draft bằng user context và overrideAccess=false. Hai đường dùng Article/RichText chung, dynamic/no public cache; tài khoản không đi trong props của renderer. Admin preview dùng ID bài đã lưu. REST gốc Payload được kiểm trực tiếp bằng cookie; type dữ liệu sinh từ collections/globals ở src/payload-types.ts. Phần bổ sung V1 bên dưới mô tả hiện trạng tiếp theo; media/import còn là thiết kế.
 
 ## Hợp đồng triển khai V1 — trước bước 6
 

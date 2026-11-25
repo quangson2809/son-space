@@ -1,0 +1,200 @@
+{
+  "verifiedAt": "2026-11-25T01:51:07.814Z",
+  "runtimeSource": "b5c112e8e941aa4ded309e64167a4c6a78716d43",
+  "deployment": {
+    "id": "dpl_4LjpQTCDGiuR515V1DbSG9tKh2rF",
+    "url": "https://son-personal-58e7vts6a-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null
+  },
+  "ci": {
+    "runId": 45463996959,
+    "conclusion": "success",
+    "scope": "Clean install, source/plan, typecheck, audit and preserved prototype build; DB/HTTP checked separately on Vercel"
+  },
+  "buildReceipts": [
+    {
+      "result": "PASS",
+      "scope": "Next production HTTP/SSR with native Payload auth and DB; excludes browser and UAT",
+      "checks": [
+        "http-first-register-denied",
+        "http-native-login-cookie",
+        "http-richtext-draft-created",
+        "http-private-preview-owner-only-no-store",
+        "http-published-renderer-escapes-code",
+        "http-unicode-whitespace-and-literal-percent-slug",
+        "http-draft-keeps-public-revision-and-denies-guest",
+        "http-republish-updates-public-page",
+        "http-duplicate-slug-rejected",
+        "http-incomplete-publish-rejected",
+        "http-invalid-session-save-denied-public-unchanged",
+        "http-ascii-missing-and-malformed-url",
+        "http-site-pages-search-empty-and-404",
+        "http-search-index-projection-and-context-forgery-denied",
+        "http-project-admin-preview-publish-and-private-working-copy",
+        "http-global-profile-contact-published-only-rest-and-ssr"
+      ],
+      "fixturesRemoved": true
+    },
+    {
+      "result": "PASS",
+      "scope": "V1 server integration; browser/editor UAT remains deferred",
+      "checks": [
+        "incomplete-draft-saves-but-cannot-publish",
+        "accent-insensitive-search-published-revision-only",
+        "stable-slug-server-dates-republish-and-pagination",
+        "project-draft-publish-public-snapshot-and-url-validation",
+        "global-profile-draft-private-published-links-and-versions",
+        "existing-owner-posts-unchanged-and-fixtures-removed"
+      ]
+    },
+    {
+      "result": "PASS",
+      "scope": "PW-15 server integration; includes one-article disk export/restore in the same approved DB; excludes browser, editor UAT, historical IDs/timestamps, full DB/media backup/restore",
+      "checks": [
+        "application-role-connection",
+        "upstream-tls-required",
+        "tls-rejects-missing-ca",
+        "tls-rejects-wrong-hostname",
+        "first-user-create-bypass-blocked",
+        "private-bootstrap-and-native-login",
+        "draft-save-and-reopen",
+        "anonymous-draft-versions-and-write-denied",
+        "public-keeps-published-revision",
+        "republish-updates-public-revision",
+        "article-json-file-export-and-checksum",
+        "article-restore-after-delete-preserves-public-and-draft",
+        "restored-draft-remains-private",
+        "existing-articles-and-versions-unchanged"
+      ],
+      "fixturesRemoved": true
+    },
+    {
+      "result": "PASS",
+      "scope": "Payload HTML-to-Lexical and React renderer compatibility; no browser or DB test",
+      "formats": [
+        "heading",
+        "bold",
+        "italic",
+        "inline-code",
+        "link",
+        "unordered-list",
+        "ordered-list",
+        "quote"
+      ],
+      "codeEscaped": true
+    }
+  ],
+  "schemaSnapshot": "PASS: no pending schema difference",
+  "liveHTTP": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/bai-viet",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/bai-viet?q=sinh+vien",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/bai-viet?q=v1-no-result-final",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/du-an",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/ve-son",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/lien-he",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/xem-truoc/9",
+      "status": 404,
+      "contentChecked": true,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/SOURCE.json",
+      "status": 404,
+      "contentChecked": false,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/api/globals/site-profile?draft=true",
+      "status": 200,
+      "contentChecked": true,
+      "cache": "public, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "contentChecked": false,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "robots": "noindex, nofollow"
+    }
+  ],
+  "health": {
+    "status": 200,
+    "database": "connected",
+    "tls": "verify-full",
+    "upstreamTLS": true
+  },
+  "database": {
+    "posts": 1,
+    "users": 1,
+    "postVersions": 2,
+    "projects": 0,
+    "projectVersions": 0,
+    "profiles": 0,
+    "profileVersions": 0,
+    "post9ContentFingerprint": "233ded1e7db75cd7c33c62d80217bbd2",
+    "appOwnedTables": 22,
+    "unprotectedTables": 0
+  },
+  "limits": [
+    "Browser/editor/mobile/clipboard NOT_RUN by user deferral",
+    "Not user acceptance or Production launch",
+    "One-article public/draft restore only; no full DB/media restore or code rollback rehearsal",
+    "No fabricated profile/project/contact content",
+    "Dependency audit retains five moderate advisories; zero high/critical at this source"
+  ]
+}

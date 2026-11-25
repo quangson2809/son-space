@@ -16,7 +16,7 @@ Ngày lập lại: 21/11/2026. Hồ sơ này liên kết từ nhu cầu đến t
 | Dữ liệu và giao tiếp giữa các phần? | [Data/API](04-architecture/api-and-data.md), [ADR](04-architecture/adr/README.md) |
 | Phát triển theo quy trình gì? | [SDLC](05-agile/sdlc-plan.md), [Agile](05-agile/agile-plan.md), [working agreement](05-agile/working-agreement.md) |
 | Làm việc gì, trạng thái nào? | [Product Backlog](05-agile/product-backlog.md) — nguồn duy nhất của trạng thái story |
-| Kỳ gần làm gì? | [S01](05-agile/sprints/S01.md), [S02](05-agile/sprints/S02.md), [roadmap](05-agile/roadmap.md) |
+| Kỳ gần làm gì? | [Task hiện hành](05-agile/current-iteration.md), [triển khai V1](05-agile/v1-execution.md), [điểm dừng bước 6](05-agile/v1-launch-handoff.md); [S01](05-agile/sprints/S01.md)/[S02](05-agile/sprints/S02.md) chưa Active |
 | Thử gì, đạt bằng cách nào? | [Test strategy](05-agile/test-strategy.md), [traceability](05-agile/traceability.json), [DoD](05-agile/definition-of-done.md) |
 | Đã chạy và kiểm chứng gì? | [Delivery register](05-agile/delivery-register.md); báo cáo lịch sử giữ nguyên ngày/phạm vi |
 | Deploy, backup, rollback, bảo trì? | [Runbook](04-architecture/deployment-and-operations.md), [release gate](05-agile/quality-and-release.md) |
@@ -31,4 +31,4 @@ Nghiên cứu ngày 20/11 và báo cáo phục hồi nguồn là chất liệu c
 
 ## Đợt chuẩn bị 23/11/2026
 
-[Luồng Git/review](../CONTRIBUTING.md), [task hiện tại](05-agile/current-iteration.md) và [hồ sơ lựa chọn công nghệ/quyền](04-architecture/technology-decision-brief.md). Công nghệ chờ Sơn quyết định trước tích hợp; chưa Active S01.
+[Luồng Git/review](../CONTRIBUTING.md), [task hiện tại](05-agile/current-iteration.md) và [hồ sơ lựa chọn công nghệ/quyền](04-architecture/technology-decision-brief.md). Sơn đã chọn stack/provider; đợt hiện hành tích hợp V1 theo chỉ dẫn trực tiếp và dừng khi sang bước 6. Chưa Active S01.

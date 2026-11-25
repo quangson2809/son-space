@@ -13,20 +13,23 @@
 ## Kiểm tra phần hiện có
 
 ```sh
+npm ci
 npm run check
 npm run check:plan
-npm run build:preview
+npm run typecheck
+npm run check:prototype
+npm run build:prototype
 ```
 
-Không cần dependency cho prototype. Build tạo dist từ danh sách tệp runtime cho phép; không đưa SOURCE.json, báo cáo kiểm tra, kế hoạch hoặc vercel.json trong src vào web. dist là đầu ra sinh lại, không commit.
+Runtime root dùng bộ dependency/lockfile đã khóa. Prototype được giữ tại prototype, có checker/build riêng và tạo prototype/dist từ danh sách runtime cho phép. Không đưa SOURCE.json hoặc tài liệu nội bộ vào web. .next và prototype/dist là đầu ra sinh lại, không commit. Với Preview dev đã cấu hình, npm run verify:preview kiểm migration/DB/quyền, npm run build tạo Next production build, npm run verify:http kiểm HTTP/SSR; xem README trước chạy các lệnh có fixture.
 
 UI thay đổi phải thử trực tiếp; kiểm source, browser, CI và UAT là các loại bằng chứng khác nhau. Chưa có CI run thì không báo CI xanh. Khôi phục code không thay backup nội dung DB/media.
 
 ## Ranh giới kiến trúc khi chuyển nền
 
-Hiện chỉ src là prototype. Cấu trúc đích nằm trong [kiến trúc](docs/04-architecture/architecture.md); chưa tạo các thư mục module rỗng hoặc cài framework để minh họa kế hoạch.
+Runtime Next/React/Payload hiện ở root src; prototype cũ nằm trong prototype/src. [Kiến trúc](docs/04-architecture/architecture.md) phân biệt phần đã triển khai với media/import/vận hành còn đề xuất.
 
-Nếu Sơn chọn phương án Next.js/Payload: route đảm nhiệm điều phối; CMS giữ collections, validation và access; server giữ truy vấn có kiểm quyền; component hiển thị nhận dữ liệu phù hợp; importer chuyển nguồn về mô hình chung. Không tạo backend/auth song song với CMS khi không có lý do.
+Với Next.js/Payload đã được Sơn chọn: route đảm nhiệm điều phối; CMS giữ collections, validation và access; server giữ truy vấn có kiểm quyền; component hiển thị nhận dữ liệu phù hợp; importer chuyển nguồn về mô hình chung. Không tạo backend/auth song song với CMS khi không có lý do.
 
 Chốt công nghệ trước cài/tích hợp theo [hồ sơ lựa chọn](docs/04-architecture/technology-decision-brief.md). Version/lockfile, schema, checker và cấu hình deploy phải đổi cùng PR chuyển nền.
 

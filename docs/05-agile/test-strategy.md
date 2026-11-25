@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử theo rủi ro
 
-Baseline 3.0. Các kịch bản bên dưới là **test intent**, không tự là kết quả đã chạy. Prototype có check/check:plan/build; spike PW-15 có CI clean install/typecheck/audit, kiểm server/DB và Next production HTTP/SSR trên Vercel Preview. Kết quả theo source/deployment và giới hạn browser/UAT/restore nằm tại [delivery register](delivery-register.md).
+Baseline 3.0. Các kịch bản bên dưới là **test intent**, không tự là kết quả đã chạy. Runtime Next/Payload đã tích hợp ở root; CI có clean install/source/plan/typecheck/audit và kiểm/build prototype được giữ riêng. Kiểm server/DB và Next production HTTP/SSR chạy trên Vercel Preview. Kết quả theo source/deployment và giới hạn browser/UAT/restore nằm tại [delivery register](delivery-register.md).
 
 ## Mức và môi trường
 
@@ -64,3 +64,11 @@ Sơn xác nhận thao tác và nội dung; nếu chưa thử thì ghi chưa UAT.
 Hồi quy URL bài gồm tiếng Việt/khoảng trắng/literal percent, ASCII, không tồn tại và mã hóa lỗi; không đổi slug hoặc tiêu chí publish để vượt test. HTTP bổ sung slug trùng/thiếu title và phiên không hợp lệ không lưu được, không nhận các kiểm này là lỗi UI/hết phiên đã được thử trong browser.
 
 T-10 hiện chỉ có phép thử một bài fixture: tệp JSON/checksum, xóa rồi phục hồi public + draft qua Payload trong cùng DB, kiểm quyền và fingerprint dữ liệu có sẵn. Chưa là diễn tập toàn DB/versions/media sang kho khác; giữ nguyên test intent PW-21. Không đổi tiêu chí browser/mobile/clipboard/UAT vì workspace unavailable.
+
+## Phạm vi kiểm bổ sung V1, chưa thay nghiệm thu
+
+scripts/v1-integration.ts kiểm nháp chưa đủ trường không publish, tìm không dấu chỉ bản công khai, slug và ngày do server giữ, republish/phân trang; dự án/bằng chứng; global hồ sơ/kênh công khai, nháp và versions. scripts/http-smoke.ts kiểm thêm route/list/search/404, search index/context giả, project preview/publish và global trên REST/SSR.
+
+Global không được giả định trả ID như collection: fixture dùng nhãn UUID riêng, chỉ ghi khi bảng ban đầu rỗng; finally dọn đúng nhãn và xác nhận global/versions về rỗng. Nếu đã có hồ sơ owner thì không sửa hồ sơ thật để thử. Lần bỏ qua global không được ghi là đã kiểm global. Lỗi fixture cũ và job sửa có guard được ghi tại E-V1-IMPLEMENT-05.
+
+Loading chỉ bao phần danh sách có thể streaming; route chi tiết/preview phải xác định quyền/tồn tại trước trả status. Giữ hồi quy nháp/URL không tồn tại phải 404. Browser/editor/mobile/clipboard NOT_RUN theo chỉ dẫn tạm hoãn; T-14/15/16 chưa được nhận PASS từ phép thử rich text fixture.

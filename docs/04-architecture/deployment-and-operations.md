@@ -1,6 +1,6 @@
 # Triển khai, vận hành và bảo trì
 
-Runbook cho sản phẩm đích; rollback code/full DB restore/media **chưa được diễn tập**. Prototype vẫn được giữ; bộ thử Next/Payload đã có migration/DB thật và Preview. Lệnh hiện có ở [PW-15 README](../../spikes/pw15/README.md), kết quả ở [delivery register](../05-agile/delivery-register.md); không nhận toàn bộ runbook đích đã vận hành.
+Runbook cho sản phẩm đích; rollback code/full DB restore/media **chưa được diễn tập**. Prototype được giữ tại prototype; runtime Next/Payload ở root đã có migration/DB thật và Preview. Lệnh hiện có ở [README](../../README.md), kết quả ở [delivery register](../05-agile/delivery-register.md); không nhận toàn bộ runbook đích đã vận hành.
 
 ## Môi trường và quyền
 
@@ -32,7 +32,7 @@ Tên biến chính xác nằm trong env example khi triển khai; bảng này kh
 4. Review diff/kết quả, kiểm nội dung và cấu hình môi trường.
 5. Thực hiện release đã chọn; kiểm public như khách; ghi commit/deployment/migration và cách quay lại.
 
-Lần audit ban đầu chưa có workflow. Hiện GitHub Actions đã kiểm source/plan/build prototype và clean install/typecheck spike với quyền contents: read, không DB secret. Phép kiểm DB chạy riêng trên Vercel Preview của bộ thử bằng credential dev; không cho fork/PR không tin cậy dùng secret và không nối DB production. Không suy có workflow là required branch protection đã được bật.
+Lần audit ban đầu chưa có workflow. Hiện GitHub Actions đã kiểm root source/plan, build prototype và clean install/typecheck/audit ứng dụng với quyền contents: read, không DB secret. Phép kiểm DB chạy riêng trên Vercel Preview của bộ thử bằng credential dev; không cho fork/PR không tin cậy dùng secret và không nối DB production. Không suy có workflow là required branch protection đã được bật.
 
 ## Migration dữ liệu
 
