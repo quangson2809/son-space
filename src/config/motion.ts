@@ -1,7 +1,7 @@
 export const motionSettings = {
   ease: 'cubic-bezier(.22,1,.36,1)',
   feedback: { fast: 220, slow: 520 },
-  intro: { duration: 1100, contentDelay: 440 },
+  intro: { firstHold: 500, wordStep: 250, lastHold: 350, exitDuration: 800, contentOverlap: 520 },
   route: { duration: 900 },
   decor: { orbitDuration: 24000, traceDuration: 1400 },
   enter: { duration: 900, delays: [0, 60, 120, 180], distances: [36, 24, 18, 12] },
@@ -10,5 +10,16 @@ export const motionSettings = {
   parallax: { distance: 20, minimumWidth: 900 },
   curve: { minimumScale: 0.12, maximumScale: 1 },
   menu: { duration: 420, closeDuration: 280, stagger: 45 },
+  hero: { marqueeDuration: 26000 },
   greeting: { duration: 620 },
 } as const;
+
+// Cùng một timeline cho CSS mở màn và nhịp xuất hiện nội dung phía dưới.
+export function getIntroTimeline(wordCount: number) {
+  const count = Math.max(1, wordCount);
+  const { firstHold, wordStep, lastHold, exitDuration, contentOverlap } = motionSettings.intro;
+  const starts = Array.from({ length: count }, (_, index) => index ? firstHold + (index - 1) * wordStep : 0);
+  const exitDelay = starts[count - 1] + (count === 1 ? firstHold : lastHold);
+  const duration = exitDelay + exitDuration;
+  return { starts, exitDelay, duration, contentDelay: Math.max(0, duration - contentOverlap) };
+}

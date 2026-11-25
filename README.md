@@ -69,3 +69,5 @@ Email recovery, provider media, nhập Word/Notion và public launch chưa đư�
 [Nghiên cứu và cách áp dụng](docs/02-research/reference-motion-applied-20261125.md) đối chiếu video Dennis, typography, showcase, pointer/reveal/parallax và khối kết nối. [Hướng dẫn bảo trì](docs/03-design/presentation-maintenance.md) chỉ vị trí thay copy, ảnh, palette, font và cấu hình hiệu ứng; dữ liệu publish vẫn lấy từ CMS.
 
 Intro một lần/tab, curtain chuyển mục có nhãn đích 900ms, menu nổi/mobile và magnetic hai lớp theo [đánh giá video Contact](docs/02-research/contact-video-motion-20261125.md). Decor quỹ đạo chậm có pause; các thông số nằm trong motion.ts và nhãn ở site-presentation.ts. Không bổ sung thư viện hoặc đổi CMS.
+
+[Video Home mới](docs/02-research/home-intro-buttons-marquee-20261125.md) dẫn tới intro ba lời chào1900ms, tên chạy liên tục có pause, hover tên thương hiệu và MagneticLink dùng chung cho CTA tab/capsule/tròn. Tên vẫn từ profile CMS; lời chào/nhãn và thời gian có cấu hình riêng.

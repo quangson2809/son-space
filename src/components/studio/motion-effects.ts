@@ -13,7 +13,7 @@ export function connectPointerMotion(root: HTMLElement) {
     const fill = target.querySelector<HTMLElement>('[data-studio-fill]');
     let fillAnimation: Animation | null = null;
     let fillAtRest = true;
-    const content = target.querySelector<HTMLElement>('.studio-magnetic-content');
+    const content = target.querySelector<HTMLElement>('[data-studio-content]');
     let frame = 0;
     let latest: PointerEvent | null = null;
     function fillTo(inside: boolean) {

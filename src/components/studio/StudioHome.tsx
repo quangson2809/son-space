@@ -6,6 +6,8 @@ import { SiteImage } from '../media/SiteImage';
 import { ProjectCard } from './ProjectCard';
 import { StudioDecor } from './StudioDecor';
 import { StudioHello } from './StudioMotion';
+import { StudioMarquee } from './StudioMarquee';
+import { MagneticLink } from './MagneticLink';
 import './studio.css';
 
 type Props = {
@@ -18,13 +20,13 @@ const copy = sitePresentation.home;
 export function StudioHome({ profile, posts, projects }: Props) {
   return <main id="main-content" className="studio-home" data-visual-direction="studio">
     <section className="studio-hero" aria-labelledby="studio-name">
+      <h1 id="studio-name" className="sr-only">{profile?.name || sitePresentation.identity.fallbackName}</h1>
       <div className="studio-hero-copy">
-        <p className="studio-greeting" data-studio-enter="1"><span className="studio-spark" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28" fill="none"><path d="M14 2v24M2 14h24M5.5 5.5l17 17M5.5 22.5l17-17" stroke="currentColor" strokeWidth="1.5" /></svg></span>{copy.greeting}</p>
-        <div className="studio-title-mask"><h1 id="studio-name" data-studio-enter="0" data-studio-title>{profile?.name || sitePresentation.identity.fallbackName}<span className="studio-dot">.</span></h1></div>
+        <p className="studio-greeting" data-studio-enter="1"><span className="studio-spark" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28" fill="none"><path d="M14 2v24M2 14h24M5.5 5.5l17 17M5.5 22.5l17-17" stroke="currentColor" strokeWidth="1.5" /></svg></span><span>{copy.greeting} <strong>{profile?.name || sitePresentation.identity.fallbackName}.</strong></span></p>
         {profile?.headline && <p className="studio-role" data-studio-enter="2">{profile.headline}</p>}
         <div className="studio-intro" data-studio-enter="3">
           <p>{profile?.introduction}</p>
-          <a className="studio-text-link" href="/ve-son">{copy.aboutLink}</a>
+          <MagneticLink href="/ve-son" label={copy.aboutLink} shape="tab" tone="solid" />
         </div>
         <StudioHello />
       </div>
@@ -36,13 +38,14 @@ export function StudioHome({ profile, posts, projects }: Props) {
         <figcaption><svg className="studio-hand-line" aria-hidden="true" viewBox="0 0 48 48" width="48" height="48"><path d="M5 40Q42 42 34 7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>{copy.portraitNote}</figcaption>
         <span className="studio-portrait-stamp" aria-hidden="true">{copy.portraitStamp[0]}<br />{copy.portraitStamp[1]}</span>
       </figure>
+      <StudioMarquee name={profile?.name || sitePresentation.identity.fallbackName} />
       <a className="studio-scroll" href="#studio-work"><span aria-hidden="true">·</span>{copy.scroll}</a>
     </section>
 
     <section className="studio-work" id="studio-work" aria-labelledby="studio-work-heading">
       <header className="studio-section-head" data-studio-reveal>
         <div><p className="studio-margin-note">{copy.work.eyebrow}</p><h2 id="studio-work-heading">{copy.work.title}<br /><em>{copy.work.accent}</em></h2></div>
-        <div><p>{copy.work.introduction}</p><a className="studio-text-link" href="/du-an">{copy.work.all}</a></div>
+        <div><p>{copy.work.introduction}</p><MagneticLink href="/du-an" label={copy.work.all} /></div>
       </header>
       {projects.length ? <div className="studio-projects">{projects.map(project =>
         <ProjectCard project={project} key={project.id} />)}</div> : <p className="studio-empty">{copy.work.empty}</p>}
@@ -74,10 +77,7 @@ export function StudioHome({ profile, posts, projects }: Props) {
         <p className="studio-margin-note">{copy.contact.eyebrow}</p>
         <h2 id="studio-connect-heading">{copy.contact.title}<br /><em>{copy.contact.accent}</em></h2>
         <div className="studio-contact-line"><span aria-hidden="true" />
-          <a className="studio-contact-link" href="/lien-he" data-studio-magnetic>
-            <span className="studio-magnetic-surface" data-studio-surface aria-hidden="true"><span className="studio-magnetic-fill" data-studio-fill /></span>
-            <span className="studio-magnetic-content">{copy.contact.link}</span>
-          </a>
+          <MagneticLink href="/lien-he" label={copy.contact.link} shape="circle" tone="contact" />
         </div>
       </div>
     </section>

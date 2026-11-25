@@ -9,7 +9,7 @@ Giao diện Studio dùng các cấu hình tĩnh typed; nội dung thật tiếp 
 | Ảnh dự án | projectMedia trong cùng file | Dùng slug đã publish làm khóa; trang chủ và chi tiết dùng chung ProjectImage; không có ảnh thì không dựng minh họa giả |
 | Màu, font stack, khoảng lề | [tokens.css](../../src/styles/tokens.css) | Sửa token light/dark; kiểm tương phản và chiều rộng nhỏ |
 | File font/weight/display | [typography.css](../../src/styles/typography.css) và [nguồn font](../../public/fonts/README.md) | Thay file có quyền dùng; kiểm tiếng Việt; cập nhật @font-face và license |
-| Nhịp vào trang, reveal, biên pointer/parallax/curve, cỡ nhãn | [motion.ts](../../src/config/motion.ts) | Sửa giá trị; CSS nhận easing/thời gian từ StudioMotion |
+| Nhịp vào trang, chữ chạy, reveal, biên pointer/parallax/curve, cỡ nhãn | [motion.ts](../../src/config/motion.ts) | Nhịp intro được getIntroTimeline tính theo số lời chào; hero.marqueeDuration là vòng chữ. CSS nhận token từ MotionHead/StudioMotion/component |
 | Bố cục home | StudioHome/studio.css | Chỉ bố cục; không nhét URL/ảnh hoặc nội dung CMS vào template |
 
 ## Thay một ảnh
@@ -41,12 +41,17 @@ Khối kết nối có palette contact riêng trong tokens.css; phần nền r�
 
 ## Intro, chuyển mục và decor
 
-- MotionHead đặt script classic và token trong head; MotionChrome giữ intro một lần/tab và curtain riêng có nhãn trang đích. Đổi nhãn tại sitePresentation.motion/navigation; đổi nhịp tại motion.intro/route. Giữ curtain tới transition.finished; không ẩn tại ready vì snapshot mới còn sống. Không đưa trạng thái tải hoặc dữ liệu CMS vào màn intro.
+- MotionHead đặt script classic và token trong head; MotionChrome giữ intro một lần/tab và curtain riêng có nhãn trang đích. Đổi lời chào tại sitePresentation.motion.introWords (ít nhất một chuỗi); đổi firstHold/wordStep/lastHold/exitDuration/contentOverlap tại motion.intro. getIntroTimeline dùng chung cho CSS và nhịp nội dung; animationend/pagehide dọn intro. Route duration riêng; giữ route curtain tới transition.finished, không ẩn tại ready vì snapshot mới còn sống. Không đưa trạng thái tải hoặc dữ liệu CMS vào màn intro.
 - StudioDecor là đồ họa nguyên gốc, chu kỳ tại motion.decor.orbitDuration; SVG/style nằm riêng. Nút pause giữ lựa chọn trong tab, dừng khi không nhìn thấy và khi tab bị ẩn; reduced-motion dùng hình tĩnh.
 - SiteNavigation đọc pathname để đánh dấu mục hiện tại; inline ở header desktop, native dialog ở mobile/khi cuộn mất header. Nhãn tại sitePresentation.menu, nhịp tại motion.menu. Giữ fallback anchor khi client chưa sẵn sàng, Escape/backdrop/focus của dialog và hành vi mặc định của liên kết. Không thêm preventDefault/fetch/router để sửa hiệu ứng.
-- Magnetic CTA có vùng bấm cố định; data-studio-surface và data-studio-fill giữ nền/fill, studio-magnetic-content giữ chữ. motion.pointer.surfaceX/Y và magneticX/Y là hai biên riêng; fillDuration điều khiển nhịp nền vào từ dưới/thoát lên. Không transform anchor chứa toàn bộ vùng bấm.
+- MagneticLink có vùng bấm cố định; data-studio-surface và data-studio-fill giữ nền/fill, data-studio-content giữ chữ. Props shape chọn pill/tab/circle, tone chọn outline/solid/contact; nội dung truyền từ config. studio-button.css chỉ giữ hình dáng và palette. Ellipse fill phải lớn hơn vùng ngoài để phủ đủ capsule. motion.pointer.surfaceX/Y và magneticX/Y là hai biên riêng; fillDuration điều khiển nhịp nền vào từ dưới/thoát lên. Không transform anchor chứa toàn bộ vùng bấm.
+- StudioMarquee nhận name từ CMS, h1/lời chào giữ bản tên đọc được; các nhóm lặp là aria-hidden. Hai nhóm bằng nhau, không tự thêm padding khác nhau vì sẽ tạo bước nhảy ở vòng nối. Giữ overflow trong khung để không làm tràn ngang. Dùng CSS linear và chỉnh một vòng ở motion.hero.marqueeDuration.
+- useAmbientMotion dùng chung cho StudioDecor/StudioMarquee: khóa lưu lựa chọn riêng studio-decor-paused/studio-marquee-paused, dừng theo viewport/tab. Không gộp hai nút dừng thành một trạng thái ngầm. Button ẩn đến khi client sẵn sàng, SSR/JS lỗi để decor/chữ đứng yên; reduced-motion không chạy loop.
+- Hover thương hiệu nằm tại SiteShell/site-brand.css: giữ aria-label/link Home, lớp nhìn thấy aria-hidden; chữ di chuyển bên trong mask. Đổi nhãn ở sitePresentation.identity, không thêm dữ kiện tên mới chỉ để hiệu ứng dài hơn.
 - Native transition là progressive enhancement, cần giữ fallback. Đường draft/editor/quyền không được thay vì muốn animation chạy.
 
 [Phân tích intro/chuyển trang/hover](../02-research/intro-navigation-hover-20261125.md) giữ nguồn, thông số và ranh giới triển khai.
 
 [Đánh giá lại từ video Contact](../02-research/contact-video-motion-20261125.md) thay phần chuyển trang 620ms trước đó bằng curtain nhãn đích 900ms; bổ sung menu nổi và magnetic hai lớp.
+
+[Video Home và bản intro/hero mới](../02-research/home-intro-buttons-marquee-20261125.md) thay intro một câu bằng chuỗi 1900ms; bổ sung marquee có pause, hover tên và bộ CTA có ba hình dạng.

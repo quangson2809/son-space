@@ -1,4 +1,5 @@
-import { motionSettings as motion } from '../../config/motion';
+import type { CSSProperties } from 'react';
+import { motionSettings as motion, getIntroTimeline } from '../../config/motion';
 import { sitePresentation } from '../../config/site-presentation';
 import './motion-chrome.css';
 
@@ -8,7 +9,13 @@ const introScript = `(function(){try{
   if(sessionStorage.getItem('studio-intro-seen')) return;
   sessionStorage.setItem('studio-intro-seen','1');
   document.documentElement.dataset.studioIntro='true';
-  addEventListener('pagehide',function(){delete document.documentElement.dataset.studioIntro},{once:true});
+  function finished(event){
+    if(event.animationName!=='studio-curtain-exit') return;
+    delete document.documentElement.dataset.studioIntro;
+    document.removeEventListener('animationend',finished);
+  }
+  document.addEventListener('animationend',finished);
+  addEventListener('pagehide',function(){delete document.documentElement.dataset.studioIntro;document.removeEventListener('animationend',finished)},{once:true});
 }catch{}})();`;
 
 const routeLabels = JSON.stringify([
@@ -47,16 +54,21 @@ const routeScript = `(function(){
 })();`;
 
 export function MotionHead() {
+  const intro = getIntroTimeline(sitePresentation.motion.introWords.length);
   return <>
-    <style>{`:root{--intro-duration:${motion.intro.duration}ms;--route-duration:${motion.route.duration}ms;--decor-trace-duration:${motion.decor.traceDuration}ms;--motion-ease:${motion.ease};--motion-fast:${motion.feedback.fast}ms}`}</style>
+    <style>{`:root{--intro-exit-delay:${intro.exitDelay}ms;--intro-exit-duration:${motion.intro.exitDuration}ms;--route-duration:${motion.route.duration}ms;--decor-trace-duration:${motion.decor.traceDuration}ms;--motion-ease:${motion.ease};--motion-fast:${motion.feedback.fast}ms}`}</style>
     <script dangerouslySetInnerHTML={{ __html: introScript + routeScript }} />
   </>;
 }
 
 export function MotionChrome() {
+  const words = sitePresentation.motion.introWords;
+  const intro = getIntroTimeline(words.length);
   return <>
     <div className="studio-entry-curtain" aria-hidden="true">
-      <div className="studio-entry-word"><span className="studio-entry-point" />{sitePresentation.motion.intro}</div>
+      <div className="studio-entry-word"><span className="studio-entry-point" /><span className="studio-entry-words">
+        {words.map((word, index) => <span key={index} style={{ '--word-delay': intro.starts[index] + 'ms', '--word-hold': ((intro.starts[index + 1] ?? intro.duration) - intro.starts[index]) + 'ms' } as CSSProperties}>{word}</span>)}
+      </span></div>
       <span className="studio-entry-signature">{sitePresentation.identity.brand}</span>
     </div>
     <div className="studio-route-curtain" data-studio-route-panel aria-hidden="true">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
-import { motionSettings as motion } from '../../config/motion';
+import { motionSettings as motion, getIntroTimeline } from '../../config/motion';
 import { sitePresentation } from '../../config/site-presentation';
 import { clamp, connectPointerMotion, connectScrollMotion } from './motion-effects';
 
@@ -29,8 +29,8 @@ export function StudioMotion({ children }: { children: ReactNode }) {
         animation.addEventListener('finish', () => animations.delete(animation), { once: true });
       }
       const nativeTransition = 'activeViewTransition' in document && document.activeViewTransition;
-      const introDelay = document.documentElement.hasAttribute('data-studio-intro') ? motion.intro.contentDelay : 0;
-      element.querySelectorAll<HTMLElement>('[data-studio-enter], #main-content h1:not([data-studio-enter])').forEach(item => {
+      const introDelay = document.documentElement.hasAttribute('data-studio-intro') ? getIntroTimeline(sitePresentation.motion.introWords.length).contentDelay : 0;
+      element.querySelectorAll<HTMLElement>('[data-studio-enter], #main-content h1:not([data-studio-enter]):not(.sr-only)').forEach(item => {
         if (entered.has(item)) return;
         entered.add(item);
         if (nativeTransition) return;
@@ -62,7 +62,7 @@ export function StudioMotion({ children }: { children: ReactNode }) {
     // Các danh sách trong Suspense có thể đến sau effect đầu tiên.
     let refreshFrame = 0;
     const observer = new MutationObserver(records => {
-      const selector = '[data-studio-reveal], [data-studio-card], [data-studio-enter]';
+      const selector = '[data-studio-reveal], [data-studio-card], [data-studio-enter], [data-studio-magnetic]';
       const added = records.some(record => Array.from(record.addedNodes).some(node =>
         node instanceof Element && (node.matches(selector) || node.querySelector(selector))));
       if (added && !refreshFrame) refreshFrame = requestAnimationFrame(() => { refreshFrame = 0; setup(); });
