@@ -96,7 +96,7 @@ try {
   assert.ok(publicHTML.includes(originalTitle));
   assert.match(publicHTML, /&lt;script&gt;fixture&lt;\/script&gt;/);
   assert.match(publicPage.headers.get('x-robots-tag') ?? '', /noindex/);
-  assert.ok(publicHTML.includes('<title>' + originalTitle + ' · Son’s Space</title>'), 'Article title comes from published content');
+  assert.ok(publicHTML.includes('<title>' + originalTitle + ' · Son’s Space</title>'), 'Article title comes from published content; observed=' + JSON.stringify([...publicHTML.matchAll(new RegExp('<title[^>]*>(.*?)</title>', 'gs'))].map(match => match[1])));
   assert.ok(publicHTML.includes('property="og:title" content="' + originalTitle + '"'), 'Published share title');
   assert.ok(publicHTML.includes('name="description" content="Fixture HTTP, không phải nội dung thật."'), 'Published description');
   checks.push('http-published-renderer-escapes-code');
