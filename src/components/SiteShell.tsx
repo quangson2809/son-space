@@ -11,3 +11,12 @@ export function SiteFooter() {
   return <footer className="site-footer"><a className="brand" href="/">sơn<span>.</span></a>
     <p>Một góc nhỏ để viết, chia sẻ và kết nối.</p><a href="/bai-viet">Khám phá bài viết ↗</a></footer>;
 }
+
+export function PreviewNotice() {
+  if (process.env.VERCEL_ENV !== 'preview') return null;
+  return <aside className="preview-notice" aria-label="Thông tin bản xem thử">
+    <strong>Bản xem thử có nội dung mẫu.</strong>{' '}
+    Nội dung gắn nhãn Mẫu dùng để xem bố cục, chưa phải hồ sơ hay dự án thật của Sơn.{' '}
+    <a href="/ve-son">Xem khung giới thiệu ↗</a>
+  </aside>;
+}
