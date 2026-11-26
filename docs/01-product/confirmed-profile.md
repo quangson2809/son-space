@@ -11,6 +11,8 @@ Nguồn là câu trả lời trực tiếp của Sơn trong task thay dữ liệ
 | Giọng giới thiệu | Lặn lội để trở thành developer, nhìn nhận cuộc sống dưới góc độ tài chính, sẵn lòng lắng nghe điều người khác chia sẻ |
 | Công việc nhận | Freelancer phát triển phần mềm; tư vấn quản trị rủi ro tài chính |
 | Facebook | [Tài khoản Sơn đã cung cấp](https://web.facebook.com/profile.php?id=61576088054147&sk=directory_category) |
+| YouTube ở chân trang | [Kênh Sơn đã cung cấp](https://www.youtube.com/@son-lg8so) |
+| GitHub ở chân trang | [Hồ sơ quangson2809](https://github.com/quangson2809) |
 | LinkedIn | Để trống và ẩn; không tạo nút hoặc URL dự phòng |
 | Dự án trước tiên | FIDO, cá nhân; “Thiết kế và gia công dự án.”; mô tả ngắn và ảnh; không hiển thị giai đoạn |
 

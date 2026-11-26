@@ -32,5 +32,13 @@ export const sitePresentation = {
     detailsTitle: 'Kết nối trực tiếp', noChannels: 'Các kênh liên hệ sẽ được cập nhật tại đây.',
     servicesTitle: 'Mình có thể đồng hành', services: ['Phát triển phần mềm', 'Tư vấn quản trị rủi ro tài chính'],
     noteTitle: 'Không cần một bản đề bài hoàn hảo', note: 'Cứ bắt đầu từ điều bạn đang nghĩ. Mình cùng làm rõ phần còn lại.' },
-  footer: { text: 'Một góc nhỏ để viết, chia sẻ và kết nối.', link: 'Khám phá ghi chép' },
+  footer: {
+    text: 'Một góc nhỏ để viết, chia sẻ và kết nối.', link: 'Khám phá ghi chép',
+    socialLabel: 'Mạng xã hội của Quang Sơn',
+    socials: [
+      { id: 'facebook', label: 'Facebook', href: 'https://web.facebook.com/profile.php?id=61576088054147&sk=directory_category' },
+      { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@son-lg8so' },
+      { id: 'github', label: 'GitHub', href: 'https://github.com/quangson2809' },
+    ],
+  },
 } as const;

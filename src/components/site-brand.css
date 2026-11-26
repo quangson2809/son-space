@@ -9,3 +9,40 @@
 @media(hover:hover) and (pointer:fine){.brand-motion:hover .brand-rest{transform:translateY(-110%);opacity:0}.brand-motion:hover .brand-reveal{transform:none;opacity:1}}
 @media(max-width:768px){.site-header .brand-motion{font-size:1.8rem}.brand-motion .brand-reveal svg{display:none}}
 @media(prefers-reduced-motion:reduce){.brand-motion .brand-line{transition:none}.brand-motion .brand-reveal{transform:none}.brand-motion:hover .brand-rest,.brand-motion:focus-visible .brand-rest{transform:none}}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.site-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-footer .site-footer-socials a {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.site-footer .site-footer-socials a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer .site-footer-socials a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+}
