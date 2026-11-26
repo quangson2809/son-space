@@ -673,3 +673,12 @@ Sơn đưa sáu bước: chốt nội dung → kiểm website/CMS → đo hiệu
 Đối chiếu receipt E-CONTACT-INBOX-17 phát hiện đầu trang readiness còn trỏ candidate8d59 cũ; đã sửa về runtime9deef6e4/deployment dpl_37Jc7vnNW4dmMGVPQfa5zAm79B7W. Bỏ yêu cầu chờ/gửi lại ảnh đã tích hợp; D-04 giữ review V1 cuối cùng còn mở. Các số audit/advisor/SSR và giới hạn công cụ cũ được ghi là bằng chứng lịch sử, cần kiểm lại tại bước tương ứng. Không đổi code runtime, DB, deployment, protection hoặc Production trong đợt tài liệu này.
 
 Kiểm local check/check:plan và diff whitespace PASS; không dùng các kiểm tài liệu này thay browser/UAT hoặc quyết định D-07. Bằng chứng runtime vẫn ở E-CONTACT-INBOX-17; không phát hành một Preview mới chỉ vì đổi kế hoạch.
+
+
+## E-COPY-19 — Góp ý Home và Về mình khi review V1, 26/11/2026
+
+Theo yêu cầu Sơn, Home bỏ khối icon/nút Vẫy tay chào và phản hồi tương tác; gỡ StudioHello, React state/handler/import, CSS riêng, home.hello và motion.greeting không còn dùng. Trang Về mình đổi tiêu đề “Những điều mình quan tâm” thành “Mình có thể giúp những gì”, đặt nhãn tại sitePresentation.aboutPage.helpTitle; giữ profile.interests và nội dung CMS, không đổi schema hoặc tự thêm dịch vụ. [Bảo trì](../03-design/presentation-maintenance.md) giữ vị trí thay nhãn.
+
+Runtime source **daf9887060051629964ab61dca838e513d6e551c**. [CI 45763022412](https://github.com/quangson2809/son-space/actions/runs/45763022412) completed/success đúng SHA: source/document links, motion/contact checks, plan/prototype, typecheck và audit theo workflow hiện có. Deployment **dpl_5sBP1oq5mFguku2m3JaDQKpTMLPL**, [Preview](https://son-personal-c1amsa3pd-quangson2809s-projects.vercel.app/), [Về mình](https://son-personal-c1amsa3pd-quangson2809s-projects.vercel.app/ve-son), READY/target null, đúng Git source. Clean install/typecheck/Preview guard/schema snapshot/Next build và read-only HTTP PASS; HTTP xác nhận Home không còn khối vẫy tay, About có tiêu đề mới, 7 trang200/8 đường dẫn mẫu hoặc guest preview404 và các invariant hiện hành còn đạt. Không có fixture hoặc ghi DB trong đợt này.
+
+README/readiness cập nhật cùng candidate; current iteration ghi góp ý đã sửa, bước1 vẫn chờ Sơn chốt nội dung. Browser trực tiếp vẫn BLOCKED bởi giới hạn URL đã ghi ở E-CONTACT-INBOX-17; không thử đi vòng hoặc nhận CI/HTTP là UI/UAT. Không đổi Production, protection, provider, dependency hoặc cấu hình CMS.

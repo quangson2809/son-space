@@ -10,6 +10,8 @@ Route curtain1400ms; sidebar mở720/đóng560/stagger70ms. Đóng sớm bắt �
 
 E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/contact-inbox-verification.json) giữ source/job/Preview/CI/HTTP/giới hạn. [Thiết kế](../02-research/contact-inbox-layout-20261126.md) và [bảo trì](../03-design/presentation-maintenance.md) chỉ field/copy/timing và job schema riêng. Các bằng chứng E-HERO-SCROLL-16/E-FULL-HERO-15 giữ lịch sử của các lớp hero.
 
+Góp ý review mới nhất của Sơn đã áp dụng: Home bỏ icon/nút Vẫy tay chào cùng logic/style riêng; Về mình đổi tiêu đề “Những điều mình quan tâm” thành “Mình có thể giúp những gì”. Chỉ đổi nhãn trình bày, các mục CMS giữ nguyên. E-COPY-19 trong [delivery register](delivery-register.md) giữ candidate và kiểm tương ứng. Vẫn ở bước1, chưa nhận là đã chốt nội dung V1.
+
 ## Tiếp theo — trình tự ra mắt sáu bước
 
 Sơn đã đưa thứ tự ra mắt ngày26/11. [Readiness](v1-launch-readiness.md) là nguồn duy nhất cho bảng sáu bước, kết quả chuyển bước và cổng còn thiếu; không giữ một thứ tự hoặc bảng trạng thái ra mắt khác ở đây.

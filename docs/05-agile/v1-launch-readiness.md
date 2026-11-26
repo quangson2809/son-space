@@ -2,7 +2,7 @@
 
 **Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đưa trình tự dưới đây ngày26/11. Đây là trình tự ra mắt hiện hành; mốc “Bước6 — chuẩn bị ra mắt” trong các bàn giao SDLC trước là lịch sử, không phải quyết định duyệt phát hành ở bước6 của bảng mới.
 
-[Xem candidate Preview](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/admin) · [Hộp thư](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/admin/collections/contact-messages). Runtime source **9deef6e488f83c84cfd6acd47e5b4c7d173606a3**, deployment **dpl_37Jc7vnNW4dmMGVPQfa5zAm79B7W**, READY, target null theo E-CONTACT-INBOX-17. Head tài liệu có thể mới hơn runtime.
+[Xem candidate Preview](https://son-personal-c1amsa3pd-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-c1amsa3pd-quangson2809s-projects.vercel.app/admin) · [Hộp thư](https://son-personal-c1amsa3pd-quangson2809s-projects.vercel.app/admin/collections/contact-messages). Runtime source **daf9887060051629964ab61dca838e513d6e551c**, deployment **dpl_5sBP1oq5mFguku2m3JaDQKpTMLPL**, READY, target null theo E-COPY-19. Head tài liệu có thể mới hơn runtime.
 
 ## Trình tự thực hiện
 
@@ -20,6 +20,8 @@ Trọng tâm hiện tại là bước1. Các bước giữ thứ tự và đầu
 ## Candidate và bằng chứng
 
 Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
+
+E-COPY-19 trong [delivery register](delivery-register.md) giữ góp ý review mới nhất: Home bỏ khối Vẫy tay chào, Về mình đổi tiêu đề thành “Mình có thể giúp những gì”. Nội dung danh sách vẫn đọc từ CMS; các kiểm source/CI/HTTP của candidate mới không thay kiểm trực tiếp hoặc chốt V1.
 
 E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/contact-inbox-verification.json) giữ source/CI/build/HTTP và giới hạn browser hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
 
