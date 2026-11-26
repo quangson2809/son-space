@@ -34,6 +34,8 @@ jobs:
         run: npm run check
       - name: Check intro lifecycle regressions
         run: npm run check:motion
+      - name: Check resource media links
+        run: npm run check:resources
       - name: Check contact input validation
         run: npm run check:contact
       - name: Check plan and requirement traceability

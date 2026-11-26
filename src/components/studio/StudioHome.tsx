@@ -1,5 +1,5 @@
-import type { Post, Project, SiteProfile, Space } from '../../payload-types';
-import { PublicationDate } from '../ContentList';
+import type { Project, SiteProfile, Space } from '../../payload-types';
+import { ResourceCards, VideoShelf, videosFromPosts, type ResourcePost } from '../resources/ResourceCards';
 import { sitePresentation } from '../../config/site-presentation';
 import { siteMedia } from '../../config/site-media';
 import { SiteImage } from '../media/SiteImage';
@@ -13,7 +13,7 @@ import './studio.css';
 
 type Props = {
   profile: Pick<SiteProfile, 'name' | 'headline' | 'introduction' | 'interests'> | null;
-  posts: Pick<Post, 'id' | 'slug' | 'title' | 'excerpt' | 'publishedAt'>[];
+  posts: ResourcePost[];
   projects: Pick<Project, 'id' | 'slug' | 'title' | 'summary' | 'projectState' | 'contribution'>[];
   spaces: Pick<Space, 'id' | 'slug' | 'title' | 'introduction'>[];
 };
@@ -77,11 +77,8 @@ export function StudioHome({ profile, posts, projects, spaces }: Props) {
           <div><p className="studio-margin-note">{copy.journal.eyebrow}</p><h2 id="studio-journal-heading">{copy.journal.title}<br /><em>{copy.journal.accent}</em></h2></div>
           <a className="studio-text-link" href="/bai-viet" data-studio-hover><span data-studio-content>{copy.journal.all}</span></a>
         </header>
-        {posts.length ? <div className="studio-posts">{posts.map(post => <article key={post.id} className="studio-post" data-studio-reveal>
-          <div className="studio-post-date"><PublicationDate value={post.publishedAt} /></div>
-          <div><h3><a href={'/bai-viet/' + encodeURIComponent(post.slug)}>{post.title}</a></h3><p>{post.excerpt}</p></div>
-          <a className="studio-post-arrow" href={'/bai-viet/' + encodeURIComponent(post.slug)} aria-label={'Đọc ' + post.title}>{copy.journal.read}</a>
-        </article>)}</div> : <p className="studio-empty">{copy.journal.empty}</p>}
+        {posts.length ? <ResourceCards posts={posts} headingLevel="h3" /> : <p className="studio-empty">{copy.journal.empty}</p>}
+        {videosFromPosts(posts).length > 0 && <VideoShelf videos={videosFromPosts(posts)} />}
       </section>
 
       <section className="studio-personal" aria-labelledby="studio-personal-heading">

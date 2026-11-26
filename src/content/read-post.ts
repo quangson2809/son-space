@@ -1,3 +1,4 @@
+import { postVideos } from './post-media';
 import { getPayload } from 'payload';
 import config from '../payload.config';
 import { cache } from 'react';
@@ -20,12 +21,13 @@ export async function listPublishedPosts(query = '', page = 1, limit = 12, space
   const conditions: Where[] = [];
   if (term) conditions.push({ searchText: { contains: term } });
   if (spaceID !== undefined) conditions.push({ spaces: { equals: spaceID } });
-  return payload.find({ collection: 'posts', overrideAccess: false, draft: false,
+  const result = await payload.find({ collection: 'posts', overrideAccess: false, draft: false,
     context: { v1PublicSearch: true },
     where: conditions.length ? { and: conditions } : undefined,
     sort: '-publishedAt', page, limit, depth: 0,
-    select: { title: true, slug: true, excerpt: true, publishedAt: true, publicUpdatedAt: true },
+    select: { title: true, slug: true, excerpt: true, publishedAt: true, publicUpdatedAt: true, body: true },
   });
+  return { ...result, docs: result.docs.map(({ body, ...post }) => ({ ...post, videos: postVideos(body) })) };
 }
 
 export async function readPrivateDraft(id: number, requestHeaders: Headers) {

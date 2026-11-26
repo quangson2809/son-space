@@ -23,7 +23,8 @@
     "build:prototype": "node prototype/scripts/build-preview.mjs",
     "dev:prototype": "node prototype/scripts/serve.mjs",
     "verify:v1": "payload run scripts/v1-integration.ts",
-    "verify:http:fixtures": "payload run scripts/http-smoke.ts"
+    "verify:http:fixtures": "payload run scripts/http-smoke.ts",
+    "check:resources": "node scripts/check-resources.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.1",

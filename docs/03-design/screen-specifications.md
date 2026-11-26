@@ -61,3 +61,7 @@ Kiểm tra với nội dung tiếng Việt dài/ngắn, link/dự án đang làm
 ## UI-07 Kết nối — cập nhật26/11
 
 Sơn chọn form nhận yêu cầu trong CMS. Bố cục theo [nghiên cứu Contact](../02-research/contact-inbox-layout-20261126.md): headline lớn, form hàng01–05, thông tin thật/ảnh bên cạnh. Tên/email/chủ đề/lời nhắn required, tổ chức optional. Field error/pending/success/failure phản ánh server; lỗi giữ input, success sau lưu mới thay form. Owner xem Hộp thư liên hệ trong UI-04 native Admin và đánh dấu Đã xử lý; không có danh sách lời nhắn công khai. Reduced-motion và khung hẹp giữ chức năng.
+
+## UI-01/UI-02 — cập nhật bài viết và video26/11
+
+Theo [nghiên cứu Wecommit và nền lá](../02-research/falling-leaves-resources-20261126.md), UI-02 dùng bài nổi bật/lưới thẻ thay các hàng chữ; giữ tìm kiếm, Không gian và phân trang. Thanh Bài viết/Video bám cuộn trong trang; video nhận từ link YouTube hợp lệ trong body bài đã publish và đi cùng bộ kết quả/trang hiện tại. Trình phát chỉ tải sau click, có nguồn thay thế/bài đi cùng và trạng thái rỗng. Không thêm kho video hoặc dữ liệu kênh. UI-01 tái dùng thẻ bài; chỉ hiện video khi có nguồn thật. Ảnh bìa hiện là đồ họa SVG trang trí vì schema chưa có ảnh bìa. Mobile về một cột; article/editor/private preview không có lá bay.
