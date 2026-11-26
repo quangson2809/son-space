@@ -26,7 +26,10 @@ export const sitePresentation = {
     contact: { eyebrow: 'Một ý tưởng, một câu hỏi, hoặc chỉ là lời chào', title: 'Mình bắt đầu bằng', accent: 'một cuộc trò chuyện.', link: 'Cùng trao đổi' },
     hello: { action: 'Vẫy tay chào', idle: 'Rất vui vì bạn ghé qua.', greeted: 'Chào bạn! Cứ thong thả xem nhé.' },
   },
-  contactPage: { eyebrow: 'MỘT CUỘC TRÒ CHUYỆN MỚI', title: 'Cùng kết nối',
-    introduction: 'Mình nhận freelancer phát triển phần mềm và tư vấn quản trị rủi ro tài chính. Bạn cũng có thể ghé để trò chuyện, kết nối và học hỏi cùng mình.' },
+  contactPage: { eyebrow: 'MỘT CUỘC TRÒ CHUYỆN MỚI', title: 'Mình bắt đầu bằng', accent: 'một cuộc trò chuyện.',
+    introduction: 'Một ý tưởng phần mềm, một góc nhìn tài chính, hay chỉ là điều bạn muốn chia sẻ. Mình ở đây để lắng nghe.',
+    detailsTitle: 'Kết nối trực tiếp', noChannels: 'Các kênh liên hệ sẽ được cập nhật tại đây.',
+    servicesTitle: 'Mình có thể đồng hành', services: ['Phát triển phần mềm', 'Tư vấn quản trị rủi ro tài chính'],
+    noteTitle: 'Không cần một bản đề bài hoàn hảo', note: 'Cứ bắt đầu từ điều bạn đang nghĩ. Mình cùng làm rõ phần còn lại.' },
   footer: { text: 'Một góc nhỏ để viết, chia sẻ và kết nối.', link: 'Khám phá ghi chép' },
 } as const;

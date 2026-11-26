@@ -124,3 +124,7 @@ publicMetadata tạo title/description/OpenGraph/Twitter từ trường public. 
 SITE_URL là origin server tùy chọn, chỉ đặt sau khi chọn domain; không nhận credentials/query/path. Production yêu cầu HTTPS nếu cấu hình origin. Preview có thể dùng hostname VERCEL_URL; khi chưa có origin thì không tự tạo canonical localhost. Index vẫn bị chặn bởi robots/noindex hiện có, biến SITE_URL không bật index.
 
 Kiểm SSR cho bot facebookexternalhit xác nhận title/description trong head, canonical giữ slug Unicode/khoảng trắng/literal percent và public revision khi sửa nháp. Đây là test bot trong production server loopback, không phải trình duyệt thực hoặc crawler Internet đã truy cập deployment được bảo vệ.
+
+## ContactMessages — lựa chọn26/11
+
+Sơn đã chọn nhận form vào CMS. Collection contact-messages lưu name/email/organization/topic/message, handled, submissionID unique và timestamps. Next server action kiểm FormData rồi gọi native Local API với context nội bộ cho phép create; REST guest không được ghi hoặc đọc hộp thư. Owner đọc/cập nhật/xóa qua native Admin; field/topic/độ dài ở config/contact.ts. Thông báo client không trả record/ID hoặc lỗi SQL. RLS/revoke giữ mô hình app role truy cập server. [Thiết kế](../02-research/contact-inbox-layout-20261126.md) ghi replay, giới hạn cửa sổ email và job migration/fixture riêng; build web mặc định tiếp tục chỉ đọc.

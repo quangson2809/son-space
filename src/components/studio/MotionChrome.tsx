@@ -42,7 +42,7 @@ const routeScript = `(function(){
 export function MotionHead() {
   const intro = getIntroTimeline(sitePresentation.motion.introWords.length);
   return <>
-    <style>{`:root{--intro-exit-delay:${intro.exitDelay}ms;--intro-exit-duration:${motion.intro.exitDuration}ms;--route-duration:${motion.route.duration}ms;--decor-trace-duration:${motion.decor.traceDuration}ms;--motion-ease:${motion.ease};--motion-fast:${motion.feedback.fast}ms;--motion-slow:${motion.feedback.slow}ms;--motion-fill:${motion.pointer.fillDuration}ms}`}</style>
+    <style>{`:root{--intro-exit-delay:${intro.exitDelay}ms;--intro-exit-duration:${motion.intro.exitDuration}ms;--route-duration:${motion.route.duration}ms;--scene-ease:${motion.sceneEase};--decor-trace-duration:${motion.decor.traceDuration}ms;--motion-ease:${motion.ease};--motion-fast:${motion.feedback.fast}ms;--motion-slow:${motion.feedback.slow}ms;--motion-fill:${motion.pointer.fillDuration}ms}`}</style>
     <script dangerouslySetInnerHTML={{ __html: introScript + routeScript }} />
   </>;
 }

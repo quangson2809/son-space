@@ -42,6 +42,14 @@ try {
     checks.push({ path, status: response.status });
   }
   const home = await get('/');
+  const contact = await get('/lien-he');
+  assert.ok(contact.text.includes('studio-contact-page') && contact.text.includes('contact-form'), 'Contact renders the real inbox form');
+  for (const field of ['name', 'email', 'organization', 'topic', 'message', 'submissionID']) assert.ok(contact.text.includes('name="' + field + '"'), 'Contact field: ' + field);
+  assert.ok(contact.text.includes('Facebook') && !contact.text.includes('disabled@son-space.invalid'), 'Contact only renders approved contact details');
+  for (const path of ['/api/contact-messages?depth=0', '/api/contact-messages/1']) {
+    const response = await fetch(base + path);
+    assert.ok([401,403,404].includes(response.status), 'Guest cannot read inbox: ' + path);
+  }
   const hero = home.text.match(/<section class="studio-hero"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero, 'Home starts with a dedicated hero section');
   const heroImageSources = Array.from(hero.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), match => {
@@ -115,7 +123,7 @@ try {
   assert.deepEqual(Array.from(imageBytes.slice(0,8)), [137,80,78,71,13,10,26,10]);
   console.log(JSON.stringify({ result: 'PASS', scope: 'Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release',
     checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true, personalMedia: true, localFonts: true, motionControlsRemoved: true, introReadinessGate: true,
-    fullBleedHeroStructure: true, heroScrollLayers: true, themeIcon: true, approvedHeroSummary: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
+    fullBleedHeroStructure: true, heroScrollLayers: true, themeIcon: true, approvedHeroSummary: true, contactFormSSR: true, inboxGuestReadDenied: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
 } finally {
   if (!exited) {
     const closed = once(server, 'exit'); server.kill('SIGTERM');

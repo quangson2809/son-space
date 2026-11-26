@@ -61,7 +61,7 @@ Với video: D-19 chọn link hoặc nhúng theo nguồn thực tế; không t�
 
 ## UC-07 Kết nối
 
-Người xem chọn kênh đã được Sơn công khai. Liên kết mở ứng dụng/email không đồng nghĩa đã gửi hoặc đã nhận. Nếu chỉ copy nội dung, ghi đúng “đã sao chép”. Chỉ thêm form máy chủ khi D-05 cần đến; lúc đó mới đặc tả gửi/lỗi/chống lạm dụng/nhận thật.
+Người xem chọn kênh đã được Sơn công khai. Liên kết mở ứng dụng/email không đồng nghĩa đã gửi hoặc đã nhận. Nếu chỉ copy nội dung, ghi đúng “đã sao chép”. Ngày26/11 Sơn chọn nhận yêu cầu trong hộp thư CMS. Khách nhập tên/email/chủ đề/lời nhắn, tổ chức tùy chọn → server kiểm dữ liệu/giảm gửi lặp → lưu ContactMessages → trả xác nhận. Lỗi phải giữ nội dung và chỉ rõ trường hoặc thông báo thử lại, không nhận đã gửi khi lưu thất bại. Owner đọc và đánh dấu Đã xử lý trong native Admin; khách không đọc/sửa/xóa hộp thư. Không tự gửi email. [Thiết kế và giới hạn](../02-research/contact-inbox-layout-20261126.md) giữ field, guard, replay và schema.
 
 ## UC-08 Phục hồi và tiếp tục vận hành
 

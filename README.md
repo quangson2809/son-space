@@ -75,3 +75,5 @@ Intro chạy khi mở trực tiếp hoặc reload trang chủ; chờ DOM sẵn s
 [Hero tràn màn hình](docs/02-research/fullscreen-hero-20261126.md) dùng ảnh Sơn cung cấp, tên chạy và headline nằm trên ảnh; phần giới thiệu/CTA chuyển xuống bên dưới. Crop desktop/mobile nằm trong siteMedia.hero. Kiểm source/SSR không thay kiểm trực tiếp bố cục mới; browser lần này BLOCKED bởi policy của công cụ.
 
 [Cuộn hero và icon giao diện](docs/02-research/hero-scroll-theme-20261126.md) bổ sung theme button có nhãn, wheel smoothing trên pointer fine và hero scrub đi/về. Headline CMS giữ nguyên văn ba lĩnh vực. motion.hero/scroll giữ thông số; check:motion kiểm cả intro và controller cuộn, không thay feel-check trên browser.
+
+[Kết nối theo Dennis và hộp thư CMS](docs/02-research/contact-inbox-layout-20261126.md) triển khai lựa chọn26/11: form lưu ContactMessages riêng; owner mở Hộp thư liên hệ và đánh dấu Đã xử lý. Scene/Sidebar có nhịp chậm hơn. check:contact kiểm input; migration/fixture tích hợp chỉ chạy bằng job Preview riêng, web build vẫn đọc DB. Không tự gửi email.

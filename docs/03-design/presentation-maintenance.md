@@ -73,3 +73,9 @@ Khối kết nối có palette contact riêng trong tokens.css; phần nền r�
 - motion-effects.ts đọc rect trước rồi ghi transform/opacity vào các lớp data-studio-hero-image/copy/name. Giữ wrapper clip-path/track marquee riêng.
 - scroll-smoothing.ts chỉ điều phối wheel desktop và scrollY thật; StudioMotion quản vòng đời/media query. Không gắn controller trong setup reveal vì Suspense có thể gọi setup nhiều lần. data-native-scroll cho vùng cần cuộn native; nested scroll/form/media/dialog tự được loại.
 - Chạy check:motion khi sửa controller; bộ này có kiểm ngắt, đảo hướng,60/120Hz, cleanup và hero reverse. [Phân tích và giới hạn](../02-research/hero-scroll-theme-20261126.md) giữ lựa chọn/nguồn; vẫn cần kiểm trực tiếp browser để chốt cảm giác.
+
+## Kết nối và hộp thư —26/11
+
+StudioContact giữ bố cục/CMS public facts; ContactForm nhận server action qua prop, chỉ giữ input/pending/error/success. Copy/chủ đề/giới hạn ở config/contact.ts, phần giới thiệu ở sitePresentation.contactPage. Server submit-contact kiểm/lưu native Payload; ContactMessages giữ access/field schema. Sửa field phải đồng bộ parser/form/types/native migration/check:contact/integration job. Giao diện Admin dùng native collection, không thêm dashboard riêng.
+
+Scene duration/ease và sidebar nhịp ở motion.ts; SiteNavigation giữ interrupt/cleanup, motion-chrome.css giữ phần trăm curtain. [Job riêng và ranh giới](../02-research/contact-inbox-layout-20261126.md) giải thích cách kiểm migration; không đổi vercel.json web thành pipeline tự ghi fixture.

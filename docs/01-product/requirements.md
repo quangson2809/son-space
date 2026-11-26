@@ -32,7 +32,7 @@ Người vãng lai đọc nội dung công khai. Sơn là chủ nội dung; thi�
 | FR-07 | Người đọc mở URL bài trực tiếp, đọc cấu trúc được hỗ trợ và tìm nội dung liên quan | REQ-02 |
 | FR-08 | Tìm/lọc nội dung công khai; nháp không lọt qua tìm kiếm, metadata hoặc API | REQ-02, prototype tìm kiếm hiện có |
 | FR-09 | Trình bày video bằng phương án đã chọn, có tiêu đề/ngữ cảnh và đường dự phòng | REQ-03 |
-| FR-10 | Người quan tâm mở được kênh kết nối Sơn chọn; trạng thái phản ánh thao tác thật | Tầm nhìn kết nối, REQ-01/05 |
+| FR-10 | Người quan tâm mở kênh được công khai hoặc gửi yêu cầu qua form vào hộp thư CMS riêng theo lựa chọn26/11; chỉ báo thành công khi đã lưu | Tầm nhìn kết nối, REQ-01/05 |
 | FR-11 | Chỉ chủ thể được cấp quyền tạo/sửa/xuất bản; không có đăng ký quản trị công khai | FR-03/04/05/06 cần ranh giới ghi |
 | FR-12 | Nội dung/media có cách sao lưu và phục hồi kiểm chứng được | Khả năng duy trì REQ-02/06 |
 | FR-13 | Chủ nội dung nhập .docx, rà soát kết quả/cảnh báo và lưu nháp mới; tiếp tục sửa/preview/publish bằng luồng chung | REQ-08; thiết kế chuyển đổi theo ADR 0004, chưa triển khai |

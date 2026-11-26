@@ -56,3 +56,7 @@ Public không nhận body nháp hoặc email/tài khoản admin. Preview dùng �
 Kiểm tra với nội dung tiếng Việt dài/ngắn, link/dự án đang làm, bài có code và lỗi lưu. Sơn duyệt thao tác editor và thông tin cá nhân; người phát triển kiểm trạng thái, responsive và quyền.
 
 Ảnh chân dung, CV, tên chức danh, số kinh nghiệm, số khách hàng và thành tích không được tự điền từ mẫu. Template có thể triển khai bằng fixture có nhãn; fixture không tự đi vào production.
+
+## UI-07 Kết nối — cập nhật26/11
+
+Sơn chọn form nhận yêu cầu trong CMS. Bố cục theo [nghiên cứu Contact](../02-research/contact-inbox-layout-20261126.md): headline lớn, form hàng01–05, thông tin thật/ảnh bên cạnh. Tên/email/chủ đề/lời nhắn required, tổ chức optional. Field error/pending/success/failure phản ánh server; lỗi giữ input, success sau lưu mới thay form. Owner xem Hộp thư liên hệ trong UI-04 native Admin và đánh dấu Đã xử lý; không có danh sách lời nhắn công khai. Reduced-motion và khung hẹp giữ chức năng.

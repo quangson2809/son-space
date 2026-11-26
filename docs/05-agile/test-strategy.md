@@ -78,3 +78,7 @@ Loading chỉ bao phần danh sách có thể streaming; route chi tiết/previe
 Dùng User-Agent facebookexternalhit/1.1 để kiểm HTML-limited share bot: head phải có title/description/OpenGraph theo bản published; canonical giữ đúng slug Unicode/khoảng trắng/%2F và %. Khi lưu nháp sửa, metadata cho bot vẫn là public cũ. Giữ kiểm Node HTTP thường, URL 404 và preview riêng; không hạ tiêu chí vì metadata có thể streaming trên client thường.
 
 scripts/http-smoke.ts còn ghi thời gian chờ hoàn tất HTML và kích thước HTML cho một warm loopback GET mỗi route public trên Vercel build machine. Đây là baseline trên fixture, không phải Core Web Vitals, người dùng thật hoặc ngưỡng nghiệm thu. Không suy kết nối CDP Browser.getVersion thành renderer/navigation/mobile/editor đã đạt.
+
+## Form vào CMS —26/11
+
+Trong FR-10/UC-07, bổ sung kiểm required/maxlength/email/topic/honeypot và replay, native create/read-back, guest read/create/update/delete bị chặn, owner xem/đánh dấu xử lý, rate window và cleanup fixture. Job Preview riêng kiểm migration additive/RLS/content fingerprint. Web HTTP mặc định chỉ GET để kiểm SSR và guest inbox bị chặn; không gửi fixture trong deploy thường lệ. Browser submit/error/input preservation/focus/mobile/menu reversal là T-06/T-09, không nhận unit/Local API thay UI.

@@ -37,3 +37,7 @@ Theo [nghiên cứu video desktop/mobile](../02-research/fullscreen-hero-2026112
 ## Cuộn hero và icon — 26/11
 
 [Phân tích scroll/theme](../02-research/hero-scroll-theme-20261126.md): hero có ba lớp scroll transform/opacity độc lập với clip-path intro và track marquee; cuộn về đầu trả trạng thái ban đầu. Wheel desktop giảm hệ số0,8 và nội suy theo thời gian; touch/nested scroll/form/dialog/keyboard/history giữ native. Reduced-motion dọn controller và root scroll-behavior:auto. Các giá trị ở motion.hero/scroll là lựa chọn Studio; chưa nhận feel hoặc performance browser đã đạt. Theme icon giữ cả Tự động/Sáng/Tối với nhãn truy cập.
+
+## Contact/sidebar chậm hơn —26/11
+
+Theo yêu cầu mới, route curtain1400ms và sidebar mở720/đóng560/stagger70ms; sceneEase dùng cubic-bezier(.77,0,.175,1). Capture transform hiện tại trước hủy mở nếu người xem đóng sớm; không phát lại từ vị trí đã mở hết. Giữ anchor/native dialog/finished cleanup/reduced-motion. [Thiết kế Contact và inbox](../02-research/contact-inbox-layout-20261126.md) nối bố cục, chức năng và giới hạn kiểm browser.

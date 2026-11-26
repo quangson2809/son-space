@@ -9,7 +9,7 @@
 | D-06 | Cơ chế editor/CMS/lưu/preview/publish | Sơn đã chọn A/Supabase PostgreSQL/GitHub Actions; kiểm chứng PW-15 và thao tác editor còn mở | Trước tích hợp nền PW-16 | Audit, thiết kế, so sánh và spike cô lập |
 | D-02 | Capacity, nhịp và ngày Sprint thực tế | Sơn/người làm ở Planning; hai tuần chỉ là đề xuất | Trước Active | Chuẩn bị tài liệu và task độc lập |
 | D-04 | Nội dung cá nhân/dự án được công khai | Sơn; vai trò, nguồn/credit và quyền sử dụng | Hồ sơ/FIDO/ảnh được xác nhận 25/11; ảnh chân dung còn chờ tích hợp | [Phạm vi đã duyệt](../01-product/confirmed-profile.md) |
-| D-05 | Kênh kết nối, có cần form máy chủ | Sơn chọn kênh, người phát triển thử kết quả | Facebook đã cung cấp; LinkedIn tạm trống; chưa yêu cầu form | Liên kết Facebook thật; không dựng form giả |
+| D-05 | Kênh kết nối, có cần form máy chủ | Sơn chọn kênh, người phát triển thử kết quả | Facebook đã cung cấp; LinkedIn tạm trống; ngày26/11 Sơn chọn form lưu vào hộp thư CMS | Form lưu thật, hộp thư owner-only; không tự gửi email hoặc dựng success giả |
 | D-08 | Chi phí tối đa, provider, tài nguyên và cách backup | Sơn dựa trên báo giá/giới hạn có ngày | Trước tạo dịch vụ phát sinh phí và production | Kiến trúc, local/test và mô hình chi phí |
 | D-19 | Link hoặc nhúng video, nguồn và quyền nội dung | Sơn xác nhận nguồn; người phát triển đánh giá fallback/privacy | Trước PW-31 | Bài chữ và vùng video mô tả |
 | D-21 | Provider/kho media, export và cấu hình quyền vận hành; thiết kế media nháp riêng tư đã chọn ở ADR 0004 | Sơn/người vận hành chọn tài nguyên/chi phí; người phát triển thử cấu hình | Trước upload media thực | Converter văn bản/bảng/code và fixture không tải media thật |
