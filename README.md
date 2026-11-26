@@ -46,7 +46,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **22e02a6de1ca3e457bb91c01d5aec52f1d5a50a9**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-GOLD-22 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **ccaa8ad3bf5d04995d62589df8dd17472e3a6418**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-TETRADIC-HOVER-23 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 
@@ -82,6 +82,8 @@ Intro chạy khi mở trực tiếp hoặc reload trang chủ; chờ DOM sẵn s
 
 [Ba không gian nội dung](docs/03-design/content-spaces-impact-20261126.md) đã tích hợp theo lựa chọn26/11, dùng một CMS/template và quan hệ nhiều không gian. FIDO thuộc phần mềm; bài AI/kỹ năng sinh viên thuộc phần mềm và con người sau đọc nội dung. Không gian tài chính chưa có bài/dự án public; giữ empty state thật. [Receipt](docs/04-architecture/evidence/content-spaces-verification.json) giữ migration/native/HTTP/CI và giới hạn; không dùng job receipt làm candidate website.
 
-[Bảng màu hiện hành](docs/03-design/ui-and-design-system.md) dùng nền trung tính/xám than, vàng–teal–cam đất cho ba không gian và Contact charcoal. Giá trị tập trung ở tokens.css, đủ bộ sáng/tối/theo hệ thống; hover/focus/nút kế thừa tone đã chọn. [Receipt màu](docs/04-architecture/evidence/gold-verification.json) ghi kiểm số40 cặp màu, source/CI/build/HTTP và giới hạn; chưa là chứng nhận accessibility hoặc nghiệm thu visual.
+[Bảng màu hiện hành](docs/03-design/ui-and-design-system.md) dùng nền trung tính/xám than, vàng–tím và cam đỏ–xanh ngọc, vàng làm chủ đạo, ba không gian giữ nhận diện và Contact charcoal. Giá trị tập trung ở tokens.css, đủ bộ sáng/tối/theo hệ thống; hover/focus/nút kế thừa tone đã chọn. [Receipt hiện hành](docs/04-architecture/evidence/tetradic-hover-verification.json) ghi kiểm số44 cặp màu và pointer/intro/scroll, source/CI/build/HTTP và giới hạn; chưa là chứng nhận accessibility hoặc nghiệm thu visual.
 
 Theo yêu cầu mới26/11, vàng hơi đậm thay toàn bộ nhấn cobalt và xanh nhạt ở Contact. Link/focus trên nền sáng dùng vàng sẫm; nền nút/badge/selection dùng vàng mù tạt với chữ than để giữ tương phản. Token accent-fill tách khỏi accent; các ngữ cảnh tài chính/con người giữ cặp chữ/nền phù hợp. E-PALETTE-21 và receipt palette cũ là lịch sử.
+
+Nút CTA, menu, icon, bộ lọc không gian và kênh liên hệ có hover dịch/nghiêng nhẹ với lò xo tắt dần; vùng bấm đứng yên. [Motion](docs/03-design/motion.md) và [bảo trì](docs/03-design/presentation-maintenance.md) giữ cấu hình, lớp sở hữu transform, reduced-motion và phạm vi kiểm. Tím chỉ ở nét decor/nhãn Ghi chép; không tái dùng cobalt.

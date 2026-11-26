@@ -10,9 +10,11 @@ Native migration additive/job riêng đã kiểm quan hệ, phiên bản, quyề
 
 E-CONTENT-SPACES-20 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/content-spaces-verification.json) giữ source/job/Preview/CI/native/HTTP, các lỗi đã sửa và giới hạn. Browser/Admin UI/mobile/phím/UAT chưa có bằng chứng trực tiếp do URL policy hiện có; không đi vòng hoặc coi HTTP là UI. Các đợt Contact/copy trước ở E-CONTACT-INBOX-17/E-COPY-19.
 
-## Màu đã cập nhật theo góp ý Sơn
+## Màu và hover theo góp ý Sơn
 
-Sơn giao cải thiện sau khi thấy bảng màu hơi hoài cổ. Palette hiện hành dùng nền trung tính, chữ xám than và điểm nhấn vàng/teal/cam đất; Contact/sidebar charcoal, hero/bóng ảnh phủ trung tính. Giá trị chỉ ở tokens.css, sáng/tối/theo hệ thống dùng chung alias; context không gian truyền màu vào link/hover/focus/nút. Không đổi CMS/schema/dữ liệu, font/ảnh/bố cục hoặc timing chuyển động. E-GOLD-22 và [receipt](../04-architecture/evidence/gold-verification.json) giữ kiểm số/CI/build/HTTP; Sơn đã yêu cầu thay cobalt bằng vàng hơi đậm. accent dùng cho chữ/focus, accent-fill dùng cho nền nút/badge/selection có chữ than, các không gian khác giữ cặp on-space-accent; E-PALETTE-21 là lịch sử; chưa có visual/browser/mobile UAT.
+Sơn giao cải thiện sau khi thấy bảng màu hơi hoài cổ. Palette hiện hành dùng nền trung tính, chữ xám than và điểm nhấn vàng/teal/cam đất; Contact/sidebar charcoal, hero/bóng ảnh phủ trung tính. Giá trị chỉ ở tokens.css, sáng/tối/theo hệ thống dùng chung alias; context không gian truyền màu vào link/hover/focus/nút. Đợt vàng trước giữ CMS/schema/dữ liệu, font/ảnh/bố cục và timing chuyển động. E-GOLD-22 và [receipt](../04-architecture/evidence/gold-verification.json) giữ kiểm số/CI/build/HTTP; Sơn đã yêu cầu thay cobalt bằng vàng hơi đậm. accent dùng cho chữ/focus, accent-fill dùng cho nền nút/badge/selection có chữ than, các không gian khác giữ cặp on-space-accent; E-PALETTE-21 là lịch sử; chưa có visual/browser/mobile UAT.
+
+Theo yêu cầu mới, hover CTA dùng lò xo tắt dần trên nền/chữ con; menu/icon/link điều hướng dùng biên nhỏ hơn, vùng bấm vẫn cố định. Tetradic theo hai họ màu bù RYB vàng–tím và cam đỏ–xanh ngọc; vàng chủ đạo, tím chỉ là chi tiết decor/Ghi chép. E-TETRADIC-HOVER-23 và [receipt](../04-architecture/evidence/tetradic-hover-verification.json) giữ candidate/kiểm mới; E-GOLD-22 là lịch sử. Không sửa CMS/schema/dữ liệu, provider hoặc release gate; UI/browser feel vẫn chưa được kiểm.
 
 ## Tiếp theo — theo trình tự ra mắt
 

@@ -2,7 +2,7 @@
 
 **Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đưa trình tự dưới đây ngày26/11. Đây là trình tự ra mắt hiện hành; mốc “Bước6 — chuẩn bị ra mắt” trong các bàn giao SDLC trước là lịch sử, không phải quyết định duyệt phát hành ở bước6 của bảng mới.
 
-[Xem candidate Preview](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/admin) · [Hộp thư](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/admin/collections/contact-messages). Runtime source **22e02a6de1ca3e457bb91c01d5aec52f1d5a50a9**, deployment **dpl_B5tZD5uqEWSLvCxHqQdd6pAcZh4W**, READY, target null theo E-GOLD-22. Head tài liệu có thể mới hơn runtime.
+[Xem candidate Preview](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/admin) · [Hộp thư](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/admin/collections/contact-messages). Runtime source **ccaa8ad3bf5d04995d62589df8dd17472e3a6418**, deployment **dpl_BXe4vp6iywKiKtK5Zcz2Zo8pWhkD**, READY, target null theo E-TETRADIC-HOVER-23. Head tài liệu có thể mới hơn runtime.
 
 ## Trình tự thực hiện
 
@@ -21,9 +21,11 @@ Trọng tâm hiện tại là bước1. Các bước giữ thứ tự và đầu
 
 Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
 
-E-GOLD-22 và [receipt vàng](../04-architecture/evidence/gold-verification.json) giữ candidate mới theo yêu cầu bỏ xanh nước biển, vàng mù tạt/chữ than,40 cặp màu và CI/build/HTTP. Chưa thay visual/mobile/UAT và vẫn bước1 review.
+E-TETRADIC-HOVER-23 và [receipt hover/Tetradic](../04-architecture/evidence/tetradic-hover-verification.json) giữ candidate mới: nền/chữ CTA có lò xo dịch/nghiêng nhẹ, menu/icon/link điều hướng opt-in, vàng chủ đạo với tím bổ sung và hai không gian teal/cam đất. Có kiểm controller/44 cặp màu/CI/build/HTTP; browser feel/mobile/phím vẫn NOT_RUN/BLOCKED, chưa chuyển bước1.
 
-E-PALETTE-21 và [receipt màu](../04-architecture/evidence/palette-verification.json) giữ candidate palette trung tính mới, kiểm số40 cặp màu và CI/build/HTTP. Không ghi visual/mobile/accessibility toàn website đã được nghiệm thu từ các kiểm này; vẫn bước1 để Sơn review.
+E-GOLD-22 và [receipt vàng](../04-architecture/evidence/gold-verification.json) giữ lịch sử candidate theo yêu cầu bỏ xanh nước biển, vàng mù tạt/chữ than,40 cặp màu và CI/build/HTTP. Chưa thay visual/mobile/UAT và vẫn bước1 review.
+
+E-PALETTE-21 và [receipt màu](../04-architecture/evidence/palette-verification.json) giữ lịch sử candidate palette trung tính, kiểm số40 cặp màu và CI/build/HTTP. Không ghi visual/mobile/accessibility toàn website đã được nghiệm thu từ các kiểm này; vẫn bước1 để Sơn review.
 
 E-CONTENT-SPACES-20 và [receipt](../04-architecture/evidence/content-spaces-verification.json) giữ candidate ba không gian, native migration/quan hệ nhiều không gian, filter/context/canonical/permission và bảo toàn nội dung. CMS/backend/HTTP đã kiểm, browser/UAT còn mở; vẫn ở bước1 chờ Sơn review nội dung V1.
 
@@ -38,7 +40,7 @@ E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt]
 | Nền nội dung và quyền | ContactMessages là collection private riêng theo lựa chọn26/11. Native migration/Local API kiểm lưu/read-back/replay, owner đánh dấu xử lý, guest bị chặn và dọn fixture riêng đã qua; dữ liệu hồ sơ/bài/dự án/tài khoản giữ fingerprint. Job fixture có chủ đích tách khỏi web build đọc DB. Receipt hiện hành giữ kết quả HTTP/CI theo phiên bản. |
 | URL/metadata | Sửa title/description/OpenGraph/Twitter theo published; canonical chỉ từ SITE_URL được cấu hình hoặc hostname Preview Vercel. SITE_URL chưa được đặt và không tự chốt tên miền public. Giữ robots/noindex. |
 | Nội dung thật | Hồ sơ Quang Sơn/ba lĩnh vực/lời lắng nghe, Facebook thật, FIDO cá nhân và bài thật được bảo toàn; không còn seed trên website. LinkedIn ẩn; URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. D-04/D-05 đã có phạm vi xác nhận; ảnh thật đã tích hợp. |
-| Visual | Contact nền tối, form theo hàng và cột thông tin thật; route1400ms, sidebar720/560ms có interruption từ vị trí hiện tại. Hero/icon/scroll trước giữ nguyên. Source/static export đã kiểm; browser/feel/focus/geometry của bản mới vẫn BLOCKED. |
+| Visual | Hover nhẹ có spring/cleanup và Tetradic vàng chủ đạo theo E-TETRADIC-HOVER-23. Contact nền tối, form theo hàng và cột thông tin thật; route1400ms, sidebar720/560ms có interruption từ vị trí hiện tại. Hero/icon/scroll trước giữ nguyên. Source/static export đã kiểm; browser/feel/focus/geometry của bản mới vẫn BLOCKED. |
 | Browser/editor/mobile/clipboard | Browser QA desktop/narrow/pointer/focus/theme của các bản trước là lịch sử. Bố cục hero mới chưa kiểm trực tiếp vì URL security policy của công cụ; không dùng browser/server khác đi vòng. Editor/clipboard, thiết bị touch thật, OS reduced-motion, protected deployment và UAT vẫn chưa nghiệm thu. |
 | Quyền xem deployment | Tạo liên kết xem Vercel bị automatic approval review từ chối vì có thể chia sẻ deployment được bảo vệ. Không tạo link, thay protection hoặc dùng đường vòng. Cần quyền rõ cho hành động này nếu tiếp tục bằng share link. |
 | Hiệu năng | Baseline lịch sử trước seed tại E-V1-LAUNCH-06, một lượt warm SSR loopback: / 2287ms, /bai-viet 461ms, /du-an 462ms, /ve-son 239ms, /lien-he 238ms. Trang chủ là điểm cần đo tiếp trên deployment/thiết bị trước chọn tối ưu; chưa có Core Web Vitals/Lighthouse, không tự coi các mẫu này là pass browser performance. |
