@@ -8,21 +8,21 @@
 
 Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Hai ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
 
-E-HERO-SCROLL-16 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/hero-scroll-theme-verification.json) giữ source/CI/build/HTTP và giới hạn browser hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
+E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/contact-inbox-verification.json) giữ source/CI/build/HTTP và giới hạn browser hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
 
 ## Cổng còn lại
 
 | Nhóm | Kết quả thực tế / công việc còn cần |
 |---|---|
-| Nền nội dung và quyền | Đợt này: native update/manifest cleanup và invariant bài 9/hai versions/tài khoản PASS; 15 route checks cùng guest API, quyền profile versions và ảnh FIDO PASS. Các bộ fixture nền/V1/HTTP trước đây là lịch sử E-STUDIO-MOTION-09, không chạy lại trong đợt này. Default web build chỉ đọc DB, fixture giữ để gọi riêng. |
+| Nền nội dung và quyền | ContactMessages là collection private riêng theo lựa chọn26/11. Native migration/Local API kiểm lưu/read-back/replay, owner đánh dấu xử lý, guest bị chặn và dọn fixture riêng đã qua; dữ liệu hồ sơ/bài/dự án/tài khoản giữ fingerprint. Job fixture có chủ đích tách khỏi web build đọc DB. Receipt hiện hành giữ kết quả HTTP/CI theo phiên bản. |
 | URL/metadata | Sửa title/description/OpenGraph/Twitter theo published; canonical chỉ từ SITE_URL được cấu hình hoặc hostname Preview Vercel. SITE_URL chưa được đặt và không tự chốt tên miền public. Giữ robots/noindex. |
 | Nội dung thật | Hồ sơ Quang Sơn/ba lĩnh vực/lời lắng nghe, Facebook thật, FIDO cá nhân và bài thật được bảo toàn; không còn seed trên website. LinkedIn ẩn; URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. D-04/D-05 đã có phạm vi xác nhận; hai ảnh thật đã tích hợp. |
-| Visual | Hero100svh, header overlay và nội dung giới thiệu phía dưới giữ nguyên. Bổ sung icon Tự động/Sáng/Tối, hero scrub ảnh/copy/name đi-về và wheel desktop nội suy. Headline CMS đúng ba lĩnh vực. Source/logic/SSR đã kiểm; browser/feel/contrast/crop của bản mới vẫn BLOCKED, chưa nhận giống Dennis hoặc UAT. |
+| Visual | Contact nền tối, form theo hàng và cột thông tin thật; route1400ms, sidebar720/560ms có interruption từ vị trí hiện tại. Hero/icon/scroll trước giữ nguyên. Source/static export đã kiểm; browser/feel/focus/geometry của bản mới vẫn BLOCKED. |
 | Browser/editor/mobile/clipboard | Browser QA desktop/narrow/pointer/focus/theme của các bản trước là lịch sử. Bố cục hero mới chưa kiểm trực tiếp vì URL security policy của công cụ; không dùng browser/server khác đi vòng. Editor/clipboard, thiết bị touch thật, OS reduced-motion, protected deployment và UAT vẫn chưa nghiệm thu. |
 | Quyền xem deployment | Tạo liên kết xem Vercel bị automatic approval review từ chối vì có thể chia sẻ deployment được bảo vệ. Không tạo link, thay protection hoặc dùng đường vòng. Cần quyền rõ cho hành động này nếu tiếp tục bằng share link. |
 | Hiệu năng | Baseline lịch sử trước seed tại E-V1-LAUNCH-06, một lượt warm SSR loopback: / 2287ms, /bai-viet 461ms, /du-an 462ms, /ve-son 239ms, /lien-he 238ms. Trang chủ là điểm cần đo tiếp trên deployment/thiết bị trước chọn tối ưu; chưa có Core Web Vitals/Lighthouse, không tự coi các mẫu này là pass browser performance. |
 | Phụ thuộc | Còn 5 moderate trong chuỗi esbuild/core-utils/esm-loader/drizzle-kit/db-postgres. Nguồn chính thức nêu phạm vi esbuild serve; chưa vá hoặc nhận toàn bộ reachability đã chứng minh. CI high/critical vẫn bắt buộc. |
-| DB security | 22 bảng RLS + revoke giữ mô hình chỉ server/app role. Advisor INFO RLS enabled/no policy đúng với mô hình không cho anon/authenticated truy cập trực tiếp; không thêm allow policy để dập cảnh báo. |
+| DB security | Bảng contact_messages mới bật RLS và revoke direct anon/authenticated/table/sequence, native create chỉ qua context server; owner-only đọc/sửa/xóa. Mô hình app role được giữ. Không thêm allow policy để dập advisor; receipt giữ kiểm quyền thực tế. |
 | DB performance | 31 unused-index INFO trên DB mới/ít dữ liệu không chứng minh index thừa; không drop migration/index chỉ dựa trên thống kê này. |
 | Full backup/restore | Chưa diễn tập full DB/auth/versions/media sang kho biệt lập. Local pg connection EACCES, Docker daemon chưa chạy, không có pg_dump/psql được tìm thấy; không tự tạo Supabase branch có tính phí. Checkpoint một bài không thay full backup. |
 | Vận hành/recovery | Email recovery chưa có provider; người vận hành, cách phục hồi tài khoản và RPO/RTO/retention chưa chốt. Không tự cam kết con số. |

@@ -4,7 +4,7 @@ Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase Post
 
 ## Phạm vi hiện hành
 
-Ưu tiên hiện hành: thay nội dung mẫu bằng [hồ sơ Quang Sơn đã xác nhận](docs/01-product/confirmed-profile.md), Facebook thật và FIDO cá nhân. LinkedIn để trống; gỡ banner mẫu và hai trang thử giao diện. Studio/motion giữ hướng Sơn đã chọn; ảnh giao diện FIDO là ảnh thật từ dự án. Ảnh thật đã tích hợp qua registry; thẻ dự án dùng chung Home/danh sách, motion và font có cấu hình riêng. [VIS-01](docs/05-agile/sprints/VIS-01.md) giữ Forecast, chưa Active; đã kiểm component thật trên browser QA với snapshot public (desktop, khung 360/768, pointer/focus/theme/lời chào). Thiết bị mobile thật, reduced-motion hệ điều hành, editor và UAT còn cần kiểm.
+Ưu tiên hiện hành: thay nội dung mẫu bằng [hồ sơ Quang Sơn đã xác nhận](docs/01-product/confirmed-profile.md), Facebook thật và FIDO cá nhân. LinkedIn để trống; gỡ banner mẫu và hai trang thử giao diện. Studio/motion giữ hướng Sơn đã chọn; ảnh giao diện FIDO là ảnh thật từ dự án. Ảnh thật đã tích hợp qua registry; thẻ dự án dùng chung Home/danh sách, motion và font có cấu hình riêng. [VIS-01](docs/05-agile/sprints/VIS-01.md) giữ Forecast, chưa Active; Browser QA với snapshot public của các bản Studio cũ là bằng chứng lịch sử; Contact/scroll mới chưa được kiểm trực tiếp do policy công cụ. Thiết bị mobile thật, reduced-motion hệ điều hành, editor và UAT còn cần kiểm.
 
 Bước 1–5 đã được bàn giao; Sơn đã yêu cầu **bắt đầu bước 6 — chuẩn bị ra mắt V1**. [Readiness hiện hành](docs/05-agile/v1-launch-readiness.md) giữ cổng còn lại, nguồn/bằng chứng và quyết định cần chốt. Chưa có quyết định phát hành Production; không tự ghi browser/UAT đã đạt hoặc kích hoạt Sprint.
 
@@ -18,8 +18,9 @@ Trước thay đổi, đọc [AGENTS](AGENTS.md), [project rules](docs/06-decisi
 | /bai-viet | Danh sách từ CMS, tìm tiếng Việt có/không dấu và phân trang |
 | /bai-viet/:slug | Trang đọc bản published; slug được giải mã đúng một lần |
 | /du-an, /du-an/:slug | Danh sách/case study có mô tả, phần đóng góp và liên kết đã được xác minh |
-| /ve-son, /lien-he | Hồ sơ và các kênh được chủ nội dung publish |
-| /admin | Native Payload Admin, Posts, Projects và global Hồ sơ và liên hệ |
+| /ve-son | Hồ sơ và các kênh được chủ nội dung publish |
+| /lien-he | Form gửi yêu cầu vào hộp thư CMS riêng và các kênh liên hệ được công khai |
+| /admin | Native Payload Admin, Posts, Projects, Hộp thư liên hệ và global Hồ sơ và liên hệ |
 | /xem-truoc/:id, /xem-truoc/du-an/:id | Bản lưu gần nhất, kiểm phiên/quyền ở server |
 
 Bài/dự án giữ slug sau lần publish đầu. Ngày publish/cập nhật public và trường tìm kiếm do server quản lý; lưu nháp mới không đổi bản công khai. Nội dung mẫu đã gỡ khỏi bề mặt website. Không tự đưa fixture hoặc dữ kiện chưa được duyệt lên trang. Hồ sơ/dự án/liên hệ chưa có dữ liệu public thì hiển thị trạng thái rỗng; không tự lấy email quản trị làm kênh liên hệ.
@@ -45,7 +46,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-cka1ji3tv-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-cka1ji3tv-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-cka1ji3tv-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **6e97091708d633911157d461f6b4ddede6f5ab34**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-HERO-SCROLL-16 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **9deef6e488f83c84cfd6acd47e5b4c7d173606a3**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-CONTACT-INBOX-17 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 
@@ -53,6 +54,7 @@ Preview có hồ sơ Quang Sơn, Facebook thật, FIDO cá nhân và một bài 
 
 - Posts: tạo bài, lưu nháp, xem trước rồi publish có chủ đích. Sửa nháp giữ bản public cũ.
 - Projects: nhập tên/slug/tóm tắt/trạng thái, vai trò/đóng góp, phần nội dung và liên kết bằng chứng được phép công khai; dùng Draft/Preview/Publish chuẩn.
+- Hộp thư liên hệ: mở nhóm Kết nối trong native Admin, đọc yêu cầu, đánh dấu Đã xử lý hoặc xóa. Nội dung hộp thư không công khai và không tự gửi email.
 - Hồ sơ và liên hệ: nhập thông tin muốn chia sẻ, chủ đề quan tâm, kênh đã được phép công khai và dự án nổi bật; publish để đưa lên website. Nháp global bị chặn trên cả API và SSR.
 - Tiếp tục biên tập bằng URL CMS của Preview hiện hành tại delivery register; các Preview cũ giữ làm bằng chứng lịch sử, không dùng làm điểm biên tập sau chuyển nền.
 

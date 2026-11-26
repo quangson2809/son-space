@@ -1,19 +1,17 @@
-# Ưu tiên hiện hành — icon và cuộn hero, 26/11/2026
+# Ưu tiên hiện hành — Kết nối và hộp thư CMS, 26/11/2026
 
-Sơn yêu cầu hero theo bố cục Dennis: ảnh phủ màn hình đầu, tên chạy và headline nằm trên ảnh; introduction và CTA nằm dưới. Đồng thời giữ yêu cầu bỏ nút dừng và intro nhìn thấy khi mở trực tiếp/reload Home. Lát mới dựa trên070faf51 và giữ hero/intro/hover đang có; không đổi CMS/schema/provider.
+Sơn yêu cầu học bố cục/chức năng Contact của Dennis và làm chuyển trang/sidebar chậm, mượt hơn. Khi làm rõ nơi nhận yêu cầu, Sơn chọn lưu trong hộp thư CMS. Giữ hero/intro/icon/scroll của các bản trước; không đổi Production/provider hoặc nội dung hồ sơ/bài/dự án.
 
 ## Đầu ra hiện có
 
-Hero dùng ảnh Sơn cung cấp, crop desktop/mobile ở siteMedia.hero. Nội dung tên/headline/introduction vẫn từ CMS. Header overlay; nội dung giới thiệu, nút tròn và ảnh phụ nằm sau hero. Intro pending chờ DOM + hai frame rồi mới playing; không khóa bằng sessionStorage. Marquee/decor không có nút dừng, vẫn tự dừng theo viewport/tab/reduced-motion.
+StudioContact có headline lớn, form01–05 và cột ảnh/kênh/dịch vụ thật. ContactForm dùng native server action, lưu ContactMessages riêng và chỉ báo nhận sau persistence; lỗi giữ input. Owner đọc/đánh dấu Đã xử lý trong native Admin; guest bị chặn đọc/ghi API hộp thư. RLS/revoke giữ mô hình app role. Migration additive/job thử riêng đã chạy; web build thường lệ vẫn chỉ đọc DB.
 
-E-HERO-SCROLL-16 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/hero-scroll-theme-verification.json) giữ source/Preview/CI/HTTP/giới hạn. [Phân tích scroll/theme](../02-research/hero-scroll-theme-20261126.md) và [hướng dẫn bảo trì](../03-design/presentation-maintenance.md) chỉ nguồn dữ liệu/cấu hình.
+Route curtain1400ms; sidebar mở720/đóng560/stagger70ms. Đóng sớm bắt đầu từ transform hiện tại; cleanup/reduced-motion giữ hành vi native dialog/anchor. Lời nhắn chuẩn hóa xuống dòng và mã lượt gửi unique để retry không tạo trùng.
 
-Hồ sơ Quang Sơn/Facebook/FIDO và bài thật được bảo toàn; LinkedIn ẩn, URL FIDO chưa có nút Production vì URL tìm thấy404. Các lần chuyển nội dung CMS và browser QA trước là bằng chứng lịch sử, không là PASS cho bố cục hero mới. Web deploy mặc định chỉ đọc DB; không chạy fixture/seeder.
-
-ThemeControl đổi thành icon44px với Tự động/Sáng/Tối và nhãn chế độ kế tiếp. Headline CMS đã đúng nguyên văn ba lĩnh vực Sơn gửi, không ghi lại DB. Hero có scrub ảnh/copy/tên đi-về theo scrollY thật; wheel desktop giảm hệ số0,8, nội suy theo thời gian và ngừng RAF khi đứng yên. Native touch/keyboard/form/nested scroll/dialog/history được giữ; reduced-motion dọn controller.
+E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/contact-inbox-verification.json) giữ source/job/Preview/CI/HTTP/giới hạn. [Thiết kế](../02-research/contact-inbox-layout-20261126.md) và [bảo trì](../03-design/presentation-maintenance.md) chỉ field/copy/timing và job schema riêng. Các bằng chứng E-HERO-SCROLL-16/E-FULL-HERO-15 giữ lịch sử của các lớp hero.
 
 ## Tiếp theo
 
-Browser đợt này BLOCKED bởi URL security policy của công cụ, không dùng đường vòng. Cần feel-check cuộn/đảo hướng/ngắt, hero đi-về, icon cycle/focus, hero/crop/name-summary/intro/reload/header/menu trên Preview có quyền xem, khung360/768/desktop, keyboard/light-dark/reduced-motion và thiết bị touch thật. Các phép kiểm source/logic/SSR không thay browser/UAT.
+Browser bị URL security policy chặn; không đi vòng. Cần kiểm trực tiếp Contact input/error/pending/success/focus/mobile, native Admin inbox và cảm giác/interrupt của sidebar/chuyển mục trên Preview có quyền xem. Native Local API/HTTP không thay browser/UAT. Không nhận rate window theo email là chống bot hoàn chỉnh hoặc full backup/restore đã chạy.
 
-[Readiness](v1-launch-readiness.md) giữ cổng editor/mobile/performance/recovery/Production; VIS-01 vẫn Forecast và story status chỉ ở [backlog](product-backlog.md). Chưa phát hành hoặc thay protection.
+[Readiness](v1-launch-readiness.md) giữ cổng editor/mobile/performance/recovery/Production; VIS-01 vẫn Forecast, trạng thái story chỉ ở [backlog](product-backlog.md). Không tự kích hoạt Sprint hoặc phát hành.

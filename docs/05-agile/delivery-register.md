@@ -644,3 +644,23 @@ ThemeControl thành icon44px, giữ Tự động/Sáng/Tối và lưu lựa ch�
 - Browser vẫn **BLOCKED** theo URL security policy đã ghi ở E-FULL-HERO-15; không thử đi vòng. Chưa quan sát theme cycle/keyboard/touch/nested scroll/trackpad hoặc cảm giác cuộn đã giống Dennis. Không lấy unit/SSR/HTTP hoặc browser cũ thay kiểm trực tiếp. [Bảo trì](../03-design/presentation-maintenance.md) giữ nơi thay thông số.
 
 Không đổi CMS/schema/provider/protection/Production. Cổng browser/editor/UAT/performance/recovery và trạng thái VIS-01/ra mắt giữ nguyên.
+
+
+## E-CONTACT-INBOX-17 — Trang Kết nối, hộp thư CMS và nhịp chuyển cảnh, 26/11/2026
+
+Sơn yêu cầu học Contact của Dennis và sidebar/chuyển trang chậm, mượt hơn. Khi làm rõ nơi nhận form, Sơn chọn **lưu yêu cầu vào hộp thư quản trị CMS**. Runtime **9deef6e488f83c84cfd6acd47e5b4c7d173606a3**, branch feature/pw15-payload-spike. [Phân tích/thiết kế](../02-research/contact-inbox-layout-20261126.md) và D-05/FR-10/UC-07 ghi lựa chọn/phạm vi.
+
+StudioContact có nền tối, headline lớn, form01–05 và ảnh/kênh/dịch vụ thật bên cạnh; native server action lưu ContactMessages riêng. Pending chặn gửi lặp; server kiểm input/honeypot, chuẩn hóa xuống dòng và mã lượt gửi unique; lỗi giữ values và chỉ báo success sau persistence. Owner đọc/đánh dấu Đã xử lý trong native Admin. Không mở email provider hoặc tự dùng email quản trị làm kênh liên hệ.
+
+Route1400ms, sidebar mở720/đóng560/stagger70ms, sceneEase(.77,0,.175,1); đóng giữa chừng capture transform đang hiển thị, cleanup khi dialog đóng/unmount/reduced-motion. Không thay anchor/router/history hoặc intro/hero đã có.
+
+### Bằng chứng
+
+- Local typecheck/check:contact/check:motion, snapshot no-diff, source/plan/diff whitespace và actual-component static export PASS. Markup có labels/required/optional/submit cùng route token. Action QA không ghi DB; không nhận snapshot là browser submit.
+- Native migration **20261126_044140_contact_inbox** áp dụng bằng app role ở job riêng, thêm table/enum/index và relation nullable; RLS/revoke direct-client. Native integration kiểm lưu/read-back/replay, guest bị chặn, owner đánh dấu xử lý, email window và cleanup3 fixture; fingerprint hồ sơ, bài/phiên bản bài, dự án và tài khoản không đổi. [Job đầu](https://son-personal-bgwu0hgte-quangson2809s-projects.vercel.app/) READY, target null.
+- Job hoàn chỉnh **dpl_9dFR93k9pbAiBqiRojmMCF3bzAFG**, Git source **1adaefe03b0ef4d49d2a634c2daa19d21f2867e3**, [receipt job](https://son-personal-qrwqj7fsg-quangson2809s-projects.vercel.app/), READY/target null. Source app giống runtime, chỉ chọn vercel.contact-inbox.json thay root config cho job. Native integration PASS; Next HTTP POST qua form action thật PASS: lỗi giữ input, lưu/read-back, replay không tạo trùng, guest API read/create và context giả bị từ chối; cleanup1 fixture HTTP. Chỉ xuất receipt tĩnh, không có endpoint job/migration công khai.
+- Lượt HTTP trước phát hiện multipart CRLF khác LF. Đã chuẩn hóa trong parser, thêm regression và chạy lại toàn bộ job thành công; không bỏ assertion read-back. [Receipt](../04-architecture/evidence/contact-inbox-verification.json) giữ cả lượt lỗi.
+- DB đọc độc lập sau job: migration có trong native history,23/23 bảng app bật RLS, inbox owner son_space_payload, fixtureMessages0. Không xóa dữ liệu thật.
+- [CI 45759430990](https://github.com/quangson2809/son-space/actions/runs/45759430990) completed/success đúng runtime. Deployment **dpl_37Jc7vnNW4dmMGVPQfa5zAm79B7W**, [Preview](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/lien-he), [hộp thư quản trị](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/admin/collections/contact-messages), READY/target null, đúng GitHub SHA. Clean install/typecheck/guard/snapshot/Next build/HTTP read-only PASS:7 trang200/8 URL mẫu hoặc guest preview404, contact SSR và guest inbox bị chặn, các invariant cũ giữ nguyên.
+
+Browser/Native Admin thao tác thật, mobile/keyboard/focus/timing/UAT vẫn **BLOCKED/NOT_RUN** do URL security policy hiện có; không đi vòng. Không nhận native HTTP là browser hoặc cảm giác đã được Sơn nghiệm thu. Rate window theo email là guard cơ bản, chưa nguyên tử/chống bot hoàn chỉnh. [Bảo trì](../03-design/presentation-maintenance.md) giữ field/config/job; web build thường lệ không auto migrate/fixture. Không đổi Production/provider/protection hoặc đóng cổng full recovery/ra mắt/VIS-01.
