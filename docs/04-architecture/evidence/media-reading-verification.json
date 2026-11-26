@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-26",
+  "source": {
+    "branch": "feature/media-reading",
+    "runtimeCommit": "06d17ea1081b967f74af9f3deff585e57c02100e",
+    "pullRequest": "https://github.com/quangson2809/son-space/pull/5"
+  },
+  "preview": {
+    "deploymentID": "dpl_Gh7huj5KSfkbRv6BMffisAmR5unE",
+    "url": "https://son-personal-aisx75v3r-quangson2809s-projects.vercel.app",
+    "status": "READY"
+  },
+  "nativeJob": {
+    "deploymentID": "dpl_2EZXqvJpD6TfAvLYkXMH9jR8Eijg",
+    "result": "PASS",
+    "checks": [
+      "additive native migration and RLS/revoke",
+      "existing content fingerprint preserved",
+      "private draft image guest denial",
+      "publish body/cover references",
+      "draft replacement preserves public image",
+      "transaction fixtures rolled back"
+    ]
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "sourceAndLinks": "PASS",
+    "mediaLogic": "PASS",
+    "schemaSnapshot": "PASS",
+    "nextTurbopackBuild": "PASS",
+    "readOnlyProductionHTTPSSR": "PASS",
+    "SSRFixtureAnchorsAndSafeHeadingTags": "PASS",
+    "CI": {
+      "runID": 45845455074,
+      "conclusion": "success",
+      "commit": "06d17ea1081b967f74af9f3deff585e57c02100e"
+    },
+    "dependencyAudit": {
+      "high": 0,
+      "critical": 0,
+      "moderate": 5
+    }
+  },
+  "limits": {
+    "liveUpload": "BLOCKED: missing SUPABASE_S3_ACCESS_KEY_ID and SUPABASE_S3_SECRET_ACCESS_KEY in Preview",
+    "bucket": "NOT_CREATED without credentials",
+    "browser": "BLOCKED by Vercel sign-in; no protection changes",
+    "editorAndMobile": "NOT_RUN",
+    "UAT": "NOT_RUN",
+    "video": "deferred by user; no video schema/API changes",
+    "production": "NOT_CHANGED"
+  }
+}
