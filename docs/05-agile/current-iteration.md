@@ -1,4 +1,4 @@
-# Ưu tiên hiện hành — Kết nối và hộp thư CMS, 26/11/2026
+# Ưu tiên hiện hành — review candidate và chuẩn bị ra mắt V1, 26/11/2026
 
 Sơn yêu cầu học bố cục/chức năng Contact của Dennis và làm chuyển trang/sidebar chậm, mượt hơn. Khi làm rõ nơi nhận yêu cầu, Sơn chọn lưu trong hộp thư CMS. Giữ hero/intro/icon/scroll của các bản trước; không đổi Production/provider hoặc nội dung hồ sơ/bài/dự án.
 
@@ -10,8 +10,10 @@ Route curtain1400ms; sidebar mở720/đóng560/stagger70ms. Đóng sớm bắt �
 
 E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/contact-inbox-verification.json) giữ source/job/Preview/CI/HTTP/giới hạn. [Thiết kế](../02-research/contact-inbox-layout-20261126.md) và [bảo trì](../03-design/presentation-maintenance.md) chỉ field/copy/timing và job schema riêng. Các bằng chứng E-HERO-SCROLL-16/E-FULL-HERO-15 giữ lịch sử của các lớp hero.
 
-## Tiếp theo
+## Tiếp theo — trình tự ra mắt sáu bước
 
-Browser bị URL security policy chặn; không đi vòng. Cần kiểm trực tiếp Contact input/error/pending/success/focus/mobile, native Admin inbox và cảm giác/interrupt của sidebar/chuyển mục trên Preview có quyền xem. Native Local API/HTTP không thay browser/UAT. Không nhận rate window theo email là chống bot hoàn chỉnh hoặc full backup/restore đã chạy.
+Sơn đã đưa thứ tự ra mắt ngày26/11. [Readiness](v1-launch-readiness.md) là nguồn duy nhất cho bảng sáu bước, kết quả chuyển bước và cổng còn thiếu; không giữ một thứ tự hoặc bảng trạng thái ra mắt khác ở đây.
 
-[Readiness](v1-launch-readiness.md) giữ cổng editor/mobile/performance/recovery/Production; VIS-01 vẫn Forecast, trạng thái story chỉ ở [backlog](product-backlog.md). Không tự kích hoạt Sprint hoặc phát hành.
+Công việc hiện tại: Sơn review candidate đang có để chốt nội dung V1. Hồ sơ, FIDO, Facebook và quyền dùng ảnh đã có xác nhận; không hỏi lại dữ kiện hoặc tải lại tài nguyên. Sau khi chốt bản V1, đi vào kiểm website/CMS desktop/mobile theo test strategy/editor checklist, ghi lỗi thật và sửa. Chỉ chuẩn bị độc lập khi không cần quyết định còn mở; không nhận CI/HTTP là UI/UAT hoặc phê duyệt của Sơn.
+
+Browser vẫn có giới hạn truy cập đã ghi trong receipt; không đi vòng. DB Production/phục hồi/domain và quyết định ra mắt xử lý tại các bước tương ứng trong readiness. VIS-01 vẫn Forecast, trạng thái story chỉ ở [backlog](product-backlog.md); không tự kích hoạt Sprint hoặc phát hành.

@@ -1,12 +1,25 @@
-# Bước 6 — readiness V1, 25/11/2026
+# Chuẩn bị ra mắt V1 — trình tự sáu bước, 26/11/2026
 
-**Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đã yêu cầu chuyển sang bước 6 sau bàn giao 802a9cc. Đây không phải quyết định D-07 hoặc xác nhận UAT.
+**Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đưa trình tự dưới đây ngày26/11. Đây là trình tự ra mắt hiện hành; mốc “Bước6 — chuẩn bị ra mắt” trong các bàn giao SDLC trước là lịch sử, không phải quyết định duyệt phát hành ở bước6 của bảng mới.
 
-[Xem candidate Preview](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/admin). Source **8d59a78e503c7a5896bdb1a43c224b5a282ce7da**, deployment **dpl_FYGp2fJi3CuBGzfVFdMRdMtS9QYP**, READY, target null.
+[Xem candidate Preview](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/admin) · [Hộp thư](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/admin/collections/contact-messages). Runtime source **9deef6e488f83c84cfd6acd47e5b4c7d173606a3**, deployment **dpl_37Jc7vnNW4dmMGVPQfa5zAm79B7W**, READY, target null theo E-CONTACT-INBOX-17. Head tài liệu có thể mới hơn runtime.
+
+## Trình tự thực hiện
+
+| Bước | Việc cần làm | Kết quả cần có để chuyển bước | Đối chiếu hiện tại |
+|---|---|---|---|
+|1|Sơn xem Preview, chọn nội dung giới thiệu, dự án và kênh liên hệ được phép công khai|Nội dung V1 được chốt|Hồ sơ/FIDO/Facebook đã có phạm vi xác nhận; ảnh đã tích hợp, LinkedIn ẩn. Cần Sơn review bản trình bày hiện tại; chưa nhận là đã duyệt nội dung V1 cuối cùng.|
+|2|Thử website và CMS trên desktop/mobile: viết, lưu, mở lại, preview, publish, lỗi và bàn phím|Ghi lỗi thực tế và sửa đến khi đạt|Server/DB/HTTP đã có bằng chứng. Browser/editor/mobile/keyboard thực tế còn BLOCKED/NOT_RUN; không lấy các kiểm tự động đó thay UI/UAT.|
+|3|Đo hiệu năng, kiểm tra phụ thuộc và xử lý vấn đề có căn cứ; đặc biệt kiểm tốc độ trang chủ|Có kết quả đo và kết quả xử lý theo đúng candidate|CI có kiểm phụ thuộc; số đo SSR cũ chỉ là lịch sử. Cần đo lại candidate mới và chưa có Web Vitals/browser performance được nghiệm thu.|
+|4|Chọn DB Production, chuẩn bị backup/restore và phục hồi tài khoản|Dữ liệu được bảo toàn, có cách khôi phục đã thử|D-08/D-23 còn mở. DB hiện dùng cho Preview; full restore và recovery chưa được nhận đã thử. Chưa tự tạo DB, provider hoặc dịch vụ trả phí.|
+|5|Hoàn thiện cấu hình Production, domain, canonical và pipeline phát hành|Candidate có thể triển khai an toàn|Cấu hình hiện chỉ cho Preview. Phụ thuộc lựa chọn dữ liệu/vận hành ở bước4 và URL public; chưa đổi env/alias/protection/index hoặc promote.|
+|6|Sơn duyệt ra mắt, sau đó triển khai và kiểm tra lại|V1 hoạt động trên URL chính thức|D-07 chưa được chốt. Chỉ phát hành sau phê duyệt candidate và các cổng trước có bằng chứng; bảng kế hoạch không thay quyết định này.|
+
+Trọng tâm hiện tại là bước1. Các bước giữ thứ tự và đầu ra Sơn nêu; chuẩn bị độc lập có thể tiếp tục nhưng không được nhận bước đã đạt khi còn thiếu review/bằng chứng. Không hỏi lại dữ kiện đã được xác nhận; review V1 là kiểm bản trình bày và phạm vi cuối cùng trên candidate. Trạng thái story vẫn chỉ ở backlog, không tự Active Sprint hoặc đóng release gate.
 
 ## Candidate và bằng chứng
 
-Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Hai ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
+Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
 
 E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/contact-inbox-verification.json) giữ source/CI/build/HTTP và giới hạn browser hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
 
@@ -16,17 +29,17 @@ E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt]
 |---|---|
 | Nền nội dung và quyền | ContactMessages là collection private riêng theo lựa chọn26/11. Native migration/Local API kiểm lưu/read-back/replay, owner đánh dấu xử lý, guest bị chặn và dọn fixture riêng đã qua; dữ liệu hồ sơ/bài/dự án/tài khoản giữ fingerprint. Job fixture có chủ đích tách khỏi web build đọc DB. Receipt hiện hành giữ kết quả HTTP/CI theo phiên bản. |
 | URL/metadata | Sửa title/description/OpenGraph/Twitter theo published; canonical chỉ từ SITE_URL được cấu hình hoặc hostname Preview Vercel. SITE_URL chưa được đặt và không tự chốt tên miền public. Giữ robots/noindex. |
-| Nội dung thật | Hồ sơ Quang Sơn/ba lĩnh vực/lời lắng nghe, Facebook thật, FIDO cá nhân và bài thật được bảo toàn; không còn seed trên website. LinkedIn ẩn; URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. D-04/D-05 đã có phạm vi xác nhận; hai ảnh thật đã tích hợp. |
+| Nội dung thật | Hồ sơ Quang Sơn/ba lĩnh vực/lời lắng nghe, Facebook thật, FIDO cá nhân và bài thật được bảo toàn; không còn seed trên website. LinkedIn ẩn; URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. D-04/D-05 đã có phạm vi xác nhận; ảnh thật đã tích hợp. |
 | Visual | Contact nền tối, form theo hàng và cột thông tin thật; route1400ms, sidebar720/560ms có interruption từ vị trí hiện tại. Hero/icon/scroll trước giữ nguyên. Source/static export đã kiểm; browser/feel/focus/geometry của bản mới vẫn BLOCKED. |
 | Browser/editor/mobile/clipboard | Browser QA desktop/narrow/pointer/focus/theme của các bản trước là lịch sử. Bố cục hero mới chưa kiểm trực tiếp vì URL security policy của công cụ; không dùng browser/server khác đi vòng. Editor/clipboard, thiết bị touch thật, OS reduced-motion, protected deployment và UAT vẫn chưa nghiệm thu. |
 | Quyền xem deployment | Tạo liên kết xem Vercel bị automatic approval review từ chối vì có thể chia sẻ deployment được bảo vệ. Không tạo link, thay protection hoặc dùng đường vòng. Cần quyền rõ cho hành động này nếu tiếp tục bằng share link. |
 | Hiệu năng | Baseline lịch sử trước seed tại E-V1-LAUNCH-06, một lượt warm SSR loopback: / 2287ms, /bai-viet 461ms, /du-an 462ms, /ve-son 239ms, /lien-he 238ms. Trang chủ là điểm cần đo tiếp trên deployment/thiết bị trước chọn tối ưu; chưa có Core Web Vitals/Lighthouse, không tự coi các mẫu này là pass browser performance. |
-| Phụ thuộc | Còn 5 moderate trong chuỗi esbuild/core-utils/esm-loader/drizzle-kit/db-postgres. Nguồn chính thức nêu phạm vi esbuild serve; chưa vá hoặc nhận toàn bộ reachability đã chứng minh. CI high/critical vẫn bắt buộc. |
+| Phụ thuộc | Bản audit đã ghi trước đây có5 moderate trong chuỗi esbuild/core-utils/esm-loader/drizzle-kit/db-postgres. Nguồn chính thức nêu phạm vi esbuild serve; chưa vá hoặc nhận toàn bộ reachability đã chứng minh. CI high/critical vẫn bắt buộc. |
 | DB security | Bảng contact_messages mới bật RLS và revoke direct anon/authenticated/table/sequence, native create chỉ qua context server; owner-only đọc/sửa/xóa. Mô hình app role được giữ. Không thêm allow policy để dập advisor; receipt giữ kiểm quyền thực tế. |
-| DB performance | 31 unused-index INFO trên DB mới/ít dữ liệu không chứng minh index thừa; không drop migration/index chỉ dựa trên thống kê này. |
-| Full backup/restore | Chưa diễn tập full DB/auth/versions/media sang kho biệt lập. Local pg connection EACCES, Docker daemon chưa chạy, không có pg_dump/psql được tìm thấy; không tự tạo Supabase branch có tính phí. Checkpoint một bài không thay full backup. |
+| DB performance | Lượt advisor trước ghi31 unused-index INFO trên DB mới/ít dữ liệu, không chứng minh index thừa; không drop migration/index chỉ dựa trên thống kê này. |
+| Full backup/restore | Chưa diễn tập full DB/auth/versions/media sang kho biệt lập. Lượt kiểm trước ghi local pg connection EACCES, Docker chưa chạy và chưa tìm thấy pg_dump/psql; phải kiểm lại khả năng hiện có khi thực hiện bước4; không tự tạo Supabase branch có tính phí. Checkpoint một bài không thay full backup. |
 | Vận hành/recovery | Email recovery chưa có provider; người vận hành, cách phục hồi tài khoản và RPO/RTO/retention chưa chốt. Không tự cam kết con số. |
-| Production | Chưa chọn môi trường DB/chi phí; chưa kiểm pipeline Production. Project defaults Node 26.x/framework null khác bộ candidate Next/Node 24.x đã thử; file config Preview có guard từ chối Production. Chưa promote/đổi env/alias/index. |
+| Production | Chưa chọn môi trường DB/chi phí; chưa kiểm pipeline Production. Metadata project ghi ở lượt trước là Node26.x/framework null, cần đối chiếu lại với bộ candidate Next/Node24.x khi thực hiện bước5; file config Preview có guard từ chối Production. Chưa promote/đổi env/alias/index. |
 
 ## Phương án chuyển cấu hình để review
 
@@ -40,7 +53,7 @@ E-CONTACT-INBOX-17 trong [delivery register](delivery-register.md) và [receipt]
 
 ## Đầu vào cần Sơn quyết định
 
-- D-04/D-05 đã có phạm vi tại hồ sơ thật; không hỏi lại Facebook/LinkedIn/FIDO. Hoàn tất hai ảnh đã được cho phép khi môi trường xử lý tệp trở lại.
+- Bước1: D-04/D-05 đã có dữ kiện/kênh và ảnh đã được tích hợp. Sơn review candidate hiện tại để chốt nội dung V1; không hỏi lại Facebook/LinkedIn/FIDO hoặc yêu cầu gửi lại ảnh.
 - D-08/D-23: môi trường dữ liệu Production, nơi/phương án restore và vận hành; ngân sách nếu phát sinh provider/branch có phí.
 - Quyền thử browser trên deployment được bảo vệ; thao tác tạo share link đã bị auto-review từ chối, chưa thực hiện.
 - D-07: chỉ bàn khi có candidate và cổng còn lại đủ bằng chứng. Đợt chuẩn bị này chưa tự phát hành.

@@ -664,3 +664,12 @@ Route1400ms, sidebar mở720/đóng560/stagger70ms, sceneEase(.77,0,.175,1); đ�
 - [CI 45759430990](https://github.com/quangson2809/son-space/actions/runs/45759430990) completed/success đúng runtime. Deployment **dpl_37Jc7vnNW4dmMGVPQfa5zAm79B7W**, [Preview](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/lien-he), [hộp thư quản trị](https://son-personal-9940wjc8p-quangson2809s-projects.vercel.app/admin/collections/contact-messages), READY/target null, đúng GitHub SHA. Clean install/typecheck/guard/snapshot/Next build/HTTP read-only PASS:7 trang200/8 URL mẫu hoặc guest preview404, contact SSR và guest inbox bị chặn, các invariant cũ giữ nguyên.
 
 Browser/Native Admin thao tác thật, mobile/keyboard/focus/timing/UAT vẫn **BLOCKED/NOT_RUN** do URL security policy hiện có; không đi vòng. Không nhận native HTTP là browser hoặc cảm giác đã được Sơn nghiệm thu. Rate window theo email là guard cơ bản, chưa nguyên tử/chống bot hoàn chỉnh. [Bảo trì](../03-design/presentation-maintenance.md) giữ field/config/job; web build thường lệ không auto migrate/fixture. Không đổi Production/provider/protection hoặc đóng cổng full recovery/ra mắt/VIS-01.
+
+
+## E-LAUNCH-ORDER-18 — Đồng bộ trình tự ra mắt V1, 26/11/2026
+
+Sơn đưa sáu bước: chốt nội dung → kiểm website/CMS → đo hiệu năng/phụ thuộc → DB/backup/restore/recovery → cấu hình Production/domain/canonical/pipeline → Sơn duyệt rồi triển khai/kiểm lại. [Readiness](v1-launch-readiness.md) giữ bảng duy nhất cùng kết quả chuyển bước và phần còn thiếu. README/current iteration trỏ về đó; không tạo Sprint hoặc nhận nội dung/UI/recovery đã được Sơn duyệt.
+
+Đối chiếu receipt E-CONTACT-INBOX-17 phát hiện đầu trang readiness còn trỏ candidate8d59 cũ; đã sửa về runtime9deef6e4/deployment dpl_37Jc7vnNW4dmMGVPQfa5zAm79B7W. Bỏ yêu cầu chờ/gửi lại ảnh đã tích hợp; D-04 giữ review V1 cuối cùng còn mở. Các số audit/advisor/SSR và giới hạn công cụ cũ được ghi là bằng chứng lịch sử, cần kiểm lại tại bước tương ứng. Không đổi code runtime, DB, deployment, protection hoặc Production trong đợt tài liệu này.
+
+Kiểm local check/check:plan và diff whitespace PASS; không dùng các kiểm tài liệu này thay browser/UAT hoặc quyết định D-07. Bằng chứng runtime vẫn ở E-CONTACT-INBOX-17; không phát hành một Preview mới chỉ vì đổi kế hoạch.
