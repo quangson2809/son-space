@@ -34,7 +34,7 @@ PW-34 kiểm prototype/nội dung thử; PW-18/19/20 kiểm theme, khả năng d
 
 ## Bảng màu runtime —26/11/2026
 
-Sơn đã giao cải thiện sau đánh giá bảng kem/xanh rêu hơi hoài cổ. Hướng được chọn: nền trung tính sáng, chữ xám than; phần mềm cobalt, tài chính teal, con người cam đất. Giữ font/ảnh/bố cục/motion và CMS hiện có. [tokens.css](../../src/styles/tokens.css) là nguồn giá trị; light/dark và contact dùng alias theo vai trò để component không giữ mã màu riêng.
+Sơn đã giao cải thiện sau đánh giá bảng kem/xanh rêu hơi hoài cổ. Hướng được chọn: nền trung tính sáng, chữ xám than; ban đầu phần mềm cobalt, tài chính teal, con người cam đất; Sơn sau đó yêu cầu bỏ xanh nước biển và thay bằng vàng hơi đậm. Giữ font/ảnh/bố cục/motion và CMS hiện có. [tokens.css](../../src/styles/tokens.css) là nguồn giá trị; light/dark và contact dùng alias theo vai trò để component không giữ mã màu riêng.
 
 | Vai trò | Sáng | Tối |
 |---|---|---|
@@ -42,10 +42,14 @@ Sơn đã giao cải thiện sau đánh giá bảng kem/xanh rêu hơi hoài c�
 | Chữ chính | #242832 | #f0f2f6 |
 | Chữ phụ | #606876 | #b0b8c6 |
 | Bề mặt phụ | #e9edf3 | #252c37 |
-| Phần mềm | #2a51cf | #9db6ff |
+| Phần mềm / nhấn chung | #886300 (chữ), #c59b28 (nền nút) | #d8b453 |
 | Tài chính | #00737c | #72cec9 |
 | Con người | #a94b2a | #edac87 |
 
-Contact/sidebar/khối kết nối dùng charcoal với chữ sáng và cobalt nhạt; lớp phủ hero và bóng ảnh dùng RGB trung tính thay sắc xanh. Trang không gian, danh sách lọc và chi tiết có ngữ cảnh dùng cùng tone cho link, hover, focus, nút và dấu nhấn; tên không gian/aria-current/đường gạch vẫn thể hiện ngữ cảnh, không chỉ dựa màu.
+Contact/sidebar/khối kết nối dùng charcoal với chữ sáng và vàng #d8b453; lớp phủ hero và bóng ảnh dùng RGB trung tính thay sắc xanh. Trang không gian, danh sách lọc và chi tiết có ngữ cảnh dùng cùng tone cho link, hover, focus, nút và dấu nhấn; tên không gian/aria-current/đường gạch vẫn thể hiện ngữ cảnh, không chỉ dựa màu.
 
 Đối chiếu [W3C Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) và [Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html): đo cặp chữ trên nền/bề mặt, chữ nút, placeholder Contact sau opacity và viền/focus cần thiết. Đây là kiểm số màu nguồn, không chứng nhận WCAG toàn website hoặc thay đo chữ trên ảnh, trạng thái chuyển động và xem trực tiếp browser/mobile.
+
+### Vàng thay xanh nước biển — cập nhật26/11
+
+Sơn yêu cầu bỏ xanh nước biển khỏi giao diện. Vàng mù tạt #c59b28 dùng cho nền nút/hover/selection với chữ xám than; sắc #886300 dùng cho chữ/link/focus trên nền sáng để giữ tương phản. Dark/Contact dùng #d8b453. Tách accent và accent-fill vì một màu vàng trung bình không phù hợp đồng thời cho chữ nhỏ trên nền trắng và nền nút có chữ trắng. Finance/people giữ cặp chữ/nền riêng theo theme; không tự chuyển sang chữ tối trên nền teal/cam đất. Bản cobalt trong E-PALETTE-21 là lịch sử.

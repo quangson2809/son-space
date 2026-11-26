@@ -8,7 +8,8 @@
   --light-line: #d7dce4;
   --light-control-line: #818a98;
   --light-surface: #e9edf3;
-  --light-software: #2a51cf;
+  --light-software: #886300;
+  --light-software-fill: #c59b28;
   --light-finance: #00737c;
   --light-people: #a94b2a;
   --dark-paper: #171b22;
@@ -17,7 +18,7 @@
   --dark-line: #39414e;
   --dark-control-line: #7a8596;
   --dark-surface: #252c37;
-  --dark-software: #9db6ff;
+  --dark-software: #d8b453;
   --dark-finance: #72cec9;
   --dark-people: #edac87;
 
@@ -28,16 +29,19 @@
   --control-line: var(--light-control-line);
   --surface: var(--light-surface);
   --accent-software: var(--light-software);
+  --accent-fill-software: var(--light-software-fill);
   --accent-finance: var(--light-finance);
   --accent-people: var(--light-people);
   --accent: var(--accent-software);
-  --on-accent: var(--white);
+  --accent-fill: var(--accent-fill-software);
+  --on-accent: var(--dark-paper);
+  --on-space-accent: var(--white);
 
   --contact-paper: #20252f;
   --contact-paper-dark: #131820;
   --contact-ink: #f7f8fa;
   --contact-muted: #bcc3cf;
-  --contact-accent: #abc0ff;
+  --contact-accent: #d8b453;
   --contact-line: #697585;
   --contact-surface: #2b323e;
   --on-contact-accent: var(--contact-paper);
@@ -62,9 +66,11 @@
     --control-line: var(--dark-control-line);
     --surface: var(--dark-surface);
     --accent-software: var(--dark-software);
+    --accent-fill-software: var(--dark-software);
     --accent-finance: var(--dark-finance);
     --accent-people: var(--dark-people);
     --on-accent: var(--dark-paper);
+    --on-space-accent: var(--dark-paper);
     --contact-paper: var(--contact-paper-dark);
   }
 }
@@ -76,9 +82,11 @@
     --control-line: var(--dark-control-line);
     --surface: var(--dark-surface);
     --accent-software: var(--dark-software);
+    --accent-fill-software: var(--dark-software);
     --accent-finance: var(--dark-finance);
     --accent-people: var(--dark-people);
     --on-accent: var(--dark-paper);
+    --on-space-accent: var(--dark-paper);
     --contact-paper: var(--contact-paper-dark);
   color-scheme: dark;
 }

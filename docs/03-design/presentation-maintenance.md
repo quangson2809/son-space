@@ -97,3 +97,7 @@ Mọi giá trị màu public tập trung trong tokens.css: light-*/dark-* cho n�
 spaces.css ánh xạ data-space-tone sang accent tương ứng và kế thừa vào hover/focus/nút. Landing có tone sẵn; danh sách và chi tiết nhận tone từ không gian đã được reader xác thực, URL không có context dùng accent chung. Không thay phân loại CMS hoặc metadata canonical để đổi màu. Nền ProjectImage theo surface cho cả hai theme; lựa chọn văn bản dùng accent/on-accent, input có control-line riêng, Contact giữ trạng thái lỗi/pending native.
 
 Khi sửa màu, kiểm cặp thường/hover/focus, chữ trên surface, control boundary và placeholder có opacity. E-PALETTE-21 trong delivery register sẽ giữ kiểm số/CI/build/HTTP cùng giới hạn browser; không thêm fixture DB hoặc nhận palette đã được Sơn nghiệm thu trước review Preview.
+
+## Vàng thay cobalt —26/11
+
+Phần mềm và nhấn chung: light-software giữ màu chữ/link, light-software-fill giữ nền vàng và dark-software giữ điểm nhấn tối; contact-accent là vàng trên charcoal. accent-fill dành cho nền có chữ; accent dành cho chữ/đường/focus. on-accent là chữ xám than trên vàng; Finance/People ánh xạ on-space-accent để giữ chữ trắng ở light và chữ tối ở dark. Đổi nền hover, stamp, pointer label, selection phải dùng accent-fill, tránh ghép chữ tối với vàng sẫm dùng cho link. E-GOLD-22 giữ candidate và kiểm màu mới; E-PALETTE-21 giữ lịch sử cobalt.

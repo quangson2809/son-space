@@ -5,7 +5,7 @@
   min-height:60px;padding:18px 26px;border:0;border-radius:999px;text-decoration:none;
   color:var(--button-text);transition:color var(--motion-fast) var(--motion-ease);font-size:.875rem;line-height:1.45;vertical-align:middle;user-select:none;
 }
-.studio-button[data-tone=solid]{--button-base:var(--ink);--button-border:var(--ink);--button-text:var(--paper);--button-fill:var(--accent);--button-active:var(--on-accent)}
+.studio-button[data-tone=solid]{--button-base:var(--ink);--button-border:var(--ink);--button-text:var(--paper);--button-fill:var(--accent-fill);--button-active:var(--on-accent)}
 .studio-button[data-tone=contact]{--button-base:var(--contact-accent);--button-border:var(--contact-accent);--button-text:var(--contact-paper);--button-fill:var(--contact-ink);--button-active:var(--contact-paper)}
 .studio-button[data-shape=circle]{width:148px;height:148px;min-height:0;padding:20px;border-radius:50%}
 .studio-button[data-shape=tab]{border-radius:6px 999px 999px 6px;padding-right:14px}
