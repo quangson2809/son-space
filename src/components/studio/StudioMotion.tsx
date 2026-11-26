@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useRef, type ReactNode, type CSSProperties } from 'react';
 import { usePathname } from 'next/navigation';
 import { motionSettings as motion, getIntroTimeline } from '../../config/motion';
 import { sitePresentation } from '../../config/site-presentation';
@@ -100,29 +100,4 @@ export function StudioMotion({ children }: { children: ReactNode }) {
   }, [pathname]);
   return <div ref={root} className="studio-motion" style={{ '--motion-ease': motion.ease,
     '--motion-fast': motion.feedback.fast + 'ms', '--pointer-label-size': motion.pointer.labelSize + 'px', '--motion-slow': motion.feedback.slow + 'ms' } as CSSProperties}>{children}</div>;
-}
-
-export function StudioHello() {
-  const [greeted, setGreeted] = useState(false);
-  const hand = useRef<HTMLSpanElement>(null);
-  const animation = useRef<Animation | null>(null);
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const stop = () => { animation.current?.cancel(); animation.current = null; };
-    media.addEventListener('change', stop);
-    return () => { stop(); media.removeEventListener('change', stop); };
-  }, []);
-  function greet(event: MouseEvent<HTMLButtonElement>) {
-    setGreeted(true); animation.current?.cancel();
-    if (event.detail > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      animation.current = hand.current?.animate(
-        [{ transform: 'rotate(0deg)' }, { transform: 'rotate(24deg)' }, { transform: 'rotate(-14deg)' },
-          { transform: 'rotate(18deg)' }, { transform: 'rotate(0deg)' }],
-        { duration: motion.greeting.duration, easing: motion.ease },
-      ) || null;
-    }
-  }
-  const copy = sitePresentation.home.hello;
-  return <div className="studio-hello"><button type="button" onClick={greet}><span ref={hand} aria-hidden="true">👋</span>{copy.action}</button>
-    <p role="status">{greeted ? copy.greeted : copy.idle}</p></div>;
 }

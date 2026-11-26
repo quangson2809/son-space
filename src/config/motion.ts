@@ -13,7 +13,6 @@ export const motionSettings = {
   menu: { duration: 720, closeDuration: 560, stagger: 70 },
   hero: { marqueeDuration: 26000, imageDrift: 0.32, imageScale: 0.04, imageFade: 0.65, copyDrift: 0.16, nameShift: 120, fadeStart: 0.15 },
   scroll: { wheelMultiplier: 0.8, settleDuration: 520, stopDistance: 0.5, lineHeight: 20 },
-  greeting: { duration: 620 },
 } as const;
 
 // Cùng một timeline cho CSS mở màn và nhịp xuất hiện nội dung phía dưới.

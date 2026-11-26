@@ -34,9 +34,9 @@ body:has(.studio-hero) .site-header a:focus-visible,body:has(.studio-hero) .site
 .studio-portrait figcaption{position:absolute;right:0;bottom:0;font:italic 400 1.3rem/1.4 var(--display);max-width:16ch;transform:rotate(-6deg)}
 .studio-hand-line{position:absolute;left:-48px;top:-8px;font:400 2.8rem/1 var(--serif);transform:rotate(-8deg);color:var(--accent)}
 .studio-portrait-stamp{position:absolute;left:-27px;bottom:95px;background:var(--accent);color:var(--on-accent);width:106px;height:106px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.7rem;line-height:1.7;transform:rotate(-12deg)}
-.studio-hello{margin-top:24px}.studio-hello button{display:inline-flex;gap:10px;align-items:center;border:0;padding:8px 5px;min-height:44px;background:transparent;color:var(--ink);font-size:.875rem}
-.studio-hello button:hover{background:transparent;color:var(--accent)}.studio-hello button>span{display:inline-block;transform-origin:75% 80%;font-size:1.4rem}
-.studio-hello p{font-size:.875rem;min-height:22px;margin:8px 0 0;color:var(--muted)}
+
+
+
 .studio-scroll{grid-column:1/-1;margin-top:4px;display:flex;align-items:center;gap:14px;width:fit-content;text-decoration:none;font-size:.875rem;color:var(--muted);min-height:44px}
 .studio-scroll>span{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:44px;height:44px;transition:transform var(--motion-fast) var(--motion-ease)}
 

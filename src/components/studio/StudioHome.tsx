@@ -5,7 +5,6 @@ import { siteMedia } from '../../config/site-media';
 import { SiteImage } from '../media/SiteImage';
 import { ProjectCard } from './ProjectCard';
 import { StudioDecor } from './StudioDecor';
-import { StudioHello } from './StudioMotion';
 import { StudioMarquee } from './StudioMarquee';
 import { MagneticLink } from './MagneticLink';
 import './studio.css';
@@ -44,8 +43,7 @@ export function StudioHome({ profile, posts, projects }: Props) {
             <p>{profile?.introduction}</p>
             <MagneticLink href="/ve-son" label={copy.aboutLink} shape="circle" tone="solid" />
           </div>
-          <StudioHello />
-        </div>
+          </div>
         <figure className="studio-portrait" data-studio-reveal>
           <StudioDecor />
           <div className="studio-portrait-window" data-studio-reveal data-studio-image-reveal><div className="studio-portrait-drift" data-studio-parallax>

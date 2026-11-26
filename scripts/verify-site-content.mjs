@@ -42,6 +42,10 @@ try {
     checks.push({ path, status: response.status });
   }
   const home = await get('/');
+  const about = await get('/ve-son');
+  assert.ok(!home.text.includes('studio-hello') && !home.text.includes('Vẫy tay chào'), 'Home no longer renders the wave greeting');
+  assert.ok(about.text.includes('<h2>Mình có thể giúp những gì</h2>'), 'About uses the requested help heading');
+  assert.ok(!about.text.includes('<h2>Những điều mình quan tâm</h2>'), 'About no longer renders the old heading');
   const contact = await get('/lien-he');
   assert.ok(contact.text.includes('studio-contact-page') && contact.text.includes('contact-form'), 'Contact renders the real inbox form');
   for (const field of ['name', 'email', 'organization', 'topic', 'message', 'submissionID']) assert.ok(contact.text.includes('name="' + field + '"'), 'Contact field: ' + field);
@@ -123,7 +127,7 @@ try {
   assert.deepEqual(Array.from(imageBytes.slice(0,8)), [137,80,78,71,13,10,26,10]);
   console.log(JSON.stringify({ result: 'PASS', scope: 'Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release',
     checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true, personalMedia: true, localFonts: true, motionControlsRemoved: true, introReadinessGate: true,
-    fullBleedHeroStructure: true, heroScrollLayers: true, themeIcon: true, approvedHeroSummary: true, contactFormSSR: true, inboxGuestReadDenied: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
+    homeWaveRemoved: true, aboutHelpHeading: true, fullBleedHeroStructure: true, heroScrollLayers: true, themeIcon: true, approvedHeroSummary: true, contactFormSSR: true, inboxGuestReadDenied: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
 } finally {
   if (!exited) {
     const closed = once(server, 'exit'); server.kill('SIGTERM');

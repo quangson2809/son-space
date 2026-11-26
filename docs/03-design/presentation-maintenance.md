@@ -79,3 +79,7 @@ Khối kết nối có palette contact riêng trong tokens.css; phần nền r�
 StudioContact giữ bố cục/CMS public facts; ContactForm nhận server action trực tiếp qua prop/useActionState và permalink; chỉ giữ input/pending/error/success, nhận lại values trên phản hồi lỗi. Copy/chủ đề/giới hạn ở config/contact.ts, phần giới thiệu ở sitePresentation.contactPage. Server submit-contact kiểm/lưu native Payload; ContactMessages giữ access/field schema. Sửa field phải đồng bộ parser/form/types/native migration/check:contact/integration job. Giao diện Admin dùng native collection, không thêm dashboard riêng.
 
 Scene duration/ease và sidebar nhịp ở motion.ts; SiteNavigation giữ interrupt/cleanup, motion-chrome.css giữ phần trăm curtain. [Job riêng và ranh giới](../02-research/contact-inbox-layout-20261126.md) giải thích cách kiểm migration; không đổi vercel.json web thành pipeline tự ghi fixture.
+
+## Góp ý nội dung Home/Về mình —26/11
+
+Theo góp ý Sơn khi review V1, Home bỏ khối Vẫy tay chào; StudioHello, state/handler, CSS studio-hello, home.hello và motion.greeting đã được gỡ cùng nhau. Lời chào tĩnh và intro hiện hành vẫn dùng cấu hình chung. Tiêu đề phần danh sách trong trang Về mình là “Mình có thể giúp những gì”, đổi tại sitePresentation.aboutPage.helpTitle; các mục vẫn lấy từ profile.interests đã publish trong CMS, không đổi schema hoặc tự điền nội dung dịch vụ.
