@@ -99,10 +99,11 @@ try {
     assert.equal((await payload.findByID({ collection: 'spaces', id: software, req, user, overrideAccess: false, draft: true })).introduction, marker + ' PRIVATE');
     assert.equal((await payload.findByID({ collection: 'spaces', id: software, req, overrideAccess: false, draft: false })).introduction, space.introduction);
     const guestReq = await createLocalReq({ req: { transactionID } }, payload);
-    const guest = await payload.findByID({ collection: 'spaces', id: software, req: guestReq, overrideAccess: false, draft: true });
-    assert.ok(!guest.introduction.includes(marker));
+    await assert.rejects(payload.findByID({ collection: 'spaces', id: software, req: guestReq, overrideAccess: false, draft: true }), denied);
+    assert.equal((await payload.findByID({ collection: 'spaces', id: software, req: guestReq, overrideAccess: false, draft: false })).introduction, space.introduction);
     await assert.rejects(payload.update({ collection: 'spaces', id: software, req: guestReq, overrideAccess: false, data: { introduction: marker } }), denied);
   } finally { await payload.db.rollbackTransaction(transactionID); }
+  assert.deepEqual((await payload.find({ collection: 'spaces', overrideAccess: false, draft: false, depth: 0, limit: 10 })).docs, spaces, 'Space trial leaves all published content unchanged');
   await assert.rejects(payload.findVersions({ collection: 'spaces', overrideAccess: false }), denied);
   await assert.rejects(payload.create({ collection: 'spaces', user, overrideAccess: false, data: { title: marker, slug: spaceDefinitions[0].slug, introduction: marker } }), denied);
   checks.push('space intro save/read/public snapshot and guest permissions; trial transaction rolled back');
