@@ -18,7 +18,7 @@ export function Article({ title, excerpt, body, publishedAt, publicUpdatedAt, co
   const { data, headings } = articleOutline(body);
   const converters: JSXConvertersFunction = ({ defaultConverters }) => ({ ...defaultConverters,
     heading: ({ node, nodesToJSX }) => {
-      const Tag = node.tag === 'h1' ? 'h2' : node.tag;
+      const Tag = node.tag === 'h3' ? 'h3' : node.tag === 'h4' ? 'h4' : node.tag === 'h5' ? 'h5' : node.tag === 'h6' ? 'h6' : 'h2';
       return <Tag id={'anchorID' in node && typeof node.anchorID === 'string' ? node.anchorID : undefined}>{nodesToJSX({ nodes: node.children })}</Tag>;
     },
     upload: ({ node }) => {
