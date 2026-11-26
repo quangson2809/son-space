@@ -2,7 +2,7 @@
 
 **Đang chuẩn bị; chưa đủ điều kiện ra mắt Production.** Sơn đưa trình tự dưới đây ngày26/11. Đây là trình tự ra mắt hiện hành; mốc “Bước6 — chuẩn bị ra mắt” trong các bàn giao SDLC trước là lịch sử, không phải quyết định duyệt phát hành ở bước6 của bảng mới.
 
-[Xem candidate Preview](https://son-personal-qv6kcm778-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-qv6kcm778-quangson2809s-projects.vercel.app/admin) · [Hộp thư](https://son-personal-qv6kcm778-quangson2809s-projects.vercel.app/admin/collections/contact-messages). Runtime source **aaa4f385de3047959c08b35b4e9b5b2d1d767559**, deployment **dpl_RZjJb3wwBxtj9Dym8CZEXAmu1sJD**, READY, target null theo E-PALETTE-21. Head tài liệu có thể mới hơn runtime.
+[Xem candidate Preview](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/) · [CMS](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/admin) · [Hộp thư](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/admin/collections/contact-messages). Runtime source **22e02a6de1ca3e457bb91c01d5aec52f1d5a50a9**, deployment **dpl_B5tZD5uqEWSLvCxHqQdd6pAcZh4W**, READY, target null theo E-GOLD-22. Head tài liệu có thể mới hơn runtime.
 
 ## Trình tự thực hiện
 
@@ -20,6 +20,8 @@ Trọng tâm hiện tại là bước1. Các bước giữ thứ tự và đầu
 ## Candidate và bằng chứng
 
 Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
+
+E-GOLD-22 và [receipt vàng](../04-architecture/evidence/gold-verification.json) giữ candidate mới theo yêu cầu bỏ xanh nước biển, vàng mù tạt/chữ than,40 cặp màu và CI/build/HTTP. Chưa thay visual/mobile/UAT và vẫn bước1 review.
 
 E-PALETTE-21 và [receipt màu](../04-architecture/evidence/palette-verification.json) giữ candidate palette trung tính mới, kiểm số40 cặp màu và CI/build/HTTP. Không ghi visual/mobile/accessibility toàn website đã được nghiệm thu từ các kiểm này; vẫn bước1 để Sơn review.
 

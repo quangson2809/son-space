@@ -12,7 +12,7 @@ E-CONTENT-SPACES-20 trong [delivery register](delivery-register.md) và [receipt
 
 ## Màu đã cập nhật theo góp ý Sơn
 
-Sơn giao cải thiện sau khi thấy bảng màu hơi hoài cổ. Palette hiện hành dùng nền trung tính, chữ xám than và điểm nhấn cobalt/teal/cam đất; Contact/sidebar charcoal, hero/bóng ảnh phủ trung tính. Giá trị chỉ ở tokens.css, sáng/tối/theo hệ thống dùng chung alias; context không gian truyền màu vào link/hover/focus/nút. Không đổi CMS/schema/dữ liệu, font/ảnh/bố cục hoặc timing chuyển động. E-PALETTE-21 và [receipt](../04-architecture/evidence/palette-verification.json) giữ kiểm số/CI/build/HTTP; chưa có visual/browser/mobile UAT.
+Sơn giao cải thiện sau khi thấy bảng màu hơi hoài cổ. Palette hiện hành dùng nền trung tính, chữ xám than và điểm nhấn vàng/teal/cam đất; Contact/sidebar charcoal, hero/bóng ảnh phủ trung tính. Giá trị chỉ ở tokens.css, sáng/tối/theo hệ thống dùng chung alias; context không gian truyền màu vào link/hover/focus/nút. Không đổi CMS/schema/dữ liệu, font/ảnh/bố cục hoặc timing chuyển động. E-GOLD-22 và [receipt](../04-architecture/evidence/gold-verification.json) giữ kiểm số/CI/build/HTTP; Sơn đã yêu cầu thay cobalt bằng vàng hơi đậm. accent dùng cho chữ/focus, accent-fill dùng cho nền nút/badge/selection có chữ than, các không gian khác giữ cặp on-space-accent; E-PALETTE-21 là lịch sử; chưa có visual/browser/mobile UAT.
 
 ## Tiếp theo — theo trình tự ra mắt
 

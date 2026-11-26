@@ -710,3 +710,14 @@ Mọi mã màu public component đưa về tokens.css; light/dark aliases dùng 
 Runtime **aaa4f385de3047959c08b35b4e9b5b2d1d767559**, [CI 45779656544](https://github.com/quangson2809/son-space/actions/runs/45779656544) completed/success đúng SHA. Deployment **dpl_RZjJb3wwBxtj9Dym8CZEXAmu1sJD**, [Preview](https://son-personal-qv6kcm778-quangson2809s-projects.vercel.app/), READY/target null. Typecheck/guard/schema snapshot/Next CSS/build và HTTP chỉ đọc PASS:11 trang200/8 URL mẫu hoặc guest preview404, filter/context/canonical/private preview, hero/theme/intro/contact invariant đều giữ. Không chạy job schema/fixture hoặc Supabase mutation trong đợt màu. [Receipt](../04-architecture/evidence/palette-verification.json) giữ palette/các cặp số và output HTTP; [bảo trì](../03-design/presentation-maintenance.md) giữ nơi đổi token.
 
 README/readiness cùng candidate; current iteration ghi góp ý mới, vẫn bước1 chờ Sơn review V1. Browser/mobile/phím/visual và UAT còn BLOCKED/NOT_RUN do giới hạn URL hiện có; không đi vòng hoặc dùng HTTP/kiểm màu thay browser. Không đổi protection/provider/domain/Production hoặc tự nhận các cổng ra mắt đã đạt.
+
+
+## E-GOLD-22 — Bỏ xanh nước biển, dùng vàng hơi đậm, 26/11/2026
+
+Sơn yêu cầu bỏ xanh nước biển và thay bằng vàng hơi đậm. Các token cobalt #2a51cf/#9db6ff và xanh nhạt Contact #abc0ff đã được thay: vàng mù tạt #c59b28 cho nền nút/hover/badge/stamp/selection với chữ than #171b22, vàng sẫm #886300 cho link/focus trên nền sáng và #d8b453 trên dark/Contact. Tách accent-fill khỏi foreground accent; các ngữ cảnh Finance/People giữ on-space-accent theo theme, tránh đổi sang chữ tối trên nền teal/cam đất. Màu vẫn chỉ định nghĩa tại tokens.css; không sửa CMS/data/font/ảnh/layout/timing/provider.
+
+Đo lại40 cặp màu nguồn, toàn bộ PASS theo ngưỡng đã đặt: min text 4.665, boundary 3.280. Kiểm mã màu cobalt cũ trong CSS public không còn; gạch/link/outline dùng foreground, các nền có chữ dùng accent-fill. [Receipt](../04-architecture/evidence/gold-verification.json) giữ số chưa làm tròn và phạm vi; không nhận đây là kiểm chữ trên ảnh/animation hoặc chứng nhận WCAG đầy đủ.
+
+Runtime **22e02a6de1ca3e457bb91c01d5aec52f1d5a50a9**, [CI 45788047818](https://github.com/quangson2809/son-space/actions/runs/45788047818) completed/success đúng SHA. Deployment **dpl_B5tZD5uqEWSLvCxHqQdd6pAcZh4W**, [Preview](https://son-personal-o73uq7m9v-quangson2809s-projects.vercel.app/), READY/target null. Typecheck/guard/schema snapshot/Next CSS/build và HTTP chỉ đọc PASS:11 trang200/8 URL mẫu hoặc guest preview404; filter/context/canonical/private preview và hero/theme/intro/contact invariant vẫn đạt. Không chạy job fixture/migration hoặc ghi DB cho thay đổi màu này.
+
+README/readiness/current iteration cập nhật cùng candidate. E-PALETTE-21 giữ lịch sử cobalt; browser/mobile/phím/visual/UAT vẫn BLOCKED/NOT_RUN theo giới hạn URL hiện có, không đi vòng. Vẫn bước1 review V1; không đổi Production/protection hoặc tự đóng cổng ra mắt.
