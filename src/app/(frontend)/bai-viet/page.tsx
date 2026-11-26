@@ -5,7 +5,7 @@ import { EmptyState, Pagination, PostList } from '../../../components/ContentLis
 import { notFound } from 'next/navigation';
 import { listPublishedSpaces, readSpaceFilter } from '../../../content/read-spaces';
 import { SpaceFilter } from '../../../components/spaces/SpaceNavigation';
-import { contentListHref } from '../../../config/spaces';
+import { contentListHref, spaceDefinition } from '../../../config/spaces';
 export const dynamic = 'force-dynamic';
 export const metadata = publicMetadata({ title: 'Bài viết', description: 'Những ghi chép và chia sẻ đã xuất bản của Sơn.', path: '/bai-viet' });
 
@@ -14,7 +14,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
   const query = searchQuery(params.q), page = pageNumber(params.page);
   const [spaces, space] = await Promise.all([listPublishedSpaces(), readSpaceFilter(params['khong-gian'])]);
   if (space === null) notFound();
-  return <main id="main-content" className="page"><header className="page-heading"><p className="eyebrow">ĐỌC & SUY NGẪM</p><h1>Những ghi chép<span>.</span></h1>
+  return <main id="main-content" className="page" data-space-tone={spaceDefinition(space?.slug)?.tone}><header className="page-heading"><p className="eyebrow">ĐỌC & SUY NGẪM</p><h1>Những ghi chép<span>.</span></h1>
     <p>{space?.title || 'Công nghệ, trải nghiệm và những điều đáng để nghĩ thêm.'}</p></header>
     <SpaceFilter spaces={spaces} active={space?.slug} kind="bai-viet" query={query} />
     <form className="search-form" action="/bai-viet" method="get" role="search"><label htmlFor="post-query">Tìm bài viết</label>

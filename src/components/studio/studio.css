@@ -1,14 +1,14 @@
 .studio-motion{container-type:inline-size}
 .studio-home{width:100%}
 .studio-content{width:min(var(--site-width),calc(100% - var(--site-gutter)*2));margin-inline:auto}
-.studio-hero{position:relative;isolation:isolate;height:100svh;min-height:520px;overflow:hidden;background:#23372c;color:#fff}
+.studio-hero{position:relative;isolation:isolate;height:100svh;min-height:520px;overflow:hidden;background:var(--hero-paper);color:var(--hero-ink)}
 .studio-hero-image,.studio-hero-shade{position:absolute;inset:0;pointer-events:none}
 .studio-hero-image{z-index:-2}.studio-hero-drift{position:absolute;inset:-40px 0}
 .studio-hero-image img{display:block;width:100%;height:100%;object-fit:cover}
-.studio-hero-shade{z-index:-1;background:linear-gradient(180deg,#07180fcc 0%,#07180f99 14%,#07180f00 35%,#07180f05 52%,#07180f80 100%),linear-gradient(90deg,transparent 38%,#07180f99 64%,#07180f99 100%)}
+.studio-hero-shade{z-index:-1;background:linear-gradient(180deg,rgb(var(--overlay-rgb) / .8) 0%,rgb(var(--overlay-rgb) / .6) 14%,rgb(var(--overlay-rgb) / 0) 35%,rgb(var(--overlay-rgb) / .02) 52%,rgb(var(--overlay-rgb) / .5) 100%),linear-gradient(90deg,transparent 38%,rgb(var(--overlay-rgb) / .6) 64%,rgb(var(--overlay-rgb) / .6) 100%)}
 .studio-hero-summary{position:absolute;left:68%;right:var(--site-gutter);top:36%;max-width:19rem}
 .studio-hero-direction{display:block;margin-bottom:28px}
-.studio-hero-summary p{font:450 clamp(1.15rem,1.65vw,1.75rem)/1.5 var(--sans);letter-spacing:-.035em;margin:0;text-wrap:pretty;text-shadow:0 2px 20px #07180f40}
+.studio-hero-summary p{font:450 clamp(1.15rem,1.65vw,1.75rem)/1.5 var(--sans);letter-spacing:-.035em;margin:0;text-wrap:pretty;text-shadow:0 2px 20px rgb(var(--overlay-rgb) / .25)}
 .studio-hero .studio-marquee{position:absolute;inset:auto 0 5%;margin:0}
 .studio-hero .studio-marquee-group>span{font-size:clamp(6.2rem,16.5vw,22rem);font-weight:400;line-height:1.25;letter-spacing:-.065em}
 .studio-hero .studio-marquee-separator{color:inherit}
@@ -16,8 +16,8 @@
 .studio-home .studio-greeting{font:450 .875rem/1.7 var(--sans);letter-spacing:.01em}
 .studio-about .studio-intro>p{font:450 clamp(1.5rem,2.5vw,2.5rem)/1.5 var(--sans);letter-spacing:-.045em;color:var(--ink);margin:0 0 30px}
 .studio-about .studio-intro{max-width:38ch}
-body:has(.studio-hero) .site-header{position:absolute;z-index:40;inset:0 0 auto;border-bottom:0;color:#fff;--accent:#fff;--on-accent:#233127}
-body:has(.studio-hero) .site-header a:focus-visible,body:has(.studio-hero) .site-header .theme-control:focus-visible{outline-color:#fff}
+body:has(.studio-hero) .site-header{position:absolute;z-index:40;inset:0 0 auto;border-bottom:0;color:var(--hero-ink);--accent:var(--hero-ink);--on-accent:var(--hero-paper)}
+body:has(.studio-hero) .site-header a:focus-visible,body:has(.studio-hero) .site-header .theme-control:focus-visible{outline-color:var(--hero-ink)}
 .studio-greeting{display:flex;align-items:center;gap:14px;font-size:.875rem;letter-spacing:.01em;margin:0 0 25px}
 .studio-spark{font-size:1.6rem;color:var(--accent);transition:transform var(--motion-slow) var(--motion-ease)}
 
@@ -68,7 +68,7 @@ body:has(.studio-hero) .site-header a:focus-visible,body:has(.studio-hero) .site
 @media(max-width:1000px){.studio-about{column-gap:48px}.studio-personal{gap:36px}.studio-hero-summary{left:65%;right:32px}}
 @media(max-width:768px){.studio-content{width:calc(100% - 40px)}
 .studio-hero{min-height:560px}.studio-hero-image img{--image-position:var(--image-mobile-position)}
-.studio-hero-shade{background:linear-gradient(180deg,#07180fcc 0%,#07180f99 14%,#07180f00 35%,#07180f20 48%,#07180fbf 78%,#07180fd9 100%)}
+.studio-hero-shade{background:linear-gradient(180deg,rgb(var(--overlay-rgb) / .8) 0%,rgb(var(--overlay-rgb) / .6) 14%,rgb(var(--overlay-rgb) / 0) 35%,rgb(var(--overlay-rgb) / .125) 48%,rgb(var(--overlay-rgb) / .75) 78%,rgb(var(--overlay-rgb) / .85) 100%)}
 .studio-hero .studio-marquee{bottom:24%}.studio-hero .studio-marquee-group>span{font-size:clamp(5.5rem,21vw,10rem)}
 .studio-hero-summary{top:auto;bottom:5%;left:20px;right:20px;max-width:25ch}
 .studio-hero-direction{margin-bottom:14px}.studio-hero-direction svg{width:24px;height:24px}

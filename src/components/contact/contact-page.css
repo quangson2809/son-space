@@ -1,4 +1,4 @@
-body:has(.studio-contact-page){--paper:var(--contact-paper);--ink:var(--contact-ink);--muted:var(--contact-muted);--line:var(--contact-line);--accent:var(--contact-accent);--surface:#2f4437;--on-accent:#233127}
+body:has(.studio-contact-page){--paper:var(--contact-paper);--ink:var(--contact-ink);--muted:var(--contact-muted);--line:var(--contact-line);--accent:var(--contact-accent);--surface:var(--contact-surface);--on-accent:var(--on-contact-accent)}
 body:has(.studio-contact-page) .site-header{border-bottom:0}
 .studio-contact-page{width:min(var(--site-width),calc(100% - var(--site-gutter)*2));margin-inline:auto;padding:72px 0 40px}
 .contact-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:clamp(64px,8vw,128px);align-items:start}

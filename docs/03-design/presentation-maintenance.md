@@ -89,3 +89,11 @@ Theo góp ý Sơn khi review V1, Home bỏ khối Vẫy tay chào; StudioHello, 
 config/spaces.ts giữ slug/domain label/tone, UI copy và URL helpers. Tên/giới thiệu/body xuất bản nằm trong collection Không gian; migration chỉ chứa snapshot khởi tạo, không sửa migration cũ để cập nhật nội dung. Native Admin → Không gian để sửa/lưu nháp/preview/publish; bài/dự án chọn nhiều Không gian tại sidebar, để trống để chỉ vào danh sách chung. read-spaces/read-post/read-site sở hữu truy vấn và quyền; SpaceContent/SpaceNavigation dùng chung cho ba trang, CSS spaces.css có điểm nhấn theo tone. Không nhân ba renderer hoặc đổi slug bài cũ.
 
 vercel.content-spaces.json + scripts/content-spaces-job.ts là job schema/fixture Preview chủ động; root vercel.json vẫn web chỉ đọc. Rollback code có thể dùng bản Preview trước và giữ schema additive; không chạy down trên kho đã biên tập vì mất phân loại/giới thiệu mới. Fingerprint không thay backup/restore toàn DB ở cổng ra mắt. T-17/native HTTP không thay browser/UAT.
+
+## Màu trung tính và điểm nhấn —26/11
+
+Mọi giá trị màu public tập trung trong tokens.css: light-*/dark-* cho nền, mực, chữ phụ, đường, control và ba accent. Contact có nhóm riêng; hero/backdrop/bóng dùng overlay-rgb. Component dùng semantic alias, không nhân mã hex ở CSS con. Đổi giá trị một lần để chế độ theo hệ thống và chọn Tối dùng cùng bảng dark.
+
+spaces.css ánh xạ data-space-tone sang accent tương ứng và kế thừa vào hover/focus/nút. Landing có tone sẵn; danh sách và chi tiết nhận tone từ không gian đã được reader xác thực, URL không có context dùng accent chung. Không thay phân loại CMS hoặc metadata canonical để đổi màu. Nền ProjectImage theo surface cho cả hai theme; lựa chọn văn bản dùng accent/on-accent, input có control-line riêng, Contact giữ trạng thái lỗi/pending native.
+
+Khi sửa màu, kiểm cặp thường/hover/focus, chữ trên surface, control boundary và placeholder có opacity. E-PALETTE-21 trong delivery register sẽ giữ kiểm số/CI/build/HTTP cùng giới hạn browser; không thêm fixture DB hoặc nhận palette đã được Sơn nghiệm thu trước review Preview.

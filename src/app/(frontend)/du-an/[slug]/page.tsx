@@ -5,7 +5,7 @@ import { readPublishedProject } from '../../../../content/read-site';
 import { publicMetadata } from '../../../../content/metadata';
 import { listPublishedSpaces, readSpaceFilter, relatedSpaceIDs } from '../../../../content/read-spaces';
 import { ContentSpaceLinks } from '../../../../components/spaces/SpaceNavigation';
-import { contentListHref } from '../../../../config/spaces';
+import { contentListHref, spaceDefinition } from '../../../../config/spaces';
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ 'khong-gian'?: string | string[] }> };
 
@@ -29,7 +29,7 @@ export default async function ProjectPage({ params, searchParams }: Props) {
   const [spaces, space] = await Promise.all([listPublishedSpaces(), readSpaceFilter((await searchParams)['khong-gian'])]);
   const ids = relatedSpaceIDs(project.spaces);
   if (space === null || (space && !ids.includes(space.id))) notFound();
-  return <main id="main-content" className="page"><a className="back" href={contentListHref('du-an', space?.slug)}>← {space ? space.title : 'Tất cả dự án'}</a>
+  return <main id="main-content" className="page" data-space-tone={spaceDefinition(space?.slug)?.tone}><a className="back" href={contentListHref('du-an', space?.slug)}>← {space ? space.title : 'Tất cả dự án'}</a>
     <ContentSpaceLinks spaces={spaces.filter(item => ids.includes(item.id))} />
     <article className="article"><p className="eyebrow">{project.projectState}</p><h1>{project.title}</h1><p className="excerpt">{project.summary}</p>
       <ProjectImage slug={project.slug} sizes="(max-width: 768px) 100vw, 760px" />

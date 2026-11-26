@@ -1,6 +1,6 @@
-# UI và design system ban đầu
+# UI và design system
 
-Baseline prototype dùng styles.css, Be Vietnam Pro cho sans và Lora cho serif. Đề xuất kế thừa tinh thần nền giấy, mực tối, nhấn đỏ đất; chưa phải bộ component đã được nghiệm thu.
+Phần prototype bên dưới là lịch sử; bảng màu runtime hiện hành nằm ở mục26/11 cuối tài liệu. Baseline prototype dùng styles.css, Be Vietnam Pro cho sans và Lora cho serif. Đề xuất kế thừa tinh thần nền giấy, mực tối, nhấn đỏ đất; chưa phải bộ component đã được nghiệm thu.
 
 ## Token đề xuất
 
@@ -31,3 +31,21 @@ Portfolio có khoảng thở và hình dự án như Dennis, nội dung có nh�
 ## Cách chốt
 
 PW-34 kiểm prototype/nội dung thử; PW-18/19/20 kiểm theme, khả năng dùng và hiệu năng trong từng lát. Chỉ thêm thư viện UI/motion nếu component hiện có không giải quyết đủ nhu cầu. Giá trị token trên là điểm bắt đầu, không phải kết quả đo website tham khảo.
+
+## Bảng màu runtime —26/11/2026
+
+Sơn đã giao cải thiện sau đánh giá bảng kem/xanh rêu hơi hoài cổ. Hướng được chọn: nền trung tính sáng, chữ xám than; phần mềm cobalt, tài chính teal, con người cam đất. Giữ font/ảnh/bố cục/motion và CMS hiện có. [tokens.css](../../src/styles/tokens.css) là nguồn giá trị; light/dark và contact dùng alias theo vai trò để component không giữ mã màu riêng.
+
+| Vai trò | Sáng | Tối |
+|---|---|---|
+| Nền | #f7f8fa | #171b22 |
+| Chữ chính | #242832 | #f0f2f6 |
+| Chữ phụ | #606876 | #b0b8c6 |
+| Bề mặt phụ | #e9edf3 | #252c37 |
+| Phần mềm | #2a51cf | #9db6ff |
+| Tài chính | #00737c | #72cec9 |
+| Con người | #a94b2a | #edac87 |
+
+Contact/sidebar/khối kết nối dùng charcoal với chữ sáng và cobalt nhạt; lớp phủ hero và bóng ảnh dùng RGB trung tính thay sắc xanh. Trang không gian, danh sách lọc và chi tiết có ngữ cảnh dùng cùng tone cho link, hover, focus, nút và dấu nhấn; tên không gian/aria-current/đường gạch vẫn thể hiện ngữ cảnh, không chỉ dựa màu.
+
+Đối chiếu [W3C Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) và [Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html): đo cặp chữ trên nền/bề mặt, chữ nút, placeholder Contact sau opacity và viền/focus cần thiết. Đây là kiểm số màu nguồn, không chứng nhận WCAG toàn website hoặc thay đo chữ trên ảnh, trạng thái chuyển động và xem trực tiếp browser/mobile.
