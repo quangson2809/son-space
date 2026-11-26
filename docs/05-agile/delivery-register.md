@@ -750,3 +750,12 @@ Sơn yêu cầu nghiên cứu nền lá rơi theo gió và áp dụng cách trì
 Bản cuối E-LEAVES-RESOURCES-21: runtime **a7e025f48fe0dee2eacc40123eccbfceb5b68c47**. [CI45799771635](https://github.com/quangson2809/son-space/actions/runs/45799771635) completed/success. Deployment **dpl_EmaKibWMBUNx6Xb7hQQBJTnkoHw1**, [Preview](https://son-personal-b9g22n3ac-quangson2809s-projects.vercel.app/), READY/target null, Git SHA đúng runtime. Clean install/typecheck/schema snapshot/Next build/HTTP read-only PASS:11 trang public200 và8 route mẫu/private404; kiểm bổ sung resource layout, thanh mục, canvas trang chủ/danh sách, không iframe trước click và không canvas ở bài chi tiết đều PASS. [Receipt](../04-architecture/evidence/leaves-resources-verification.json) giữ phạm vi/giới hạn.
 
 SSR của QA export phát hiện canvas chưa hiện khi URL có dấu / cuối; đã chuẩn hóa pathname và chạy lại build/SSR PASS cho một bài thật và fixture sáu thẻ. Fixture video chưa có iframe trước click; chưa kiểm click/phát trong browser. Người dùng được hỏi riêng về quyền tạo liên kết truy cập Preview tạm thời; chưa có trả lời thì giữ nguyên protection. Browser/mobile/performance/UAT vẫn chưa được nghiệm thu. Source/tài liệu lưu GitHub; chưa merge Draft PR3 hoặc phát hành Production.
+
+
+## E-MEDIA-READING-26 —26/11/2026
+
+Theo yêu cầu mới, video API được hoãn; PR4 đóng và deployment dpl_4xavmczVSMYUcn6KP95kJqHhj7Nu bị hủy trước migration. DB được kiểm vẫn chỉ có bốn native migrations cũ, không có Videos.
+
+Source Media dùng Supabase Storage + adapter chính thức đã được Sơn đồng ý; ảnh private đến lúc nội dung publish, Posts có ảnh bìa; Article/ResourceCards áp dụng nhịp đọc và ảnh CMS theo Wecommit. Chi tiết tại [thiết kế](../02-research/media-reading-20261126.md).
+
+Local PASS: npm run typecheck, npm run check, npm run check:resources, native schema snapshot và Next16.4.6 Turbopack build. Audit --audit-level=high exit0: còn5 moderate kế thừa toolchain Drizzle/esbuild, không high/critical. Native migration/access/publish job đang chờ chạy; live upload còn thiếu hai khóa S3 Preview. Browser/editor/mobile chưa nhận PASS.

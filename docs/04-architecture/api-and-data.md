@@ -1,5 +1,7 @@
 # Thiết kế dữ liệu và hợp đồng giao tiếp dự kiến
 
+Cập nhật26/11: [Media và quyền file](../02-research/media-reading-20261126.md) đã có source/schema native. Media private mặc định; server cho public đúng ảnh khi publish nội dung; file qua access Payload trên bucket Supabase riêng tư. Posts có coverImage optional. Các phần Media còn ghi Proposed bên dưới là thiết kế lịch sử; live upload còn phụ thuộc khóa Preview và phép kiểm thực. Video API đã được Sơn hoãn.
+
 **Users/Posts/Projects/SiteProfile đã có schema/API ở src root; hợp đồng triển khai V1 được ghi cuối tài liệu.** Các mục media/import và những phần đích khác vẫn là đề xuất. Bằng chứng và phần còn mở ở [delivery register](../05-agile/delivery-register.md); không coi toàn bộ hợp đồng bên dưới đã triển khai. Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận.
 
 ## Mô hình logic

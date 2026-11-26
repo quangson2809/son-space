@@ -9,6 +9,8 @@ import { Projects } from './collections/Projects';
 import { ContactMessages } from './collections/ContactMessages';
 import { Spaces } from './collections/Spaces';
 import { SiteProfile } from './globals/SiteProfile';
+import { Media } from './collections/Media';
+import { s3Storage } from '@payloadcms/storage-s3';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const secret = process.env.PAYLOAD_SECRET;
@@ -37,7 +39,18 @@ export default buildConfig({
     baseDir: directory,
     importMapFile: path.resolve(directory, 'app/(payload)/admin/importMap.ts'),
   } },
-  collections: [Users, Posts, Projects, Spaces, ContactMessages],
+  collections: [Users, Posts, Projects, Spaces, ContactMessages, Media],
+  plugins: [s3Storage({
+    bucket: 'son-space-media-preview',
+    collections: { media: { prefix: 'images' } },
+    config: {
+      endpoint: 'https://uozuwvafdlpdupuzgtnb.storage.supabase.co/storage/v1/s3',
+      region: 'ap-southeast-1', forcePathStyle: true,
+      requestChecksumCalculation: 'WHEN_REQUIRED', responseChecksumValidation: 'WHEN_REQUIRED',
+      credentials: { accessKeyId: process.env.SUPABASE_S3_ACCESS_KEY_ID || '', secretAccessKey: process.env.SUPABASE_S3_SECRET_ACCESS_KEY || '' },
+    },
+  })],
+  upload: { limits: { fileSize: 4 * 1024 * 1024 }, abortOnLimit: true },
   globals: [SiteProfile],
   editor: lexicalEditor(),
   typescript: { outputFile: path.resolve(directory, 'payload-types.ts') },

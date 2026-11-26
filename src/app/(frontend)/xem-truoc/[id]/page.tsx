@@ -14,6 +14,6 @@ export default async function PreviewPage({ params }: { params: Promise<{ id: st
   return <main id="main-content" className="page">
     <aside className="preview-banner">Xem trước riêng tư · Bản lưu gần nhất</aside>
     <a className="back" href={'/admin/collections/posts/' + numericID}>← Tiếp tục biên tập</a>
-    <Article title={post.title} excerpt={post.excerpt} body={post.body} />
+    <Article title={post.title} excerpt={post.excerpt} body={post.body} coverImage={post.coverImage} />
   </main>;
 }

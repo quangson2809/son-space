@@ -1,11 +1,12 @@
 import type { GlobalConfig } from 'payload';
 import { approvedURL } from '../collections/content-hooks';
+import { publishProfileImages } from '../content/publish-media';
 
 export const SiteProfile: GlobalConfig = {
   slug: 'site-profile', label: 'Hồ sơ và liên hệ',
   versions: { drafts: true },
   access: { read: () => true, update: ({ req }) => Boolean(req.user), readVersions: ({ req }) => Boolean(req.user) },
-  hooks: { afterRead: [({ doc, req }) => {
+  hooks: { afterChange: [publishProfileImages], afterRead: [({ doc, req }) => {
     if (req.user) return doc;
     // Global không có where-filter như collection; chặn mọi đường đọc draft ở server.
     if (doc._status !== 'published') return {};

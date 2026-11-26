@@ -1,5 +1,6 @@
 import type { CollectionConfig, Field } from 'payload';
 import { spaceDefinition, spaceDefinitions } from '../config/spaces';
+import { publishCollectionImages } from '../content/publish-media';
 
 export const contentSpacesField: Field = {
   name: 'spaces', label: 'Không gian', type: 'relationship', relationTo: 'spaces', hasMany: true,
@@ -12,6 +13,7 @@ export const Spaces: CollectionConfig = {
   admin: { useAsTitle: 'title', group: 'Nội dung', defaultColumns: ['title', '_status', 'updatedAt'],
     preview: doc => doc.id ? '/xem-truoc/khong-gian/' + doc.id : null },
   versions: { drafts: true },
+  hooks: { afterChange: [publishCollectionImages] },
   access: {
     create: () => false, delete: () => false,
     read: ({ req }) => req.user ? true : { _status: { equals: 'published' } },

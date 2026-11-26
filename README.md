@@ -1,5 +1,7 @@
 # Son’s Space
 
+Đợt26/11 hiện hành: [upload ảnh và trang đọc](docs/02-research/media-reading-20261126.md). Collection Thư viện ảnh, ảnh bìa Posts, renderer có alt/chú thích/mục lục; dùng Supabase Storage và adapter chính thức đã được Sơn chọn. Thêm hai khóa S3 ở Preview để kiểm upload thật. Phần YouTube API/collection video đã hoãn theo yêu cầu mới.
+
 Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase PostgreSQL. Source chuẩn là quangson2809/son-space. Runtime hiện ở root; prototype tĩnh được giữ tại prototype để tham khảo. Không coi source tích hợp hoặc Preview là bản đã ra mắt.
 
 ## Phạm vi hiện hành

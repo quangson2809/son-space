@@ -64,4 +64,6 @@ Sơn chọn form nhận yêu cầu trong CMS. Bố cục theo [nghiên cứu Con
 
 ## UI-01/UI-02 — cập nhật bài viết và video26/11
 
+Bổ sung hiện hành: [ảnh CMS và trang đọc](../02-research/media-reading-20261126.md). Thẻ dùng ảnh bìa nếu owner đã chọn; trang đọc có mục lục tự sinh, ảnh/chú thích và nhịp đọc theo Wecommit. Sơn hoãn nâng cấp quản lý video; cơ chế video hiện có bên dưới giữ nguyên trong đợt này.
+
 Theo [nghiên cứu Wecommit và nền lá](../02-research/falling-leaves-resources-20261126.md), UI-02 dùng bài nổi bật/lưới thẻ thay các hàng chữ; giữ tìm kiếm, Không gian và phân trang. Thanh Bài viết/Video bám cuộn trong trang; video nhận từ link YouTube hợp lệ trong body bài đã publish và đi cùng bộ kết quả/trang hiện tại. Trình phát chỉ tải sau click, có nguồn thay thế/bài đi cùng và trạng thái rỗng. Không thêm kho video hoặc dữ liệu kênh. UI-01 tái dùng thẻ bài; chỉ hiện video khi có nguồn thật. Ảnh bìa hiện là đồ họa SVG trang trí vì schema chưa có ảnh bìa. Mobile về một cột; article/editor/private preview không có lá bay.

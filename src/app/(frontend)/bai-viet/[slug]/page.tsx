@@ -33,6 +33,6 @@ export default async function PostPage({ params, searchParams }: Props) {
   if (space === null || (space && !ids.includes(space.id))) notFound();
   return <main id="main-content" className="page" data-space-tone={spaceDefinition(space?.slug)?.tone}><a className="back" href={contentListHref('bai-viet', space?.slug)}>← {space ? space.title : 'Tất cả bài viết'}</a>
     <ContentSpaceLinks spaces={spaces.filter(item => ids.includes(item.id))} />
-    <Article title={post.title} excerpt={post.excerpt} body={post.body} publishedAt={post.publishedAt} publicUpdatedAt={post.publicUpdatedAt} />
+    <Article title={post.title} excerpt={post.excerpt} body={post.body} coverImage={post.coverImage} publishedAt={post.publishedAt} publicUpdatedAt={post.publicUpdatedAt} />
   </main>;
 }

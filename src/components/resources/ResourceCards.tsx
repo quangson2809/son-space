@@ -5,7 +5,7 @@ import { postVideos, type VideoSource } from '../../content/post-media';
 import { VideoPlayer } from './VideoPlayer';
 import './resources.css';
 
-export type ResourcePost = Pick<Post, 'id' | 'title' | 'slug' | 'excerpt' | 'publishedAt'> & { body?: unknown; videos?: VideoSource[] };
+export type ResourcePost = Pick<Post, 'id' | 'title' | 'slug' | 'excerpt' | 'publishedAt'> & { coverImage?: Post['coverImage']; body?: unknown; videos?: VideoSource[] };
 const date = (value: string) => new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value));
 
 function PostDate({ value }: { value?: string | null }) {
@@ -23,7 +23,9 @@ function JournalCover({ index }: { index: number }) {
 
 export function ResourceCards({ posts, spaceSlug, headingLevel: Heading = 'h2' }: { posts: ResourcePost[]; spaceSlug?: string; headingLevel?: 'h2' | 'h3' }) {
   return <div className="resource-grid">{posts.map((post, index) => <article className={'resource-card' + (index === 0 ? ' resource-featured' : '')} data-post-id={post.id} key={post.id}>
-    <a className="resource-cover-link" href={contentHref('bai-viet', post.slug, spaceSlug)} tabIndex={-1} aria-hidden="true"><JournalCover index={index} /></a>
+    <a className="resource-cover-link" href={contentHref('bai-viet', post.slug, spaceSlug)} tabIndex={-1} aria-hidden="true">
+      {post.coverImage && typeof post.coverImage === 'object' && post.coverImage.url ? <img className="resource-cover-image" src={post.coverImage.url} alt="" width={post.coverImage.width || 640} height={post.coverImage.height || 400} loading="lazy" /> : <JournalCover index={index} />}
+    </a>
     <div className="resource-card-copy"><div className="resource-meta">{index === 0 && <span>{copy.latest}</span>}<PostDate value={post.publishedAt} /></div>
       <Heading><a href={contentHref('bai-viet', post.slug, spaceSlug)}>{post.title}</a></Heading>
       <p>{post.excerpt}</p><a className="resource-read" href={contentHref('bai-viet', post.slug, spaceSlug)}>{copy.read}<span className="sr-only">: {post.title}</span></a>
