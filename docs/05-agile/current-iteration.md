@@ -1,21 +1,17 @@
-# Ưu tiên hiện hành — nội dung thật của Quang Sơn, 25/11/2026
+# Ưu tiên hiện hành — hero tràn màn hình, 26/11/2026
 
-Sơn yêu cầu lấy thông tin thật, đưa lên trang rồi loại bỏ phần thử nghiệm/test/seed trên website. Câu trả lời đã xác nhận tên, lĩnh vực, giọng giới thiệu, mục đích liên hệ, Facebook và FIDO cá nhân; [hồ sơ nguồn](../01-product/confirmed-profile.md) ghi phạm vi, ảnh và quyết định còn mở. Không hỏi lại LinkedIn/FIDO; không bịa thành tích.
+Sơn yêu cầu hero theo bố cục Dennis: ảnh phủ màn hình đầu, tên chạy và headline nằm trên ảnh; introduction và CTA nằm dưới. Đồng thời giữ yêu cầu bỏ nút dừng và intro nhìn thấy khi mở trực tiếp/reload Home. Source mới tích hợp trên9d55ca87 để giữ hover/reveal/parallax đang có; không đổi CMS/schema/provider.
 
 ## Đầu ra hiện có
 
-Hồ sơ Quang Sơn và FIDO đã cập nhật qua native Payload trên DB Preview. LinkedIn ẩn, Facebook dùng URL được cung cấp. Hai bài mẫu và ba dự án mẫu được xóa theo manifest có guard; bài thật 9, hai versions và tài khoản được giữ. Banner, hai route thử và seeder cũ được gỡ; giữ Studio/motion và bổ sung ảnh giao diện FIDO.
+Hero dùng ảnh Sơn cung cấp, crop desktop/mobile ở siteMedia.hero. Nội dung tên/headline/introduction vẫn từ CMS. Header overlay; nội dung giới thiệu, nút tròn và ảnh phụ nằm sau hero. Intro pending chờ DOM + hai frame rồi mới playing; không khóa bằng sessionStorage. Marquee/decor không có nút dừng, vẫn tự dừng theo viewport/tab/reduced-motion.
 
-URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. Hai ảnh thật đã tích hợp trong registry; website dùng Manrope/Newsreader local và motion cấu hình riêng. ProjectCard được Home/danh sách dùng chung; khối kết nối tối có đường cong và phản hồi theo chuột.
+E-FULL-HERO-15 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/full-screen-hero-verification.json) giữ source/Preview/CI/HTTP/giới hạn. [Phân tích video](../02-research/fullscreen-hero-20261126.md) và [hướng dẫn bảo trì](../03-design/presentation-maintenance.md) chỉ nguồn dữ liệu/cấu hình.
 
-E-HOME-MOTION-14 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/home-intro-hero-verification.json) giữ source/Preview/CI/HTTP và phạm vi browser QA mới. E-REAL-CONTENT-10 giữ bằng chứng thao tác CMS lịch sử. Web deploy thường lệ chỉ đọc DB, các bộ fixture giữ để kiểm riêng khi có nhu cầu.
+Hồ sơ Quang Sơn/Facebook/FIDO và bài thật được bảo toàn; LinkedIn ẩn, URL FIDO chưa có nút Production vì URL tìm thấy404. Các lần chuyển nội dung CMS và browser QA trước là bằng chứng lịch sử, không là PASS cho bố cục hero mới. Web deploy mặc định chỉ đọc DB; không chạy fixture/seeder.
 
 ## Tiếp theo
 
-Component thật đã kiểm trên browser QA dùng snapshot public: desktop 1348px, khung 360/768px, pointer, focus, lời chào bằng Enter và light/dark. Tiếp theo kiểm trên candidate có quyền xem, thiết bị mobile thật, thay reduced-motion hệ điều hành, editor/clipboard và lấy phản hồi cảm xúc của Sơn. Không nhận HTTP/SSR là browser/UAT hoặc đã nghiệm thu visual. [Readiness](v1-launch-readiness.md) giữ cổng editor/mobile/performance/recovery/Production; VIS-01 vẫn Forecast, story status chỉ ở [backlog](product-backlog.md).
+Browser đợt này BLOCKED bởi URL security policy của công cụ, không dùng đường vòng. Cần quan sát hero/crop/name-summary/intro/reload/header/menu trên Preview có quyền xem, khung360/768/desktop, keyboard/light-dark/reduced-motion và thiết bị touch thật. Các phép kiểm source/logic/SSR không thay browser/UAT.
 
-Theo yêu cầu mới, Studio đã có màn chào một lần/tab, mask tên/nhịp ảnh, chuyển trang native và decor quỹ đạo có pause/ghi nhớ trong tab. Browser QA đã kiểm intro → nội dung, chuyển Dự án/Back/quay Home, aria-current, pause được giữ và dark/narrow. Chưa nhận thiết bị thật/reduced-motion hệ điều hành hoặc browser được bảo vệ là PASS.
-
-Đánh giá tiếp từ video Contact: curtain nhãn đích 900ms thay cách dịch toàn trang trước đây; menu nổi/native dialog, magnetic nền/chữ và fill có hướng đã áp dụng. Browser QA kiểm lại Escape/backdrop/focus, mobile layout, Home/Dự án, Back/Forward, và trạng thái sau hiệu ứng; bản QA kéo dài chỉ dùng để xem khung, đã trả về 900ms. Chi tiết ở [phân tích video](../02-research/contact-video-motion-20261125.md).
-
-Video Home mới dẫn tới intro ba lời chào1900ms, marquee tên linear26s có pause, hover tên trong mask và bộ CTA tab/capsule/tròn dùng chung. Browser QA đã kiểm lần đầu/reload, pause giữ qua Dự án/Back, offscreen pause, hover/focus, light/dark và narrow. Nguồn/timing ở [phân tích Home](../02-research/home-intro-buttons-marquee-20261125.md); các cổng còn lại giữ nguyên.
+[Readiness](v1-launch-readiness.md) giữ cổng editor/mobile/performance/recovery/Production; VIS-01 vẫn Forecast và story status chỉ ở [backlog](product-backlog.md). Chưa phát hành hoặc thay protection.

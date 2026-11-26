@@ -4,7 +4,7 @@ Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase Post
 
 ## Phạm vi hiện hành
 
-Ưu tiên hiện hành: thay nội dung mẫu bằng [hồ sơ Quang Sơn đã xác nhận](docs/01-product/confirmed-profile.md), Facebook thật và FIDO cá nhân. LinkedIn để trống; gỡ banner mẫu và hai trang thử giao diện. Studio/motion giữ hướng Sơn đã chọn; ảnh giao diện FIDO là ảnh thật từ dự án. Hai ảnh thật đã tích hợp qua registry; thẻ dự án dùng chung Home/danh sách, motion và font có cấu hình riêng. [VIS-01](docs/05-agile/sprints/VIS-01.md) giữ Forecast, chưa Active; đã kiểm component thật trên browser QA với snapshot public (desktop, khung 360/768, pointer/focus/theme/lời chào). Thiết bị mobile thật, reduced-motion hệ điều hành, editor và UAT còn cần kiểm.
+Ưu tiên hiện hành: thay nội dung mẫu bằng [hồ sơ Quang Sơn đã xác nhận](docs/01-product/confirmed-profile.md), Facebook thật và FIDO cá nhân. LinkedIn để trống; gỡ banner mẫu và hai trang thử giao diện. Studio/motion giữ hướng Sơn đã chọn; ảnh giao diện FIDO là ảnh thật từ dự án. Ảnh thật đã tích hợp qua registry; thẻ dự án dùng chung Home/danh sách, motion và font có cấu hình riêng. [VIS-01](docs/05-agile/sprints/VIS-01.md) giữ Forecast, chưa Active; đã kiểm component thật trên browser QA với snapshot public (desktop, khung 360/768, pointer/focus/theme/lời chào). Thiết bị mobile thật, reduced-motion hệ điều hành, editor và UAT còn cần kiểm.
 
 Bước 1–5 đã được bàn giao; Sơn đã yêu cầu **bắt đầu bước 6 — chuẩn bị ra mắt V1**. [Readiness hiện hành](docs/05-agile/v1-launch-readiness.md) giữ cổng còn lại, nguồn/bằng chứng và quyết định cần chốt. Chưa có quyết định phát hành Production; không tự ghi browser/UAT đã đạt hoặc kích hoạt Sprint.
 
@@ -45,7 +45,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-2843j0vtl-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **8d59a78e503c7a5896bdb1a43c224b5a282ce7da**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-HOME-MOTION-14 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-n4ud391uh-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-n4ud391uh-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-n4ud391uh-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **809ea42d457cb07431797f0975373bfc53be7e22**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-FULL-HERO-15 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 

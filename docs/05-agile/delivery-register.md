@@ -609,3 +609,21 @@ Intro ba lời chào1900ms, getIntroTimeline tính theo số lời chào và ph�
 - Clean install/schema snapshot/Next build/HTTP read-only PASS: bảy trang thật200, tám route mẫu/guest preview404; profile/FIDO/posts/media/font/kênh liên hệ theo bộ kiểm hiện có. [Receipt](../04-architecture/evidence/home-intro-hero-verification.json) giữ kết quả và giới hạn.
 
 Không ghi CMS/fixture, không đổi schema/provider/protection/Production. UI QA dùng snapshot, không nhận thành browser/editor trên deployment. Chưa kiểm touch thật, OS reduced-motion, tab-hidden độc lập, protected deployment browser, UAT/Web Vitals/full recovery. Các cổng ra mắt/VIS-01 giữ nguyên.
+
+
+## E-FULL-HERO-15 — Hero tràn màn hình và intro khi reload, 26/11/2026
+
+Sơn yêu cầu nghiên cứu video Dennis mới và dùng ảnh cá nhân làm hero tràn màn hình; khung đầu chỉ có tên/summary trên ảnh, nội dung giới thiệu xuống dưới. Đồng thời giữ yêu cầu bỏ nút dừng và sửa intro chưa nhìn thấy. Runtime **809ea42d457cb07431797f0975373bfc53be7e22**, branch feature/pw15-payload-spike; đã đối chiếu/tích hợp source9d55ca87 đang có để giữ hover/reveal/parallax, không ghi đè bản cập nhật đồng thời.
+
+[Phân tích video desktop/mobile](../02-research/fullscreen-hero-20261126.md) và [sửa intro](../02-research/intro-visibility-fix-20261125.md) phân biệt quan sát với lựa chọn triển khai. Hero100svh dùng ảnh2048×1536 WebP240282byte, header overlay, tên chạy26s và headline CMS; introduction/CTA/ảnh phụ chuyển xuống studio-about. Crop desktop/mobile trong siteMedia.hero; reveal clip-path/parallax giữ lớp riêng. Intro pending chờ DOMContentLoaded + hai frame rồi mới playing; mở trực tiếp/reload Home phát, nội bộ/history dùng chuyển trang riêng. Không còn nút/state/storage pause; vẫn dừng theo viewport/tab/reduced-motion.
+
+### Bằng chứng
+
+- Local typecheck/source/plan/diff whitespace, check:motion10 nhánh lifecycle và Next static export actual components PASS. Cấu trúc SSR xác nhận hero chứa ảnh/tên/summary, introduction/CTA ở sau và không còn controls/cờ phiên cũ. Không nhận kiểm cấu trúc là đo bố cục.
+- [CI 45742701228](https://github.com/quangson2809/son-space/actions/runs/45742701228) completed/success đúng runtime.
+- Deployment **dpl_r3Lxa2c3wWZeQ13g389c9z3pjUsE**, [Preview](https://son-personal-n4ud391uh-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-n4ud391uh-quangson2809s-projects.vercel.app/admin), READY, target null và GitHub SHA đúng runtime. Clean install/typecheck/guard Preview/schema snapshot/Next build/HTTP read-only PASS. Bảy trang thật200, tám URL mẫu/guest preview404; ảnh hero/ảnh phụ/FIDO/font/profile/Facebook/LinkedIn đúng bộ kiểm. Không ghi fixture hoặc CMS.
+- Lượt deployment6aaac9ae build app xong nhưng HTTP assertion ảnh mới FAIL vì chỉ đọc literal src; đã sửa đọc URL Next image optimizer và đối chiếu cả hai dạng URL. Bản runtime hiện tại đã chạy lại toàn pipeline thành công; không bỏ điều kiện đúng ảnh hero.
+- Browser QA đợt này **BLOCKED** bởi URL security policy của công cụ; không dùng browser/server khác đi vòng. Chưa xác nhận geometry/crop/contrast/hover/menu/keyboard/timing trên browser của bố cục mới. Kết quả browser ở E-HOME-MOTION-14 là lịch sử, không áp vào hero mới.
+- [Receipt](../04-architecture/evidence/full-screen-hero-verification.json) giữ commit/deployment/CI/HTTP, lượt lỗi và giới hạn. [Hướng dẫn bảo trì](../03-design/presentation-maintenance.md) giữ vị trí thay copy/ảnh/crop/motion.
+
+Không đổi package/provider/schema/protection/Production. Touch thật, OS reduced-motion, editor/UAT/Web Vitals/full recovery và cổng ra mắt vẫn cần bằng chứng; không tự nhận VIS-01 hoặc V1 đã nghiệm thu.
