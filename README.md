@@ -1,5 +1,7 @@
 # Son’s Space
 
+Quản lý video mới: [thiết kế và cấu hình YouTube API](docs/02-research/youtube-library-20261126.md). Collection Video tách khỏi bài viết; chọn từ API, không nhập URL. Thiếu YOUTUBE_API_KEY thì CMS báo chưa kết nối, các video đã lưu vẫn đọc từ DB. Upload ảnh đang chờ chốt Supabase Storage và adapter chính thức; chưa nhận đã sửa lỗi upload.
+
 Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase PostgreSQL. Source chuẩn là quangson2809/son-space. Runtime hiện ở root; prototype tĩnh được giữ tại prototype để tham khảo. Không coi source tích hợp hoặc Preview là bản đã ra mắt.
 
 ## Phạm vi hiện hành

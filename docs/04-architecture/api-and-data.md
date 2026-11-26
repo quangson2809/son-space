@@ -1,5 +1,7 @@
 # Thiết kế dữ liệu và hợp đồng giao tiếp dự kiến
 
+Cập nhật26/11: [Videos và YouTube API](../02-research/youtube-library-20261126.md) bổ sung collection videos/versions/relations và endpoint GET /api/videos/youtube dành cho owner. Metadata lấy tại server khi chọn/lưu, key không đến client. Public reader chỉ bản published; list video độc lập Posts. Media vẫn chờ quyết định storage; mô hình media bên dưới chưa triển khai.
+
 **Users/Posts/Projects/SiteProfile đã có schema/API ở src root; hợp đồng triển khai V1 được ghi cuối tài liệu.** Các mục media/import và những phần đích khác vẫn là đề xuất. Bằng chứng và phần còn mở ở [delivery register](../05-agile/delivery-register.md); không coi toàn bộ hợp đồng bên dưới đã triển khai. Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận.
 
 ## Mô hình logic

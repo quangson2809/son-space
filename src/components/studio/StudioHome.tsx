@@ -1,5 +1,5 @@
 import type { Project, SiteProfile, Space } from '../../payload-types';
-import { ResourceCards, VideoShelf, videosFromPosts, type ResourcePost } from '../resources/ResourceCards';
+import { ResourceCards, VideoShelf, type ResourcePost, type ResourceVideo } from '../resources/ResourceCards';
 import { sitePresentation } from '../../config/site-presentation';
 import { siteMedia } from '../../config/site-media';
 import { SiteImage } from '../media/SiteImage';
@@ -14,12 +14,13 @@ import './studio.css';
 type Props = {
   profile: Pick<SiteProfile, 'name' | 'headline' | 'introduction' | 'interests'> | null;
   posts: ResourcePost[];
+  videos?: ResourceVideo[];
   projects: Pick<Project, 'id' | 'slug' | 'title' | 'summary' | 'projectState' | 'contribution'>[];
   spaces: Pick<Space, 'id' | 'slug' | 'title' | 'introduction'>[];
 };
 const copy = sitePresentation.home;
 
-export function StudioHome({ profile, posts, projects, spaces }: Props) {
+export function StudioHome({ profile, posts, projects, spaces, videos = [] }: Props) {
   return <main id="main-content" className="studio-home" data-visual-direction="studio">
     <section className="studio-hero" aria-labelledby="studio-name">
       <h1 id="studio-name" className="sr-only">{profile?.name || sitePresentation.identity.fallbackName}</h1>
@@ -78,7 +79,7 @@ export function StudioHome({ profile, posts, projects, spaces }: Props) {
           <a className="studio-text-link" href="/bai-viet" data-studio-hover><span data-studio-content>{copy.journal.all}</span></a>
         </header>
         {posts.length ? <ResourceCards posts={posts} headingLevel="h3" /> : <p className="studio-empty">{copy.journal.empty}</p>}
-        {videosFromPosts(posts).length > 0 && <VideoShelf videos={videosFromPosts(posts)} />}
+        {videos.length > 0 && <VideoShelf videos={videos} />}
       </section>
 
       <section className="studio-personal" aria-labelledby="studio-personal-heading">

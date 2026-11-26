@@ -71,6 +71,7 @@ export interface Config {
     posts: Post;
     projects: Project;
     spaces: Space;
+    videos: Video;
     'contact-messages': ContactMessage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -83,6 +84,7 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     spaces: SpacesSelect<false> | SpacesSelect<true>;
+    videos: VideosSelect<false> | VideosSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -271,6 +273,38 @@ export interface Project {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  videoId: string;
+  title: string;
+  description?: string | null;
+  note?: string | null;
+  /**
+   * Chọn một hoặc nhiều không gian phù hợp. Để trống để chỉ xuất hiện trong danh sách chung.
+   */
+  spaces?: (number | Space)[] | null;
+  relatedPost?: (number | null) | Post;
+  featured?: boolean | null;
+  thumbnailURL?: string | null;
+  channelId?: string | null;
+  channelTitle?: string | null;
+  duration?: string | null;
+  viewCount?: string | null;
+  youtubePublishedAt?: string | null;
+  embeddable?: boolean | null;
+  syncedAt?: string | null;
+  refreshFromYouTube?: boolean | null;
+  publishedAt?: string | null;
+  publicUpdatedAt?: string | null;
+  searchText?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact-messages".
  */
 export interface ContactMessage {
@@ -324,6 +358,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'spaces';
         value: number | Space;
+      } | null)
+    | ({
+        relationTo: 'videos';
+        value: number | Video;
       } | null)
     | ({
         relationTo: 'contact-messages';
@@ -446,6 +484,34 @@ export interface SpacesSelect<T extends boolean = true> {
   slug?: T;
   introduction?: T;
   body?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos_select".
+ */
+export interface VideosSelect<T extends boolean = true> {
+  videoId?: T;
+  title?: T;
+  description?: T;
+  note?: T;
+  spaces?: T;
+  relatedPost?: T;
+  featured?: T;
+  thumbnailURL?: T;
+  channelId?: T;
+  channelTitle?: T;
+  duration?: T;
+  viewCount?: T;
+  youtubePublishedAt?: T;
+  embeddable?: T;
+  syncedAt?: T;
+  refreshFromYouTube?: T;
+  publishedAt?: T;
+  publicUpdatedAt?: T;
+  searchText?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

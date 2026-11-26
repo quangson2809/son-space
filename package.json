@@ -24,7 +24,7 @@
     "dev:prototype": "node prototype/scripts/serve.mjs",
     "verify:v1": "payload run scripts/v1-integration.ts",
     "verify:http:fixtures": "payload run scripts/http-smoke.ts",
-    "check:resources": "node scripts/check-resources.mjs"
+    "check:resources": "node scripts/check-resources.mjs && node scripts/check-youtube.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.1",

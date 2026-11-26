@@ -1,4 +1,3 @@
-import { postVideos } from './post-media';
 import { getPayload } from 'payload';
 import config from '../payload.config';
 import { cache } from 'react';
@@ -9,7 +8,7 @@ export const readPublishedPost = cache(async (slug: string) => {
   const payload = await getPayload({ config });
   const result = await payload.find({
     collection: 'posts', overrideAccess: false, draft: false,
-    where: { slug: { equals: slug } }, limit: 1, depth: 0,
+    where: { slug: { equals: slug } }, limit: 1, depth: 1,
     select: { title: true, slug: true, excerpt: true, body: true, publishedAt: true, publicUpdatedAt: true, spaces: true },
   });
   return result.docs[0] ?? null;
@@ -25,9 +24,9 @@ export async function listPublishedPosts(query = '', page = 1, limit = 12, space
     context: { v1PublicSearch: true },
     where: conditions.length ? { and: conditions } : undefined,
     sort: '-publishedAt', page, limit, depth: 0,
-    select: { title: true, slug: true, excerpt: true, publishedAt: true, publicUpdatedAt: true, body: true },
+    select: { title: true, slug: true, excerpt: true, publishedAt: true, publicUpdatedAt: true },
   });
-  return { ...result, docs: result.docs.map(({ body, ...post }) => ({ ...post, videos: postVideos(body) })) };
+  return result;
 }
 
 export async function readPrivateDraft(id: number, requestHeaders: Headers) {
@@ -36,7 +35,7 @@ export async function readPrivateDraft(id: number, requestHeaders: Headers) {
   if (!user) return null;
   try {
     return await payload.findByID({
-      collection: 'posts', id, user, overrideAccess: false, draft: true, depth: 0,
+      collection: 'posts', id, user, overrideAccess: false, draft: true, depth: 1,
       select: { title: true, excerpt: true, body: true, spaces: true },
     });
   } catch (error) {

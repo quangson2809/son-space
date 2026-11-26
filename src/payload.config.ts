@@ -8,6 +8,7 @@ import { Posts } from './collections/Posts';
 import { Projects } from './collections/Projects';
 import { ContactMessages } from './collections/ContactMessages';
 import { Spaces } from './collections/Spaces';
+import { Videos } from './collections/Videos';
 import { SiteProfile } from './globals/SiteProfile';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
@@ -37,7 +38,7 @@ export default buildConfig({
     baseDir: directory,
     importMapFile: path.resolve(directory, 'app/(payload)/admin/importMap.ts'),
   } },
-  collections: [Users, Posts, Projects, Spaces, ContactMessages],
+  collections: [Users, Posts, Projects, Spaces, Videos, ContactMessages],
   globals: [SiteProfile],
   editor: lexicalEditor(),
   typescript: { outputFile: path.resolve(directory, 'payload-types.ts') },

@@ -1,6 +1,12 @@
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical';
-import { RichText } from '@payloadcms/richtext-lexical/react';
+import { RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
 import { PublicationDate } from './ContentList';
+import { articleOutline } from '../content/article-outline';
+import { VideoPlayer } from './resources/VideoPlayer';
+import type { ResourceVideo } from './resources/ResourceCards';
+import { durationLabel } from '../video/youtube';
+import './resources/resources.css';
+import './article.css';
 
 type ArticleProps = {
   title?: string | null;
@@ -8,14 +14,30 @@ type ArticleProps = {
   body?: SerializedEditorState | null;
   publishedAt?: string | null;
   publicUpdatedAt?: string | null;
+  videos?: Pick<ResourceVideo, 'id' | 'videoId' | 'title' | 'thumbnailURL' | 'duration' | 'embeddable'>[];
 };
 
-export function Article({ title, excerpt, body, publishedAt, publicUpdatedAt }: ArticleProps) {
+export function Article({ title, excerpt, body, publishedAt, publicUpdatedAt, videos = [] }: ArticleProps) {
+  const { data, headings } = articleOutline(body);
+  const converters: JSXConvertersFunction = ({ defaultConverters }) => ({ ...defaultConverters,
+    heading: ({ node, nodesToJSX }) => {
+      const Tag = node.tag === 'h1' ? 'h2' : node.tag;
+      return <Tag id={'anchorID' in node && typeof node.anchorID === 'string' ? node.anchorID : undefined}>{nodesToJSX({ nodes: node.children })}</Tag>;
+    },
+  });
   return <article className="article">
+    <header className="article-header"><p className="eyebrow">GHI CHÉP CỦA SƠN</p>
     <h1>{title || 'Bản nháp chưa có tiêu đề'}</h1>
     {excerpt && <p className="excerpt">{excerpt}</p>}
     {publishedAt && <p className="article-date">Xuất bản <PublicationDate value={publishedAt} />
       {publicUpdatedAt && publicUpdatedAt !== publishedAt && <> · Cập nhật <PublicationDate value={publicUpdatedAt} /></>}</p>}
-    {body ? <RichText data={body} /> : <p>Chưa có nội dung được lưu.</p>}
+    </header>
+    <div className="article-layout">
+      {headings.length > 1 && <aside className="article-outline"><details open><summary>Trong bài viết này</summary><nav aria-label="Mục lục bài viết"><ol>{headings.map(heading => <li key={heading.id} data-level={heading.level}><a href={'#' + heading.id}>{heading.title}</a></li>)}</ol></nav></details></aside>}
+      <div className="article-content">
+        {videos.map(video => <figure key={video.id}><VideoPlayer url={'https://www.youtube.com/watch?v=' + video.videoId} title={video.title} thumbnailURL={video.thumbnailURL} duration={durationLabel(video.duration)} embeddable={video.embeddable} />
+          <figcaption><a href={'https://www.youtube.com/watch?v=' + video.videoId} target="_blank" rel="noreferrer">{video.title} · Mở trên YouTube</a></figcaption></figure>)}
+        {data ? <RichText data={data} converters={converters} /> : <p>Chưa có nội dung được lưu.</p>}</div>
+    </div>
   </article>;
 }

@@ -20,10 +20,10 @@ export function EmptyState({ title, children }: { title: string; children: React
   return <section className="empty-state"><h2>{title}</h2><p>{children}</p></section>;
 }
 
-export function Pagination({ page, totalPages, path, query = '', spaceSlug }: { page: number; totalPages: number; path: string; query?: string; spaceSlug?: string }) {
+export function Pagination({ page, totalPages, path, query = '', spaceSlug, pageKey = 'page', preserve = {}, anchor = '', label = 'Phân trang' }: { page: number; totalPages: number; path: string; query?: string; spaceSlug?: string; pageKey?: string; preserve?: Record<string, string>; anchor?: string; label?: string }) {
   if (totalPages <= 1 && page === 1) return null;
-  const href = (n: number) => path + '?' + new URLSearchParams({ ...(query ? { q: query } : {}), ...(spaceSlug ? { 'khong-gian': spaceSlug } : {}), page: String(n) });
-  return <nav className="pagination" aria-label="Phân trang">
+  const href = (n: number) => path + '?' + new URLSearchParams({ ...preserve, ...(query ? { q: query } : {}), ...(spaceSlug ? { 'khong-gian': spaceSlug } : {}), [pageKey]: String(n) }) + anchor;
+  return <nav className="pagination" aria-label={label}>
     {page > 1 && <a href={href(page > totalPages ? 1 : page - 1)}>{page > totalPages ? 'Về trang đầu' : '← Trang trước'}</a>}
     <span>Trang {page} / {Math.max(1, totalPages)}</span>{page < totalPages && <a href={href(page + 1)}>Trang sau →</a>}
   </nav>;

@@ -1,11 +1,13 @@
 import type { Post } from '../../payload-types';
 import { contentHref } from '../../config/spaces';
 import { resourcePresentation as copy } from '../../config/resources';
-import { postVideos, type VideoSource } from '../../content/post-media';
+import type { Video } from '../../payload-types';
+import { durationLabel } from '../../video/youtube';
 import { VideoPlayer } from './VideoPlayer';
 import './resources.css';
 
-export type ResourcePost = Pick<Post, 'id' | 'title' | 'slug' | 'excerpt' | 'publishedAt'> & { body?: unknown; videos?: VideoSource[] };
+export type ResourcePost = Pick<Post, 'id' | 'title' | 'slug' | 'excerpt' | 'publishedAt'>;
+export type ResourceVideo = Pick<Video, 'id' | 'videoId' | 'title' | 'note' | 'thumbnailURL' | 'duration' | 'embeddable' | 'channelTitle' | 'youtubePublishedAt' | 'relatedPost'>;
 const date = (value: string) => new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value));
 
 function PostDate({ value }: { value?: string | null }) {
@@ -31,17 +33,13 @@ export function ResourceCards({ posts, spaceSlug, headingLevel: Heading = 'h2' }
   </article>)}</div>;
 }
 
-export type ResourceVideo = { post: ResourcePost; source: VideoSource };
-export function videosFromPosts(posts: ResourcePost[]): ResourceVideo[] {
-  const seen = new Set<string>();
-  return posts.flatMap(post => (post.videos ?? postVideos(post.body)).filter(source => { if (seen.has(source.id)) return false; seen.add(source.id); return true; }).map(source => ({ post, source })));
-}
-
 export function VideoShelf({ videos, spaceSlug }: { videos: ResourceVideo[]; spaceSlug?: string }) {
   return <section className="resource-videos" id="video" aria-labelledby="resource-video-heading"><header className="resource-section-head">
     <div><p className="eyebrow">VIDEO & GÓC NHÌN</p><h2 id="resource-video-heading">{copy.videos}</h2></div>
-  </header>{videos.length ? <div className="resource-video-grid">{videos.map(({ post, source }) => <article className="resource-video-card" key={source.id}>
-    <VideoPlayer url={source.url} title={post.title} /><div className="resource-video-copy"><div className="resource-meta"><span>{copy.video}</span><PostDate value={post.publishedAt} /></div>
-      <h3>{post.title}</h3><div className="resource-video-links"><a href={source.url} target="_blank" rel="noreferrer">{copy.source}</a><a href={contentHref('bai-viet', post.slug, spaceSlug)}>{copy.article}</a></div></div>
+  </header>{videos.length ? <div className="resource-video-grid">{videos.map(video => <article className="resource-video-card" key={video.videoId}>
+    <VideoPlayer url={'https://www.youtube.com/watch?v=' + video.videoId} title={video.title} thumbnailURL={video.thumbnailURL} duration={durationLabel(video.duration)} embeddable={video.embeddable} />
+    <div className="resource-video-copy"><div className="resource-meta"><span>{video.channelTitle || copy.video}</span><PostDate value={video.youtubePublishedAt} /></div>
+      <h3>{video.title}</h3>{video.note && <p>{video.note}</p>}<div className="resource-video-links"><a href={'https://www.youtube.com/watch?v=' + video.videoId} target="_blank" rel="noreferrer">{copy.source}</a>
+      {video.relatedPost && typeof video.relatedPost === 'object' && video.relatedPost._status === 'published' && <a href={contentHref('bai-viet', video.relatedPost.slug)}>{copy.article}</a>}</div></div>
   </article>)}</div> : <div className="resource-video-empty"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" /><path d="m10 8 6 4-6 4Z" fill="currentColor" /></svg><div><h3>{copy.emptyVideos}</h3><p>{copy.emptyVideosNote}</p></div></div>}</section>;
 }

@@ -5,6 +5,7 @@ import { publicMetadata } from '../../../../content/metadata';
 import { listPublishedSpaces, readSpaceFilter, relatedSpaceIDs } from '../../../../content/read-spaces';
 import { ContentSpaceLinks } from '../../../../components/spaces/SpaceNavigation';
 import { contentListHref, spaceDefinition } from '../../../../config/spaces';
+import { videosForPost } from '../../../../content/read-videos';
 
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ 'khong-gian'?: string | string[] }> };
@@ -28,11 +29,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function PostPage({ params, searchParams }: Props) {
   const post = await postForPage(params);
-  const [spaces, space] = await Promise.all([listPublishedSpaces(), readSpaceFilter((await searchParams)['khong-gian'])]);
+  const [spaces, space, videos] = await Promise.all([listPublishedSpaces(), readSpaceFilter((await searchParams)['khong-gian']), videosForPost(post.id)]);
   const ids = relatedSpaceIDs(post.spaces);
   if (space === null || (space && !ids.includes(space.id))) notFound();
   return <main id="main-content" className="page" data-space-tone={spaceDefinition(space?.slug)?.tone}><a className="back" href={contentListHref('bai-viet', space?.slug)}>← {space ? space.title : 'Tất cả bài viết'}</a>
     <ContentSpaceLinks spaces={spaces.filter(item => ids.includes(item.id))} />
-    <Article title={post.title} excerpt={post.excerpt} body={post.body} publishedAt={post.publishedAt} publicUpdatedAt={post.publicUpdatedAt} />
+    <Article title={post.title} excerpt={post.excerpt} body={post.body} videos={videos} publishedAt={post.publishedAt} publicUpdatedAt={post.publicUpdatedAt} />
   </main>;
 }

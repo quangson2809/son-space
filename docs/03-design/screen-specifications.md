@@ -64,4 +64,6 @@ Sơn chọn form nhận yêu cầu trong CMS. Bố cục theo [nghiên cứu Con
 
 ## UI-01/UI-02 — cập nhật bài viết và video26/11
 
+Mục bên dưới mô tả phiên bản cũ. Yêu cầu mới nhất chuyển sang Videos độc lập, chọn nguồn qua YouTube API; bài/video có phân trang riêng. Trang đọc có header giữa, mục lục tự sinh và video liên quan qua relationship. Xem [thiết kế hiện hành](../02-research/youtube-library-20261126.md).
+
 Theo [nghiên cứu Wecommit và nền lá](../02-research/falling-leaves-resources-20261126.md), UI-02 dùng bài nổi bật/lưới thẻ thay các hàng chữ; giữ tìm kiếm, Không gian và phân trang. Thanh Bài viết/Video bám cuộn trong trang; video nhận từ link YouTube hợp lệ trong body bài đã publish và đi cùng bộ kết quả/trang hiện tại. Trình phát chỉ tải sau click, có nguồn thay thế/bài đi cùng và trạng thái rỗng. Không thêm kho video hoặc dữ liệu kênh. UI-01 tái dùng thẻ bài; chỉ hiện video khi có nguồn thật. Ảnh bìa hiện là đồ họa SVG trang trí vì schema chưa có ảnh bìa. Mobile về một cột; article/editor/private preview không có lá bay.
