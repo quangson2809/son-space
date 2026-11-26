@@ -30,6 +30,8 @@ try {
   checks.push('native additive media migration and RLS/revoke; original content and versions preserved');
   const owner = (await payload.find({ collection: 'users', limit: 1 })).docs[0]; assert.ok(owner);
   const user = { ...owner, collection: 'users' as const };
+  const outsider = await createLocalReq({}, payload);
+  await assert.rejects(payload.create({ collection: 'media', req: outsider, overrideAccess: false, data: { alt: marker } }));
   transactionID = await payload.db.beginTransaction(); assert.ok(transactionID);
   const req = await createLocalReq({ user, req: { transactionID } }, payload);
   const guest = await createLocalReq({ req: { transactionID } }, payload);
@@ -41,7 +43,6 @@ try {
   const imageID = Number(image.id);
   assert.equal((await payload.find({ collection: 'media', req: guest, overrideAccess: false, where: { id: { equals: imageID } } })).totalDocs, 0);
   assert.equal((await payload.findByID({ collection: 'media', id: imageID, req, user, overrideAccess: false })).alt, marker);
-  await assert.rejects(payload.create({ collection: 'media', req: guest, overrideAccess: false, data: { alt: marker } }));
   const body = { root: { type: 'root', version: 1, format: '' as const, indent: 0, direction: null,
     children: [{ type: 'paragraph', version: 1, children: [{ type: 'text', text: marker, format: 0, version: 1 }] },
       { type: 'upload', version: 3, format: '', relationTo: 'media', value: imageID, fields: {} }] } };
