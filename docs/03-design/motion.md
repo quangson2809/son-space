@@ -27,3 +27,9 @@ Theo [video Home mới](../02-research/home-intro-buttons-marquee-20261125.md), 
 ## Cập nhật 26/11: intro khi reload và motion Studio
 
 Intro trên trang chủ không còn khóa sessionStorage, chạy khi reload/mở trực tiếp; chuyển mục nội bộ dùng native route curtain riêng. Nhịp reveal tính theo thời gian đã trôi qua từ lúc head kích hoạt, có cleanup dự phòng. Marquee/decor bỏ nút điều khiển, giữ dừng ngoài viewport/tab và reduced motion; cần kiểm lại khả năng tiếp cận nội dung chuyển động liên tục (WCAG 2.2.2). Ảnh dùng clip-path reveal và parallax độc lập với hover transform. Không thay CMS/schema/dependency. Thời lượng và biên độ là lựa chọn thiết kế, chưa đo browser.
+
+Intro tiếp tục được sửa theo [readiness gate](../02-research/intro-visibility-fix-20261125.md): trạng thái pending chờ DOMContentLoaded + hai frame rồi mới playing. Nội dung nhận thời điểm bắt đầu thật, không tiêu hết timeline trong lúc parse. check:motion kiểm lifecycle, không thay browser.
+
+## Hero tràn màn hình — 26/11
+
+Theo [nghiên cứu video desktop/mobile](../02-research/fullscreen-hero-20261126.md), hero ảnh phủ100svh với tên chạy ngang và headline CMS đặt trên ảnh. Header overlay; giới thiệu dài/CTA ở section kế tiếp. Reveal ảnh dùng clip-path trên wrapper, parallax trên lớp riêng; không chồng hai controller transform. Reduced-motion giữ một bản tên tĩnh.

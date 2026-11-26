@@ -5,8 +5,10 @@
 .studio-entry-words>span{grid-area:1/1;opacity:0}
 .studio-entry-point{width:8px;height:8px;border-radius:50%;background:var(--contact-accent)}
 .studio-entry-signature{position:absolute;bottom:56px;left:0;right:0;text-align:center;font-size:.875rem;letter-spacing:.08em;color:var(--contact-muted)}
-html[data-studio-intro] .studio-entry-curtain{display:grid;animation:studio-curtain-exit var(--intro-exit-duration) var(--motion-ease) var(--intro-exit-delay) both}
-html[data-studio-intro] .studio-entry-words>span{animation:studio-entry-word var(--word-hold) linear var(--word-delay) both}
+html[data-studio-intro] .studio-entry-curtain{display:grid}
+html[data-studio-intro=pending] .studio-entry-words>span:first-child{opacity:1}
+html[data-studio-intro=playing] .studio-entry-curtain{animation:studio-curtain-exit var(--intro-exit-duration) var(--motion-ease) var(--intro-exit-delay) both}
+html[data-studio-intro=playing] .studio-entry-words>span{animation:studio-entry-word var(--word-hold) linear var(--word-delay) both}
 @keyframes studio-curtain-exit{0%{transform:translateY(0);visibility:visible}100%{transform:translateY(calc(-100% - 161px));visibility:hidden}}
 @keyframes studio-entry-word{0%,100%{opacity:0}2%,94%{opacity:1}}
 

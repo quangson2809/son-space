@@ -32,6 +32,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Check application source and document links
         run: npm run check
+      - name: Check intro lifecycle regressions
+        run: npm run check:motion
       - name: Check plan and requirement traceability
         run: npm run check:plan
       - name: Check preserved prototype

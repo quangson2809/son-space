@@ -4,9 +4,12 @@ export type SiteImage = {
   width: number;
   height: number;
   position: string;
+  mobilePosition?: string;
 };
 
 export const siteMedia = {
+  hero: { src: '/images/quang-son-hero.webp', alt: 'Quang Sơn nhìn về những ngọn núi giữa khung cảnh xanh',
+    width: 2048, height: 1536, position: '50% 47%', mobilePosition: '34% 45%' },
   portrait: { src: '/images/quang-son-portrait.webp', alt: 'Quang Sơn đứng trước thác nước',
     width: 1000, height: 1500, position: '50% 68%' },
   landscape: { src: '/images/quang-son-landscape.webp', alt: 'Quang Sơn giữa khung cảnh cây xanh và núi',

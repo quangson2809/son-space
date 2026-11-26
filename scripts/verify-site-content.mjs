@@ -42,6 +42,17 @@ try {
     checks.push({ path, status: response.status });
   }
   const home = await get('/');
+  const hero = home.text.match(/<section class="studio-hero"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero, 'Home starts with a dedicated hero section');
+  assert.ok(hero.includes(siteMedia.hero.src), 'Hero uses the approved full-bleed photo');
+  assert.ok(hero.includes('studio-hero-summary') && hero.includes('studio-marquee'), 'Name and summary overlay the hero');
+  assert.ok(!hero.includes('studio-intro') && !hero.includes('<button') && !hero.includes('studio-portrait'), 'Detailed introduction and calls to action stay below the hero');
+  assert.ok(home.text.indexOf('class="studio-about"') > home.text.indexOf(hero), 'Introduction follows the hero');
+  for (const removed of ['studio-marquee-control', 'studio-decor-control', 'studio-intro-seen']) {
+    assert.ok(!home.text.includes(removed), 'Public home no longer renders old motion controls or cached intro gate: ' + removed);
+  }
+  assert.ok(home.text.includes("studioIntro='pending'"), 'Intro waits for document readiness');
+  assert.ok(home.text.includes("studioIntro='playing'"), 'Intro has an explicit playback phase');
   for (const asset of Object.values(siteMedia)) {
     assert.ok(home.text.includes(asset.src), 'Home renders configured personal media');
     const response = await fetch(base + asset.src);
@@ -95,8 +106,8 @@ try {
   const imageBytes = new Uint8Array(await image.arrayBuffer());
   assert.deepEqual(Array.from(imageBytes.slice(0,8)), [137,80,78,71,13,10,26,10]);
   console.log(JSON.stringify({ result: 'PASS', scope: 'Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release',
-    checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true, personalMedia: true, localFonts: true,
-    removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
+    checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true, personalMedia: true, localFonts: true, motionControlsRemoved: true, introReadinessGate: true,
+    fullBleedHeroStructure: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
 } finally {
   if (!exited) {
     const closed = once(server, 'exit'); server.kill('SIGTERM');

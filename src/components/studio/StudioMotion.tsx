@@ -30,12 +30,12 @@ export function StudioMotion({ children }: { children: ReactNode }) {
         animation.addEventListener('finish', () => animations.delete(animation), { once: true });
       }
       const nativeTransition = 'activeViewTransition' in document && document.activeViewTransition;
-      const introStart = document.documentElement.dataset.studioIntroStart;
-      const introDelay = introStart === undefined ? 0 : Math.max(0,
-        getIntroTimeline(sitePresentation.motion.introWords.length).contentDelay - (performance.now() - Number(introStart)));
+      const introState = document.documentElement.dataset.studioIntro;
+      const introElapsed = performance.now() - Number(document.documentElement.dataset.studioIntroStarted || 0);
+      const introDelay = introState === 'playing' ? Math.max(0, getIntroTimeline(sitePresentation.motion.introWords.length).contentDelay - introElapsed) : 0;
       const imageFrames: Keyframe[] = [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }];
       element.querySelectorAll<HTMLElement>('[data-studio-enter], #main-content h1:not([data-studio-enter]):not(.sr-only)').forEach(item => {
-        if (entered.has(item)) return;
+        if (entered.has(item) || introState === 'pending') return;
         entered.add(item);
         if (nativeTransition) return;
         const beat = clamp(Number(item.dataset.studioEnter) || 0, 0, motion.enter.delays.length - 1);
@@ -75,12 +75,14 @@ export function StudioMotion({ children }: { children: ReactNode }) {
     });
     observer.observe(element, { childList: true, subtree: true });
     for (const media of [reduced,pointer,wide]) media.addEventListener('change', setup);
+    document.addEventListener('studio:intro-ready', setup);
     return () => {
       cancelAnimationFrame(refreshFrame);
       observer.disconnect();
       dispose();
       cancelAnimations();
       for (const media of [reduced,pointer,wide]) media.removeEventListener('change', setup);
+      document.removeEventListener('studio:intro-ready', setup);
     };
   }, [pathname]);
   return <div ref={root} className="studio-motion" style={{ '--motion-ease': motion.ease,

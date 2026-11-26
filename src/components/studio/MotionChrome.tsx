@@ -1,32 +1,8 @@
 import type { CSSProperties } from 'react';
 import { motionSettings as motion, getIntroTimeline } from '../../config/motion';
 import { sitePresentation } from '../../config/site-presentation';
+import { introScript } from './intro-script';
 import './motion-chrome.css';
-
-// Chạy trước phần nội dung; CSS tự kết thúc kể cả bundle client chưa sẵn sàng.
-const introScript = `(function(){try{
-  if(location.pathname!=='/' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var navigation=performance.getEntriesByType('navigation')[0];
-  var sameSite=document.referrer && new URL(document.referrer).origin===location.origin;
-  if(navigation && (navigation.type==='back_forward' || (sameSite && navigation.type==='navigate'))) return;
-  var root=document.documentElement;
-  root.dataset.studioIntro='true';
-  root.dataset.studioIntroStart=String(performance.now());
-  var timer=setTimeout(cleanup,${getIntroTimeline(sitePresentation.motion.introWords.length).duration + 1000});
-  function cleanup(){
-    clearTimeout(timer);
-    delete root.dataset.studioIntro;
-    delete root.dataset.studioIntroStart;
-    document.removeEventListener('animationend',finished);
-    removeEventListener('pagehide',cleanup);
-  }
-  function finished(event){
-    if(event.animationName!=='studio-curtain-exit') return;
-    cleanup();
-  }
-  document.addEventListener('animationend',finished);
-  addEventListener('pagehide',cleanup,{once:true});
-}catch{}})();`;
 
 const routeLabels = JSON.stringify([
   { href: '/', label: sitePresentation.motion.home },
@@ -43,7 +19,7 @@ const routeScript = `(function(){
     var root=document.documentElement;
     var panel=document.querySelector('[data-studio-route-panel]');
     var label=document.querySelector('[data-studio-route-label]');
-    if(root.hasAttribute('data-studio-intro') || !panel || !label || matchMedia('(prefers-reduced-motion: reduce)').matches || location.pathname.startsWith('/xem-truoc')){
+    if(!panel || !label || matchMedia('(prefers-reduced-motion: reduce)').matches || location.pathname.startsWith('/xem-truoc')){
       transition.skipTransition();return;
     }
     var path=location.pathname.replace(/\\/+$/,'') || '/';
