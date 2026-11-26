@@ -44,7 +44,11 @@ try {
   const home = await get('/');
   const hero = home.text.match(/<section class="studio-hero"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero, 'Home starts with a dedicated hero section');
-  assert.ok(hero.includes(siteMedia.hero.src), 'Hero uses the approved full-bleed photo');
+  const heroImageSources = Array.from(hero.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), match => {
+    const url = new URL(match[1].replaceAll('&amp;', '&'), base);
+    return url.pathname === '/_next/image' ? url.searchParams.get('url') : url.pathname;
+  });
+  assert.ok(heroImageSources.includes(siteMedia.hero.src), 'Hero uses the approved full-bleed photo, with or without Next image optimization');
   assert.ok(hero.includes('studio-hero-summary') && hero.includes('studio-marquee'), 'Name and summary overlay the hero');
   assert.ok(!hero.includes('studio-intro') && !hero.includes('<button') && !hero.includes('studio-portrait'), 'Detailed introduction and calls to action stay below the hero');
   assert.ok(home.text.indexOf('class="studio-about"') > home.text.indexOf(hero), 'Introduction follows the hero');
