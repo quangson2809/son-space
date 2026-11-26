@@ -1,0 +1,659 @@
+{
+  "date": "2026-11-26",
+  "scope": "Palette and contextual CSS on approved Preview; not browser/UAT or Production",
+  "source": {
+    "repository": "quangson2809/son-space",
+    "branch": "feature/pw15-payload-spike",
+    "runtime": "aaa4f385de3047959c08b35b4e9b5b2d1d767559",
+    "base": "1463f8d3b70ff5c2a20ebd15931e20f79401543b",
+    "changedFiles": [
+      "src/styles/tokens.css",
+      "src/components/spaces/spaces.css",
+      "src/components/studio/studio.css",
+      "src/components/contact/contact-page.css",
+      "src/components/media/ProjectImage.module.css",
+      "src/components/site-navigation.css",
+      "src/components/studio/project-card.css",
+      "src/components/theme-control.css",
+      "src/app/(frontend)/reading.css",
+      "src/app/(frontend)/bai-viet/page.tsx",
+      "src/app/(frontend)/du-an/page.tsx",
+      "src/app/(frontend)/bai-viet/[slug]/page.tsx",
+      "src/app/(frontend)/du-an/[slug]/page.tsx",
+      "docs/03-design/ui-and-design-system.md",
+      "docs/03-design/presentation-maintenance.md"
+    ]
+  },
+  "deployment": {
+    "id": "dpl_RZjJb3wwBxtj9Dym8CZEXAmu1sJD",
+    "url": "https://son-personal-qv6kcm778-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null
+  },
+  "ci": {
+    "id": 45779656544,
+    "url": "https://github.com/quangson2809/son-space/actions/runs/45779656544",
+    "sha": "aaa4f385de3047959c08b35b4e9b5b2d1d767559",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "palette": {
+    "light": {
+      "paper": "#f7f8fa",
+      "ink": "#242832",
+      "muted": "#606876",
+      "line": "#d7dce4",
+      "control": "#818a98",
+      "surface": "#e9edf3",
+      "software": "#2a51cf",
+      "finance": "#00737c",
+      "people": "#a94b2a",
+      "onAccent": "#ffffff"
+    },
+    "dark": {
+      "paper": "#171b22",
+      "ink": "#f0f2f6",
+      "muted": "#b0b8c6",
+      "line": "#39414e",
+      "control": "#7a8596",
+      "surface": "#252c37",
+      "software": "#9db6ff",
+      "finance": "#72cec9",
+      "people": "#edac87",
+      "onAccent": "#171b22"
+    },
+    "contact": {
+      "paper": "#20252f",
+      "ink": "#f7f8fa",
+      "muted": "#bcc3cf",
+      "line": "#697585",
+      "surface": "#2b323e",
+      "accent": "#abc0ff",
+      "onAccent": "#20252f"
+    }
+  },
+  "contrast": {
+    "result": "PASS",
+    "method": "sRGB relative luminance with linearization threshold 0.04045; compare unrounded ratio to declared threshold; Contact placeholder alpha-composed then checked",
+    "scope": "Solid paper/surface text, filled button, input boundary; contact light/dark surfaces including .8 placeholder. Photo overlays, anti-aliasing and transition frames not measured.",
+    "references": [
+      "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+    ],
+    "checkedPairs": 40,
+    "minimumTextRatio": 4.77450933227076,
+    "minimumBoundaryRatio": 3.279857111220915,
+    "pairs": [
+      {
+        "mode": "light",
+        "foreground": "ink",
+        "background": "paper",
+        "colors": [
+          "#242832",
+          "#f7f8fa"
+        ],
+        "ratio": 13.872231804823334,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "muted",
+        "background": "paper",
+        "colors": [
+          "#606876",
+          "#f7f8fa"
+        ],
+        "ratio": 5.285306657227138,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "software",
+        "background": "paper",
+        "colors": [
+          "#2a51cf",
+          "#f7f8fa"
+        ],
+        "ratio": 6.221540368735298,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "finance",
+        "background": "paper",
+        "colors": [
+          "#00737c",
+          "#f7f8fa"
+        ],
+        "ratio": 5.279299681453642,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "people",
+        "background": "paper",
+        "colors": [
+          "#a94b2a",
+          "#f7f8fa"
+        ],
+        "ratio": 5.302634852269182,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "ink",
+        "background": "surface",
+        "colors": [
+          "#242832",
+          "#e9edf3"
+        ],
+        "ratio": 12.545811794740763,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "muted",
+        "background": "surface",
+        "colors": [
+          "#606876",
+          "#e9edf3"
+        ],
+        "ratio": 4.7799419395519935,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "software",
+        "background": "surface",
+        "colors": [
+          "#2a51cf",
+          "#e9edf3"
+        ],
+        "ratio": 5.6266558717967685,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "finance",
+        "background": "surface",
+        "colors": [
+          "#00737c",
+          "#e9edf3"
+        ],
+        "ratio": 4.77450933227076,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "people",
+        "background": "surface",
+        "colors": [
+          "#a94b2a",
+          "#e9edf3"
+        ],
+        "ratio": 4.795613266040674,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "onAccent",
+        "background": "software",
+        "colors": [
+          "#ffffff",
+          "#2a51cf"
+        ],
+        "ratio": 6.611218978902826,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "onAccent",
+        "background": "finance",
+        "colors": [
+          "#ffffff",
+          "#00737c"
+        ],
+        "ratio": 5.609962192761098,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "onAccent",
+        "background": "people",
+        "colors": [
+          "#ffffff",
+          "#a94b2a"
+        ],
+        "ratio": 5.634758933604716,
+        "minimum": 4.5
+      },
+      {
+        "mode": "light",
+        "foreground": "control",
+        "background": "paper",
+        "colors": [
+          "#818a98",
+          "#f7f8fa"
+        ],
+        "ratio": 3.281552070489975,
+        "minimum": 3
+      },
+      {
+        "mode": "dark",
+        "foreground": "ink",
+        "background": "paper",
+        "colors": [
+          "#f0f2f6",
+          "#171b22"
+        ],
+        "ratio": 15.404600440806146,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "muted",
+        "background": "paper",
+        "colors": [
+          "#b0b8c6",
+          "#171b22"
+        ],
+        "ratio": 8.647233649685274,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "software",
+        "background": "paper",
+        "colors": [
+          "#9db6ff",
+          "#171b22"
+        ],
+        "ratio": 8.689277873306303,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "finance",
+        "background": "paper",
+        "colors": [
+          "#72cec9",
+          "#171b22"
+        ],
+        "ratio": 9.36231242553097,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "people",
+        "background": "paper",
+        "colors": [
+          "#edac87",
+          "#171b22"
+        ],
+        "ratio": 8.921924867381295,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "ink",
+        "background": "surface",
+        "colors": [
+          "#f0f2f6",
+          "#252c37"
+        ],
+        "ratio": 12.54041445970503,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "muted",
+        "background": "surface",
+        "colors": [
+          "#b0b8c6",
+          "#252c37"
+        ],
+        "ratio": 7.039448657798897,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "software",
+        "background": "surface",
+        "colors": [
+          "#9db6ff",
+          "#252c37"
+        ],
+        "ratio": 7.073675575392134,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "finance",
+        "background": "surface",
+        "colors": [
+          "#72cec9",
+          "#252c37"
+        ],
+        "ratio": 7.6215724366597435,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "people",
+        "background": "surface",
+        "colors": [
+          "#edac87",
+          "#252c37"
+        ],
+        "ratio": 7.263066383658516,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "onAccent",
+        "background": "software",
+        "colors": [
+          "#171b22",
+          "#9db6ff"
+        ],
+        "ratio": 8.689277873306303,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "onAccent",
+        "background": "finance",
+        "colors": [
+          "#171b22",
+          "#72cec9"
+        ],
+        "ratio": 9.36231242553097,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "onAccent",
+        "background": "people",
+        "colors": [
+          "#171b22",
+          "#edac87"
+        ],
+        "ratio": 8.921924867381295,
+        "minimum": 4.5
+      },
+      {
+        "mode": "dark",
+        "foreground": "control",
+        "background": "paper",
+        "colors": [
+          "#7a8596",
+          "#171b22"
+        ],
+        "ratio": 4.6229647556004725,
+        "minimum": 3
+      },
+      {
+        "mode": "contact",
+        "foreground": "ink",
+        "background": "#20252f",
+        "colors": [
+          "#f7f8fa",
+          "#20252f"
+        ],
+        "ratio": 14.455685966708755,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "muted",
+        "background": "#20252f",
+        "colors": [
+          "#bcc3cf",
+          "#20252f"
+        ],
+        "ratio": 8.66462224337404,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "accent",
+        "background": "#20252f",
+        "colors": [
+          "#abc0ff",
+          "#20252f"
+        ],
+        "ratio": 8.569621459181949,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "placeholder with .8 opacity",
+        "background": "#20252f",
+        "colors": [
+          "#9da3af",
+          "#20252f"
+        ],
+        "ratio": 6.065093364128378,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "control border",
+        "background": "#20252f",
+        "colors": [
+          "#697585",
+          "#20252f"
+        ],
+        "ratio": 3.279857111220915,
+        "minimum": 3
+      },
+      {
+        "mode": "contact",
+        "foreground": "button text",
+        "background": "accent",
+        "colors": [
+          "#20252f",
+          "#abc0ff"
+        ],
+        "ratio": 8.569621459181949,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "ink",
+        "background": "#131820",
+        "colors": [
+          "#f7f8fa",
+          "#131820"
+        ],
+        "ratio": 16.759005509432676,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "muted",
+        "background": "#131820",
+        "colors": [
+          "#bcc3cf",
+          "#131820"
+        ],
+        "ratio": 10.045213506178547,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "accent",
+        "background": "#131820",
+        "colors": [
+          "#abc0ff",
+          "#131820"
+        ],
+        "ratio": 9.935075622072436,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "placeholder with .8 opacity",
+        "background": "#131820",
+        "colors": [
+          "#9aa1ac",
+          "#131820"
+        ],
+        "ratio": 6.841642497657969,
+        "minimum": 4.5
+      },
+      {
+        "mode": "contact",
+        "foreground": "control border",
+        "background": "#131820",
+        "colors": [
+          "#697585",
+          "#131820"
+        ],
+        "ratio": 3.8024583215000543,
+        "minimum": 3
+      },
+      {
+        "mode": "contact",
+        "foreground": "button text",
+        "background": "accent",
+        "colors": [
+          "#131820",
+          "#abc0ff"
+        ],
+        "ratio": 9.935075622072436,
+        "minimum": 4.5
+      }
+    ]
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "sourceAndDocumentLinks": "PASS",
+    "plan": "PASS",
+    "diffWhitespace": "PASS",
+    "paletteSourceAudit": "No hardcoded hex colors remain in public component CSS; values in tokens.css",
+    "build": "PASS",
+    "http": {
+      "result": "PASS",
+      "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+      "checks": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/ve-son",
+          "status": 200
+        },
+        {
+          "path": "/lien-he",
+          "status": 200
+        },
+        {
+          "path": "/du-an",
+          "status": 200
+        },
+        {
+          "path": "/du-an/fido",
+          "status": 200
+        },
+        {
+          "path": "/bai-viet",
+          "status": 200
+        },
+        {
+          "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+          "status": 200
+        },
+        {
+          "path": "/khong-gian",
+          "status": 200
+        },
+        {
+          "path": "/khong-gian/phat-trien-phan-mem",
+          "status": 200
+        },
+        {
+          "path": "/khong-gian/quan-tri-rui-ro-tai-chinh",
+          "status": 200
+        },
+        {
+          "path": "/khong-gian/phat-trien-con-nguoi",
+          "status": 200
+        },
+        {
+          "path": "/thu-nghiem/studio",
+          "status": 404
+        },
+        {
+          "path": "/thu-nghiem/notebook",
+          "status": 404
+        },
+        {
+          "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+          "status": 404
+        },
+        {
+          "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+          "status": 404
+        },
+        {
+          "path": "/du-an/mau-khong-gian-ghi-chep",
+          "status": 404
+        },
+        {
+          "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+          "status": 404
+        },
+        {
+          "path": "/du-an/mau-danh-muc-san-pham",
+          "status": 404
+        },
+        {
+          "path": "/xem-truoc/9",
+          "status": 404
+        }
+      ],
+      "profile": "Quang Sơn",
+      "selectedProjectID": 22,
+      "facebook": true,
+      "linkedInOmitted": true,
+      "fidoImage": true,
+      "personalMedia": true,
+      "localFonts": true,
+      "motionControlsRemoved": true,
+      "introReadinessGate": true,
+      "homeWaveRemoved": true,
+      "aboutHelpHeading": true,
+      "fullBleedHeroStructure": true,
+      "heroScrollLayers": true,
+      "themeIcon": true,
+      "approvedHeroSummary": true,
+      "contentSpaces": {
+        "published": 3,
+        "serverFilters": true,
+        "contextAndCanonical": true,
+        "privatePreview": true
+      },
+      "contactFormSSR": true,
+      "inboxGuestReadDenied": true,
+      "removedSeedPostIDs": [
+        89,
+        90
+      ],
+      "removedSeedProjectIDs": [
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  "limits": {
+    "browser": "NOT_RUN/BLOCKED by existing URL policy; no bypass attempted",
+    "mobileAndKeyboardVisual": "NOT_RUN",
+    "fullWCAGAudit": "NOT_RUN",
+    "databaseWrites": "NONE in this palette task; ordinary web pipeline remains read-only",
+    "production": "NOT_DEPLOYED",
+    "contentV1": "Awaiting Son review at launch step1"
+  }
+}

@@ -1,4 +1,4 @@
-# Ưu tiên hiện hành — ba không gian và review V1, 26/11/2026
+# Ưu tiên hiện hành — review giao diện và chuẩn bị V1, 26/11/2026
 
 Sơn muốn phân luồng phần mềm, quản trị rủi ro tài chính và phát triển con người; đã xác nhận một bài thuộc nhiều không gian và giao triển khai. REQ-09/FR-15, UC-11/UI-08, PW-40/T-17 giữ scope/truy vết. Trạng thái story chỉ ở [backlog](product-backlog.md), không tự kích hoạt Sprint.
 
@@ -9,6 +9,10 @@ Một website/CMS: Home có ba lối vào, mỗi không gian có URL/giới thi�
 Native migration additive/job riêng đã kiểm quan hệ, phiên bản, quyền và fingerprint; fixture được dọn. FIDO22 thuộc phần mềm, bài9 sau đọc nội dung thuộc phần mềm + con người; tài chính có empty state thật. Hero/intro/hover/scroll và hộp thư trước đó được giữ, web build vẫn chỉ đọc DB.
 
 E-CONTENT-SPACES-20 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/content-spaces-verification.json) giữ source/job/Preview/CI/native/HTTP, các lỗi đã sửa và giới hạn. Browser/Admin UI/mobile/phím/UAT chưa có bằng chứng trực tiếp do URL policy hiện có; không đi vòng hoặc coi HTTP là UI. Các đợt Contact/copy trước ở E-CONTACT-INBOX-17/E-COPY-19.
+
+## Màu đã cập nhật theo góp ý Sơn
+
+Sơn giao cải thiện sau khi thấy bảng màu hơi hoài cổ. Palette hiện hành dùng nền trung tính, chữ xám than và điểm nhấn cobalt/teal/cam đất; Contact/sidebar charcoal, hero/bóng ảnh phủ trung tính. Giá trị chỉ ở tokens.css, sáng/tối/theo hệ thống dùng chung alias; context không gian truyền màu vào link/hover/focus/nút. Không đổi CMS/schema/dữ liệu, font/ảnh/bố cục hoặc timing chuyển động. E-PALETTE-21 và [receipt](../04-architecture/evidence/palette-verification.json) giữ kiểm số/CI/build/HTTP; chưa có visual/browser/mobile UAT.
 
 ## Tiếp theo — theo trình tự ra mắt
 

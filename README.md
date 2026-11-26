@@ -46,7 +46,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-rnsmlwgk4-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-rnsmlwgk4-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-rnsmlwgk4-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **2dbc47a00481aeedd4f4168273ba159ac4710d82**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-CONTENT-SPACES-20 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-qv6kcm778-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-qv6kcm778-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-qv6kcm778-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **aaa4f385de3047959c08b35b4e9b5b2d1d767559**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-PALETTE-21 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 
@@ -81,3 +81,5 @@ Intro chạy khi mở trực tiếp hoặc reload trang chủ; chờ DOM sẵn s
 [Kết nối theo Dennis và hộp thư CMS](docs/02-research/contact-inbox-layout-20261126.md) triển khai lựa chọn26/11: form lưu ContactMessages riêng; owner mở Hộp thư liên hệ và đánh dấu Đã xử lý. Scene/Sidebar có nhịp chậm hơn. check:contact kiểm input; migration/fixture tích hợp chỉ chạy bằng job Preview riêng, web build vẫn đọc DB. Không tự gửi email.
 
 [Ba không gian nội dung](docs/03-design/content-spaces-impact-20261126.md) đã tích hợp theo lựa chọn26/11, dùng một CMS/template và quan hệ nhiều không gian. FIDO thuộc phần mềm; bài AI/kỹ năng sinh viên thuộc phần mềm và con người sau đọc nội dung. Không gian tài chính chưa có bài/dự án public; giữ empty state thật. [Receipt](docs/04-architecture/evidence/content-spaces-verification.json) giữ migration/native/HTTP/CI và giới hạn; không dùng job receipt làm candidate website.
+
+[Bảng màu hiện hành](docs/03-design/ui-and-design-system.md) dùng nền trung tính/xám than, cobalt–teal–cam đất cho ba không gian và Contact charcoal. Giá trị tập trung ở tokens.css, đủ bộ sáng/tối/theo hệ thống; hover/focus/nút kế thừa tone đã chọn. [Receipt màu](docs/04-architecture/evidence/palette-verification.json) ghi kiểm số40 cặp màu, source/CI/build/HTTP và giới hạn; chưa là chứng nhận accessibility hoặc nghiệm thu visual.
