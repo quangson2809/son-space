@@ -143,7 +143,7 @@ try {
     }
     const guestPreview = await get('/xem-truoc/khong-gian/' + space.id);
     assert.equal(guestPreview.response.status, 404, 'Space preview remains private');
-    const guestVersions = await fetch(base + '/api/spaces/' + space.id + '/versions');
+    const guestVersions = await fetch(base + '/api/spaces/versions?where[parent][equals]=' + space.id);
     assert.ok([401,403,404].includes(guestVersions.status));
   }
   for (const path of ['/khong-gian/khong-ton-tai', '/bai-viet?khong-gian=invalid', '/du-an?khong-gian=invalid', '/bai-viet?khong-gian=phat-trien-phan-mem&khong-gian=phat-trien-con-nguoi']) {
