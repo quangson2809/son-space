@@ -22,14 +22,16 @@ export function StudioHome({ profile, posts, projects }: Props) {
     <section className="studio-hero" aria-labelledby="studio-name">
       <h1 id="studio-name" className="sr-only">{profile?.name || sitePresentation.identity.fallbackName}</h1>
       <div className="studio-hero-image" data-studio-enter="0" data-studio-image-reveal>
-        <div className="studio-hero-drift" data-studio-parallax>
+        <div className="studio-hero-drift" data-studio-hero-image>
           <SiteImage image={siteMedia.hero} sizes="100vw" priority />
         </div>
       </div>
       <div className="studio-hero-shade" aria-hidden="true" />
       {profile?.headline && <div className="studio-hero-summary" data-studio-enter="2">
+        <div data-studio-hero-copy>
         <span className="studio-hero-direction" aria-hidden="true"><svg viewBox="0 0 40 40" width="36" height="36" fill="none"><path d="M8 8 31 31M8 31h23V8" stroke="currentColor" strokeWidth="1.5" /></svg></span>
         <p>{profile.headline}</p>
+        </div>
       </div>}
       <StudioMarquee name={profile?.name || sitePresentation.identity.fallbackName} />
     </section>

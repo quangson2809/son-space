@@ -50,6 +50,10 @@ try {
   });
   assert.ok(heroImageSources.includes(siteMedia.hero.src), 'Hero uses the approved full-bleed photo, with or without Next image optimization');
   assert.ok(hero.includes('studio-hero-summary') && hero.includes('studio-marquee'), 'Name and summary overlay the hero');
+  assert.ok(hero.includes('Phát triển phần mềm · Quản trị rủi ro tài chính · Phát triển con người'), 'Hero keeps the approved summary from CMS');
+  for (const layer of ['data-studio-hero-image', 'data-studio-hero-copy', 'data-studio-hero-name']) assert.ok(hero.includes(layer), 'Hero exposes independent scroll layers');
+  assert.match(home.text, /<button[^>]*class="theme-control"[^>]*aria-label="[^"]+"[^>]*>[\s\S]*?<svg/, 'Theme uses a labelled icon button');
+  assert.ok(!home.text.includes('<select aria-label="Giao diện"'), 'Old theme select is removed');
   assert.ok(!hero.includes('studio-intro') && !hero.includes('<button') && !hero.includes('studio-portrait'), 'Detailed introduction and calls to action stay below the hero');
   assert.ok(home.text.indexOf('class="studio-about"') > home.text.indexOf(hero), 'Introduction follows the hero');
   for (const removed of ['studio-marquee-control', 'studio-decor-control', 'studio-intro-seen']) {
@@ -111,7 +115,7 @@ try {
   assert.deepEqual(Array.from(imageBytes.slice(0,8)), [137,80,78,71,13,10,26,10]);
   console.log(JSON.stringify({ result: 'PASS', scope: 'Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release',
     checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true, personalMedia: true, localFonts: true, motionControlsRemoved: true, introReadinessGate: true,
-    fullBleedHeroStructure: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
+    fullBleedHeroStructure: true, heroScrollLayers: true, themeIcon: true, approvedHeroSummary: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
 } finally {
   if (!exited) {
     const closed = once(server, 'exit'); server.kill('SIGTERM');

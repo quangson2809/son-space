@@ -8,6 +8,8 @@ export const sitePresentation = {
   ],
   motion: { home: 'Trang chủ', introWords: ['Xin chào.', 'Hello.', 'Chào bạn.'] },
   menu: { open: 'Mở menu', close: 'Đóng menu', heading: 'Khám phá', home: 'Trang chủ' },
+  theme: { current: 'Giao diện hiện tại:', change: 'Chuyển sang',
+    modes: { system: { label: 'Tự động', next: 'light' }, light: { label: 'Sáng', next: 'dark' }, dark: { label: 'Tối', next: 'system' } } },
   home: {
     greeting: 'Chào bạn, mình là',
     portraitNote: 'Một người đang trên hành trình.',

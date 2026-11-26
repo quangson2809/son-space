@@ -33,3 +33,7 @@ Intro tiếp tục được sửa theo [readiness gate](../02-research/intro-vis
 ## Hero tràn màn hình — 26/11
 
 Theo [nghiên cứu video desktop/mobile](../02-research/fullscreen-hero-20261126.md), hero ảnh phủ100svh với tên chạy ngang và headline CMS đặt trên ảnh. Header overlay; giới thiệu dài/CTA ở section kế tiếp. Reveal ảnh dùng clip-path trên wrapper, parallax trên lớp riêng; không chồng hai controller transform. Reduced-motion giữ một bản tên tĩnh.
+
+## Cuộn hero và icon — 26/11
+
+[Phân tích scroll/theme](../02-research/hero-scroll-theme-20261126.md): hero có ba lớp scroll transform/opacity độc lập với clip-path intro và track marquee; cuộn về đầu trả trạng thái ban đầu. Wheel desktop giảm hệ số0,8 và nội suy theo thời gian; touch/nested scroll/form/dialog/keyboard/history giữ native. Reduced-motion dọn controller và root scroll-behavior:auto. Các giá trị ở motion.hero/scroll là lựa chọn Studio; chưa nhận feel hoặc performance browser đã đạt. Theme icon giữ cả Tự động/Sáng/Tối với nhãn truy cập.

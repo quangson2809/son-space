@@ -73,3 +73,5 @@ Intro chạy khi mở trực tiếp hoặc reload trang chủ; chờ DOM sẵn s
 [Video Home mới](docs/02-research/home-intro-buttons-marquee-20261125.md) dẫn tới intro ba lời chào1900ms, tên chạy liên tục, hover tên thương hiệu và MagneticLink dùng chung cho CTA tab/capsule/tròn. Theo [sửa intro và bỏ nút dừng](docs/02-research/intro-visibility-fix-20261125.md), không còn nút hoặc cờ pause/đã xem trong sessionStorage; vẫn tự dừng khi khuất viewport/tab và tôn trọng reduced-motion. check:motion bảo vệ các nhánh khởi động/hủy intro trong CI.
 
 [Hero tràn màn hình](docs/02-research/fullscreen-hero-20261126.md) dùng ảnh Sơn cung cấp, tên chạy và headline nằm trên ảnh; phần giới thiệu/CTA chuyển xuống bên dưới. Crop desktop/mobile nằm trong siteMedia.hero. Kiểm source/SSR không thay kiểm trực tiếp bố cục mới; browser lần này BLOCKED bởi policy của công cụ.
+
+[Cuộn hero và icon giao diện](docs/02-research/hero-scroll-theme-20261126.md) bổ sung theme button có nhãn, wheel smoothing trên pointer fine và hero scrub đi/về. Headline CMS giữ nguyên văn ba lĩnh vực. motion.hero/scroll giữ thông số; check:motion kiểm cả intro và controller cuộn, không thay feel-check trên browser.

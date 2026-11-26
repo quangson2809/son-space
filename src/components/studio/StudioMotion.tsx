@@ -5,10 +5,23 @@ import { usePathname } from 'next/navigation';
 import { motionSettings as motion, getIntroTimeline } from '../../config/motion';
 import { sitePresentation } from '../../config/site-presentation';
 import { clamp, connectPointerMotion, connectScrollMotion } from './motion-effects';
+import { connectSmoothScroll } from './scroll-smoothing';
 
 export function StudioMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let dispose = () => {};
+    function setup() {
+      dispose();
+      dispose = !reduced.matches && pointer.matches && !pathname.startsWith('/xem-truoc') ? connectSmoothScroll() : () => {};
+    }
+    setup();
+    for (const media of [reduced, pointer]) media.addEventListener('change', setup);
+    return () => { dispose(); for (const media of [reduced, pointer]) media.removeEventListener('change', setup); };
+  }, [pathname]);
   useEffect(() => {
     const element = root.current;
     if (!element) return;
@@ -61,7 +74,7 @@ export function StudioMotion({ children }: { children: ReactNode }) {
       }
 
       if (pointer.matches) cleanups.push(connectPointerMotion(element));
-      if (wide.matches && pointer.matches) cleanups.push(connectScrollMotion(element));
+      cleanups.push(connectScrollMotion(element, wide.matches && pointer.matches));
       dispose = () => { cleanups.forEach(cleanup => cleanup()); };
     }
     setup();

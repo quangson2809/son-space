@@ -64,3 +64,12 @@ Khối kết nối có palette contact riêng trong tokens.css; phần nền r�
 - Ảnh nền mới ở siteMedia.hero: src/alt/kích thước/position/mobilePosition. SiteImage nhận crop bằng CSS custom properties; breakpoint hero chọn mobilePosition. Ảnh có priority và sizes100vw, ảnh bên dưới lazy theo Next mặc định.
 - studio.css giữ100svh, lớp ảnh phủ/gradient, vị trí summary/marquee và header overlay chỉ khi có hero. Header không transform để menu fixed/dialog giữ hệ tọa độ. CSS mobile đặt summary dưới tên; không ép bố cục desktop vào khung hẹp.
 - data-studio-image-reveal animate clip-path; lớp drift riêng giữ parallax, ảnh con giữ hover. Không dùng hai controller ghi transform lên một lớp.
+
+## Icon và scroll hero — 26/11
+
+- ThemeControl dùng icon button44px, giữ ba chế độ và localStorage hiện có. Nhãn/thứ tự tại sitePresentation.theme; theme-control.css giữ màu/focus/hover. Không đưa select cũ trở lại header.
+- Headline hero vẫn từ CMS; chuỗi đã đúng yêu cầu26/11, không nhân bản tại config hoặc ghi DB.
+- motion.hero giữ drift/scale/fade/nameShift; motion.scroll giữ hệ số wheel và settleDuration. Scroll hero là scrub theo geometry, không dùng entered WeakSet để khóa lượt quay lên.
+- motion-effects.ts đọc rect trước rồi ghi transform/opacity vào các lớp data-studio-hero-image/copy/name. Giữ wrapper clip-path/track marquee riêng.
+- scroll-smoothing.ts chỉ điều phối wheel desktop và scrollY thật; StudioMotion quản vòng đời/media query. Không gắn controller trong setup reveal vì Suspense có thể gọi setup nhiều lần. data-native-scroll cho vùng cần cuộn native; nested scroll/form/media/dialog tự được loại.
+- Chạy check:motion khi sửa controller; bộ này có kiểm ngắt, đảo hướng,60/120Hz, cleanup và hero reverse. [Phân tích và giới hạn](../02-research/hero-scroll-theme-20261126.md) giữ lựa chọn/nguồn; vẫn cần kiểm trực tiếp browser để chốt cảm giác.

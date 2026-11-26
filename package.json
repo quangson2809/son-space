@@ -16,7 +16,7 @@
     "verify:http": "node scripts/verify-site-content.mjs",
     "bootstrap:job": "payload run scripts/bootstrap-job.ts",
     "check": "node scripts/check-app.mjs",
-    "check:motion": "node scripts/check-intro.mjs",
+    "check:motion": "node scripts/check-intro.mjs && node scripts/check-scroll.mjs",
     "check:plan": "node scripts/check-plan.mjs",
     "check:prototype": "node prototype/scripts/check.mjs",
     "build:prototype": "node prototype/scripts/build-preview.mjs",

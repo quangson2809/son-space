@@ -7,7 +7,7 @@ import './studio-marquee.css';
 
 export function StudioMarquee({ name }: { name: string }) {
   const root = useAmbientMotion();
-  return <div ref={root} className="studio-marquee"
+  return <div ref={root} className="studio-marquee" data-studio-hero-name
     style={{ '--marquee-duration': motionSettings.hero.marqueeDuration + 'ms' } as CSSProperties}>
     <div className="studio-marquee-mask" aria-hidden="true">
       <div data-studio-enter="0" data-studio-title>

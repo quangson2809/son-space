@@ -10,7 +10,8 @@ export const motionSettings = {
   parallax: { distance: 36, minimumWidth: 900 },
   curve: { minimumScale: 0.12, maximumScale: 1 },
   menu: { duration: 420, closeDuration: 280, stagger: 45 },
-  hero: { marqueeDuration: 26000 },
+  hero: { marqueeDuration: 26000, imageDrift: 0.32, imageScale: 0.04, imageFade: 0.65, copyDrift: 0.16, nameShift: 120, fadeStart: 0.15 },
+  scroll: { wheelMultiplier: 0.8, settleDuration: 520, stopDistance: 0.5, lineHeight: 20 },
   greeting: { duration: 620 },
 } as const;
 

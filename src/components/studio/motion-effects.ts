@@ -89,15 +89,40 @@ export function connectPointerMotion(root: HTMLElement) {
   return () => { window.removeEventListener('scroll', resetAll); cleanups.forEach(cleanup => cleanup()); };
 }
 
-export function connectScrollMotion(root: HTMLElement) {
-  const portraits = Array.from(root.querySelectorAll<HTMLElement>('[data-studio-parallax]'));
-  const curves = Array.from(root.querySelectorAll<HTMLElement>('[data-studio-curve]'));
-  if (!portraits.length && !curves.length) return () => {};
+export function connectScrollMotion(root: HTMLElement, ambient = true) {
+  const portraits = ambient ? Array.from(root.querySelectorAll<HTMLElement>('[data-studio-parallax]')) : [];
+  const curves = ambient ? Array.from(root.querySelectorAll<HTMLElement>('[data-studio-curve]')) : [];
+  const hero = root.querySelector<HTMLElement>('.studio-hero');
+  const image = hero?.querySelector<HTMLElement>('[data-studio-hero-image]');
+  const copy = hero?.querySelector<HTMLElement>('[data-studio-hero-copy]');
+  const name = hero?.querySelector<HTMLElement>('[data-studio-hero-name]');
+  if (!portraits.length && !curves.length && !hero) return () => {};
   let frame = 0;
+  let previousProgress = -1;
   const update = () => {
     frame = 0;
     // Đọc geometry trước, ghi transform sau để tránh xen kẽ layout read/write.
     const positions = [...portraits, ...curves].map(item => ({ item, rect: item.parentElement?.getBoundingClientRect() }));
+    const heroRect = hero?.getBoundingClientRect();
+    if (heroRect) {
+      const progress = clamp(-heroRect.top / Math.max(1, heroRect.height), 0, 1);
+      if (progress !== previousProgress) {
+        previousProgress = progress;
+        const fade = clamp((progress - motion.hero.fadeStart) / (1 - motion.hero.fadeStart), 0, 1);
+        if (image) {
+          image.style.transform = `translate3d(0,${progress * heroRect.height * motion.hero.imageDrift}px,0) scale(${1 + progress * motion.hero.imageScale})`;
+          image.style.opacity = String(1 - fade * motion.hero.imageFade);
+        }
+        if (copy) {
+          copy.style.transform = `translate3d(0,${progress * heroRect.height * motion.hero.copyDrift}px,0)`;
+          copy.style.opacity = String(1 - fade);
+        }
+        if (name) {
+          name.style.transform = `translate3d(${-progress * motion.hero.nameShift}px,${progress * heroRect.height * motion.hero.copyDrift}px,0)`;
+          name.style.opacity = String(1 - fade);
+        }
+      }
+    }
     for (const { item, rect } of positions) {
       if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) continue;
       if (item.hasAttribute('data-studio-parallax')) {
@@ -118,5 +143,9 @@ export function connectScrollMotion(root: HTMLElement) {
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', schedule);
     [...portraits, ...curves].forEach(item => item.style.removeProperty('transform'));
+    for (const item of [image, copy, name]) {
+      item?.style.removeProperty('transform');
+      item?.style.removeProperty('opacity');
+    }
   };
 }
