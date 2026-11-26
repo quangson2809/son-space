@@ -27,6 +27,7 @@ Không chạy full suite một cách máy móc. Mở rộng khi đổi schema/au
 | T-13 | Kiểm thông tin public/credit/link, cấu hình môi trường, recovery, owner vận hành và quyết định index | Release review; PW-06 |
 | T-14 | Dán mẫu từ các nguồn đã chọn, đối chiếu cấu trúc/định dạng thuộc scope; sửa/lưu/mở lại/preview; xử lý markup nguy hiểm và phần không hỗ trợ | Logic + editor/browser + persistence khi tích hợp; PW-37 |
 | T-15 | .docx hợp lệ/sai/hỏng; đối chiếu baseline ADR 0004, làm sạch HTML, cảnh báo bảng/ảnh phức tạp; lưu nháp mới/mở lại/preview; dọn file tạm, không ghi đè/public | Converter + integration + browser; PW-38 |
+| T-17 | Nhiều không gian lưu/mở lại, giao search/filter/count/pagination, public revision, URL/context/canonical, quyền và bảo toàn dữ liệu | Native CMS integration + HTTP + browser; PW-40 |
 | T-16 | Notion page ID có/không quyền; pagination/block con, 429/Retry-After, credential lỗi, block không hỗ trợ, ảnh URL tạm; rà soát/lưu nháp mới/mở lại/preview, nhập lại giữ bản public | Notion connector + integration + browser; PW-39; live API cần quyền thật |
 
 Oracle cụ thể chốt khi stack/schema được chọn: trường public bắt buộc, shape lỗi của CMS, cách phục hồi chưa lưu và media policy. Không bịa một endpoint đang chạy để điền test.
@@ -82,3 +83,7 @@ scripts/http-smoke.ts còn ghi thời gian chờ hoàn tất HTML và kích thư
 ## Form vào CMS —26/11
 
 Trong FR-10/UC-07, bổ sung kiểm required/maxlength/email/topic/honeypot và replay, native create/read-back, guest read/create/update/delete bị chặn, owner xem/đánh dấu xử lý, rate window và cleanup fixture. Job Preview riêng kiểm migration additive/RLS/content fingerprint. Web HTTP mặc định chỉ GET để kiểm SSR và guest inbox bị chặn; không gửi fixture trong deploy thường lệ. Browser submit/error/input preservation/focus/mobile/menu reversal là T-06/T-09, không nhận unit/Local API thay UI.
+
+## Không gian nội dung —26/11
+
+T-17 dùng job Preview riêng để kiểm native migration/RLS, quan hệ nhiều không gian lưu/mở lại, giao của từ khóa và không gian, phân trang/count đúng, thay phân loại trong nháp giữ public cũ đến publish, dự án dùng cùng quy tắc, giới thiệu riêng và quyền guest. Fixture có UUID và finally dọn đúng ID; fingerprint original content/versions/owner/inbox trước/sau. Web build thường lệ chỉ đọc: SSR các trang không gian, lọc, URL context/canonical, invalid query và guest preview/version. Browser/mobile/phím/UAT và cảm giác motion cần bằng chứng riêng, không nhận Local API/HTTP thay UI.

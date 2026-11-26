@@ -27,6 +27,7 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-01 | Chọn phạm vi, capacity và lịch kỳ gần | Enabler | Now | Refinement | Sơn/người làm; không chặn task chuẩn bị độc lập |
 | PW-13 | Hồ sơ/giới thiệu đúng vai trò và thông tin cho phép | Story | Next | Review | D-04; template dùng fixture |
 | PW-04 | Dự án đã làm/đang làm có đóng góp và bằng chứng | Story | Next | Review | D-04; dữ liệu/credit thật |
+| PW-40 | Ba không gian dùng chung CMS; phân loại nhiều không gian, giới thiệu riêng, lọc và điều hướng đúng ngữ cảnh | Story | Now theo chỉ dẫn26/11 | In Progress | PW-07, PW-11, PW-13, PW-04; REQ-09/FR-15 |
 | PW-03 | Trang chủ/điều hướng dẫn đến nội dung và năng lực | Story | Next | Review | PW-07, PW-13, PW-04 |
 | PW-31 | Video có nguồn, ngữ cảnh và fallback dùng được | Story | Next | Refinement | D-19/D-21 khi cần media |
 | PW-05 | Kênh kết nối được chọn hoạt động đúng mô tả | Story | Next | Review | D-05/D-04 |
@@ -143,3 +144,7 @@ Sơn đã yêu cầu tiếp tục chuẩn bị ra mắt. PW-06 ở Verify vì đ
 Theo yêu cầu mới của Sơn, [khung giới thiệu mẫu](../01-product/sample-content-frame.md) đã được seed có nhãn trên Preview trước khi lập [VIS-01](sprints/VIS-01.md). [Đối chiếu visual cập nhật](../02-research/visual-reference-review-20261125.md) là đầu vào, chưa là kiểm hover/mobile hoặc cải thiện giao diện đã nghiệm thu.
 
 VIS-01 đề xuất các lát PW-03/04/13/34 và PW-07/11/18/19/20; PW-05 polish là Should, PW-17 vẫn Later/Could. Chưa chọn toàn bộ các story vào commitment, chưa Active S01/S02/VIS-01 và không đổi story status/AC trong bảng chỉ vì có seed/kế hoạch. Nội dung thật, UI/browser/performance và release gates vẫn cần bằng chứng; D-04/D-05 chưa được coi đã đóng bằng dữ liệu mẫu. Bằng chứng mới tại E-SAMPLE-VIS-07 trong [delivery register](delivery-register.md).
+
+## AC PW-40 — Không gian nội dung
+
+Sơn yêu cầu và giao thực hiện26/11. Home có ba lối vào; từng không gian lấy giới thiệu và nội dung published từ CMS. Bài/dự án chọn nhiều không gian; chưa phân loại vẫn ở danh sách chung. Lọc/tìm/phân trang ở server, count và link giữ context; chi tiết dùng một canonical. Save/reopen/preview/publish theo native CMS, nháp không chuyển nội dung public trước publish, guest không đọc/ghi riêng tư. Giữ ID/slug/body/versions/owner/inbox cũ qua native migration additive và cleanup fixture. T-17/T-03/T-06 giữ kiểm kỹ thuật/UI; chưa có UAT thì không Done hoặc kích hoạt Sprint.

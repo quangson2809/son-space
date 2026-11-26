@@ -69,6 +69,12 @@
         "FR-13",
         "FR-14"
       ]
+    },
+    {
+      "id": "REQ-09",
+      "requirements": [
+        "FR-15"
+      ]
     }
   ],
   "requirements": [
@@ -549,6 +555,28 @@
         "docs/03-design/screen-specifications.md",
         "docs/04-architecture/api-and-data.md",
         "docs/04-architecture/adr/0004-content-import.md"
+      ]
+    },
+    {
+      "id": "FR-15",
+      "useCases": [
+        "UC-11"
+      ],
+      "screens": [
+        "UI-08",
+        "UI-05"
+      ],
+      "stories": [
+        "PW-40"
+      ],
+      "tests": [
+        "T-17",
+        "T-03",
+        "T-06"
+      ],
+      "design": [
+        "docs/03-design/content-spaces-impact-20261126.md",
+        "docs/04-architecture/api-and-data.md"
       ]
     }
   ]

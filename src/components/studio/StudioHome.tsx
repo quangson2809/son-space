@@ -1,4 +1,4 @@
-import type { Post, Project, SiteProfile } from '../../payload-types';
+import type { Post, Project, SiteProfile, Space } from '../../payload-types';
 import { PublicationDate } from '../ContentList';
 import { sitePresentation } from '../../config/site-presentation';
 import { siteMedia } from '../../config/site-media';
@@ -7,16 +7,19 @@ import { ProjectCard } from './ProjectCard';
 import { StudioDecor } from './StudioDecor';
 import { StudioMarquee } from './StudioMarquee';
 import { MagneticLink } from './MagneticLink';
+import { SpaceGateway } from '../spaces/SpaceNavigation';
+import { spacePresentation } from '../../config/spaces';
 import './studio.css';
 
 type Props = {
   profile: Pick<SiteProfile, 'name' | 'headline' | 'introduction' | 'interests'> | null;
   posts: Pick<Post, 'id' | 'slug' | 'title' | 'excerpt' | 'publishedAt'>[];
   projects: Pick<Project, 'id' | 'slug' | 'title' | 'summary' | 'projectState' | 'contribution'>[];
+  spaces: Pick<Space, 'id' | 'slug' | 'title' | 'introduction'>[];
 };
 const copy = sitePresentation.home;
 
-export function StudioHome({ profile, posts, projects }: Props) {
+export function StudioHome({ profile, posts, projects, spaces }: Props) {
   return <main id="main-content" className="studio-home" data-visual-direction="studio">
     <section className="studio-hero" aria-labelledby="studio-name">
       <h1 id="studio-name" className="sr-only">{profile?.name || sitePresentation.identity.fallbackName}</h1>
@@ -36,6 +39,11 @@ export function StudioHome({ profile, posts, projects }: Props) {
     </section>
 
     <div className="studio-content">
+      <section className="studio-spaces" aria-labelledby="home-spaces-heading">
+        <header data-studio-reveal><p className="eyebrow">{spacePresentation.gateway.eyebrow}</p><h2 id="home-spaces-heading">{spacePresentation.gateway.title}</h2>
+          <p>{spacePresentation.gateway.introduction}</p></header>
+        <SpaceGateway spaces={spaces} headingLevel="h3" />
+      </section>
       <section className="studio-about" aria-labelledby="studio-about-heading">
         <div className="studio-about-copy" data-studio-reveal>
           <h2 id="studio-about-heading" className="studio-greeting"><span className="studio-spark" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28" fill="none"><path d="M14 2v24M2 14h24M5.5 5.5l17 17M5.5 22.5l17-17" stroke="currentColor" strokeWidth="1.5" /></svg></span><span>{copy.greeting} <strong>{profile?.name || sitePresentation.identity.fallbackName}.</strong></span></h2>

@@ -2,11 +2,13 @@ import type { CSSProperties } from 'react';
 import { motionSettings as motion, getIntroTimeline } from '../../config/motion';
 import { sitePresentation } from '../../config/site-presentation';
 import { introScript } from './intro-script';
+import { spaceDefinitions, spacePath } from '../../config/spaces';
 import './motion-chrome.css';
 
 const routeLabels = JSON.stringify([
   { href: '/', label: sitePresentation.motion.home },
   ...sitePresentation.navigation,
+  ...spaceDefinitions.map(space => ({ href: spacePath(space.slug), label: space.label })),
 ]).replace(/</g, '\\u003c');
 
 const routeScript = `(function(){

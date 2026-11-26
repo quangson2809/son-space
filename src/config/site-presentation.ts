@@ -1,6 +1,7 @@
 export const sitePresentation = {
   identity: { fallbackName: 'Quang Sơn', brand: 'quang sơn', homeLabel: 'Quang Sơn — Trang chủ' },
   navigation: [
+    { href: '/khong-gian', label: 'Không gian' },
     { href: '/du-an', label: 'Dự án' },
     { href: '/bai-viet', label: 'Ghi chép' },
     { href: '/ve-son', label: 'Về mình' },

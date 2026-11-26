@@ -12,6 +12,7 @@ Màn hình là đầu vào triển khai, chưa phải UI đã nghiệm thu. [Wir
 | UI-04 | Danh sách quản trị /admin | CMS shell; mục bài/dự án/hồ sơ; tạo mới; danh sách có trạng thái và sửa gần nhất | Chưa đăng nhập, hết phiên, rỗng, lỗi nguồn | FR-03/11 |
 | UI-05 | Editor quản trị | Tiêu đề; tóm tắt; vùng rich text; slug; trạng thái; lưu nháp; preview; publish | Chưa lưu, đang lưu, lưu thành công, lỗi lưu/validation, hết phiên | FR-03/04/05/06 |
 | UI-06 | Danh sách/chi tiết dự án | Bối cảnh, trạng thái, vai trò, quyết định, hình/demo/nguồn, giới hạn và kết quả có bằng chứng | Đang làm, chưa có số đo, link không công khai | FR-02, UC-01/06 |
+| UI-08 | Ba không gian /khong-gian và /khong-gian/:slug | Giới thiệu riêng, chuyển không gian, dự án/bài phù hợp, đường kết nối; bộ lọc trong danh sách chung | Nội dung rỗng, không gian sai/chưa public, preview riêng, mobile/phím | FR-15, UC-11 |
 | UI-07 | Giới thiệu và kết nối | Nội dung đã duyệt, chủ đề quan tâm, kênh cho phép công khai | Chưa chọn kênh: preview có nhãn; production không có CTA giả | FR-01/10, UC-07 |
 
 Video được tích hợp trong bài/nội dung theo D-19; chưa tự thêm thư viện video hoặc một menu mới. Góc riêng nhiều tương tác là PW-17 Later.

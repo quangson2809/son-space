@@ -57,3 +57,9 @@ Không có căn cứ để quy ra phần trăm viết lại hoặc cam kết s�
 - Guest không đọc được nháp/versions; migration và dữ liệu cũ giữ nguyên quyền. Kiểm header/sidebar/curtain ở route mới, mobile/bàn phím/reduced-motion và tốc độ trang chủ theo candidate.
 
 Lượt này chỉ đọc/đối chiếu source và lập phân tích. **Không sửa code runtime, CMS/schema, dữ liệu hoặc deployment; không chạy test ứng dụng hay nhận đã có browser/UAT.** Nội dung V1 của ba không gian, quan hệ một/nhiều và URL còn cần chốt trước phần triển khai phụ thuộc.
+
+## Cập nhật sau quyết định Sơn —26/11
+
+Phần phân tích phía trên là snapshot trước triển khai. Sơn đã xác nhận một bài có thể thuộc nhiều không gian và giao “Tiến hành đi”; REQ-09/FR-15, UC-11/UI-08, PW-40/T-17 ghi phạm vi mới. Triển khai dùng Spaces native collection và relationship hasMany chung trên Posts/Projects; ba URL /khong-gian/phat-trien-phan-mem, /khong-gian/quan-tri-rui-ro-tai-chinh, /khong-gian/phat-trien-con-nguoi. Giới thiệu tự biên tập; danh sách chung vẫn có nội dung chưa phân loại; một nội dung giữ một canonical. Public query thiếu context đọc chung, context sai/lặp/chưa public trả404; chi tiết chỉ nhận context thuộc quan hệ published. Không đổi chủ đề hộp thư hoặc tự nhận phát triển con người là dịch vụ tư vấn.
+
+Migration native additive đã được sinh/review tại source, chưa nhận đã chạy DB khi chưa có receipt. Chọn giữ trường cũ, chỉ backfill quan hệ với nội dung đã đọc, không tự publish nháp. Job schema/fixture tách khỏi web build. Delivery register sẽ giữ source/Preview/CI/native/HTTP và giới hạn trực tiếp; quyết định triển khai không thay duyệt nội dung V1 hoặc ra mắt Production.

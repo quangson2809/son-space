@@ -119,3 +119,9 @@ WorkingCopy là trạng thái trải nghiệm của “đã công khai, có nhá
 | Đăng ký thành quản trị từ public | Không | Không mở; bootstrap qua quy trình riêng |
 
 Kiểm quyền ở server cho UI, REST, Local API và media liên quan. Nhiều tác giả/role khác cần yêu cầu riêng.
+
+## UC-11 Khám phá và biên tập theo không gian
+
+Sơn giao triển khai26/11 và xác nhận một bài thuộc nhiều không gian. Home có ba lối vào, mỗi không gian có URL/giới thiệu/bài/dự án riêng. Người đọc lọc, tìm kiếm và phân trang trong ngữ cảnh đã chọn; vào chi tiết có đường quay lại cùng không gian và một canonical chuẩn. Không có nội dung thì hiện rỗng thật; không gian sai/chưa public trả404. Danh sách chung giữ cả nội dung chưa phân loại.
+
+Owner sửa ba phần giới thiệu trong native CMS và gán nhiều Không gian trên bài/dự án. Save/reopen giữ lựa chọn; preview chỉ owner. Sửa phân loại hoặc giới thiệu trong nháp không đổi public đến khi publish. Khách không ghi hoặc đọc phiên bản/preview riêng. Cấu trúc và chuyển dữ liệu tại [phân tích cập nhật](../03-design/content-spaces-impact-20261126.md); không phát sinh tài khoản người đọc hoặc ba CMS.

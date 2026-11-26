@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     posts: Post;
     projects: Project;
+    spaces: Space;
     'contact-messages': ContactMessage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -81,6 +82,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    spaces: SpacesSelect<false> | SpacesSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -178,9 +180,44 @@ export interface Post {
     };
     [k: string]: unknown;
   };
+  /**
+   * Chọn một hoặc nhiều không gian phù hợp. Để trống để chỉ xuất hiện trong danh sách chung.
+   */
+  spaces?: (number | Space)[] | null;
   publishedAt?: string | null;
   publicUpdatedAt?: string | null;
   searchText?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "spaces".
+ */
+export interface Space {
+  id: number;
+  title: string;
+  /**
+   * Ba đường dẫn ổn định của website.
+   */
+  slug: string;
+  introduction: string;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -214,6 +251,10 @@ export interface Project {
     };
     [k: string]: unknown;
   };
+  /**
+   * Chọn một hoặc nhiều không gian phù hợp. Để trống để chỉ xuất hiện trong danh sách chung.
+   */
+  spaces?: (number | Space)[] | null;
   evidence?:
     | {
         label: string;
@@ -279,6 +320,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'spaces';
+        value: number | Space;
       } | null)
     | ({
         relationTo: 'contact-messages';
@@ -358,6 +403,7 @@ export interface PostsSelect<T extends boolean = true> {
   slug?: T;
   excerpt?: T;
   body?: T;
+  spaces?: T;
   publishedAt?: T;
   publicUpdatedAt?: T;
   searchText?: T;
@@ -376,6 +422,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   projectState?: T;
   contribution?: T;
   body?: T;
+  spaces?: T;
   evidence?:
     | T
     | {
@@ -386,6 +433,19 @@ export interface ProjectsSelect<T extends boolean = true> {
   publishedAt?: T;
   publicUpdatedAt?: T;
   searchText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "spaces_select".
+ */
+export interface SpacesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  introduction?: T;
+  body?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

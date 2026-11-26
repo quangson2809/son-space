@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { sitePresentation as site } from '../config/site-presentation';
 import { motionSettings as motion } from '../config/motion';
+import { spaceDefinitions, spacePath, spacePresentation } from '../config/spaces';
 import './site-navigation.css';
 
 export function SiteNavigation() {
@@ -69,6 +70,7 @@ export function SiteNavigation() {
     <dialog ref={dialog} className="navigation-drawer" aria-labelledby="navigation-title" onClose={resetMotion} onCancel={event => { event.preventDefault(); close(); }} onPointerDown={backdrop}>
       <header><p id="navigation-title">{site.menu.heading}</p><button type="button" autoFocus onClick={close} aria-label={site.menu.close}><span aria-hidden="true" /></button></header>
       <div className="navigation-drawer-links">{links.map(link => <a key={link.href} href={link.href} aria-current={current(link.href)} onClick={event => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) dialog.current?.close(); }}>{link.label}<span aria-hidden="true" /></a>)}</div>
+      <div className="navigation-drawer-spaces"><p>{spacePresentation.navigation.drawer}</p>{spaceDefinitions.map(space => <a key={space.slug} href={spacePath(space.slug)} aria-current={current(spacePath(space.slug))}>{space.label}<span aria-hidden="true"> ↗</span></a>)}</div>
       <p className="navigation-drawer-signature">{site.identity.brand}<span>.</span></p>
     </dialog>
   </nav>;

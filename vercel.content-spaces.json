@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --no-audit --no-fund",
+  "buildCommand": "npm run typecheck && CONTENT_SPACES_PREVIEW_JOB=1 npm exec -- payload run scripts/content-spaces-job.ts",
+  "outputDirectory": ".next/content-spaces-receipt"
+}

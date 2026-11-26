@@ -2,9 +2,12 @@ import { notFound } from 'next/navigation';
 import { Article } from '../../../../components/Article';
 import { readPublishedPost } from '../../../../content/read-post';
 import { publicMetadata } from '../../../../content/metadata';
+import { listPublishedSpaces, readSpaceFilter, relatedSpaceIDs } from '../../../../content/read-spaces';
+import { ContentSpaceLinks } from '../../../../components/spaces/SpaceNavigation';
+import { contentListHref } from '../../../../config/spaces';
 
 export const dynamic = 'force-dynamic';
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ 'khong-gian'?: string | string[] }> };
 
 async function postForPage(params: Props['params']) {
   let slug: string;
@@ -23,9 +26,13 @@ export async function generateMetadata({ params }: Props) {
     article: { publishedAt: post.publishedAt, modifiedAt: post.publicUpdatedAt } });
 }
 
-export default async function PostPage({ params }: Props) {
+export default async function PostPage({ params, searchParams }: Props) {
   const post = await postForPage(params);
-  return <main id="main-content" className="page"><a className="back" href="/bai-viet">← Tất cả bài viết</a>
+  const [spaces, space] = await Promise.all([listPublishedSpaces(), readSpaceFilter((await searchParams)['khong-gian'])]);
+  const ids = relatedSpaceIDs(post.spaces);
+  if (space === null || (space && !ids.includes(space.id))) notFound();
+  return <main id="main-content" className="page"><a className="back" href={contentListHref('bai-viet', space?.slug)}>← {space ? space.title : 'Tất cả bài viết'}</a>
+    <ContentSpaceLinks spaces={spaces.filter(item => ids.includes(item.id))} />
     <Article title={post.title} excerpt={post.excerpt} body={post.body} publishedAt={post.publishedAt} publicUpdatedAt={post.publicUpdatedAt} />
   </main>;
 }

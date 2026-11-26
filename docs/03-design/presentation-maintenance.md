@@ -83,3 +83,9 @@ Scene duration/ease và sidebar nhịp ở motion.ts; SiteNavigation giữ inter
 ## Góp ý nội dung Home/Về mình —26/11
 
 Theo góp ý Sơn khi review V1, Home bỏ khối Vẫy tay chào; StudioHello, state/handler, CSS studio-hello, home.hello và motion.greeting đã được gỡ cùng nhau. Lời chào tĩnh và intro hiện hành vẫn dùng cấu hình chung. Tiêu đề phần danh sách trong trang Về mình là “Mình có thể giúp những gì”, đổi tại sitePresentation.aboutPage.helpTitle; các mục vẫn lấy từ profile.interests đã publish trong CMS, không đổi schema hoặc tự điền nội dung dịch vụ.
+
+## Ba không gian nội dung —26/11
+
+config/spaces.ts giữ slug/domain label/tone, UI copy và URL helpers. Tên/giới thiệu/body xuất bản nằm trong collection Không gian; migration chỉ chứa snapshot khởi tạo, không sửa migration cũ để cập nhật nội dung. Native Admin → Không gian để sửa/lưu nháp/preview/publish; bài/dự án chọn nhiều Không gian tại sidebar, để trống để chỉ vào danh sách chung. read-spaces/read-post/read-site sở hữu truy vấn và quyền; SpaceContent/SpaceNavigation dùng chung cho ba trang, CSS spaces.css có điểm nhấn theo tone. Không nhân ba renderer hoặc đổi slug bài cũ.
+
+vercel.content-spaces.json + scripts/content-spaces-job.ts là job schema/fixture Preview chủ động; root vercel.json vẫn web chỉ đọc. Rollback code có thể dùng bản Preview trước và giữ schema additive; không chạy down trên kho đã biên tập vì mất phân loại/giới thiệu mới. Fingerprint không thay backup/restore toàn DB ở cổng ra mắt. T-17/native HTTP không thay browser/UAT.

@@ -1,6 +1,7 @@
 import { getPayload } from 'payload';
 import { cache } from 'react';
 import config from '../payload.config';
+import type { Where } from 'payload';
 
 export const readSiteProfile = cache(async () => {
   const payload = await getPayload({ config });
@@ -8,11 +9,14 @@ export const readSiteProfile = cache(async () => {
   return doc._status === 'published' ? doc : null;
 });
 
-export async function listPublishedProjects(page = 1, limit = 12, ids?: number[]) {
+export async function listPublishedProjects(page = 1, limit = 12, ids?: number[], spaceID?: number) {
   const payload = await getPayload({ config });
   const selected = ids?.slice(0, limit);
+  const conditions: Where[] = [];
+  if (selected?.length) conditions.push({ id: { in: selected } });
+  if (spaceID !== undefined) conditions.push({ spaces: { equals: spaceID } });
   const result = await payload.find({ collection: 'projects', overrideAccess: false, draft: false, page, limit, depth: 0,
-    where: selected?.length ? { id: { in: selected } } : undefined,
+    where: conditions.length ? { and: conditions } : undefined,
     sort: '-publishedAt', select: { title: true, slug: true, summary: true, projectState: true, contribution: true },
   });
   if (selected?.length) result.docs.sort((a, b) => selected.indexOf(a.id) - selected.indexOf(b.id));
@@ -23,7 +27,7 @@ export const readPublishedProject = cache(async (slug: string) => {
   const payload = await getPayload({ config });
   const result = await payload.find({ collection: 'projects', overrideAccess: false, draft: false,
     where: { slug: { equals: slug } }, limit: 1, depth: 0,
-    select: { title: true, slug: true, summary: true, projectState: true, contribution: true, body: true, evidence: true },
+    select: { title: true, slug: true, summary: true, projectState: true, contribution: true, body: true, evidence: true, spaces: true },
   });
   return result.docs[0] ?? null;
 });

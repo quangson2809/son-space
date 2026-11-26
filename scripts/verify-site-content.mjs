@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { siteMedia, projectMedia } from '../src/config/site-media.ts';
+import { spaceDefinitions, spacePath, contentHref } from '../src/config/spaces.ts';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
@@ -108,6 +109,46 @@ try {
   const posts = await postsResponse.json(); clean(JSON.stringify(posts));
   assert.ok(posts.docs.some(post => post.id === 9));
   assert.ok(!posts.docs.some(post => [89,90].includes(post.id)));
+  const spacesResponse = await fetch(base + '/api/spaces?depth=0&limit=10');
+  assert.equal(spacesResponse.status, 200);
+  const spaces = (await spacesResponse.json()).docs;
+  assert.equal(spaces.length, 3, 'Three published CMS spaces');
+  assert.ok(home.text.includes('class="studio-spaces"'), 'Home exposes the three space entrances');
+  const index = await get('/khong-gian'); assert.equal(index.response.status, 200); clean(index.text);
+  checks.push({ path: '/khong-gian', status: 200 });
+  for (const definition of spaceDefinitions) {
+    const space = spaces.find(item => item.slug === definition.slug); assert.ok(space);
+    const path = spacePath(space.slug);
+    assert.ok(home.text.includes('href="' + path + '"') && index.text.includes('href="' + path + '"'));
+    const landing = await get(path); assert.equal(landing.response.status, 200); clean(landing.text);
+    assert.ok(landing.text.includes('class="page space-page"'), 'Dedicated space template');
+    checks.push({ path, status: 200 });
+    for (const [kind, records, attribute] of [['bai-viet', posts.docs, 'data-post-id'], ['du-an', projects.docs, 'data-project-id']]) {
+      const listing = await get('/' + kind + '?' + new URLSearchParams({ 'khong-gian': space.slug }));
+      assert.equal(listing.response.status, 200);
+      const renderedIDs = Array.from(listing.text.matchAll(new RegExp(attribute + '="(\\d+)"', 'g')), match => Number(match[1]));
+      const eligible = records.filter(record => record.spaces?.includes(space.id));
+      assert.ok(renderedIDs.every(id => eligible.some(record => record.id === id)), 'No records from another space: ' + kind);
+      if (eligible.length) assert.ok(renderedIDs.length > 0, 'Assigned content appears in its space');
+      if (kind === 'bai-viet') assert.ok(listing.text.includes('name="khong-gian" value="' + space.slug + '"'), 'Search retains the space');
+      for (const record of eligible.slice(0, 1)) {
+        const contextual = await fetch(base + contentHref(kind, record.slug, space.slug), { headers: { 'User-Agent': 'facebookexternalhit/1.1' } });
+        assert.equal(contextual.status, 200);
+        const html = await contextual.text();
+        assert.ok(html.includes('href="/' + kind + '?khong-gian=' + space.slug + '"'), 'Back link retains context');
+        const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+        assert.ok(canonical); assert.equal(new URL(canonical).search, '');
+        assert.equal(new URL(canonical).pathname, '/' + kind + '/' + encodeURIComponent(record.slug), 'One canonical URL per content');
+      }
+    }
+    const guestPreview = await get('/xem-truoc/khong-gian/' + space.id);
+    assert.equal(guestPreview.response.status, 404, 'Space preview remains private');
+    const guestVersions = await fetch(base + '/api/spaces/' + space.id + '/versions');
+    assert.ok([401,403,404].includes(guestVersions.status));
+  }
+  for (const path of ['/khong-gian/khong-ton-tai', '/bai-viet?khong-gian=invalid', '/du-an?khong-gian=invalid', '/bai-viet?khong-gian=phat-trien-phan-mem&khong-gian=phat-trien-con-nguoi']) {
+    assert.equal((await get(path)).response.status, 404, 'Invalid space is rejected: ' + path);
+  }
   for (const path of [
     '/thu-nghiem/studio','/thu-nghiem/notebook',
     '/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien','/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke',
@@ -127,7 +168,7 @@ try {
   assert.deepEqual(Array.from(imageBytes.slice(0,8)), [137,80,78,71,13,10,26,10]);
   console.log(JSON.stringify({ result: 'PASS', scope: 'Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release',
     checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true, personalMedia: true, localFonts: true, motionControlsRemoved: true, introReadinessGate: true,
-    homeWaveRemoved: true, aboutHelpHeading: true, fullBleedHeroStructure: true, heroScrollLayers: true, themeIcon: true, approvedHeroSummary: true, contactFormSSR: true, inboxGuestReadDenied: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
+    homeWaveRemoved: true, aboutHelpHeading: true, fullBleedHeroStructure: true, heroScrollLayers: true, themeIcon: true, approvedHeroSummary: true, contentSpaces: { published: 3, serverFilters: true, contextAndCanonical: true, privatePreview: true }, contactFormSSR: true, inboxGuestReadDenied: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
 } finally {
   if (!exited) {
     const closed = once(server, 'exit'); server.kill('SIGTERM');

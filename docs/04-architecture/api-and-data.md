@@ -128,3 +128,11 @@ Kiểm SSR cho bot facebookexternalhit xác nhận title/description trong head,
 ## ContactMessages — lựa chọn26/11
 
 Sơn đã chọn nhận form vào CMS. Collection contact-messages lưu name/email/organization/topic/message, handled, submissionID unique và timestamps. Next server action kiểm FormData rồi gọi native Local API với context nội bộ cho phép create; REST guest không được ghi hoặc đọc hộp thư. Owner đọc/cập nhật/xóa qua native Admin; field/topic/độ dài ở config/contact.ts. Thông báo client không trả record/ID hoặc lỗi SQL. RLS/revoke giữ mô hình app role truy cập server. [Thiết kế](../02-research/contact-inbox-layout-20261126.md) ghi replay, giới hạn cửa sổ email và job migration/fixture riêng; build web mặc định tiếp tục chỉ đọc.
+
+## Hợp đồng không gian nội dung —26/11
+
+Spaces là collection native có title/slug/introduction/body và versions/drafts. Ba slug cố định do config/spaces.ts quản lý; owner sửa nội dung, không thêm/xóa hoặc đổi slug qua Admin/API chuẩn. Posts/Projects thêm spaces: relationship hasMany đến spaces, không bắt buộc để giữ nội dung cũ/chung. Public API và Local reader áp overrideAccess=false/draft=false; reader chọn projection cần thiết. Quan hệ trên native versions giữ snapshot phân loại.
+
+/khong-gian/:slug có metadata riêng, /bai-viet và /du-an nhận query khong-gian; mã sai/lặp/chưa public trả404. Kết hợp điều kiện space ID với search/selected IDs tại DB trước paginate/count. Chi tiết nhận context nếu nội dung thuộc không gian ấy, backlink giữ context; canonical vẫn URL chi tiết cũ không query. /xem-truoc/khong-gian/:id xác thực phiên trước đọc draft.
+
+Native migration20261126_061532_content_spaces thêm6 bảng và cột nullable locked relation; RLS/revoke giữ app-owner model. Khởi tạo ba giới thiệu tối thiểu một lần. Backfill chỉ quan hệ FIDO22 → phần mềm; bài9 sau đọc nội dung AI/kỹ năng/tự học → phần mềm và con người; đồng bộ quan hệ các phiên bản, không đổi trường cũ hoặc publish working copy. Bài/dự án khác chưa phân loại không bị mặc định. Job thử được gọi riêng, web build không migrate/seed/fixture; không thêm API wrapper hoặc provider.
