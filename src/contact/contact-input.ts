@@ -5,7 +5,7 @@ export type ContactResult = { status: 'idle' | 'error' | 'success'; message: str
 export const initialContactResult: ContactResult = { status: 'idle', message: '' };
 
 export function parseContactInput(form: FormData): { values: ContactValues; errors: NonNullable<ContactResult['errors']>; trap: boolean } {
-  const text = (key: string) => { const value = form.get(key); return typeof value === 'string' ? value.trim() : ''; };
+  const text = (key: string) => { const value = form.get(key); return typeof value === 'string' ? value.replace(/\r\n?/g, '\n').trim() : ''; };
   const values = { name: text('name'), email: text('email').toLowerCase(), organization: text('organization'),
     topic: text('topic'), message: text('message'), submissionID: text('submissionID') };
   const errors: NonNullable<ContactResult['errors']> = {};

@@ -17,6 +17,7 @@ const valid = form(); const parsed = context.parse(valid);
 assert.deepEqual(Object.keys(parsed.errors), []); assert.equal(parsed.values.name, 'Người kiểm thử');
 assert.equal(parsed.values.email, 'contact@fixture.invalid'); assert.equal(parsed.values.message, 'Nội dung\nkiểm thử.');
 assert.equal(valid.get('name'), '  Người kiểm thử  ', 'Parser does not mutate the submitted form');
+assert.equal(context.parse(form({ message: 'Dòng 1\r\nDòng 2\rDòng 3' })).values.message, 'Dòng 1\nDòng 2\nDòng 3', 'Native multipart and JS submissions normalize newlines consistently');
 for (const field of ['name', 'email', 'topic', 'message', 'submissionID']) assert.ok(context.parse(form({ [field]: '' })).errors[field]);
 for (const field of ['name', 'email', 'organization', 'message']) assert.ok(context.parse(form({ [field]: 'x'.repeat(settings.limits[field] + 1) })).errors[field]);
 assert.ok(context.parse(form({ topic: 'unapproved-service' })).errors.topic);
