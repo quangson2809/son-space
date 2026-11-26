@@ -19,7 +19,7 @@ Thời lượng/biên độ là lựa chọn cho Studio theo yêu cầu chậm h
 
 ## Hợp đồng gửi và hộp thư
 
-Next server action nhận FormData; parse trên server kiểm required/độ dài/email/chủ đề và honeypot. Mã lượt gửi UUID do trang server cấp, unique trong DB, giúp retry cùng nội dung không tạo trùng. Nội dung không khớp một mã đã dùng bị từ chối. Không trả ID/bản ghi hộp thư ra public.
+ContactForm dùng trực tiếp server action với useActionState và permalink /lien-he để giữ luồng POST native. Lỗi trả lại đúng input của người gửi để form có thể hiện lại sau phản hồi máy chủ. Next server action nhận FormData; parse trên server kiểm required/độ dài/email/chủ đề và honeypot. Mã lượt gửi UUID do trang server cấp, unique trong DB, giúp retry cùng nội dung không tạo trùng. Nội dung không khớp một mã đã dùng bị từ chối. Không trả ID/bản ghi hộp thư ra public.
 
 ContactMessages là collection riêng không có draft/version; native Admin có danh sách người gửi/email/chủ đề/ngày và checkbox Đã xử lý. Chỉ authenticated owner đọc/cập nhật/xóa. REST công khai không được create/read/update/delete; server action dùng context nội bộ để cho phép đúng thao tác create. Không lấy địa chỉ admin làm email liên hệ, không bật email provider hoặc thông báo thư tự động.
 
@@ -29,7 +29,7 @@ Giới hạn3 lượt/email trong10 phút dùng count DB, có honeypot và uniqu
 
 Native Payload sinh migration20261126_044140_contact_inbox và snapshot: thêm enum/table contact_messages, index/unique và quan hệ nullable trong payload_locked_documents_rels. Không đổi dữ liệu hồ sơ/bài/dự án/tài khoản. Bổ sung RLS + revoke direct anon/authenticated trên bảng/sequence; app role sở hữu bảng giữ mô hình chỉ server truy cập.
 
-Job riêng contact-inbox-job.ts có require-preview kiểm đúng DB/role và cờ gọi tường minh. vercel.contact-inbox.json chỉ dùng cho job; vercel.json web chính vẫn đọc DB, không auto migrate/fixture. Job dùng native migrate, kiểm fixture riêng, dọn đúng email/ID sinh ngẫu nhiên và so fingerprint nội dung/tài khoản trước/sau. Migration là additive, bản web cũ vẫn đọc được; rollback code giữ bảng/hộp thư. Không chạy down để xóa lời nhắn; full backup/restore vẫn là cổng vận hành còn mở.
+Job riêng contact-inbox-job.ts có require-preview kiểm đúng DB/role và cờ gọi tường minh. vercel.contact-inbox.json chỉ dùng cho job; vercel.json web chính vẫn đọc DB, không auto migrate/fixture. Job dùng native migrate, kiểm fixture riêng và form POST HTTP qua Next server thật, dọn đúng email/ID sinh ngẫu nhiên và so fingerprint nội dung/tài khoản trước/sau. Migration là additive, bản web cũ vẫn đọc được; rollback code giữ bảng/hộp thư. Không chạy down để xóa lời nhắn; full backup/restore vẫn là cổng vận hành còn mở.
 
 ## Kiểm chứng
 

@@ -5,12 +5,12 @@ import { contactSettings as settings } from '../../config/contact';
 import { initialContactResult, type ContactResult } from '../../contact/contact-input';
 import '../studio/studio-button.css';
 
-type Props = { submissionID: string; action: (form: FormData) => Promise<ContactResult> };
+type Props = { submissionID: string; action: (previous: ContactResult, form: FormData) => Promise<ContactResult> };
 const fields = ['name', 'email', 'organization', 'topic', 'message'] as const;
 
 export function ContactForm({ submissionID, action }: Props) {
-  const [state, send, pending] = useActionState(async (_previous: ContactResult, data: FormData) => action(data), initialContactResult);
-  const [values, setValues] = useState({ name: '', email: '', organization: '', topic: '', message: '' });
+  const [state, send, pending] = useActionState(action, initialContactResult, '/lien-he');
+  const [values, setValues] = useState(state.values || { name: '', email: '', organization: '', topic: '', message: '' });
   const form = useRef<HTMLFormElement>(null);
   const confirmation = useRef<HTMLElement>(null);
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { contactSettings as settings } from '../config/contact';
 
 export type ContactValues = { name: string; email: string; organization: string; topic: string; message: string; submissionID: string };
-export type ContactResult = { status: 'idle' | 'error' | 'success'; message: string; errors?: Partial<Record<keyof ContactValues, string>> };
+export type ContactResult = { status: 'idle' | 'error' | 'success'; message: string; errors?: Partial<Record<keyof ContactValues, string>>; values?: ContactValues };
 export const initialContactResult: ContactResult = { status: 'idle', message: '' };
 
 export function parseContactInput(form: FormData): { values: ContactValues; errors: NonNullable<ContactResult['errors']>; trap: boolean } {
