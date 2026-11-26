@@ -27,7 +27,7 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-01 | Chọn phạm vi, capacity và lịch kỳ gần | Enabler | Now | Refinement | Sơn/người làm; không chặn task chuẩn bị độc lập |
 | PW-13 | Hồ sơ/giới thiệu đúng vai trò và thông tin cho phép | Story | Next | Review | D-04; template dùng fixture |
 | PW-04 | Dự án đã làm/đang làm có đóng góp và bằng chứng | Story | Next | Review | D-04; dữ liệu/credit thật |
-| PW-40 | Ba không gian dùng chung CMS; phân loại nhiều không gian, giới thiệu riêng, lọc và điều hướng đúng ngữ cảnh | Story | Now theo chỉ dẫn26/11 | In Progress | PW-07, PW-11, PW-13, PW-04; REQ-09/FR-15 |
+| PW-40 | Ba không gian dùng chung CMS; phân loại nhiều không gian, giới thiệu riêng, lọc và điều hướng đúng ngữ cảnh | Story | Now theo chỉ dẫn26/11 | Review | PW-07, PW-11, PW-13, PW-04; REQ-09/FR-15 |
 | PW-03 | Trang chủ/điều hướng dẫn đến nội dung và năng lực | Story | Next | Review | PW-07, PW-13, PW-04 |
 | PW-31 | Video có nguồn, ngữ cảnh và fallback dùng được | Story | Next | Refinement | D-19/D-21 khi cần media |
 | PW-05 | Kênh kết nối được chọn hoạt động đúng mô tả | Story | Next | Review | D-05/D-04 |

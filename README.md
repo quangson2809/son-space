@@ -15,12 +15,12 @@ Trước thay đổi, đọc [AGENTS](AGENTS.md), [project rules](docs/06-decisi
 | Đường dẫn | Hành vi |
 |---|---|
 | / | Giới thiệu ngắn từ hồ sơ đã publish, bài mới và dự án công khai |
-| /bai-viet | Danh sách từ CMS, tìm tiếng Việt có/không dấu và phân trang |
+| /khong-gian, /khong-gian/:slug | Ba không gian, giới thiệu từ CMS và bài/dự án đã được phân loại |\n| /bai-viet | Danh sách từ CMS, tìm tiếng Việt có/không dấu và phân trang |
 | /bai-viet/:slug | Trang đọc bản published; slug được giải mã đúng một lần |
 | /du-an, /du-an/:slug | Danh sách/case study có mô tả, phần đóng góp và liên kết đã được xác minh |
 | /ve-son | Hồ sơ và các kênh được chủ nội dung publish |
 | /lien-he | Form gửi yêu cầu vào hộp thư CMS riêng và các kênh liên hệ được công khai |
-| /admin | Native Payload Admin, Posts, Projects, Hộp thư liên hệ và global Hồ sơ và liên hệ |
+| /admin | Native Payload Admin, Posts, Projects, Không gian, Hộp thư liên hệ và global Hồ sơ và liên hệ |
 | /xem-truoc/:id, /xem-truoc/du-an/:id | Bản lưu gần nhất, kiểm phiên/quyền ở server |
 
 Bài/dự án giữ slug sau lần publish đầu. Ngày publish/cập nhật public và trường tìm kiếm do server quản lý; lưu nháp mới không đổi bản công khai. Nội dung mẫu đã gỡ khỏi bề mặt website. Không tự đưa fixture hoặc dữ kiện chưa được duyệt lên trang. Hồ sơ/dự án/liên hệ chưa có dữ liệu public thì hiển thị trạng thái rỗng; không tự lấy email quản trị làm kênh liên hệ.
@@ -46,13 +46,13 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-c1amsa3pd-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-c1amsa3pd-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-c1amsa3pd-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **daf9887060051629964ab61dca838e513d6e551c**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-COPY-19 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-rnsmlwgk4-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-rnsmlwgk4-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-rnsmlwgk4-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **2dbc47a00481aeedd4f4168273ba159ac4710d82**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-CONTENT-SPACES-20 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
 
 ## Quản trị nội dung
 
 Preview có hồ sơ Quang Sơn, Facebook thật, FIDO cá nhân và một bài thật được bảo toàn. Hai bài mẫu, ba dự án mẫu và ba kênh minh họa đã gỡ. LinkedIn không xuất hiện; URL FIDO tìm thấy trả 404 nên chưa có nút Production. Bằng chứng tại [receipt](docs/04-architecture/evidence/real-content-verification.json). Cập nhật tiếp bằng CMS; job chuyển nội dung một lần không tự chạy khi deploy.
 
-- Posts: tạo bài, lưu nháp, xem trước rồi publish có chủ đích. Sửa nháp giữ bản public cũ.
+- Không gian: sửa tên/giới thiệu/nội dung chi tiết của ba không gian; lưu nháp, xem trước và publish. Slug giữ cố định.\n- Posts/Projects: chọn một hoặc nhiều Không gian ở sidebar. Để trống để giữ trong danh sách chung; sửa nháp không đổi phân loại public trước khi publish.\n- Posts: tạo bài, lưu nháp, xem trước rồi publish có chủ đích. Sửa nháp giữ bản public cũ.
 - Projects: nhập tên/slug/tóm tắt/trạng thái, vai trò/đóng góp, phần nội dung và liên kết bằng chứng được phép công khai; dùng Draft/Preview/Publish chuẩn.
 - Hộp thư liên hệ: mở nhóm Kết nối trong native Admin, đọc yêu cầu, đánh dấu Đã xử lý hoặc xóa. Nội dung hộp thư không công khai và không tự gửi email.
 - Hồ sơ và liên hệ: nhập thông tin muốn chia sẻ, chủ đề quan tâm, kênh đã được phép công khai và dự án nổi bật; publish để đưa lên website. Nháp global bị chặn trên cả API và SSR.
@@ -79,3 +79,5 @@ Intro chạy khi mở trực tiếp hoặc reload trang chủ; chờ DOM sẵn s
 [Cuộn hero và icon giao diện](docs/02-research/hero-scroll-theme-20261126.md) bổ sung theme button có nhãn, wheel smoothing trên pointer fine và hero scrub đi/về. Headline CMS giữ nguyên văn ba lĩnh vực. motion.hero/scroll giữ thông số; check:motion kiểm cả intro và controller cuộn, không thay feel-check trên browser.
 
 [Kết nối theo Dennis và hộp thư CMS](docs/02-research/contact-inbox-layout-20261126.md) triển khai lựa chọn26/11: form lưu ContactMessages riêng; owner mở Hộp thư liên hệ và đánh dấu Đã xử lý. Scene/Sidebar có nhịp chậm hơn. check:contact kiểm input; migration/fixture tích hợp chỉ chạy bằng job Preview riêng, web build vẫn đọc DB. Không tự gửi email.
+
+[Ba không gian nội dung](docs/03-design/content-spaces-impact-20261126.md) đã tích hợp theo lựa chọn26/11, dùng một CMS/template và quan hệ nhiều không gian. FIDO thuộc phần mềm; bài AI/kỹ năng sinh viên thuộc phần mềm và con người sau đọc nội dung. Không gian tài chính chưa có bài/dự án public; giữ empty state thật. [Receipt](docs/04-architecture/evidence/content-spaces-verification.json) giữ migration/native/HTTP/CI và giới hạn; không dùng job receipt làm candidate website.
