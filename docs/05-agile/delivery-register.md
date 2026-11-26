@@ -627,3 +627,20 @@ Sơn yêu cầu nghiên cứu video Dennis mới và dùng ảnh cá nhân làm 
 - [Receipt](../04-architecture/evidence/full-screen-hero-verification.json) giữ commit/deployment/CI/HTTP, lượt lỗi và giới hạn. [Hướng dẫn bảo trì](../03-design/presentation-maintenance.md) giữ vị trí thay copy/ảnh/crop/motion.
 
 Không đổi package/provider/schema/protection/Production. Touch thật, OS reduced-motion, editor/UAT/Web Vitals/full recovery và cổng ra mắt vẫn cần bằng chứng; không tự nhận VIS-01 hoặc V1 đã nghiệm thu.
+
+
+## E-HERO-SCROLL-16 — Icon giao diện và cuộn hero, 26/11/2026
+
+Sơn yêu cầu đổi sáng/tối thành icon, giữ tóm tắt ba lĩnh vực và làm chuyển động hero/scroll mượt hơn theo Dennis. Runtime **6e97091708d633911157d461f6b4ddede6f5ab34**, branch feature/pw15-payload-spike, nền070faf51. [Phân tích](../02-research/hero-scroll-theme-20261126.md) phân biệt source tham khảo/MDN với thông số chọn cho Studio.
+
+ThemeControl thành icon44px, giữ Tự động/Sáng/Tối và lưu lựa chọn; aria-label/title chỉ trạng thái/đích tiếp theo. Headline CMS đã đúng nguyên văn, không ghi lại DB. Hero có ba lớp ảnh/copy/name scrub đi-về; transform tách clip-path intro/track marquee. Wheel desktop giảm hệ số0,8 và nội suy theo elapsed time; idle dừng RAF, đảo hướng bỏ đích cũ. Touch/keyboard/nested scroll/form/dialog/zoom/history giữ native; reduced-motion dọn controller. Nhãn/thời gian/biên độ ở config, không thêm dependency.
+
+### Bằng chứng
+
+- Local typecheck/source/plan/diff whitespace và actual-component Next static export PASS. check:motion chạy lại10 nhánh intro và8 nhóm kiểm source scroll controller trong event/geometry mocks: damp/idle, đảo hướng,60/120Hz, native surfaces/modifiers, interruption, external scroll, hero reverse khung hẹp và cleanup. Đây không phải đo FPS/cảm giác trên thiết bị.
+- SSR actual-component export xác nhận button SVG có nhãn, gỡ select, giữ headline đúng và ba hook scroll độc lập; không nhận là browser layout PASS.
+- [CI 45750365244](https://github.com/quangson2809/son-space/actions/runs/45750365244) completed/success đúng runtime. Deployment **dpl_2dY8CKRhFoQTcq9AENbfJHTBbzVg**, [Preview](https://son-personal-cka1ji3tv-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-cka1ji3tv-quangson2809s-projects.vercel.app/admin), READY, target null và GitHub SHA đúng runtime. Clean install/typecheck/guard Preview/schema snapshot/Next build/HTTP read-only PASS.
+- HTTP:7 trang thật200/8 route mẫu hoặc guest preview404; icon/summary/hooks, intro policy/no pause, profile/FIDO/posts/ảnh/font/kênh liên hệ đều qua. [Receipt](../04-architecture/evidence/hero-scroll-theme-verification.json) giữ bằng chứng theo phiên bản.
+- Browser vẫn **BLOCKED** theo URL security policy đã ghi ở E-FULL-HERO-15; không thử đi vòng. Chưa quan sát theme cycle/keyboard/touch/nested scroll/trackpad hoặc cảm giác cuộn đã giống Dennis. Không lấy unit/SSR/HTTP hoặc browser cũ thay kiểm trực tiếp. [Bảo trì](../03-design/presentation-maintenance.md) giữ nơi thay thông số.
+
+Không đổi CMS/schema/provider/protection/Production. Cổng browser/editor/UAT/performance/recovery và trạng thái VIS-01/ra mắt giữ nguyên.

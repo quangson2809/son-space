@@ -8,7 +8,7 @@
 
 Ưu tiên hiện hành là [nội dung thật](../01-product/confirmed-profile.md) Sơn đã cung cấp. Profile/Facebook/FIDO đã vào CMS, LinkedIn ẩn, hai bài mẫu/ba dự án mẫu và các trang so sánh đã gỡ. Hai ảnh thật đã tích hợp qua registry và kiểm HTTP trên build mới.
 
-E-FULL-HERO-15 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/full-screen-hero-verification.json) giữ source/CI/build/HTTP và giới hạn browser hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
+E-HERO-SCROLL-16 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/hero-scroll-theme-verification.json) giữ source/CI/build/HTTP và giới hạn browser hiện hành; E-REAL-CONTENT-10 giữ lịch sử chuyển nội dung CMS. Các mốc seed/prototype/motion trước đó là lịch sử; giữ Studio theo lựa chọn, VIS-01 Forecast và trạng thái story tại [backlog](product-backlog.md).
 
 ## Cổng còn lại
 
@@ -17,7 +17,7 @@ E-FULL-HERO-15 trong [delivery register](delivery-register.md) và [receipt](../
 | Nền nội dung và quyền | Đợt này: native update/manifest cleanup và invariant bài 9/hai versions/tài khoản PASS; 15 route checks cùng guest API, quyền profile versions và ảnh FIDO PASS. Các bộ fixture nền/V1/HTTP trước đây là lịch sử E-STUDIO-MOTION-09, không chạy lại trong đợt này. Default web build chỉ đọc DB, fixture giữ để gọi riêng. |
 | URL/metadata | Sửa title/description/OpenGraph/Twitter theo published; canonical chỉ từ SITE_URL được cấu hình hoặc hostname Preview Vercel. SITE_URL chưa được đặt và không tự chốt tên miền public. Giữ robots/noindex. |
 | Nội dung thật | Hồ sơ Quang Sơn/ba lĩnh vực/lời lắng nghe, Facebook thật, FIDO cá nhân và bài thật được bảo toàn; không còn seed trên website. LinkedIn ẩn; URL FIDO tìm thấy trả 404 nên chưa có nút bản chạy. D-04/D-05 đã có phạm vi xác nhận; hai ảnh thật đã tích hợp. |
-| Visual | Hero ảnh tràn100svh, header overlay, tên/summary trên ảnh; introduction/CTA bên dưới theo video Dennis26/11. Intro mở trực tiếp/reload chờ DOM, không còn nút pause. Ảnh/crop/timing có config riêng; source/logic/SSR đã kiểm, browser của bố cục mới BLOCKED nên chưa nhận crop/contrast/timing hoặc cảm xúc đạt. |
+| Visual | Hero100svh, header overlay và nội dung giới thiệu phía dưới giữ nguyên. Bổ sung icon Tự động/Sáng/Tối, hero scrub ảnh/copy/name đi-về và wheel desktop nội suy. Headline CMS đúng ba lĩnh vực. Source/logic/SSR đã kiểm; browser/feel/contrast/crop của bản mới vẫn BLOCKED, chưa nhận giống Dennis hoặc UAT. |
 | Browser/editor/mobile/clipboard | Browser QA desktop/narrow/pointer/focus/theme của các bản trước là lịch sử. Bố cục hero mới chưa kiểm trực tiếp vì URL security policy của công cụ; không dùng browser/server khác đi vòng. Editor/clipboard, thiết bị touch thật, OS reduced-motion, protected deployment và UAT vẫn chưa nghiệm thu. |
 | Quyền xem deployment | Tạo liên kết xem Vercel bị automatic approval review từ chối vì có thể chia sẻ deployment được bảo vệ. Không tạo link, thay protection hoặc dùng đường vòng. Cần quyền rõ cho hành động này nếu tiếp tục bằng share link. |
 | Hiệu năng | Baseline lịch sử trước seed tại E-V1-LAUNCH-06, một lượt warm SSR loopback: / 2287ms, /bai-viet 461ms, /du-an 462ms, /ve-son 239ms, /lien-he 238ms. Trang chủ là điểm cần đo tiếp trên deployment/thiết bị trước chọn tối ưu; chưa có Core Web Vitals/Lighthouse, không tự coi các mẫu này là pass browser performance. |
@@ -49,4 +49,4 @@ E-FULL-HERO-15 trong [delivery register](delivery-register.md) và [receipt](../
 
 Cập nhật intro/chuyển mục 25/11: native transition giữ anchor/history, decor có pause và reduced-motion fallback. QA snapshot đã quan sát intro, chuyển mục/Back và pause qua lượt điều hướng; không đóng các cổng thiết bị thật, OS reduced-motion, editor/UAT hoặc hiệu năng.
 
-Cập nhật26/11: xem E-FULL-HERO-15; chính sách một lần/tab và pause ở các ghi chép25/11 phía trên là lịch sử. Bản hiện hành phát intro khi mở trực tiếp/reload Home, bỏ các nút dừng và đưa giới thiệu xuống sau hero. Không dùng kết quả browser cũ để đóng cổng visual của bản mới.
+Cập nhật26/11: xem E-HERO-SCROLL-16; chính sách một lần/tab và pause ở các ghi chép25/11 phía trên là lịch sử. Bản hiện hành phát intro khi mở trực tiếp/reload Home, bỏ các nút dừng và đưa giới thiệu xuống sau hero. Không dùng kết quả browser cũ để đóng cổng visual của bản mới.
