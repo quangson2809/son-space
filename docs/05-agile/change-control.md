@@ -50,3 +50,7 @@ Không sửa mọi tài liệu chỉ để lặp lại một thông tin mới. G
 - Phiên bản áp dụng:
 
 Chưa có yêu cầu thay đổi mới được coi là đã chấp thuận chỉ nhờ mẫu này tồn tại.
+
+## CR-20261126-SPACES — Được Sơn giao triển khai
+
+Sơn muốn ba không gian cho từng nhóm tiếp cận; sau đánh giá tác động đã xác nhận một bài thuộc nhiều không gian và nói “Tiến hành đi”. REQ-09/FR-15, UC-11/UI-08, PW-40/T-17 ghi scope này. Một website/CMS, quan hệ native, giới thiệu tự biên tập, filter/search/context và canonical ổn định. Quyền Preview/schema cần thiết đã thuộc task; không suy ra Production, provider mới, thay protection hoặc commitment Sprint. [Thiết kế cập nhật](../03-design/content-spaces-impact-20261126.md) giữ hợp đồng; delivery register sẽ giữ kết quả đúng phiên bản.

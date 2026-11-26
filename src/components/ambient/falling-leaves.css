@@ -1,0 +1,3 @@
+.falling-leaves{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.58;mask-image:linear-gradient(90deg,#000 0%,#0009 18%,#0001 38%,#0001 62%,#0009 82%,#000 100%)}
+@media(max-width:768px){.falling-leaves{opacity:.42;mask-image:linear-gradient(90deg,#000 0%,#0002 25%,#0000 50%,#0002 75%,#000 100%)}}
+@media(prefers-reduced-motion:reduce){.falling-leaves{display:none}}

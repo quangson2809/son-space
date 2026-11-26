@@ -1,44 +1,75 @@
-# PW-15 — Chuẩn bị phép thử nền biên tập
+# PW-15 — Kiểm chứng nền biên tập
 
-Cập nhật 24/11/2026. Sơn đã chọn phương án A (Next.js + Payload + PostgreSQL), chọn GitHub Actions và thay provider DB thử từ Neon sang Supabase PostgreSQL ngày 24/11. Đây là lựa chọn công nghệ để triển khai/kiểm chứng; chưa phải kết quả chứng minh editor, persistence, quyền hoặc sản phẩm production đã đạt.
+Cập nhật 24/11/2026. Sơn đã chọn A: Next.js + Payload + PostgreSQL; Supabase là DB provider, GitHub Actions là CI. Lát thử cô lập ở spikes/pw15; chưa thay prototype hoặc phát hành R1. Trạng thái story chỉ ở [backlog](../05-agile/product-backlog.md).
 
-## Điều đã kiểm tra
+## Bộ phiên bản đã khóa và kiểm
 
-| Thành phần | Kết quả có bằng chứng | Trạng thái sử dụng |
-|---|---|---|
-| Node local | Windows ban đầu 24.14.1 không đạt engine của Payload hiện tại; đã tải bản portable 24.22.3 từ nodejs.org, so SHA256 với manifest chính thức và chạy ra đúng phiên bản | Runtime tương thích đã có trong workspace; không đổi cài đặt Node toàn máy |
-| Payload / @payloadcms/next | npm registry trả 3.94.1; engine ^22.23.5 hoặc ^24.22.3 hoặc >=26.13.1; Next peer gồm >=16.4.5 <17 | Ứng viên khóa trong phép thử, chưa cài/lockfile |
-| Next.js | npm registry trả 16.4.6, nằm trong dải peer của @payloadcms/next 3.94.1 | Metadata tương thích; chưa build ứng dụng |
-| Lexical của Payload | Registry trả 3.94.1; cần đi cùng payload và @payloadcms/next 3.94.1 | Chưa tích hợp editor |
-| React | Registry trả 19.3.1; nằm trong peer của Lexical hiện tại | Ứng viên, chưa cài |
-| TypeScript | Registry latest trả 7.0.2 | Chưa chọn version chỉ vì là latest; kiểm template/type/build trước khóa |
-| Supabase | Project son-space-dev, uozuwvafdlpdupuzgtnb, Singapore; ACTIVE_HEALTHY, PostgreSQL 17.12; query qua connector thành công, public chưa có bảng ứng dụng | Còn server connection string cho Payload; chưa có test persistence CMS |
-| GitHub Actions | Workflow kiểm source/plan/build được chuẩn bị bằng actions có SHA cố định, quyền contents: read | Chỉ ghi PASS khi có run hoàn tất; không dùng secret DB/production trong job hiện tại |
+| Phần | Phiên bản / kết quả |
+|---|---|
+| Node | 24.22.3; portable Windows đã kiểm SHA256; CI và Vercel dùng Node 24 |
+| Next | 16.4.6 |
+| Payload, @payloadcms/next, db-postgres, richtext-lexical | 3.94.1 cùng phiên bản |
+| React / React DOM | 19.3.1 |
+| TypeScript | 5.9.3; strict và typecheck cả source/scripts |
+| Dependency | package-lock; clean npm ci đã qua trên CI/Vercel; bản local sạch thứ hai cài thành công |
+| DB | son-space-dev, uozuwvafdlpdupuzgtnb; PostgreSQL 17.12, đã kết nối bằng app role từ Vercel |
 
-Các package đã duyệt ở mức stack không được nhận là đã cài chỉ từ npm view. Không dùng --force/legacy-peer-deps để bỏ qua xung đột. Bộ version và lockfile cuối cùng chỉ ghi sau install sạch, type/build và test tích hợp.
+Node local ban đầu 24.14.1 không đạt engine; không đổi cài đặt toàn máy. Các lần install local cũ bị gián đoạn/EPERM không được nhận PASS. Lần sạch thứ hai cài thành công; local bị EACCES khi mở socket DB, sau đó host local unavailable. Tiếp tục qua GitHub/Vercel, không chạy tiếp ngầm trong local đã mất kết nối.
 
-## Lát thử và kết quả quan sát
+## Thiết kế và phạm vi mã thử
 
-| Bước | Thao tác / dữ liệu thử | Kết quả cần xác minh |
-|---|---|---|
-| Chuẩn bị | DB Supabase thử riêng; cấu hình server env và bootstrap owner qua quy trình riêng | Kết nối đúng DB; không lộ credential; không mở đăng ký admin công khai |
-| Viết/lưu | Bài fixture “Tổng quan thị trường IT”, heading/list/link/quote/code/bảng đơn giản theo bộ hỗ trợ | Lưu vào DB, rời phiên/mở lại giữ cấu trúc; không sửa HTML từng bài |
-| Preview/quyền | Owner preview; khách gọi trực tiếp UI/REST/server/version | Owner đọc được; khách không đọc/ghi nháp; không dựa vào noindex để bảo vệ |
-| Publish | Publish lần đầu; tạo nháp sửa; đọc bằng khách; publish cập nhật | Khách thấy bản cũ đến khi publish lại; list/search/metadata theo bản public |
-| Lỗi | Ngắt kết nối DB/hết phiên/dữ liệu không hợp lệ/slug trùng | Không báo lưu thành công giả; không tự public; lỗi có thể hiểu và sửa |
-| Phục hồi | Export một bài thử, restore vào kho thử khác | Giữ cấu trúc, phiên bản/phần trong scope và ranh giới quyền |
+Payload Admin/REST dùng route chuẩn của template v3.94.1; collections Users/Posts, Lexical, drafts/version và adapter PostgreSQL. Local API nhận user và overrideAccess=false cho nghiệp vụ; bootstrap/cleanup riêng có override rõ. Native đăng ký first user bỏ qua create access nên bổ sung beforeChange chặn tạo users nếu không có context riêng. Import map sinh đúng tệp TypeScript; không dùng map rỗng để nhận editor đã hoạt động.
 
-Đây là thiết kế phép thử theo AC PW-15/T-01–T-05/T-10, chưa có test tích hợp nào trong bảng được chạy. Không cài importer/media/test runner mới trước quyết định tương ứng; không thay PostgreSQL bằng mock hoặc localStorage để báo lưu bền.
+push=false và disableCreateDatabase=true. Migration do Payload sinh/review, 10 bảng bật RLS/revoke quyền Data API. Chạy migration bằng app role chỉ trên DB dev đã duyệt; không tạo DB mới. [Hướng dẫn lệnh](../../spikes/pw15/README.md).
 
-## Kết nối ứng dụng tiếp theo
+## Kết quả có bằng chứng
 
-Supabase connector đã hoạt động và project thử riêng đã được tạo; không còn yêu cầu cài Neon. [Supabase PostgreSQL](supabase-postgres.md) ghi định danh, gói/giới hạn, cách lấy connection string và ranh giới quyền. Payload cần DATABASE_URL và PAYLOAD_SECRET chỉ ở server env; mật khẩu/connection string đầy đủ không gửi vào chat hoặc Git. Query qua connector chưa thay kiểm tra app kết nối DB. Chưa có credential ứng dụng hoặc CMS để nhận persistence đã đạt.
+| Phép thử | Kết quả / giới hạn |
+|---|---|
+| App role → DB thật | PASS qua Payload từ Vercel; health 200, current_user/current_database đúng |
+| CA/hostname TLS | PASS ứng dụng→pooler; thiếu CA và sai hostname bị từ chối |
+| Pooler→PostgreSQL | PASS sau khi Sơn bật Enforce SSL; health và kiểm DB thật trả upstream SSL=true |
+| Bootstrap/quyền | PASS server/HTTP: first-register bị chặn, login cookie thật; đã bootstrap owner riêng sau khi dọn fixture |
+| Lưu/rời thao tác/mở lại | PASS Local API: rich text JSON fixture lưu và đọc lại; chưa là thao tác editor/browser |
+| Khách đọc nháp/versions/ghi | PASS Local API; HTTP /api/users trả 403, /api/posts trả danh sách rỗng sau dọn fixture |
+| Publish/nháp sửa/publish cập nhật | PASS Local API: public giữ bản cũ đến publish lại; draft=true không làm lộ bản sửa |
+| Xuất/phục hồi một bài | PASS với fixture: ghi JSON ra đĩa/checksum, xóa rồi phục hồi bản public + nháp qua Payload trong cùng DB; chưa giữ ID/timestamp/lịch sử gốc hoặc restore toàn DB/media vào kho biệt lập |
+| RLS/Data API | 10 bảng owner app role, RLS=true, anon/authenticated SELECT=false; 10 INFO no-policy có chủ đích deny-all |
+| Dọn fixture | PASS: users/posts/_posts_v về 0 sau test; sau đó bootstrap một owner thật, posts/versions vẫn 0 |
+| Type/build/CI/HTTP | Source 28975c8 có CI và build/HTTP Preview; thêm hồi quy URL tiếng Việt/khoảng trắng/dấu %, validation và phiên không hợp lệ. URL/commit cụ thể ở delivery register |
+| Browser/editor/mobile/UAT | Sơn báo đã tạo post; DB xác nhận bài đã publish. Chưa có bằng chứng browser đầy đủ/mobile/clipboard/lỗi UI; workspace hiện unavailable |
+| Định dạng mở rộng, lỗi lưu UI, Word/Notion/media, full restore | NOT_RUN/chưa triển khai trong lát thử này; renderer/private preview đã có HTTP checks |
 
-Không cần kết nối lại GitHub/Vercel/Supabase đang hoạt động. Chưa thay project cũ, quyền tài khoản, production hoặc schema DB.
+Fixture “Tổng quan thị trường IT” hiện được chuyển từ HTML sang Lexical, gồm heading, bold/italic, inline code, link, hai kiểu list và quote. Đã thử chuyển đổi/render/lưu/mở lại/publish qua server và HTTP; bảng/code block/media, clipboard và thao tác editor/browser vẫn phải kiểm riêng. Đây là fixture, không phải nghiên cứu nội dung thật đã duyệt.
 
-## Nguồn và bằng chứng
+## Cách vận hành lượt kiểm chứng
 
-- [Payload installation](https://payloadcms.com/docs/getting-started/installation); metadata đọc bằng npm view cho payload, @payloadcms/next, @payloadcms/richtext-lexical, next, react và typescript ngày 23/11/2026.
-- [Node distribution/checksums](https://nodejs.org/dist/v24.22.3/SHASUMS256.txt).
-- [GitHub checkout](https://github.com/actions/checkout/tree/d23441a48e516b6c34aea4fa41551a30e30af803), [setup-node](https://github.com/actions/setup-node/tree/249970729cb0ef3589644e2896645e5dc5ba9c38): đã đọc README từ đúng SHA.
-- [ADR 0003](adr/0003-content-authoring.md), [test strategy](../05-agile/test-strategy.md), [delivery register](../05-agile/delivery-register.md).
+vercel.json của bộ thử chạy typecheck → guard Preview/host/role/DB → migration đã commit → server integration test → import map/build Next. Chỉ giữ fixture trong phạm vi lượt chạy, dọn đúng ID trong finally; không xóa/reset database. Workflow GitHub chỉ dùng quyền contents: read và kiểm source/plan/build prototype + clean install/typecheck CMS, không có DB secrets. Build verifier là thao tác có chủ đích trên dev, không dùng cho Production.
+
+Preview dùng source API files từ đúng thư mục spike với SHA Git gắn metadata; không đổi root/framework project-wide. Lần deploy từ Git ban đầu bị root vercel.json của prototype chi phối, đã chuyển sang đóng gói spike riêng. Không suy deployment READY thành browser/UAT PASS.
+
+## Điều kiện tiếp tục
+
+SSL và owner đã thiết lập; renderer dùng chung/public/private preview đã có kiểm HTTP. Tiếp theo: Sơn/browser thử định dạng/lưu/mở lại/preview, lỗi UI và clipboard → export/restore đúng phạm vi → đánh giá thao tác. PW-15 chưa Done, ADR 0003 vẫn Selected for PW-15; S01 chưa Active. Không cần hỏi lại stack/provider/CI đã chọn.
+
+Ngân sách production chưa chốt không chặn thử dev, nhưng vẫn phải giải trước thuê hoặc phát hành. Provider media và importer mới theo quyết định riêng; không thêm thư viện nhập/test runner ngoài stack đã duyệt.
+
+Nguồn: [Payload installation](https://payloadcms.com/docs/getting-started/installation), [Payload PostgreSQL](https://payloadcms.com/docs/database/postgres), [Node distribution](https://nodejs.org/dist/v24.22.3/SHASUMS256.txt), [Supabase kết nối/TLS](supabase-postgres.md), [ADR 0003](adr/0003-content-authoring.md), [test strategy](../05-agile/test-strategy.md).
+
+## Dependency audit còn mở
+
+Audit trước vá có 5 moderate/3 high. Bản override happy-dom 21.0.4 trong spike đã kiểm, hiện còn 5 moderate/0 high/0 critical. [Hồ sơ audit](pw-15-dependency-audit.md) và JSON đầy đủ giữ phạm vi/giới hạn; CI chặn high/critical. Moderate ở tooling còn cần rà trước Production.
+
+## Renderer và kiểm HTTP bổ sung
+
+Article.tsx dùng chung cho /bai-viet/[slug] và /xem-truoc/[id]. Public đọc projection published qua Local API overrideAccess=false; private xác thực cookie ở server, truyền user và draft=true, không cache public. Admin preview dẫn tới ID bài đã lưu. Types được Payload sinh từ collections; không dùng declaration giả để vượt strict typecheck.
+
+vercel.json chạy verify:preview → Next build → verify:http. Verifier HTTP mở Next production server chỉ trên loopback, dùng fixture/password ngẫu nhiên riêng, đi qua REST auth cookie/create/save/publish, kiểm trang public/private, escaping, no-store, phiên bản công khai cũ và chặn khách. Dọn đúng fixture và dừng process đã tạo trong finally. Đây là HTTP/SSR, chưa là trình duyệt hoặc UAT.
+
+## Tiếp tục sau khi Sơn tạo post
+
+Source 055a8e3 sửa giải mã tham số URL ở route bài viết; truy vấn quyền/published và dữ liệu đã lưu giữ nguyên. Tham số route thực tế còn percent-encoding, đã tái hiện 404 bằng fixture trên Next production server trước sửa. Regression kiểm decode đúng một lần với tiếng Việt/khoảng trắng/literal percent, ASCII, URL lỗi/không tồn tại; không tự slugify hoặc đổi URL trong DB.
+
+Source a7bcc72 mở rộng phép thử một bài: xuất cả trạng thái public/nháp vào tệp JSON, đọc lại/kiểm SHA-256, xóa đúng fixture và phục hồi bằng native Payload vào bản ghi mới với cùng slug. Đối chiếu các trường nội dung/status và quyền nháp sau phục hồi. ID/timestamp/lịch sử phiên bản gốc không thuộc kết quả này; chưa thay thế diễn tập PW-21. Verifier đối chiếu fingerprint các bài/versions có sẵn trước/sau và dọn fixture. Chi tiết lượt chạy ở delivery register.
+
+Proxy Next.js gốc, giới hạn /bai-viet/:path*, kiểm mã hóa URL trước khi Next phân giải dynamic route; URL malformed bị từ chối 400. Không chuyển toàn bộ auth/quyền sang Proxy hoặc thay rule Payload. Kiểm URI chỉ trong component không đủ vì lỗi có thể phát sinh trước trang; regression malformed vẫn được giữ trong verify:http.

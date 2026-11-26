@@ -14,7 +14,7 @@ Next.js/React/TypeScript cho web, Payload cho Admin/auth/access/draft/API, Lexic
 
 ## Vì sao chưa xác minh để tích hợp
 
-Sơn đã chọn stack và thay provider DB thử sang Supabase PostgreSQL ngày 24/11/2026; chưa có thử nghiệm tích hợp, bộ phiên bản/lockfile, đánh giá editor hoặc DB đã kết nối. Provider/budget production và media vẫn chưa chốt. Không dùng sự tồn tại của tài liệu công cụ làm bằng chứng vận hành của dự án.
+Sơn đã chọn stack và thay provider DB thử sang Supabase PostgreSQL ngày 24/11/2026. Đã có bộ phiên bản/lockfile, app connection và test server lưu/quyền/publish trên Preview; SSL đã xác minh, renderer/private preview đã được kiểm HTTP; còn đánh giá editor/browser/clipboard, lỗi lưu UI và phục hồi đầy đủ. Provider/budget production và media vẫn chưa chốt. Không dùng sự tồn tại của tài liệu công cụ làm bằng chứng vận hành của dự án.
 
 ## Phép thử để chốt
 
@@ -55,4 +55,17 @@ Sơn trả lời “chọn A”, sau đó chọn Neon Free và GitHub Actions qu
 
 ## Provider hiện hành — 24/11/2026
 
-Theo yêu cầu “thay neon bằng supabase”, Supabase PostgreSQL thay Neon; GitHub Actions và stack A không đổi. Project thử son-space-dev đã ACTIVE_HEALTHY và query được, chưa là tích hợp Payload. Chi tiết tại [Supabase PostgreSQL](../supabase-postgres.md). Lựa chọn Neon trong ghi chú ngày 23/11 ở trên là lịch sử đã được thay thế.
+Theo yêu cầu “thay neon bằng supabase”, Supabase PostgreSQL thay Neon; GitHub Actions và stack A không đổi. Project thử son-space-dev đã ACTIVE_HEALTHY; Payload đã kết nối và kiểm chứng một phần trên Preview, chưa là R1 hoặc PW-15 Done. Chi tiết tại [Supabase PostgreSQL](../supabase-postgres.md). Lựa chọn Neon trong ghi chú ngày 23/11 ở trên là lịch sử đã được thay thế.
+
+
+## Kết quả tích hợp bước đầu — 24/11/2026
+
+[E-PW15-DB-01](../../05-agile/delivery-register.md) ghi CI/build/server/HTTP và giới hạn. Giữ Selected for PW-15: chưa chấp nhận toàn bộ nền khi chưa có browser/UAT, renderer, lỗi UI và phục hồi phù hợp. Importer/media không được nhận hoàn tất từ test JSON body cùng DB.
+
+## Kết quả tiếp theo — 24/11/2026
+
+Đã kiểm TLS cả hai chặng, xử lý high bằng bản vá dependency đã có, dựng renderer chung/trang đọc/private preview và bootstrap owner thật. Các kiểm server/HTTP/DOM không thay browser/editor UAT. Giữ Selected for PW-15, không tự chuyển Accepted hoặc kích hoạt Sprint. Bằng chứng chi tiết ở delivery register.
+
+## Bằng chứng bổ sung sau post thật
+
+Lượt tự động tiếp tục kiểm DB sau khi Sơn tạo post, tái hiện/sửa lookup URL ở route Next và kiểm one-article disk export/restore bằng native Payload trong DB dev hiện có. Phục hồi giữ trạng thái public/nháp và quyền, không giữ toàn bộ ID/timestamp/lịch sử gốc và không thay PW-21. Source, Preview, CI và fingerprint trước/sau ở delivery register. Chưa có browser/clipboard/mobile/lỗi UI hoặc đánh giá editor đầy đủ nên giữ Selected for PW-15; không tự nhận người dùng đã nghiệm thu hoặc S01 Active.

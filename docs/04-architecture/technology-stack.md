@@ -1,6 +1,6 @@
 # Công nghệ theo từng phần và cách chọn
 
-Cập nhật 23/11/2026. **Trạng thái: Sơn đã chọn Next.js/Payload/PostgreSQL để triển khai PW-15, Supabase PostgreSQL cho DB thử và GitHub Actions cho CI; chưa có CMS/DB tích hợp hoặc lockfile.** Stack hiện tại vẫn là HTML/CSS/JavaScript + Node server tĩnh.
+Cập nhật 25/11/2026. **Hiện trạng: Next.js/React/Payload/PostgreSQL đã tích hợp ở root, có lockfile và Preview kết nối Supabase son-space-dev; GitHub Actions kiểm source/plan/types/audit.** Prototype HTML/CSS/JavaScript được giữ tại prototype. Đợt triển khai dừng khi sang bước 6; browser/UAT và vận hành Production chưa được nhận đạt. [Bằng chứng](../05-agile/delivery-register.md) phân biệt kết quả thực tế với các phương án lịch sử bên dưới.
 
 ## Tiêu chí lựa chọn
 
@@ -35,13 +35,13 @@ Chưa thực hiện benchmark hoặc spike so sánh, vì vậy không chấm đi
 | Log/vận hành | Log runtime và lỗi ứng dụng có ngữ cảnh | Phát hiện lỗi biên tập/đọc, điều tra theo phiên bản | Không ghi secret hoặc toàn body nháp |
 | Email | Chưa chọn | Chỉ khi kênh liên hệ hoặc khôi phục tài khoản cần | D-05/D-23, không tự tích hợp provider |
 
-PostgreSQL được khuyến nghị để không phải thiết kế chuyển SQLite local sang Postgres production ngay sau spike. Đây chưa phải yêu cầu database do Sơn áp đặt. Không lưu bài hoặc file quan trọng vào filesystem tạm của runtime Vercel.
+PostgreSQL đã được Sơn chọn cùng stack A; Supabase là DB dev đã tích hợp. Không lưu bài hoặc file quan trọng vào filesystem tạm của runtime Vercel. Bảng phương án trên giữ lý do và điều kiện ban đầu, không mở lại lựa chọn đã có quyết định.
 
 ## Phiên bản và phụ thuộc
 
 Không dùng một chữ “latest” làm đặc tả tái tạo môi trường. PW-15 phải ghi phiên bản Node/Next/React/Payload/adapter/editor hỗ trợ lẫn nhau, cài cùng dòng tương thích và commit lockfile. Những package @payloadcms đi cùng phiên bản tương thích theo hướng dẫn của nhà cung cấp.
 
-Môi trường audit đang có Node 24.22.3; con số đó không tự thành runtime production. Kiểm runtime hỗ trợ ở hosting, build sạch và kiểm lỗ hổng liên quan trước chốt. Nếu thử không chạy được, ghi Blocked/Fail và nguyên nhân, không tự chọn phiên bản từ trí nhớ.
+Runtime Preview dùng Node 24.22.3 (24.x), Next 16.4.6, React/React DOM 19.3.1 và Payload/adapter/editor 3.94.1, TypeScript 5.9.3; giữ bộ phiên bản PW-15 trong package/lockfile root. Build sạch và audit high/critical chạy trên CI/Vercel. Preview chưa đủ điều kiện Production; 5 moderate và các cổng release còn được ghi riêng.
 
 ## Tài liệu kỹ thuật chính thức đã đối chiếu
 

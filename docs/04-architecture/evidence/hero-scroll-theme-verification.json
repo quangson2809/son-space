@@ -1,0 +1,164 @@
+{
+  "runtime": "6e97091708d633911157d461f6b4ddede6f5ab34",
+  "basedOn": "070faf518958aeaca8465cf4187eb0a4c5acf22b",
+  "branch": "feature/pw15-payload-spike",
+  "deployment": {
+    "id": "dpl_2dY8CKRhFoQTcq9AENbfJHTBbzVg",
+    "url": "son-personal-cka1ji3tv-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null,
+    "githubCommitSha": "6e97091708d633911157d461f6b4ddede6f5ab34"
+  },
+  "ci": [
+    {
+      "id": 45750365244,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/quangson2809/son-space/actions/runs/45750365244"
+    }
+  ],
+  "http": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "personalMedia": true,
+    "localFonts": true,
+    "motionControlsRemoved": true,
+    "introReadinessGate": true,
+    "fullBleedHeroStructure": true,
+    "heroScrollLayers": true,
+    "themeIcon": true,
+    "approvedHeroSummary": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "sourceAndDocs": "PASS",
+    "plan": "PASS",
+    "actualComponentStaticExport": "PASS",
+    "introLifecycle": "PASS — 10 scenarios",
+    "scrollControllers": {
+      "result": "PASS",
+      "scope": "Actual source controllers in isolated event/geometry mocks, not browser rendering or measured hardware FPS",
+      "groups": [
+        "damped wheel/idle",
+        "reversal",
+        "60/120Hz elapsed time",
+        "native surfaces/modifiers",
+        "interruptions",
+        "external scroll",
+        "hero reverse on narrow path",
+        "cleanup"
+      ]
+    },
+    "ssr": {
+      "result": "PASS",
+      "scope": "Labelled theme icon, no old select, exact approved CMS summary, independent hero layers; no geometry/feel assertion"
+    }
+  },
+  "choices": {
+    "themeCycle": [
+      "system",
+      "light",
+      "dark"
+    ],
+    "wheelMultiplier": 0.8,
+    "settleDurationParameter": 520,
+    "heroImageDrift": 0.32,
+    "heroCopyDrift": 0.16,
+    "heroImageScale": 0.04,
+    "heroImageFade": 0.65,
+    "nameShift": 120,
+    "fadeStart": 0.15,
+    "source": "motion.ts/site-presentation.ts"
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "reason": "Existing CUA URL security-policy restriction recorded in E-FULL-HERO-15. No retry via alternate browser/server or protection change in this revision.",
+    "notVerified": [
+      "actual wheel/trackpad feel vs Dennis",
+      "real theme cycle/focus and OS modes",
+      "real keyboard/touch/nested scroll interactions",
+      "browser geometry/crop/contrast and rendering performance"
+    ]
+  },
+  "limits": [
+    "Controller unit/SSR checks do not replace browser/UAT",
+    "Touch and reduced-motion use native scroll; mobile hero scrub remains unless reduced-motion",
+    "No new dependency, provider, schema, CMS writes, protection or Production changes"
+  ]
+}

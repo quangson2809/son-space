@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử theo rủi ro
 
-Baseline 3.0. Đây là **kế hoạch test**, không phải kết quả đã chạy. Nguồn hiện hành mới có npm run check cho prototype và npm run check:plan cho hồ sơ.
+Baseline 3.0. Các kịch bản bên dưới là **test intent**, không tự là kết quả đã chạy. Runtime Next/Payload đã tích hợp ở root; CI có clean install/source/plan/typecheck/audit và kiểm/build prototype được giữ riêng. Kiểm server/DB và Next production HTTP/SSR chạy trên Vercel Preview. Kết quả theo source/deployment và giới hạn browser/UAT/restore nằm tại [delivery register](delivery-register.md).
 
 ## Mức và môi trường
 
@@ -27,6 +27,7 @@ Không chạy full suite một cách máy móc. Mở rộng khi đổi schema/au
 | T-13 | Kiểm thông tin public/credit/link, cấu hình môi trường, recovery, owner vận hành và quyết định index | Release review; PW-06 |
 | T-14 | Dán mẫu từ các nguồn đã chọn, đối chiếu cấu trúc/định dạng thuộc scope; sửa/lưu/mở lại/preview; xử lý markup nguy hiểm và phần không hỗ trợ | Logic + editor/browser + persistence khi tích hợp; PW-37 |
 | T-15 | .docx hợp lệ/sai/hỏng; đối chiếu baseline ADR 0004, làm sạch HTML, cảnh báo bảng/ảnh phức tạp; lưu nháp mới/mở lại/preview; dọn file tạm, không ghi đè/public | Converter + integration + browser; PW-38 |
+| T-17 | Nhiều không gian lưu/mở lại, giao search/filter/count/pagination, public revision, URL/context/canonical, quyền và bảo toàn dữ liệu | Native CMS integration + HTTP + browser; PW-40 |
 | T-16 | Notion page ID có/không quyền; pagination/block con, 429/Retry-After, credential lỗi, block không hỗ trợ, ảnh URL tạm; rà soát/lưu nháp mới/mở lại/preview, nhập lại giữ bản public | Notion connector + integration + browser; PW-39; live API cần quyền thật |
 
 Oracle cụ thể chốt khi stack/schema được chọn: trường public bắt buộc, shape lỗi của CMS, cách phục hồi chưa lưu và media policy. Không bịa một endpoint đang chạy để điền test.
@@ -58,3 +59,31 @@ Không dùng test giả mô phỏng đúng một hàm rồi coi đã chứng min
 Ghi commit, môi trường, dữ liệu, thao tác/lệnh, expected/actual và PASS/FAIL/BLOCKED/NOT_RUN. Liên kết log/ảnh/URL khi có. Lỗi có bước tái hiện và tác động; không xóa test chỉ để xanh.
 
 Sơn xác nhận thao tác và nội dung; nếu chưa thử thì ghi chưa UAT. Không lấy một lần test định tính làm tỷ lệ chuyển đổi thị trường. Kết quả nằm trong delivery register; traceability chỉ chỉ ra **cần test gì**.
+
+## Phạm vi kiểm tự động bổ sung trong PW-15
+
+Hồi quy URL bài gồm tiếng Việt/khoảng trắng/literal percent, ASCII, không tồn tại và mã hóa lỗi; không đổi slug hoặc tiêu chí publish để vượt test. HTTP bổ sung slug trùng/thiếu title và phiên không hợp lệ không lưu được, không nhận các kiểm này là lỗi UI/hết phiên đã được thử trong browser.
+
+T-10 hiện chỉ có phép thử một bài fixture: tệp JSON/checksum, xóa rồi phục hồi public + draft qua Payload trong cùng DB, kiểm quyền và fingerprint dữ liệu có sẵn. Chưa là diễn tập toàn DB/versions/media sang kho khác; giữ nguyên test intent PW-21. Không đổi tiêu chí browser/mobile/clipboard/UAT vì workspace unavailable.
+
+## Phạm vi kiểm bổ sung V1, chưa thay nghiệm thu
+
+scripts/v1-integration.ts kiểm nháp chưa đủ trường không publish, tìm không dấu chỉ bản công khai, slug và ngày do server giữ, republish/phân trang; dự án/bằng chứng; global hồ sơ/kênh công khai, nháp và versions. scripts/http-smoke.ts kiểm thêm route/list/search/404, search index/context giả, project preview/publish và global trên REST/SSR.
+
+Global không được giả định trả ID như collection: fixture dùng nhãn UUID riêng, chỉ ghi khi bảng ban đầu rỗng; finally dọn đúng nhãn và xác nhận global/versions về rỗng. Nếu đã có hồ sơ owner thì không sửa hồ sơ thật để thử. Lần bỏ qua global không được ghi là đã kiểm global. Lỗi fixture cũ và job sửa có guard được ghi tại E-V1-IMPLEMENT-05.
+
+Loading chỉ bao phần danh sách có thể streaming; route chi tiết/preview phải xác định quyền/tồn tại trước trả status. Giữ hồi quy nháp/URL không tồn tại phải 404. Browser/editor/mobile/clipboard NOT_RUN theo chỉ dẫn tạm hoãn; T-14/15/16 chưa được nhận PASS từ phép thử rich text fixture.
+
+## Metadata chia sẻ và quan sát SSR — bước 6
+
+Dùng User-Agent facebookexternalhit/1.1 để kiểm HTML-limited share bot: head phải có title/description/OpenGraph theo bản published; canonical giữ đúng slug Unicode/khoảng trắng/%2F và %. Khi lưu nháp sửa, metadata cho bot vẫn là public cũ. Giữ kiểm Node HTTP thường, URL 404 và preview riêng; không hạ tiêu chí vì metadata có thể streaming trên client thường.
+
+scripts/http-smoke.ts còn ghi thời gian chờ hoàn tất HTML và kích thước HTML cho một warm loopback GET mỗi route public trên Vercel build machine. Đây là baseline trên fixture, không phải Core Web Vitals, người dùng thật hoặc ngưỡng nghiệm thu. Không suy kết nối CDP Browser.getVersion thành renderer/navigation/mobile/editor đã đạt.
+
+## Form vào CMS —26/11
+
+Trong FR-10/UC-07, bổ sung kiểm required/maxlength/email/topic/honeypot và replay, native create/read-back, guest read/create/update/delete bị chặn, owner xem/đánh dấu xử lý, rate window và cleanup fixture. Job Preview riêng kiểm migration additive/RLS/content fingerprint. Web HTTP mặc định chỉ GET để kiểm SSR và guest inbox bị chặn; không gửi fixture trong deploy thường lệ. Browser submit/error/input preservation/focus/mobile/menu reversal là T-06/T-09, không nhận unit/Local API thay UI.
+
+## Không gian nội dung —26/11
+
+T-17 dùng job Preview riêng để kiểm native migration/RLS, quan hệ nhiều không gian lưu/mở lại, giao của từ khóa và không gian, phân trang/count đúng, thay phân loại trong nháp giữ public cũ đến publish, dự án dùng cùng quy tắc, giới thiệu riêng và quyền guest. Fixture có UUID và finally dọn đúng ID; fingerprint original content/versions/owner/inbox trước/sau. Web build thường lệ chỉ đọc: SSR các trang không gian, lọc, URL context/canonical, invalid query và guest preview/version. Browser/mobile/phím/UAT và cảm giác motion cần bằng chứng riêng, không nhận Local API/HTTP thay UI.

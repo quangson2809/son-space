@@ -1,6 +1,6 @@
 # Thiết kế dữ liệu và hợp đồng giao tiếp dự kiến
 
-**Đề xuất để kiểm chứng, chưa có schema/API tương ứng trong source.** Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận. Nếu PW-15 chọn công cụ khác, giữ hợp đồng hành vi và thay chi tiết adapter.
+**Users/Posts/Projects/SiteProfile đã có schema/API ở src root; hợp đồng triển khai V1 được ghi cuối tài liệu.** Các mục media/import và những phần đích khác vẫn là đề xuất. Bằng chứng và phần còn mở ở [delivery register](../05-agile/delivery-register.md); không coi toàn bộ hợp đồng bên dưới đã triển khai. Mô hình xuất phát từ [FR/use case](../01-product/requirements.md), không phải dữ kiện nghiệp vụ mới đã được Sơn xác nhận.
 
 ## Mô hình logic
 
@@ -50,7 +50,7 @@ Nếu chọn Payload, ưu tiên Admin UI và API chuẩn; server website đọc 
 | Search | Truy vấn/projection nội dung công khai | Không chứa nháp/field admin; tìm tiếng Việt được thử trên dữ liệu đại diện |
 | Login/logout/current user | API auth chuẩn của CMS | Cookie/session bảo vệ phù hợp; không tự lưu credential trong client |
 | Bootstrap owner | Quy trình local/private trước mở quản trị ra Internet | Tạo chủ ban đầu, đóng khả năng tạo quản trị công khai và thử trực tiếp |
-| Projects/profile | Collection/global sau S01 | Quyền ghi như chủ nội dung, projection public có chọn trường |
+| Projects/profile | Collection projects / global site-profile chuẩn Payload, đã tích hợp | Quyền ghi như chủ nội dung, projection public có chọn trường |
 
 Với Payload, Local API phải xem rõ overrideAccess, user context, draft option và select/populate. Mặc định bỏ qua quyền phía server không được đi theo một đường nhận ID/slug từ người ngoài. Test cả REST và server-render, không chỉ ẩn Admin UI.
 
@@ -100,3 +100,39 @@ Collections/globals là nguồn schema ứng dụng; migration được sinh, đ
 Khi chuyển prototype: chỉ đưa bài mẫu vào fixture/test có nhãn; nội dung thật cần duyệt. Search được tạo từ projection public khi dữ liệu thay đổi, không giữ JSON sửa tay làm nguồn chuẩn. Export cần bảo toàn body structure, phiên bản cần giữ, file và quan hệ.
 
 Quy tắc xóa/ẩn, đổi slug và giữ version là D-22; chưa làm chức năng phá hủy dữ liệu trước quyết định. [Runbook](deployment-and-operations.md) quy định migration, rollback code và restore riêng biệt.
+
+## Ánh xạ đã triển khai trong PW-15
+
+/bai-viet/[slug] đọc chỉ published qua projection title/excerpt/body; /xem-truoc/[id] xác thực cookie Payload ở server trước đọc draft bằng user context và overrideAccess=false. Hai đường dùng Article/RichText chung, dynamic/no public cache; tài khoản không đi trong props của renderer. Admin preview dùng ID bài đã lưu. REST gốc Payload được kiểm trực tiếp bằng cookie; type dữ liệu sinh từ collections/globals ở src/payload-types.ts. Phần bổ sung V1 bên dưới mô tả hiện trạng tiếp theo; media/import còn là thiết kế.
+
+## Hợp đồng triển khai V1 — trước bước 6
+
+Theo chỉ dẫn triển khai các bước 1–5 ngày 25/11/2026, runtime được đưa về root. Bài viết và dự án dùng draft/publish chuẩn của Payload; slug được giữ sau publish. publishedAt và publicUpdatedAt do hook server quản lý, không nhận mốc do client tự đặt. Dữ liệu cũ được backfill từ phiên bản published có thật, không suy ngày publish từ updatedAt nháp.
+
+searchText là trường dẫn xuất chỉ ở server, không trả trong projection public. Chuẩn hóa dấu và đ/Đ; query tối đa 200 ký tự, page 1–1000, mỗi trang 12 kết quả để giới hạn tài nguyên đầu vào/đầu ra. Các giá trị này là lựa chọn kỹ thuật của lát hiện tại, không phải quota nghiệp vụ. Dùng query contains native, chưa thêm extension/engine tìm kiếm; danh sách/tìm kiếm chỉ xét bản published. Không tải toàn bộ body vào chỉ mục client.
+
+Projects có title/slug/summary/projectState/contribution/body/evidence và mốc publish. projectState là văn bản do chủ nội dung nhập, chưa tạo enum trạng thái nghiệp vụ mới. SiteProfile là một global có name/headline/introduction/body/interests/approvedLinks/selectedProjects; access update/readVersions chỉ owner. afterRead trả projection public khi trạng thái published, trả đối tượng rỗng cho draft từ khách trên cả Local API/REST. Trang chưa có dữ liệu được publish có empty state thật; không lấy dữ kiện mẫu hoặc email đăng nhập để điền.
+
+Migration 20261124_173558_v1_content do Payload sinh, thêm bảng/column/index/FK theo schema và guard RLS/revoke cho 12 bảng mới. Không xóa trường/nội dung cũ; chuẩn hóa dữ liệu tìm kiếm và mốc publish trong cùng native migration. Không thực hiện down/reset trên DB dev chứa bài thật.
+
+Payload chặn query trên field không có read access. Hàm tìm kiếm public dùng context Local API riêng v1PublicSearch để query searchText nhưng vẫn overrideAccess=false, draft=false và select projection public. Context này chỉ do server đặt, không lấy từ query/body REST; field không được trả qua API public. Kiểm hồi quy gồm giả mạo context bằng query REST phải bị từ chối, cùng các kiểm không lộ working copy.
+
+## Metadata và canonical trong bước 6
+
+publicMetadata tạo title/description/OpenGraph/Twitter từ trường public. Bài dùng title/excerpt/mốc public, dự án dùng title/summary; không đọc draft hoặc account để tạo metadata. generateMetadata và page dùng reader published chung, theo đúng params của từng bề mặt trong Next 16.4.6: page giữ xử lý URL đã kiểm trước đó, metadata nhận slug đã được giải mã và không decode lần nữa.
+
+SITE_URL là origin server tùy chọn, chỉ đặt sau khi chọn domain; không nhận credentials/query/path. Production yêu cầu HTTPS nếu cấu hình origin. Preview có thể dùng hostname VERCEL_URL; khi chưa có origin thì không tự tạo canonical localhost. Index vẫn bị chặn bởi robots/noindex hiện có, biến SITE_URL không bật index.
+
+Kiểm SSR cho bot facebookexternalhit xác nhận title/description trong head, canonical giữ slug Unicode/khoảng trắng/literal percent và public revision khi sửa nháp. Đây là test bot trong production server loopback, không phải trình duyệt thực hoặc crawler Internet đã truy cập deployment được bảo vệ.
+
+## ContactMessages — lựa chọn26/11
+
+Sơn đã chọn nhận form vào CMS. Collection contact-messages lưu name/email/organization/topic/message, handled, submissionID unique và timestamps. Next server action kiểm FormData rồi gọi native Local API với context nội bộ cho phép create; REST guest không được ghi hoặc đọc hộp thư. Owner đọc/cập nhật/xóa qua native Admin; field/topic/độ dài ở config/contact.ts. Thông báo client không trả record/ID hoặc lỗi SQL. RLS/revoke giữ mô hình app role truy cập server. [Thiết kế](../02-research/contact-inbox-layout-20261126.md) ghi replay, giới hạn cửa sổ email và job migration/fixture riêng; build web mặc định tiếp tục chỉ đọc.
+
+## Hợp đồng không gian nội dung —26/11
+
+Spaces là collection native có title/slug/introduction/body và versions/drafts. Ba slug cố định do config/spaces.ts quản lý; owner sửa nội dung, không thêm/xóa hoặc đổi slug qua Admin/API chuẩn. Posts/Projects thêm spaces: relationship hasMany đến spaces, không bắt buộc để giữ nội dung cũ/chung. Public API và Local reader áp overrideAccess=false/draft=false; reader chọn projection cần thiết. Quan hệ trên native versions giữ snapshot phân loại.
+
+/khong-gian/:slug có metadata riêng, /bai-viet và /du-an nhận query khong-gian; mã sai/lặp/chưa public trả404. Kết hợp điều kiện space ID với search/selected IDs tại DB trước paginate/count. Chi tiết nhận context nếu nội dung thuộc không gian ấy, backlink giữ context; canonical vẫn URL chi tiết cũ không query. /xem-truoc/khong-gian/:id xác thực phiên trước đọc draft.
+
+Native migration20261126_061532_content_spaces thêm6 bảng và cột nullable locked relation; RLS/revoke giữ app-owner model. Khởi tạo ba giới thiệu tối thiểu một lần. Backfill chỉ quan hệ FIDO22 → phần mềm; bài9 sau đọc nội dung AI/kỹ năng/tự học → phần mềm và con người; đồng bộ quan hệ các phiên bản, không đổi trường cũ hoặc publish working copy. Bài/dự án khác chưa phân loại không bị mặc định. Job thử được gọi riêng, web build không migrate/seed/fixture; không thêm API wrapper hoặc provider.

@@ -1,0 +1,279 @@
+{
+  "date": "2026-11-26",
+  "scope": "Preview content spaces, native CMS and read-only Next HTTP; not browser/UAT or Production",
+  "source": {
+    "repository": "quangson2809/son-space",
+    "branch": "feature/pw15-payload-spike",
+    "runtime": "2dbc47a00481aeedd4f4168273ba159ac4710d82"
+  },
+  "web": {
+    "id": "dpl_p5RtmEBSVYxfqa5izjr4KB8v1vfm",
+    "url": "https://son-personal-rnsmlwgk4-quangson2809s-projects.vercel.app",
+    "readyState": "READY",
+    "target": null
+  },
+  "ci": {
+    "id": 45769694066,
+    "url": "https://github.com/quangson2809/son-space/actions/runs/45769694066",
+    "status": "completed",
+    "conclusion": "success",
+    "sha": "2dbc47a00481aeedd4f4168273ba159ac4710d82"
+  },
+  "nativeJob": {
+    "source": "6fba8256f83266878b3888f4e73ad1bfe4bf53d6",
+    "id": "dpl_3JmHGb635vqTz9TcCEXBgEyTMApF",
+    "url": "https://son-personal-ciz7zxvpi-quangson2809s-projects.vercel.app",
+    "readyState": "READY",
+    "target": null,
+    "receipt": {
+      "result": "PASS",
+      "scope": "Approved Preview migration and native CMS integration; not browser/UAT or Production",
+      "migration": "20261126_061532_content_spaces",
+      "checks": [
+        "native additive migration, initial spaces and relation backfill",
+        "six new tables have RLS and no direct client grants",
+        "multi-space persistence, intersection search, isolated counts and pagination, draft denied",
+        "draft reassignment keeps public revision until publish; removal keeps global content and slug",
+        "projects use the same native relation and published snapshot rules",
+        "space intro save/read/public snapshot and guest permissions; trial transaction rolled back"
+      ],
+      "cleaned": 4,
+      "originalContentUnchanged": true
+    }
+  },
+  "http": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/khong-gian",
+        "status": 200
+      },
+      {
+        "path": "/khong-gian/phat-trien-phan-mem",
+        "status": 200
+      },
+      {
+        "path": "/khong-gian/quan-tri-rui-ro-tai-chinh",
+        "status": 200
+      },
+      {
+        "path": "/khong-gian/phat-trien-con-nguoi",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "personalMedia": true,
+    "localFonts": true,
+    "motionControlsRemoved": true,
+    "introReadinessGate": true,
+    "homeWaveRemoved": true,
+    "aboutHelpHeading": true,
+    "fullBleedHeroStructure": true,
+    "heroScrollLayers": true,
+    "themeIcon": true,
+    "approvedHeroSummary": true,
+    "contentSpaces": {
+      "published": 3,
+      "serverFilters": true,
+      "contextAndCanonical": true,
+      "privatePreview": true
+    },
+    "contactFormSSR": true,
+    "inboxGuestReadDenied": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "localChecks": {
+    "typecheck": "PASS",
+    "check": "PASS",
+    "checkPlan": "PASS",
+    "checkMotion": "PASS",
+    "schemaSnapshot": "PASS",
+    "httpScriptSyntax": "PASS",
+    "diffWhitespace": "PASS"
+  },
+  "database": {
+    "postIDs": [
+      9
+    ],
+    "projectIDs": [
+      22
+    ],
+    "post9Spaces": [
+      "phat-trien-phan-mem",
+      "phat-trien-con-nguoi"
+    ],
+    "fixturePosts": 0,
+    "postVersions": 2,
+    "spaceVersions": 3,
+    "fixtureProjects": 0,
+    "project22Spaces": [
+      "phat-trien-phan-mem"
+    ]
+  },
+  "security": {
+    "RLS": 29,
+    "spaces": [
+      {
+        "id": 1,
+        "slug": "phat-trien-phan-mem",
+        "status": "published"
+      },
+      {
+        "id": 2,
+        "slug": "quan-tri-rui-ro-tai-chinh",
+        "status": "published"
+      },
+      {
+        "id": 3,
+        "slug": "phat-trien-con-nguoi",
+        "status": "published"
+      }
+    ],
+    "migration": "20261126_061532_content_spaces",
+    "newRelations": [
+      {
+        "rls": true,
+        "owner": "son_space_payload",
+        "table": "_posts_v_rels",
+        "anonRead": false,
+        "authenticatedRead": false
+      },
+      {
+        "rls": true,
+        "owner": "son_space_payload",
+        "table": "_projects_v_rels",
+        "anonRead": false,
+        "authenticatedRead": false
+      },
+      {
+        "rls": true,
+        "owner": "son_space_payload",
+        "table": "_spaces_v",
+        "anonRead": false,
+        "authenticatedRead": false
+      },
+      {
+        "rls": true,
+        "owner": "son_space_payload",
+        "table": "posts_rels",
+        "anonRead": false,
+        "authenticatedRead": false
+      },
+      {
+        "rls": true,
+        "owner": "son_space_payload",
+        "table": "projects_rels",
+        "anonRead": false,
+        "authenticatedRead": false
+      },
+      {
+        "rls": true,
+        "owner": "son_space_payload",
+        "table": "spaces",
+        "anonRead": false,
+        "authenticatedRead": false
+      }
+    ],
+    "advisor": "Only INFO RLS enabled/no policy on 29 app tables; backend app-owner model, anon/authenticated revoked. No new direct client grants.",
+    "remediationReference": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+  },
+  "failedAttempts": [
+    {
+      "job": "60e640c31bf35ca7195b66cef5e03904049ae85a",
+      "deployment": "dpl_HD32BHt7VACYi5SEms7nCjhFLYWg",
+      "url": "https://son-personal-6o2ikjj5a-quangson2809s-projects.vercel.app",
+      "reason": "Native relationship accepted an unknown ID until database FK rejection; regression expected CMS validation. Fixed with native filterOptions. Fixtures removed; original IDs/versions preserved."
+    },
+    {
+      "job": "5c3fea7019ba4e40948b92e34f1307ced3befcc6",
+      "deployment": "dpl_7YD1D1ifr1uWdrhsAfDksQ14Gej8",
+      "url": "https://son-personal-8er86zghw-quangson2809s-projects.vercel.app",
+      "reason": "Guest draft access correctly returned 404; harness incorrectly expected a public result for draft:true. Fixed to require denial and verify draft:false separately; no access rule relaxed."
+    }
+  ],
+  "limits": {
+    "browser": "NOT_RUN/BLOCKED by existing URL security policy; no workaround attempted",
+    "adminUIAndMobileKeyboard": "NOT_RUN",
+    "uat": "NOT_RUN",
+    "fullBackupRestoreAndRecovery": "NOT_RUN",
+    "production": "NOT_DEPLOYED"
+  },
+  "release": {
+    "step": 1,
+    "contentV1": "Awaiting Son review",
+    "approvalD07": "Not granted"
+  }
+}

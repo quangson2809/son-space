@@ -8,8 +8,8 @@
 |---|---|---|---|---|
 | D-06 | Cơ chế editor/CMS/lưu/preview/publish | Sơn đã chọn A/Supabase PostgreSQL/GitHub Actions; kiểm chứng PW-15 và thao tác editor còn mở | Trước tích hợp nền PW-16 | Audit, thiết kế, so sánh và spike cô lập |
 | D-02 | Capacity, nhịp và ngày Sprint thực tế | Sơn/người làm ở Planning; hai tuần chỉ là đề xuất | Trước Active | Chuẩn bị tài liệu và task độc lập |
-| D-04 | Nội dung cá nhân/dự án được công khai | Sơn; vai trò, nguồn/credit và quyền sử dụng | Trước công khai dữ liệu thật | Template/fixture có nhãn |
-| D-05 | Kênh kết nối, có cần form máy chủ | Sơn chọn kênh, người phát triển thử kết quả | Trước PW-05/12 | Các luồng bài và hồ sơ mẫu |
+| D-04 | Nội dung cá nhân/dự án được công khai | Sơn; vai trò, nguồn/credit và quyền sử dụng | Hồ sơ/FIDO/ảnh đã được xác nhận; ảnh đã tích hợp ở candidate26/11, còn review nội dung V1 cuối cùng | [Phạm vi đã duyệt](../01-product/confirmed-profile.md) |
+| D-05 | Kênh kết nối, có cần form máy chủ | Sơn chọn kênh, người phát triển thử kết quả | Facebook đã cung cấp; LinkedIn tạm trống; ngày26/11 Sơn chọn form lưu vào hộp thư CMS | Form lưu thật, hộp thư owner-only; không tự gửi email hoặc dựng success giả |
 | D-08 | Chi phí tối đa, provider, tài nguyên và cách backup | Sơn dựa trên báo giá/giới hạn có ngày | Trước tạo dịch vụ phát sinh phí và production | Kiến trúc, local/test và mô hình chi phí |
 | D-19 | Link hoặc nhúng video, nguồn và quyền nội dung | Sơn xác nhận nguồn; người phát triển đánh giá fallback/privacy | Trước PW-31 | Bài chữ và vùng video mô tả |
 | D-21 | Provider/kho media, export và cấu hình quyền vận hành; thiết kế media nháp riêng tư đã chọn ở ADR 0004 | Sơn/người vận hành chọn tài nguyên/chi phí; người phát triển thử cấu hình | Trước upload media thực | Converter văn bản/bảng/code và fixture không tải media thật |
@@ -57,3 +57,11 @@ Sơn chọn A và GitHub Actions ngày 23/11; provider thử hiện hành là Su
 ## D-33 — Provider hiện hành là Supabase
 
 24/11/2026: Supabase PostgreSQL thay lựa chọn Neon trước đó. Project thử đã có; không cần cài Neon. Còn cấu hình app connection, thử quyền/persistence và backup theo [Supabase PostgreSQL](../04-architecture/supabase-postgres.md). Production/media/chi phí trả phí chưa được chốt.
+
+## Cập nhật khi bắt đầu bước 6 — 25/11/2026
+
+Sơn đã giao tiếp tục chuẩn bị sau mốc dừng bước 1–5. Stack/DB dev/CI đã tích hợp và có bằng chứng tại E-V1-IMPLEMENT-05; những dòng lịch sử còn ghi “cần cấu hình app connection” không mở lại lựa chọn đã hoàn tất. Quyết định Production chưa tự được suy ra từ kết nối dev.
+
+D-04/D-05 đã có nội dung/kênh được phép theo [hồ sơ 25/11](../01-product/confirmed-profile.md), ảnh đã tích hợp, còn review candidate V1; D-08/D-23 cần môi trường dữ liệu, phục hồi và vận hành; D-07 chỉ được chốt sau cổng candidate. SITE_URL là biến server cho canonical, Preview dùng hostname tự cấp, chưa chọn domain Production. [Readiness](v1-launch-readiness.md) ghi cấu hình thực tế và phương án chuyển để review.
+
+Tạo share link xem deployment bị automatic approval review từ chối vì có thể chia sẻ nội dung được bảo vệ. Chưa có link mới/quyền mới; không coi việc giao chuẩn bị bước 6 là chấp thuận riêng cho thao tác chia sẻ này. Tiếp tục phần độc lập và xin quyền cụ thể nếu cần thực hiện lại.

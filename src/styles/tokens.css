@@ -1,0 +1,101 @@
+/* Màu tập trung tại đây; component chỉ dùng token theo vai trò. */
+:root {
+  color-scheme: light dark;
+  --white: #ffffff;
+  --light-paper: #f7f8fa;
+  --light-ink: #242832;
+  --light-muted: #606876;
+  --light-line: #d7dce4;
+  --light-control-line: #818a98;
+  --light-surface: #e9edf3;
+  --light-software: #886300;
+  --light-software-fill: #c59b28;
+  --light-finance: #00737c;
+  --light-people: #a94b2a;
+  /* Tetradic RYB: vàng–tím, cam đỏ–xanh ngọc; vàng là nhấn chính. */
+  --light-violet: #73509a;
+  --dark-paper: #171b22;
+  --dark-ink: #f0f2f6;
+  --dark-muted: #b0b8c6;
+  --dark-line: #39414e;
+  --dark-control-line: #7a8596;
+  --dark-surface: #252c37;
+  --dark-software: #d8b453;
+  --dark-finance: #72cec9;
+  --dark-people: #edac87;
+  --dark-violet: #bca0dc;
+
+  --paper: var(--light-paper);
+  --ink: var(--light-ink);
+  --muted: var(--light-muted);
+  --line: var(--light-line);
+  --control-line: var(--light-control-line);
+  --surface: var(--light-surface);
+  --accent-software: var(--light-software);
+  --accent-fill-software: var(--light-software-fill);
+  --accent-finance: var(--light-finance);
+  --accent-people: var(--light-people);
+  --accent-complement: var(--light-violet);
+  --accent: var(--accent-software);
+  --accent-fill: var(--accent-fill-software);
+  --on-accent: var(--dark-paper);
+  --on-space-accent: var(--white);
+
+  --contact-paper: #20252f;
+  --contact-paper-dark: #131820;
+  --contact-ink: #f7f8fa;
+  --contact-muted: #bcc3cf;
+  --contact-accent: #d8b453;
+  --contact-line: #697585;
+  --contact-surface: #2b323e;
+  --on-contact-accent: var(--contact-paper);
+  --hero-paper: var(--contact-paper);
+  --hero-ink: var(--white);
+  --overlay-rgb: 14 18 26;
+  --hero-control-line: rgb(255 255 255 / .55);
+
+  --serif: Georgia, 'Times New Roman', serif;
+  --display: 'Son Newsreader', Georgia, serif;
+  --sans: 'Son Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --site-width: 1240px;
+  --site-gutter: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --paper: var(--dark-paper);
+    --ink: var(--dark-ink);
+    --muted: var(--dark-muted);
+    --line: var(--dark-line);
+    --control-line: var(--dark-control-line);
+    --surface: var(--dark-surface);
+    --accent-software: var(--dark-software);
+    --accent-fill-software: var(--dark-software);
+    --accent-finance: var(--dark-finance);
+    --accent-people: var(--dark-people);
+    --accent-complement: var(--dark-violet);
+    --on-accent: var(--dark-paper);
+    --on-space-accent: var(--dark-paper);
+    --contact-paper: var(--contact-paper-dark);
+  }
+}
+:root[data-theme=dark] {
+    --paper: var(--dark-paper);
+    --ink: var(--dark-ink);
+    --muted: var(--dark-muted);
+    --line: var(--dark-line);
+    --control-line: var(--dark-control-line);
+    --surface: var(--dark-surface);
+    --accent-software: var(--dark-software);
+    --accent-fill-software: var(--dark-software);
+    --accent-finance: var(--dark-finance);
+    --accent-people: var(--dark-people);
+    --accent-complement: var(--dark-violet);
+    --on-accent: var(--dark-paper);
+    --on-space-accent: var(--dark-paper);
+    --contact-paper: var(--contact-paper-dark);
+  color-scheme: dark;
+}
+:root[data-theme=light] { color-scheme: light; }
+@media (max-width:1000px) { :root { --site-gutter:32px; } }
+@media (max-width:768px) { :root { --site-gutter:20px; } }

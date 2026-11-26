@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --no-audit --no-fund",
+  "buildCommand": "CONTACT_INBOX_PREVIEW_JOB=1 npm exec -- payload run scripts/contact-inbox-job.ts && npm run build && CONTACT_INBOX_PREVIEW_JOB=1 npm exec -- payload run scripts/contact-http-job.ts",
+  "outputDirectory": ".next/contact-inbox-receipt"
+}

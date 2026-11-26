@@ -1,0 +1,32 @@
+.studio-button{
+  --button-base:transparent;--button-border:var(--line);--button-text:var(--ink);
+  --button-fill:var(--ink);--button-active:var(--paper);
+  position:relative;display:inline-grid;place-items:center;isolation:isolate;flex:none;
+  min-height:60px;padding:18px 26px;border:0;border-radius:999px;text-decoration:none;
+  color:var(--button-text);transition:color var(--motion-fast) var(--motion-ease);font-size:.875rem;line-height:1.45;vertical-align:middle;user-select:none;
+}
+.studio-button[data-tone=solid]{--button-base:var(--ink);--button-border:var(--ink);--button-text:var(--paper);--button-fill:var(--accent-fill);--button-active:var(--on-accent)}
+.studio-button[data-tone=contact]{--button-base:var(--contact-accent);--button-border:var(--contact-accent);--button-text:var(--contact-paper);--button-fill:var(--contact-ink);--button-active:var(--contact-paper)}
+.studio-button[data-shape=circle]{width:148px;height:148px;min-height:0;padding:20px;border-radius:50%}
+.studio-button[data-shape=tab]{border-radius:6px 999px 999px 6px;padding-right:14px}
+.studio-button[data-shape=tab] .studio-button-arrow{width:36px;height:36px;padding:8px;border:1px solid currentColor;border-radius:50%}
+.studio-button-surface{position:absolute;inset:0;z-index:-1;overflow:hidden;border:1px solid var(--button-border);border-radius:inherit;background:var(--button-base);transition:transform var(--motion-fast) var(--motion-ease)}
+.studio-button-fill{position:absolute;inset:-80% -10%;background:var(--button-fill);border-radius:50%;transform:translateY(105%);transition:transform var(--motion-fill) var(--motion-ease)}
+.studio-button-content{display:flex;align-items:center;justify-content:center;gap:24px;pointer-events:none;transition:transform var(--motion-fast) var(--motion-ease),color var(--motion-fast)}
+.studio-button-arrow{flex:none;transition:transform var(--motion-fast) var(--motion-ease)}
+.studio-button[data-shape=circle] .studio-button-content{flex-direction:column;gap:14px;text-align:center}
+.studio-button:focus-visible{color:var(--button-active)}
+.studio-button:focus-visible .studio-button-fill{transform:translateY(0)!important;transition:none}
+.studio-button:focus-visible .studio-button-content{transition:none}
+.studio-button:active .studio-button-content{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  .studio-button:hover{color:var(--button-active)}
+  .studio-button:not([data-fill-managed]):hover .studio-button-fill{transform:translateY(0)}
+  .studio-button:hover .studio-button-arrow{transform:rotate(45deg)}
+}
+@media(max-width:768px){.studio-button{min-height:56px;padding:16px 22px}.studio-button[data-shape=circle]{width:124px;height:124px;padding:18px}.studio-button-content{gap:20px}}
+@media(prefers-reduced-motion:reduce){.studio-button-surface,.studio-button-content,.studio-button-arrow{transform:none!important}.studio-button-fill{transition:none}}
+
+.studio-button[data-fill-managed] .studio-button-fill{transition:none}
+.studio-button[data-pointer-managed] :is(.studio-button-surface,.studio-button-content){transition:color var(--motion-fast)}
+@media(prefers-reduced-motion:no-preference){.studio-button:focus-visible .studio-button-arrow{transform:rotate(45deg)}}

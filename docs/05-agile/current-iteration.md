@@ -1,40 +1,21 @@
-# Đợt chuẩn bị triển khai — 23/11/2026
+# Ưu tiên hiện hành — review giao diện và chuẩn bị V1, 26/11/2026
 
-Đầu vào: main b19491009e91a6074495291bec37a2404344ae40; đủ 86 tệp được đối chiếu SHA blob với GitHub. Sơn giao chủ động nghiên cứu, phát triển, thiết kế và deploy Vercel; công nghệ mới và nhu cầu cấp quyền phải được đưa ra để Sơn quyết định.
+Sơn muốn phân luồng phần mềm, quản trị rủi ro tài chính và phát triển con người; đã xác nhận một bài thuộc nhiều không gian và giao triển khai. REQ-09/FR-15, UC-11/UI-08, PW-40/T-17 giữ scope/truy vết. Trạng thái story chỉ ở [backlog](product-backlog.md), không tự kích hoạt Sprint.
 
-## Mục tiêu và giới hạn
+## Đầu ra có thể review
 
-Chuẩn bị nền giao hàng có thể review, bản preview đúng nguồn và hồ sơ chọn công nghệ để bắt đầu PW-15. Đây là task chuẩn bị được giao trực tiếp, chưa là Sprint S01 Active và chưa là R1 ra mắt. Không đặt giờ làm, velocity hoặc lịch của Sơn.
+Một website/CMS: Home có ba lối vào, mỗi không gian có URL/giới thiệu và hai danh sách riêng. Native Không gian cho owner sửa/lưu/preview/publish; Posts/Projects chọn nhiều Không gian. Truy vấn search/filter/pagination ở server, nháp không đổi public trước publish; chi tiết giữ context và một canonical. Nội dung chưa phân loại vẫn ở danh sách chung.
 
-Người thực hiện task chuẩn bị: Codex trong phiên hiện tại. Sơn quyết định công nghệ và cấp tài nguyên khi cần. Không coi quá trình này chạy tiếp ngầm khi phiên đã kết thúc.
+Native migration additive/job riêng đã kiểm quan hệ, phiên bản, quyền và fingerprint; fixture được dọn. FIDO22 thuộc phần mềm, bài9 sau đọc nội dung thuộc phần mềm + con người; tài chính có empty state thật. Hero/intro/hover/scroll và hộp thư trước đó được giữ, web build vẫn chỉ đọc DB.
 
-| Task | Đầu vào | Đầu ra và phép kiểm |
-|---|---|---|
-| PREP-01 | Snapshot Git, AGENTS/rules, backlog | Workspace đúng baseline; bảo toàn bản cũ; nhánh/PR theo mục tiêu |
-| PREP-02 | D-06, ADR 0003/0004, nguồn chính thức | So sánh stack, vai trò từng công nghệ, giá có ngày, quyền cần thiết; hỏi Sơn trước phần phụ thuộc |
-| PREP-03 | Prototype, Vercel đã chọn | Build runtime riêng, nhãn thử nghiệm, noindex và smoke/browser phần ảnh hưởng |
-| PREP-04 | Diff, kết nối GitHub/Vercel | PR và preview gắn phiên bản; ghi đúng kết quả/blocker, không báo CI/UAT chưa chạy |
+E-CONTENT-SPACES-20 trong [delivery register](delivery-register.md) và [receipt](../04-architecture/evidence/content-spaces-verification.json) giữ source/job/Preview/CI/native/HTTP, các lỗi đã sửa và giới hạn. Browser/Admin UI/mobile/phím/UAT chưa có bằng chứng trực tiếp do URL policy hiện có; không đi vòng hoặc coi HTTP là UI. Các đợt Contact/copy trước ở E-CONTACT-INBOX-17/E-COPY-19.
 
-Backlog PW-02B vẫn chưa Done nếu chưa có CI/rollback; PW-15 chưa Done nếu chưa thử editor/lưu/quyền. Không đổi điều kiện nghiệm thu để nhận phần chuẩn bị là hoàn thành story.
+## Màu và hover theo góp ý Sơn
 
-## Trình tự phát triển sau khi Sơn chọn công nghệ
+Sơn giao cải thiện sau khi thấy bảng màu hơi hoài cổ. Palette hiện hành dùng nền trung tính, chữ xám than và điểm nhấn vàng/teal/cam đất; Contact/sidebar charcoal, hero/bóng ảnh phủ trung tính. Giá trị chỉ ở tokens.css, sáng/tối/theo hệ thống dùng chung alias; context không gian truyền màu vào link/hover/focus/nút. Đợt vàng trước giữ CMS/schema/dữ liệu, font/ảnh/bố cục và timing chuyển động. E-GOLD-22 và [receipt](../04-architecture/evidence/gold-verification.json) giữ kiểm số/CI/build/HTTP; Sơn đã yêu cầu thay cobalt bằng vàng hơi đậm. accent dùng cho chữ/focus, accent-fill dùng cho nền nút/badge/selection có chữ than, các không gian khác giữ cặp on-space-accent; E-PALETTE-21 là lịch sử; chưa có visual/browser/mobile UAT.
 
-1. PW-15: khóa bộ phiên bản/lockfile tương thích; dùng dữ liệu thử kiểm viết → lưu → mở lại → preview → publish → sửa nháp; thử truy cập khách, lỗi lưu và export/restore một bài.
-2. Review kết quả kỹ thuật và thao tác: ghi PASS/FAIL/NOT_RUN theo phép thử; ADR 0003 chỉ Accepted ở phạm vi có bằng chứng và quyết định.
-3. Planning S01: chọn lát nháp riêng tư dựa trên sức chứa của người thực hiện, không tự cam kết lịch cho Sơn. Triển khai auth/access, dữ liệu, editor và preview thành một lát tích hợp.
-4. Lát kế tiếp: publish/đọc/list/search, hồ sơ/dự án/kênh kết nối đúng nguồn; nhập A → B → C theo ADR 0004. Không kéo mọi importer vào lát đầu.
-5. Candidate R1: kiểm nội dung thật, quyền, thiết bị, hiệu năng và phục hồi; phát hành qua release gate. Preview hiện tại không thay điều kiện ra mắt.
+Theo yêu cầu mới, hover CTA dùng lò xo tắt dần trên nền/chữ con; menu/icon/link điều hướng dùng biên nhỏ hơn, vùng bấm vẫn cố định. Tetradic theo hai họ màu bù RYB vàng–tím và cam đỏ–xanh ngọc; vàng chủ đạo, tím chỉ là chi tiết decor/Ghi chép. E-TETRADIC-HOVER-23 và [receipt](../04-architecture/evidence/tetradic-hover-verification.json) giữ candidate/kiểm mới; E-GOLD-22 là lịch sử. Không sửa CMS/schema/dữ liệu, provider hoặc release gate; UI/browser feel vẫn chưa được kiểm.
 
-[Hồ sơ công nghệ và quyền](../04-architecture/technology-decision-brief.md). [Bằng chứng](delivery-register.md). [Backlog](product-backlog.md) là nguồn duy nhất của trạng thái story.
+## Tiếp theo — theo trình tự ra mắt
 
-## Điểm tiếp tục
-
-PR [#2](https://github.com/quangson2809/son-space/pull/2) có bộ chuẩn bị và preview READY. Bằng chứng phiên bản/kết quả ở E-DELIVERY-PREP-01 và E-VERCEL-PREVIEW-01 trong [delivery register](delivery-register.md). Stack A, Supabase PostgreSQL và GitHub Actions đã được Sơn chọn; phần tiếp theo là cấu hình kết nối server Supabase và kiểm chứng PW-15; không cần xin lại quyền đọc GitHub hoặc deploy preview đang hoạt động.
-
-## Chuẩn bị PW-15 sau lựa chọn
-
-Đã xác định Node 24.22.3 tương thích và có runtime portable kiểm checksum; metadata ứng viên ghi tại [PW-15](../04-architecture/pw-15-experiment.md). Chuẩn bị CI kiểm prototype/plan/build bằng quyền tối thiểu; không dùng secret production. Supabase đã có project thử riêng; cần kết nối app qua server env trước kiểm persistence. Chưa có CMS, lockfile hoặc test tích hợp; chưa Active S01 và chưa đổi trạng thái story sang Done.
-
-## Tiếp tục ngày 24/11/2026
-
-Chuyển provider sang Supabase theo D-33; đã tạo DB thử riêng và kiểm query, không có schema ứng dụng. Workflow CI đã được đẩy ở commit cd9f98007c4797c6526e58cfc26081be313cdbeb; kết quả run được kiểm riêng. Không mở lại câu hỏi chọn stack/provider/CI đã có đáp án. Phần cần tiếp theo là app connection và PW-15 thực tế.
+[Readiness](v1-launch-readiness.md) giữ bảng sáu bước duy nhất. Hiện Sơn review phần trình bày/nội dung ba không gian để chốt V1; các dữ kiện đã duyệt không cần hỏi lại. Tiếp tục các kiểm website/CMS desktop/mobile, hiệu năng và vận hành tại bước tương ứng khi có đầu vào/quyền phù hợp. DB Production/full restore/recovery/domain và D-07 chưa được tự chốt; không promote, đổi protection hoặc tạo provider.

@@ -3,14 +3,48 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Son's Space — website cá nhân và tài liệu phát triển",
   "engines": {
-    "node": ">=22"
+    "node": ">=24.22.3 <25"
   },
   "scripts": {
-    "dev": "node scripts/serve.mjs",
-    "check": "node scripts/check.mjs",
+    "dev": "next dev",
+    "build": "payload generate:importmap && next build",
+    "typecheck": "tsc --noEmit",
+    "generate:importmap": "payload generate:importmap",
+    "verify:preview": "tsc --noEmit && node scripts/require-preview.ts && payload run scripts/richtext-compatibility.ts && payload run scripts/check-schema-snapshot.ts && payload migrate && payload run scripts/integration-smoke.ts && npm run verify:v1",
+    "bootstrap": "payload run scripts/bootstrap-owner.ts",
+    "verify:http": "node scripts/verify-site-content.mjs",
+    "bootstrap:job": "payload run scripts/bootstrap-job.ts",
+    "check": "node scripts/check-app.mjs",
+    "check:motion": "node scripts/check-intro.mjs && node scripts/check-scroll.mjs && node scripts/check-pointer.mjs",
+    "check:contact": "node scripts/check-contact.mjs",
     "check:plan": "node scripts/check-plan.mjs",
-    "build:preview": "node scripts/build-preview.mjs"
-  }
+    "check:prototype": "node prototype/scripts/check.mjs",
+    "build:prototype": "node prototype/scripts/build-preview.mjs",
+    "dev:prototype": "node prototype/scripts/serve.mjs",
+    "verify:v1": "payload run scripts/v1-integration.ts",
+    "verify:http:fixtures": "payload run scripts/http-smoke.ts",
+    "check:resources": "node scripts/check-resources.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.94.1",
+    "@payloadcms/next": "3.94.1",
+    "@payloadcms/richtext-lexical": "3.94.1",
+    "next": "16.4.6",
+    "payload": "3.94.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "overrides": {
+    "@lexical/headless": {
+      "happy-dom": "21.0.4"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "description": "Son’s Space — website cá nhân, nội dung và quản trị"
 }

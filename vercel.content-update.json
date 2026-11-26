@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm exec -- payload run scripts/apply-confirmed-content.ts && node -e \"require('node:fs').mkdirSync('content-update-receipt',{recursive:true}); require('node:fs').writeFileSync('content-update-receipt/index.html','<!doctype html><meta name=robots content=noindex><title>Content update receipt</title><p>Content update finished. See private build logs.</p>');\"",
+  "outputDirectory": "content-update-receipt",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}

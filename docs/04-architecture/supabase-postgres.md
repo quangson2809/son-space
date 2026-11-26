@@ -1,39 +1,46 @@
 # Supabase PostgreSQL cho PW-15
 
-Cập nhật 24/11/2026. Sơn yêu cầu thay Neon bằng Supabase; Next.js/Payload/PostgreSQL và GitHub Actions đã chọn vẫn là nền của phương án A. Supabase được chọn làm provider PostgreSQL; auth quản trị theo Payload, media còn quyết định riêng theo D-21.
+Cập nhật 24/11/2026. Provider do Sơn chọn; dùng đúng DB dev hiện có, không tạo database mới, nâng gói hoặc thay Production.
 
-## Tài nguyên đã có và đã kiểm tra
-
-| Thuộc tính | Kết quả |
+| Thành phần | Kết quả thực tế |
 |---|---|
-| Organization | quangson2809's projects; gói free/tier_free được API xác nhận |
-| Project thử | son-space-dev |
-| Project reference | uozuwvafdlpdupuzgtnb |
-| Region | ap-southeast-1, Singapore |
-| Trạng thái | ACTIVE_HEALTHY sau tạo và lần get_project tiếp theo |
-| Database | PostgreSQL 17.12; truy vấn select qua Supabase connector thành công |
-| Dữ liệu ứng dụng | 0 bảng trong public tại lần kiểm ban đầu; chưa có schema CMS hoặc dữ liệu người dùng |
+| Project | son-space-dev, ref uozuwvafdlpdupuzgtnb, Singapore, ACTIVE_HEALTHY, PostgreSQL 17.12 |
+| Organization | quangson2809's projects, free/tier_free |
+| Vercel | son-personal-web, prj_lnfSfadHlkDS365PLcxLhFs0Hoks, Hobby |
+| Session pooler | aws-1-ap-southeast-1.pooler.supabase.com:5432, database postgres; Sơn cung cấp host |
+| Tài khoản ứng dụng | son_space_payload; pooler username thêm .uozuwvafdlpdupuzgtnb |
+| Quyền | LOGIN, CONNECT postgres, USAGE/CREATE public; không superuser/createdb/createrole/replication/bypassrls; connection limit 6, pool mỗi instance 2 |
+| Secret Preview | DATABASE_URL và PAYLOAD_SECRET dạng sensitive; DATABASE_CA_CERT là chứng chỉ công khai dạng plain; các biến chỉ target preview. Owner bootstrap dùng email riêng và PW15_OWNER_PASSWORD sensitive chỉ Preview |
+| Kết nối thực tế | Payload từ Vercel đã chạy migration và CRUD/draft/access trên PostgreSQL thật; không suy từ query MCP |
+| Schema | 10 bảng do Payload sinh; owner son_space_payload, RLS=true; anon/authenticated không có SELECT |
+| Production | Không thay env/config, không promote deployment |
 
-Project cũ supabase-cinereous-garden đang INACTIVE không được sửa/restore. Không thay gói trả phí hoặc cấp quyền cho người khác. Reference/host là định danh tài nguyên, không phải credential.
+Credential ứng dụng được sinh riêng; không lấy/reset mật khẩu postgres của Sơn, không lưu secret vào Git/client/log. Vai trò được provision qua Supabase migration pw15_payload_application_role bằng verifier SCRAM, không đưa plaintext password vào SQL. Payload migration 20261124_063301_initial_cms được chạy bằng chính app login, ghi journal payload_migrations batch 1.
 
-## Cách tích hợp với Payload
+## Hai chặng TLS
 
-Payload sử dụng @payloadcms/db-postgres (Drizzle/node-postgres đi cùng adapter), kết nối PostgreSQL ở server. Không cần một backend CRUD/auth thứ hai chỉ vì provider là Supabase. Kết nối quản trị qua MCP đã chạy được không chứng minh ứng dụng Next/Payload đã có DATABASE_URL hoặc đã lưu bài.
+Ứng dụng→pooler xác minh CA và hostname, rejectUnauthorized=true. Thử thiếu CA bị SELF_SIGNED_CERT_IN_CHAIN; thử identity sai bị ERR_TLS_CERT_ALTNAME_INVALID. CA lấy từ URL mà [mã nguồn Supabase Studio](https://github.com/supabase/supabase/blob/master/apps/studio/hooks/custom-content/custom-content.json) sử dụng, không lấy certificate do peer chưa được tin cậy tự cung cấp.
 
-Lấy connection string của đúng project từ Dashboard → Connect. Không tự ghép pooler host từ region. PW-15 thử session pooler cho môi trường IPv4 và kết nối có session/prepared statements; runtime serverless đánh giá transaction pooler cùng khả năng adapter, prepared statements và giới hạn pool. Migration/backup ưu tiên direct connection theo tài liệu provider; chọn fallback IPv4 được hỗ trợ khi môi trường không có IPv6.
+Ở lượt trước, pg_stat_ssl từng trả false. Sơn đã bật Enforce SSL ngày 24/11/2026; kiểm lại từ Vercel Preview trả /health 200, tls=verify-full và upstreamTLS=true. Phép thử DB thật cũng bắt buộc upstream SSL=true. Health/bootstrap từ chối readiness khi chặng upstream không có SSL; không chỉ dựa vào trạng thái toggle trên Dashboard.
 
-DATABASE_URL/PAYLOAD_SECRET chỉ đặt ở server environment hoặc local env bị Git ignore khi triển khai, không gửi mật khẩu/connection string đầy đủ trong chat, Git hoặc client. Supabase API URL/publishable key không thay được mật khẩu PostgreSQL mà adapter cần. Hiện chưa nhận connection string/password của project để tích hợp ứng dụng.
+## Quyền và tích hợp
 
-Khi tạo schema CMS: kiểm bảng/quyền hiện có; migration và quyền thuộc cùng bộ thay đổi; nháp/tài khoản/version không được đọc qua Supabase Data API bởi anon/authenticated. Với schema exposed cần RLS và quyền phù hợp; không tự tạo policy mở public để làm hết lỗi. Kiểm cả quyền Payload lẫn đường truy cập DB/API trước nhận PW-15 đạt. Hiện chưa thay schema hoặc quyền DB.
+Payload giữ Admin/auth/draft/API; không thêm Supabase Auth hoặc CRUD backend thứ hai. Role sở hữu bảng phục vụ Payload; RLS/revoke chặn đọc trực tiếp từ Data API. Security advisor có 10 INFO RLS Enabled No Policy, có chủ đích deny-all cho Data API; không thêm policy mở để xóa thông báo. [Giải thích lint](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy).
 
-## Free và phục hồi
+Kết nối Vercel được cấu hình bằng server env; Supabase Marketplace integration projects=[] chưa được link qua dashboard. Không nhận cấu hình env là đã hoàn tất liên kết Marketplace. Project cũ INACTIVE không sửa/resume. Không dùng migration reset/down/fresh để dọn dữ liệu.
 
-Giá công bố ngày 24/11/2026: Free $0, DB 500 MB, giới hạn 2 project active và có thể pause sau một tuần không hoạt động. Gói Free không có automatic backups/PITR trong bảng giá. Đây là môi trường thử; không coi Git hoặc free tier là phương án backup nội dung production. Không bật tính năng/gói phát sinh phí trong phạm vi hiện tại.
+## Giới hạn và phục hồi
 
-## Việc tiếp theo và bằng chứng
+Free có giới hạn DB 500 MB, có thể pause sau một tuần không hoạt động; không có automatic backups/PITR trong bảng giá đã kiểm. Giới hạn provider/pool chưa được tải thử; không coi spike là thiết kế scale production. Git lưu mã/migration, không thay backup bài/media. Xuất/nhập JSON body cùng DB đã thử; phục hồi DB/versions/media vào kho biệt lập chưa chạy.
 
-PW-15 nối app thật → DB thử → lưu/mở lại → preview/publish/nháp sửa → kiểm quyền và lỗi → export/restore. Chưa có app/credential thì ghi NOT_RUN, không dùng mock/localStorage thay persistence. Workflow CI hiện chỉ kiểm prototype/plan/build; không nhận đó là test CMS/DB.
+[PW-15](pw-15-experiment.md), [hướng dẫn lệnh bộ thử](../../spikes/pw15/README.md), [delivery register](../05-agile/delivery-register.md).
 
-[PW-15](pw-15-experiment.md), [ADR 0003](adr/0003-content-authoring.md), [delivery register](../05-agile/delivery-register.md).
+Nguồn: [PostgreSQL connection](https://supabase.com/docs/guides/database/connecting-to-postgres), [SSL enforcement](https://supabase.com/docs/guides/platform/ssl-enforcement), [pricing](https://supabase.com/pricing), [Payload PostgreSQL](https://payloadcms.com/docs/database/postgres). Không thay cấu hình production hoặc gói dịch vụ.
 
-Nguồn: [Supabase connection](https://supabase.com/docs/guides/database/connecting-to-postgres), [pricing](https://supabase.com/pricing), [changelog](https://supabase.com/changelog.md), [Payload PostgreSQL](https://payloadcms.com/docs/database/postgres). Changelog đã kiểm tại ngày cập nhật; chưa dùng Supabase CLI/branch merge/auth integrations nên các thay đổi tương ứng không được nhận là đã áp dụng.
+## Owner Preview đã thiết lập
+
+Sau khi kiểm thử và dọn fixture, bootstrap riêng đã tạo đúng một owner bằng email/mật khẩu Sơn cấp qua kênh riêng/Vercel Secret. DB xác nhận owner_count=1 và hash/salt đã khởi tạo; không đọc hoặc lưu giá trị vào tài liệu. Email delivery được tắt rõ bằng adapter fail-fast, tránh fallback in thư/reset link ra console. Chưa có email recovery/provider.
+
+Bootstrap job dùng vercel.bootstrap.json, output chỉ một receipt tĩnh riêng, không có endpoint tạo admin và không chạy trong build ứng dụng. Khi owner đã tồn tại, bootstrap từ chối ghi đè. PW15_OWNER_PASSWORD chỉ dùng lúc bootstrap; operator có thể xóa biến sau setup mà không đổi mật khẩu CMS đã lưu. Không nhận là biến đã được xóa.
+
+pg_stat_ssl xác nhận chặng upstream được mã hóa; kết quả này không tự chứng minh chế độ xác minh certificate nội bộ mà pooler sử dụng.

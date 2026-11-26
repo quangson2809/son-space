@@ -12,6 +12,7 @@ Màn hình là đầu vào triển khai, chưa phải UI đã nghiệm thu. [Wir
 | UI-04 | Danh sách quản trị /admin | CMS shell; mục bài/dự án/hồ sơ; tạo mới; danh sách có trạng thái và sửa gần nhất | Chưa đăng nhập, hết phiên, rỗng, lỗi nguồn | FR-03/11 |
 | UI-05 | Editor quản trị | Tiêu đề; tóm tắt; vùng rich text; slug; trạng thái; lưu nháp; preview; publish | Chưa lưu, đang lưu, lưu thành công, lỗi lưu/validation, hết phiên | FR-03/04/05/06 |
 | UI-06 | Danh sách/chi tiết dự án | Bối cảnh, trạng thái, vai trò, quyết định, hình/demo/nguồn, giới hạn và kết quả có bằng chứng | Đang làm, chưa có số đo, link không công khai | FR-02, UC-01/06 |
+| UI-08 | Ba không gian /khong-gian và /khong-gian/:slug | Giới thiệu riêng, chuyển không gian, dự án/bài phù hợp, đường kết nối; bộ lọc trong danh sách chung | Nội dung rỗng, không gian sai/chưa public, preview riêng, mobile/phím | FR-15, UC-11 |
 | UI-07 | Giới thiệu và kết nối | Nội dung đã duyệt, chủ đề quan tâm, kênh cho phép công khai | Chưa chọn kênh: preview có nhãn; production không có CTA giả | FR-01/10, UC-07 |
 
 Video được tích hợp trong bài/nội dung theo D-19; chưa tự thêm thư viện video hoặc một menu mới. Góc riêng nhiều tương tác là PW-17 Later.
@@ -56,3 +57,11 @@ Public không nhận body nháp hoặc email/tài khoản admin. Preview dùng �
 Kiểm tra với nội dung tiếng Việt dài/ngắn, link/dự án đang làm, bài có code và lỗi lưu. Sơn duyệt thao tác editor và thông tin cá nhân; người phát triển kiểm trạng thái, responsive và quyền.
 
 Ảnh chân dung, CV, tên chức danh, số kinh nghiệm, số khách hàng và thành tích không được tự điền từ mẫu. Template có thể triển khai bằng fixture có nhãn; fixture không tự đi vào production.
+
+## UI-07 Kết nối — cập nhật26/11
+
+Sơn chọn form nhận yêu cầu trong CMS. Bố cục theo [nghiên cứu Contact](../02-research/contact-inbox-layout-20261126.md): headline lớn, form hàng01–05, thông tin thật/ảnh bên cạnh. Tên/email/chủ đề/lời nhắn required, tổ chức optional. Field error/pending/success/failure phản ánh server; lỗi giữ input, success sau lưu mới thay form. Owner xem Hộp thư liên hệ trong UI-04 native Admin và đánh dấu Đã xử lý; không có danh sách lời nhắn công khai. Reduced-motion và khung hẹp giữ chức năng.
+
+## UI-01/UI-02 — cập nhật bài viết và video26/11
+
+Theo [nghiên cứu Wecommit và nền lá](../02-research/falling-leaves-resources-20261126.md), UI-02 dùng bài nổi bật/lưới thẻ thay các hàng chữ; giữ tìm kiếm, Không gian và phân trang. Thanh Bài viết/Video bám cuộn trong trang; video nhận từ link YouTube hợp lệ trong body bài đã publish và đi cùng bộ kết quả/trang hiện tại. Trình phát chỉ tải sau click, có nguồn thay thế/bài đi cùng và trạng thái rỗng. Không thêm kho video hoặc dữ liệu kênh. UI-01 tái dùng thẻ bài; chỉ hiện video khi có nguồn thật. Ảnh bìa hiện là đồ họa SVG trang trí vì schema chưa có ảnh bìa. Mobile về một cột; article/editor/private preview không có lá bay.

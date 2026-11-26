@@ -1,0 +1,33 @@
+.studio-entry-curtain{display:none;position:fixed;z-index:90;inset:0;background:var(--contact-paper);color:var(--contact-ink);place-content:center;pointer-events:auto}
+.studio-entry-curtain::after{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:clamp(80px,14vh,160px);border-radius:0 0 50% 50%;transform-origin:top center;background:inherit}
+.studio-entry-word{display:flex;align-items:center;gap:20px;font:450 clamp(2.4rem,7vw,6rem)/1.3 var(--sans);letter-spacing:-.045em}
+.studio-entry-words{display:grid;white-space:nowrap}
+.studio-entry-words>span{grid-area:1/1;opacity:0}
+.studio-entry-point{width:8px;height:8px;border-radius:50%;background:var(--contact-accent)}
+.studio-entry-signature{position:absolute;bottom:56px;left:0;right:0;text-align:center;font-size:.875rem;letter-spacing:.08em;color:var(--contact-muted)}
+html[data-studio-intro] .studio-entry-curtain{display:grid}
+html[data-studio-intro=pending] .studio-entry-words>span:first-child{opacity:1}
+html[data-studio-intro=playing] .studio-entry-curtain{animation:studio-curtain-exit var(--intro-exit-duration) var(--motion-ease) var(--intro-exit-delay) both}
+html[data-studio-intro=playing] .studio-entry-words>span{animation:studio-entry-word var(--word-hold) linear var(--word-delay) both}
+@keyframes studio-curtain-exit{0%{transform:translateY(0);visibility:visible}100%{transform:translateY(calc(-100% - 161px));visibility:hidden}}
+@keyframes studio-entry-word{0%,100%{opacity:0}2%,94%{opacity:1}}
+
+.studio-route-curtain{position:fixed;inset:-72px 0;z-index:90;visibility:hidden;display:grid;place-content:center;pointer-events:none;border-radius:50% / 72px;background:var(--contact-paper);color:var(--contact-ink)}
+.studio-route-word{display:flex;align-items:center;gap:18px;font:450 clamp(2rem,5vw,4.5rem)/1.3 var(--sans);letter-spacing:-.04em}
+html[data-studio-route] .studio-route-curtain{visibility:visible;view-transition-name:studio-curtain}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  html[data-studio-navigation]::view-transition-group(root){animation:none}
+  html[data-studio-navigation]::view-transition-old(root){animation:studio-page-old var(--route-duration) steps(1,end) both;mix-blend-mode:normal}
+  html[data-studio-navigation]::view-transition-new(root){animation:studio-page-new var(--route-duration) steps(1,end) both;mix-blend-mode:normal}
+  html[data-studio-navigation]::view-transition-group(studio-curtain){z-index:5;animation:none!important;transform:none!important;left:0!important;top:-72px!important;width:100%!important;height:calc(100dvh + 144px)!important}
+  html[data-studio-navigation]::view-transition-new(studio-curtain){animation:studio-route-pass var(--route-duration) var(--scene-ease) both;mix-blend-mode:normal}
+  html[data-studio-navigation]::view-transition-old(studio-curtain){display:none}
+}
+@keyframes studio-page-old{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes studio-page-new{0%,49%{opacity:0}50%,100%{opacity:1}}
+@keyframes studio-route-pass{0%{transform:translateY(110%)}36%,58%{transform:translateY(0)}100%{transform:translateY(-110%)}}
+@media(prefers-reduced-motion:reduce){
+  html[data-studio-intro] .studio-entry-curtain,html[data-studio-route] .studio-route-curtain{display:none}
+  html[data-studio-navigation]::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-26",
+  "runtime_commit": "a7e025f48fe0dee2eacc40123eccbfceb5b68c47",
+  "branch": "feature/pw15-payload-spike",
+  "deployment": {
+    "id": "dpl_EmaKibWMBUNx6Xb7hQQBJTnkoHw1",
+    "url": "https://son-personal-b9g22n3ac-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null,
+    "git_sha_verified": true
+  },
+  "ci": {
+    "run_id": 45799771635,
+    "url": "https://github.com/quangson2809/son-space/actions/runs/45799771635",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "checks": {
+    "local": [
+      "typecheck",
+      "check",
+      "check:plan",
+      "check:motion",
+      "check:contact",
+      "check:resources",
+      "git diff --check",
+      "actual-component Next static export"
+    ],
+    "local_exported_ssr": {
+      "single_published_card": true,
+      "six_card_isolated_fixture": true,
+      "decorative_canvas_on_resource_page": true,
+      "no_iframe_before_click": true
+    },
+    "vercel": [
+      "clean install",
+      "typecheck",
+      "schema snapshot no difference",
+      "Next build",
+      "verify:http read-only"
+    ],
+    "resource_http_assertions": [
+      "CMS articles use resource layout",
+      "article/video jump navigation",
+      "decorative canvas on home/resources",
+      "no iframe before viewer click",
+      "no ambient canvas in article body"
+    ],
+    "public_routes_200": 11,
+    "removed_or_private_routes_404": 8
+  },
+  "data": {
+    "fixture_writes": false,
+    "schema_changed": false,
+    "dependencies_added": false,
+    "sample_content_published": false,
+    "video_source": "structured YouTube links in published posts, same query/space/page"
+  },
+  "limits": {
+    "new_ui_browser": "BLOCKED",
+    "mobile_keyboard_playback": "NOT_RUN",
+    "device_performance": "NOT_RUN",
+    "uat": "NOT_RUN",
+    "production_release": false,
+    "preview_access": "Automatic review rejected protected fetch because it creates/reuses a temporary share link; no protection/share change performed. Permission request is pending.",
+    "local_browser": "Connection refused; observing error tab rejected by browser URL policy. No alternate browser/raw CDP workaround used."
+  },
+  "correction": "Exported SSR caught missing leaves on trailing-slash resource paths; normalized path and reran export/SSR successfully."
+}

@@ -1,0 +1,151 @@
+{
+  "runtime": "8d59a78e503c7a5896bdb1a43c224b5a282ce7da",
+  "branch": "feature/pw15-payload-spike",
+  "deployment": {
+    "id": "dpl_FYGp2fJi3CuBGzfVFdMRdMtS9QYP",
+    "url": "son-personal-2843j0vtl-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null,
+    "githubCommitSha": "8d59a78e503c7a5896bdb1a43c224b5a282ce7da"
+  },
+  "ci": [
+    {
+      "id": 45649072930,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/quangson2809/son-space/actions/runs/45649072930"
+    }
+  ],
+  "http": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "personalMedia": true,
+    "localFonts": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "local": {
+    "typecheck": "PASS",
+    "sourceAndDocumentationLinks": "PASS",
+    "plan": "PASS",
+    "diffWhitespace": "PASS",
+    "qaExportBuild": "PASS"
+  },
+  "motion": {
+    "introWords": [
+      "Xin chào.",
+      "Hello.",
+      "Chào bạn."
+    ],
+    "introDuration": 1900,
+    "contentDelay": 1380,
+    "marqueeDuration": 26000,
+    "routeDuration": 900,
+    "buttonShapes": [
+      "tab",
+      "pill",
+      "circle"
+    ]
+  },
+  "browserQA": {
+    "scope": "Static export of actual shared components and published snapshot; no live DB or protected deployment browser",
+    "checks": [
+      "Fresh tab via QA landing: Xin chào visible, other greetings hidden; curtain finishes and data-studio-intro clears",
+      "Reload in same tab does not replay intro",
+      "QA-only 6x copy used to inspect greeting replacement; normal source remains 1900ms",
+      "Marquee is running at 26s; pause stops transform at same position across consecutive reads",
+      "Marquee and decor pause independently, persist through Dự án / Back, and do not re-arm intro",
+      "Marquee is paused with data-visible=false after scrolling out of hero",
+      "Header brand rest/reveal layers swap transform/opacity on hover; fixed Home anchor retained",
+      "Magnetic CTA surface and text receive separate transforms; large fill covers capsule/circle, directional exit retained",
+      "Final tab shape observed; keyboard focus has 3px outline and fill transform zero immediately",
+      "Light/dark and 360/768 iframe layout observed; clientWidth=scrollWidth (345/753)",
+      "Mobile native menu opens, Escape closes; ordinary navigation still available when application scripts stripped",
+      "Script-stripped QA copy has static marquee, visible SSR content and no inactive pause controls"
+    ],
+    "limits": [
+      "Physical touch device NOT_RUN",
+      "OS reduced-motion preference NOT_RUN",
+      "Protected deployment browser NOT_RUN",
+      "Editor, UAT, Web Vitals and full recovery NOT_RUN",
+      "Tab-hidden pause implemented, not independently verified as a browser scenario"
+    ]
+  },
+  "newDependencies": false,
+  "dataWrites": false,
+  "productionRelease": false
+}

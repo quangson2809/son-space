@@ -6,7 +6,7 @@ Lát sắp làm có nhu cầu/AC, use case và lỗi/quyền, thiết kế màn 
 
 ## Trước khi bàn giao thay đổi
 
-Review diff và test phù hợp [test strategy](test-strategy.md). Giữ các lệnh đã có: npm run check cho prototype; npm run check:plan cho hồ sơ. Khi đổi nền, thay checker/config đúng kiến trúc trong cùng PR; không giữ assert 13 trang như ràng buộc sản phẩm lâu dài.
+Review diff và test phù hợp [test strategy](test-strategy.md). Các lệnh hiện có: npm run check cho ứng dụng/source/link, npm run check:plan cho hồ sơ; prototype giữ npm run check:prototype và npm run build:prototype. Typecheck/audit ở CI, kiểm DB/HTTP ở Vercel Preview theo README. Khi đổi nền, thay checker/config đúng kiến trúc trong cùng PR; không giữ assert 13 trang như ràng buộc sản phẩm lâu dài.
 
 Trạng thái check local, CI, browser và UAT phải tách rõ. Source pass không phải UI pass. Preview noindex không thay bảo vệ dữ liệu.
 

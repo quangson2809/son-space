@@ -1,0 +1,162 @@
+{
+  "runtime": "809ea42d457cb07431797f0975373bfc53be7e22",
+  "branch": "feature/pw15-payload-spike",
+  "integratedBase": "9d55ca87f1cd2337357975b9c32950ec2cec1a19",
+  "deployment": {
+    "id": "dpl_r3Lxa2c3wWZeQ13g389c9z3pjUsE",
+    "url": "son-personal-n4ud391uh-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null,
+    "githubCommitSha": "809ea42d457cb07431797f0975373bfc53be7e22"
+  },
+  "ci": [
+    {
+      "id": 45742701228,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/quangson2809/son-space/actions/runs/45742701228"
+    }
+  ],
+  "http": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "personalMedia": true,
+    "localFonts": true,
+    "motionControlsRemoved": true,
+    "introReadinessGate": true,
+    "fullBleedHeroStructure": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "local": {
+    "typecheck": "PASS",
+    "sourceAndDocs": "PASS",
+    "plan": "PASS",
+    "introLifecycle": {
+      "result": "PASS",
+      "scenarios": 10,
+      "scope": "Actual classic intro script in isolated event/VM environment; not browser rendering"
+    },
+    "actualComponentStaticExport": "PASS",
+    "heroSSRStructure": "PASS",
+    "optimizedImageURLNormalization": "PASS",
+    "whitespace": "PASS"
+  },
+  "media": {
+    "src": "/images/quang-son-hero.webp",
+    "source": "IMG_2709(2).jpg supplied by Sơn",
+    "width": 2048,
+    "height": 1536,
+    "bytes": 240282,
+    "blob": "947ba24f820177f310294af6fb74f542480cc71e",
+    "crop": "siteMedia.hero position/mobilePosition"
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "reason": "CUA URL security policy rejected access during this task. No alternate browser/server workaround was used.",
+    "notVerified": [
+      "viewport geometry and crop",
+      "contrast on rendered photo",
+      "hover, menu and keyboard on revised hero",
+      "intro timing and reload on browser",
+      "real touch and OS reduced-motion"
+    ]
+  },
+  "earlierAttempt": {
+    "commit": "6aaac9aeb8646853c035ea17d6529ebf8ba38415",
+    "deployment": {
+      "id": "dpl_C9FpoD6RgvKYPZyZJKkr9re5zby6",
+      "url": "https://son-personal-7xyurmy7y-quangson2809s-projects.vercel.app/"
+    },
+    "CI": [
+      {
+        "id": 45742241477,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/quangson2809/son-space/actions/runs/45742241477"
+      }
+    ],
+    "state": "ERROR",
+    "cause": "New hero HTTP assertion matched only literal src; Next image optimizer URL encodes the asset. App build completed, verifier failed at line47."
+  },
+  "limits": [
+    "HTTP/SSR does not replace browser or UAT",
+    "Existing protected Preview access is unchanged",
+    "No CMS fixture writes, schema/provider changes or Production deployment",
+    "Previous browser QA applies to previous layouts only"
+  ]
+}

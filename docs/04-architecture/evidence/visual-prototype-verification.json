@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "timezone": "Asia/Saigon",
+  "scope": "Two read-only CMS-backed home compositions for Preview review; no selected direction, browser/UAT acceptance or Production release",
+  "source": {
+    "runtime": "3643f2d723bfefd416a769496817f8faa555a060",
+    "parent": "87ab4554935cf3018422853c41b40c7d1ce44886",
+    "branch": "feature/pw15-payload-spike"
+  },
+  "deployment": {
+    "id": "dpl_3mjVVPvFG3tshGSsSn3CDzsHoMrp",
+    "url": "https://son-personal-ml9bentz0-quangson2809s-projects.vercel.app",
+    "readyState": "READY",
+    "target": null,
+    "dirty": false
+  },
+  "ci": {
+    "runId": 45549588936,
+    "conclusion": "success",
+    "commit": "3643f2d723bfefd416a769496817f8faa555a060",
+    "url": "https://github.com/quangson2809/son-space/actions/runs/45549588936"
+  },
+  "nativeBuildReceipts": [
+    {
+      "result": "PASS",
+      "scope": "Read-only Next production-build loopback: Preview-only design routes, published guest projection, selection/order, labels and Production-environment 404; not browser, screenshot, UAT or Production deployment",
+      "checks": [
+        {
+          "environment": "preview",
+          "path": "/thu-nghiem/studio",
+          "status": 200
+        },
+        {
+          "environment": "preview",
+          "path": "/thu-nghiem/notebook",
+          "status": 200
+        },
+        {
+          "environment": "preview",
+          "path": "/thu-nghiem/unknown",
+          "status": 404
+        },
+        {
+          "environment": "production-child-only",
+          "path": "/thu-nghiem/studio",
+          "status": 404
+        },
+        {
+          "environment": "production-child-only",
+          "path": "/thu-nghiem/notebook",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "result": "PASS",
+      "scope": "Next production HTTP/SSR with native Payload auth and DB; excludes browser and UAT",
+      "checks": [
+        "http-first-register-denied",
+        "http-native-login-cookie",
+        "http-richtext-draft-created",
+        "http-private-preview-owner-only-no-store",
+        "http-published-renderer-escapes-code",
+        "http-unicode-whitespace-and-literal-percent-slug",
+        "http-draft-keeps-public-revision-and-denies-guest",
+        "http-republish-updates-public-page",
+        "http-duplicate-slug-rejected",
+        "http-incomplete-publish-rejected",
+        "http-invalid-session-save-denied-public-unchanged",
+        "http-ascii-missing-and-malformed-url",
+        "http-site-pages-search-empty-and-404",
+        "http-search-index-projection-and-context-forgery-denied",
+        "http-project-admin-preview-publish-and-private-working-copy"
+      ],
+      "fixturesRemoved": true,
+      "publicSSRObservations": [
+        {
+          "path": "/",
+          "bodyReadyMs": 2259,
+          "htmlBytes": 24208
+        },
+        {
+          "path": "/bai-viet",
+          "bodyReadyMs": 459,
+          "htmlBytes": 21951
+        },
+        {
+          "path": "/du-an",
+          "bodyReadyMs": 461,
+          "htmlBytes": 19222
+        },
+        {
+          "path": "/ve-son",
+          "bodyReadyMs": 240,
+          "htmlBytes": 19008
+        },
+        {
+          "path": "/lien-he",
+          "bodyReadyMs": 236,
+          "htmlBytes": 14254
+        }
+      ],
+      "measurementScope": "One warm loopback GET per public route on the Vercel build machine with fixtures; not field or browser Web Vitals"
+    },
+    {
+      "result": "PASS",
+      "scope": "V1 server integration; browser/editor UAT remains deferred",
+      "checks": [
+        "incomplete-draft-saves-but-cannot-publish",
+        "accent-insensitive-search-published-revision-only",
+        "stable-slug-server-dates-republish-and-pagination",
+        "project-draft-publish-public-snapshot-and-url-validation",
+        "global-fixture-write-skipped-existing-owner-profile-preserved",
+        "existing-owner-posts-unchanged-and-fixtures-removed"
+      ]
+    },
+    {
+      "result": "PASS",
+      "scope": "PW-15 server integration; includes one-article disk export/restore in the same approved DB; excludes browser, editor UAT, historical IDs/timestamps, full DB/media backup/restore",
+      "checks": [
+        "application-role-connection",
+        "upstream-tls-required",
+        "tls-rejects-missing-ca",
+        "tls-rejects-wrong-hostname",
+        "first-user-create-bypass-blocked",
+        "private-bootstrap-and-native-login",
+        "draft-save-and-reopen",
+        "anonymous-draft-versions-and-write-denied",
+        "public-keeps-published-revision",
+        "republish-updates-public-revision",
+        "article-json-file-export-and-checksum",
+        "article-restore-after-delete-preserves-public-and-draft",
+        "restored-draft-remains-private",
+        "existing-articles-and-versions-unchanged"
+      ],
+      "fixturesRemoved": true
+    },
+    {
+      "result": "PASS",
+      "scope": "Payload HTML-to-Lexical and React renderer compatibility; no browser or DB test",
+      "formats": [
+        "heading",
+        "bold",
+        "italic",
+        "inline-code",
+        "link",
+        "unordered-list",
+        "ordered-list",
+        "quote"
+      ],
+      "codeEscaped": true
+    }
+  ],
+  "globalCoverage": "Existing owner profile preserved; global draft-write fixture skipped this run. The full pre-seed global verification is recorded at E-SAMPLE-VIS-07.",
+  "computedTokenContrast": [
+    {
+      "name": "light ink",
+      "foreground": "#292922",
+      "background": "#f7f5ef",
+      "ratio": 13.43
+    },
+    {
+      "name": "light muted",
+      "foreground": "#626457",
+      "background": "#f7f5ef",
+      "ratio": 5.54
+    },
+    {
+      "name": "light accent",
+      "foreground": "#b43b25",
+      "background": "#f7f5ef",
+      "ratio": 5.36
+    },
+    {
+      "name": "dark ink",
+      "foreground": "#eeeee3",
+      "background": "#1d211e",
+      "ratio": 13.95
+    },
+    {
+      "name": "dark muted",
+      "foreground": "#b1b8aa",
+      "background": "#1d211e",
+      "ratio": 8
+    },
+    {
+      "name": "dark accent",
+      "foreground": "#f0a18c",
+      "background": "#1d211e",
+      "ratio": 7.9
+    }
+  ],
+  "databaseReadOnlyVerification": {
+    "counts": {
+      "posts": 3,
+      "postVersions": 4,
+      "projects": 3,
+      "projectVersions": 3,
+      "profiles": 1,
+      "profileVersions": 1,
+      "users": 1
+    },
+    "postIDs": [
+      9,
+      89,
+      90
+    ],
+    "projectIDs": [
+      15,
+      16,
+      17
+    ],
+    "originalPost": {
+      "id": 9,
+      "versions": 2,
+      "contentFingerprint": "233ded1e7db75cd7c33c62d80217bbd2"
+    }
+  },
+  "limitations": [
+    "Local execution environment unavailable before browser capture",
+    "No browser screenshots, responsive/keyboard/touch/zoom/theme/reduced-motion or performance pass",
+    "HTTP checks use the production Next build loopback on the Preview build machine; no direct protected-deployment browser check",
+    "Production-environment 404 was a local child process test within Preview, not a Production deployment",
+    "Original SVG covers are labeled illustrations, not product evidence",
+    "No schema/package version/provider/Production settings change, reseed or owner bootstrap",
+    "VIS-01 stays Forecast; choosing a main direction and user feedback are pending"
+  ]
+}

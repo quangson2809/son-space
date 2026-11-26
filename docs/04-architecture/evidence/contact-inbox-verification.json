@@ -1,0 +1,231 @@
+{
+  "runtime": "9deef6e488f83c84cfd6acd47e5b4c7d173606a3",
+  "branch": "feature/pw15-payload-spike",
+  "basedOn": "4881c7f98ca181261f3c42026fe7f0bf28addd1d",
+  "deployment": {
+    "id": "dpl_37Jc7vnNW4dmMGVPQfa5zAm79B7W",
+    "url": "son-personal-9940wjc8p-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null,
+    "githubCommitSha": "9deef6e488f83c84cfd6acd47e5b4c7d173606a3"
+  },
+  "ci": [
+    {
+      "id": 45759430990,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/quangson2809/son-space/actions/runs/45759430990"
+    }
+  ],
+  "http": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "personalMedia": true,
+    "localFonts": true,
+    "motionControlsRemoved": true,
+    "introReadinessGate": true,
+    "fullBleedHeroStructure": true,
+    "heroScrollLayers": true,
+    "themeIcon": true,
+    "approvedHeroSummary": true,
+    "contactFormSSR": true,
+    "inboxGuestReadDenied": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "integrationJob": {
+    "source": "9deef6e488f83c84cfd6acd47e5b4c7d173606a3",
+    "gitCommit": "1adaefe03b0ef4d49d2a634c2daa19d21f2867e3",
+    "deployment": {
+      "id": "dpl_9dFR93k9pbAiBqiRojmMCF3bzAFG",
+      "url": "https://son-personal-qrwqj7fsg-quangson2809s-projects.vercel.app/",
+      "state": "READY",
+      "target": null
+    },
+    "native": {
+      "result": "PASS",
+      "scope": "Approved Preview contact migration and dedicated fixture integration; not browser or Production",
+      "migration": "20261126_044140_contact_inbox",
+      "checks": [
+        "native additive migration",
+        "RLS and direct-client privileges",
+        "invalid and honeypot rejected",
+        "save/read-back and replay without duplication",
+        "guest read/write/delete denied",
+        "owner reads inbox and marks handled",
+        "email submission window"
+      ],
+      "cleaned": 3,
+      "existingContentUnchanged": true
+    },
+    "wire": {
+      "result": "PASS",
+      "scope": "Real Next HTTP server-action form POST, DB read-back and private REST; not browser interaction",
+      "contactServerAction": true,
+      "validationPreservesValues": true,
+      "replayDoesNotDuplicate": true,
+      "guestReadAndCreateDenied": true,
+      "cleaned": 1
+    },
+    "firstMigration": {
+      "source": "00dc5cf35e9c9f8c910ec5162a51da748a46dbcf",
+      "commit": "1681d6c22c491aa136c2d5e4dcff751278df57bc",
+      "deployment": {
+        "id": "dpl_A2KrUYi4rS9gyAiF6i3J63ETEQtJ",
+        "url": "https://son-personal-bgwu0hgte-quangson2809s-projects.vercel.app/"
+      },
+      "state": "READY",
+      "receipt": {
+        "result": "PASS",
+        "scope": "Approved Preview contact migration and dedicated fixture integration; not browser or Production",
+        "migration": "20261126_044140_contact_inbox",
+        "checks": [
+          "native additive migration",
+          "RLS and direct-client privileges",
+          "invalid and honeypot rejected",
+          "save/read-back and replay without duplication",
+          "guest read/write/delete denied",
+          "owner reads inbox and marks handled",
+          "email submission window"
+        ],
+        "cleaned": 3,
+        "existingContentUnchanged": true
+      },
+      "ci": [
+        {
+          "id": 45758402513,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/quangson2809/son-space/actions/runs/45758402513"
+        }
+      ]
+    }
+  },
+  "database": {
+    "appTables": 23,
+    "inboxOwner": "son_space_payload",
+    "rlsAppTables": 23,
+    "fixtureMessages": 0,
+    "migrationApplied": true
+  },
+  "earlierHTTPAttempt": {
+    "runtime": "6b8d47d0b0a53e2a21c2f8d8c9cbb1f9da2f784a",
+    "commit": "8412d0c6d62a3602444ca98cb5348425a4263042",
+    "deployment": {
+      "id": "dpl_8Pmz1o5HSxgmnHSZY7PXRZ2jkwE5",
+      "url": "https://son-personal-6pdz3elzq-quangson2809s-projects.vercel.app/"
+    },
+    "state": "ERROR",
+    "cause": "Native multipart POST stored CRLF; strict read-back expected LF. Parser now normalizes line endings before persistence and replay matching. Fixture cleanup ran in finally."
+  },
+  "local": {
+    "typecheck": "PASS",
+    "inputValidation": "PASS",
+    "introAndScrollRegressions": "PASS",
+    "nativeSnapshotNoDiff": "PASS",
+    "actualComponentStaticExport": "PASS — form action in QA is non-writing",
+    "labelsAndRequiredFieldsSSR": "PASS",
+    "sourceDocsPlanWhitespace": "PASS"
+  },
+  "design": {
+    "routeDuration": 1400,
+    "menuOpen": 720,
+    "menuClose": 560,
+    "menuStagger": 70,
+    "sceneEase": "cubic-bezier(.77,0,.175,1)",
+    "channels": "Published SiteProfile only",
+    "inbox": "Native Payload ContactMessages; owner read/update/delete, server-only create context"
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "reason": "Existing CUA URL security-policy restriction; not retried through another browser/server or protection change.",
+    "notVerified": [
+      "real browser form submit/keyboard/focus",
+      "native Admin inbox interaction",
+      "physical mobile/touch and OS reduced-motion",
+      "sidebar interruption and visual timing",
+      "rendering performance/UAT"
+    ]
+  },
+  "limits": [
+    "Email delivery stays disabled; the chosen recipient is the CMS inbox",
+    "3/email/10min window is a basic non-atomic count, not full distributed anti-abuse",
+    "Additive migration applied on approved Preview DB; default web build stays read-only",
+    "No Production/provider/protection changes",
+    "Full DB backup/restore and migration down were not run"
+  ]
+}

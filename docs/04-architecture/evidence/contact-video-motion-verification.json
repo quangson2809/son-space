@@ -1,0 +1,136 @@
+{
+  "runtime": "df908fefd182b63fa3f370ce314f9ea683e00862",
+  "branch": "feature/pw15-payload-spike",
+  "deployment": {
+    "id": "dpl_4RFuTzosfiLEop3b5thXJWe2B6vQ",
+    "url": "son-personal-50w45dhhb-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "target": null,
+    "githubCommitSha": "df908fefd182b63fa3f370ce314f9ea683e00862"
+  },
+  "ci": [
+    {
+      "id": 45643197521,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/quangson2809/son-space/actions/runs/45643197521"
+    }
+  ],
+  "http": {
+    "result": "PASS",
+    "scope": "Read-only Next production HTTP/SSR after real content update; no fixture writes, browser/UAT or Production release",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/ve-son",
+        "status": 200
+      },
+      {
+        "path": "/lien-he",
+        "status": 200
+      },
+      {
+        "path": "/du-an",
+        "status": 200
+      },
+      {
+        "path": "/du-an/fido",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet",
+        "status": 200
+      },
+      {
+        "path": "/bai-viet/Sinh%20vi%C3%AAn%20",
+        "status": 200
+      },
+      {
+        "path": "/thu-nghiem/studio",
+        "status": 404
+      },
+      {
+        "path": "/thu-nghiem/notebook",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-tu-y-tuong-den-ban-chay-dau-tien",
+        "status": 404
+      },
+      {
+        "path": "/bai-viet/mau-ghi-lai-mot-quyet-dinh-thiet-ke",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-khong-gian-ghi-chep",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-bang-dieu-hanh-cong-viec",
+        "status": 404
+      },
+      {
+        "path": "/du-an/mau-danh-muc-san-pham",
+        "status": 404
+      },
+      {
+        "path": "/xem-truoc/9",
+        "status": 404
+      }
+    ],
+    "profile": "Quang Sơn",
+    "selectedProjectID": 22,
+    "facebook": true,
+    "linkedInOmitted": true,
+    "fidoImage": true,
+    "personalMedia": true,
+    "localFonts": true,
+    "removedSeedPostIDs": [
+      89,
+      90
+    ],
+    "removedSeedProjectIDs": [
+      15,
+      16,
+      17
+    ]
+  },
+  "local": {
+    "typecheck": "PASS",
+    "sourceAndDocumentationLinks": "PASS",
+    "plan": "PASS",
+    "diffWhitespace": "PASS",
+    "qaExportBuild": "PASS"
+  },
+  "browserQA": {
+    "scope": "Isolated static export of actual shared components and published snapshot; no live DB",
+    "checks": [
+      "Home / Dự án labels set correctly on native document navigation",
+      "Curved curtain and centered Dự án label visually observed with QA-only extended duration; visibility retained until finished",
+      "QA slowdown removed; source 900ms confirmed from computed style; Home after animation has no active curtain or open dialog",
+      "Desktop floating launcher appears after header leaves viewport",
+      "Native dialog opens with focused close control; Escape and backdrop close; focus returns to launcher",
+      "Menu Trang chủ link navigates normally; Back to Dự án and Forward to Home work",
+      "360/768 iframe layout has clientWidth=scrollWidth (345/753); mobile drawer observed",
+      "Magnetic hover moves surface and text independently; fill enters from bottom, leaves upward; target hitbox remains fixed",
+      "Script-stripped application QA copy at 360px retains ordinary navigation and visible SSR content"
+    ],
+    "limits": [
+      "Physical touch device NOT_RUN",
+      "OS reduced-motion setting NOT_RUN",
+      "Unsupported native transition browser NOT_RUN",
+      "Protected Vercel browser NOT_RUN",
+      "Editor, UAT, Web Vitals and full recovery NOT_RUN"
+    ],
+    "fixedDuringQA": [
+      "Hydration mismatch for destination label changed before React",
+      "Curtain visibility removed at ready while new snapshot remains live"
+    ]
+  },
+  "newDependencies": false,
+  "dataWrites": false,
+  "productionRelease": false
+}
