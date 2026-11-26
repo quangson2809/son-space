@@ -101,3 +101,10 @@ Khi sửa màu, kiểm cặp thường/hover/focus, chữ trên surface, control
 ## Vàng thay cobalt —26/11
 
 Phần mềm và nhấn chung: light-software giữ màu chữ/link, light-software-fill giữ nền vàng và dark-software giữ điểm nhấn tối; contact-accent là vàng trên charcoal. accent-fill dành cho nền có chữ; accent dành cho chữ/đường/focus. on-accent là chữ xám than trên vàng; Finance/People ánh xạ on-space-accent để giữ chữ trắng ở light và chữ tối ở dark. Đổi nền hover, stamp, pointer label, selection phải dùng accent-fill, tránh ghép chữ tối với vàng sẫm dùng cho link. E-GOLD-22 giữ candidate và kiểm màu mới; E-PALETTE-21 giữ lịch sử cobalt.
+
+## Tetradic và pointer spring —26/11
+
+- tokens.css giữ hai màu light-violet/dark-violet và alias accent-complement; bốn họ RYB là vàng–tím, cam đỏ–xanh ngọc. Vàng là nhấn chung; tím chỉ ở decor/Ghi chép, teal/cam theo không gian. Không thay semantic on-accent hoặc đưa hex vào component.
+- motion.pointer giữ biên nền/chữ, tilt, linkX/Y/linkTilt, frequency/damping/enterImpulse và ngưỡng nghỉ. motion-effects.ts dùng nghiệm lò xo theo thời gian, chỉ RAF khi đang tiến về đích; không state React mỗi frame. data-pointer-managed tắt CSS transform transition khi JS sở hữu lớp đó.
+- Opt-in link/icon: đặt data-studio-hover trên native anchor/button và data-studio-content trên lớp chữ/icon con. Không transform target và không gắn lên body bài/editor. Giữ marker điều hướng bằng class navigation-marker; selector span chung sẽ làm ẩn lớp chữ. Brand mask vẫn grid, chuyển chữ bên trong mask độc lập.
+- StudioMotion quản media query, cleanup/path và link streamed. pointer-motion.css giữ fallback/reduced-motion toàn frontend; studio-button.css giữ lớp CTA. Không gắn controller thứ hai vào cùng transform; chạy npm run check:motion khi đổi controller (intro/scroll/pointer) và kiểm trực tiếp browser khi được phép. Bộ mock không đánh giá cảm giác, hình vẽ hoặc touch thật.

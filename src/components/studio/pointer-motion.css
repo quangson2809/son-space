@@ -1,0 +1,4 @@
+:where([data-studio-hover])>[data-studio-content]{display:inline-block;transform-origin:center;transition:transform var(--motion-slow) var(--motion-ease);pointer-events:none}
+[data-studio-hover][data-pointer-managed]>[data-studio-content]{transition:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){[data-studio-hover]:not([data-pointer-managed]):hover>[data-studio-content]{transform:translate(2px,-1px) rotate(-.5deg)}}
+@media(prefers-reduced-motion:reduce){[data-studio-hover]>[data-studio-content]{transform:none!important;transition:none}}

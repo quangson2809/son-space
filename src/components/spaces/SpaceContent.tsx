@@ -25,12 +25,12 @@ export function SpaceContent({ space, spaces, posts, projects, children }: Props
     {space.body && <section className="article space-body" aria-label={copy.body}><RichText data={space.body} /></section>}
     <section className="space-section" aria-labelledby="space-projects"><header className="space-section-head" data-studio-reveal>
       <div><p className="eyebrow">{copy.projectsEyebrow}</p><h2 id="space-projects">{copy.projectsTitle}</h2></div>
-      <a href={contentListHref('du-an', space.slug)}>{copy.projectsLink} ↗</a></header>
+      <a href={contentListHref('du-an', space.slug)} data-studio-hover><span data-studio-content>{copy.projectsLink} ↗</span></a></header>
       {projects.length ? <ProjectList projects={projects} spaceSlug={space.slug} /> : <EmptyState title={copy.projectsEmpty}>{copy.projectsEmptyNote}</EmptyState>}
     </section>
     <section className="space-section" aria-labelledby="space-posts"><header className="space-section-head" data-studio-reveal>
       <div><p className="eyebrow">{copy.postsEyebrow}</p><h2 id="space-posts">{copy.postsTitle}</h2></div>
-      <a href={contentListHref('bai-viet', space.slug)}>{copy.postsLink} ↗</a></header>
+      <a href={contentListHref('bai-viet', space.slug)} data-studio-hover><span data-studio-content>{copy.postsLink} ↗</span></a></header>
       {posts.length ? <PostList posts={posts} spaceSlug={space.slug} /> : <EmptyState title={copy.postsEmpty}>{copy.postsEmptyNote}</EmptyState>}
     </section>
     <section className="space-connect" data-studio-reveal><div><p className="eyebrow">{copy.contactEyebrow}</p><h2>{copy.contactTitle}</h2></div>

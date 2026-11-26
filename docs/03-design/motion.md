@@ -41,3 +41,9 @@ Theo [nghiên cứu video desktop/mobile](../02-research/fullscreen-hero-2026112
 ## Contact/sidebar chậm hơn —26/11
 
 Theo yêu cầu mới, route curtain1400ms và sidebar mở720/đóng560/stagger70ms; sceneEase dùng cubic-bezier(.77,0,.175,1). Capture transform hiện tại trước hủy mở nếu người xem đóng sớm; không phát lại từ vị trí đã mở hết. Giữ anchor/native dialog/finished cleanup/reduced-motion. [Thiết kế Contact và inbox](../02-research/contact-inbox-layout-20261126.md) nối bố cục, chức năng và giới hạn kiểm browser.
+
+## Hover nghiêng và nảy nhẹ —26/11
+
+Theo yêu cầu Sơn, nâng cơ chế pointer hiện có thành lò xo tắt dần trên lớp nền/chữ con. Nền CTA dịch6×4px/nghiêng1,2°, chữ3×2px/nghiêng ngược0,4°; liên kết điều hướng/chủ đề/kênh liên hệ và icon dùng2,5×1,5px/nghiêng0,6°. Có xung nhỏ một lần khi vào, không lặp rung; frequency21 và damping0,72 là lựa chọn Studio, không phải số đo Dennis. Hồi về từ vị trí hiện tại khi rời, đổi hướng liên tục, dừng RAF khi nghỉ. CSS transition transform tắt trên lớp đã có controller để tránh hai nhịp nội suy.
+
+Anchor/button bên ngoài giữ geometry; native href/form/aria-current/focus giữ nguyên. Bàn phím, nhấn, pointercancel, cuộn và blur dọn transform ngay; touch/reduced-motion không gắn pointer controller. Reveal/marquee/parallax/menu tiếp tục sở hữu lớp riêng; MutationObserver nhận các link đến sau Suspense. Body rich text/editor không gắn hiệu ứng này. CSS fallback chỉ dịch nhẹ khi chuột fine/no-preference. check:motion có thêm kiểm pointer controller, gồm interruption, cleanup, disabled, giới hạn biên và60/120Hz; kiểm này không thay browser feel/mobile.

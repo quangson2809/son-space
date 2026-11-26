@@ -23,7 +23,7 @@ export function StudioContact({ profile, children }: Props) {
         <div className="contact-avatar"><SiteImage image={siteMedia.portrait} sizes="(max-width:768px) 88px, 120px" priority /></div>
         <svg className="contact-direction" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true"><path d="M32 8 9 31M9 8v23h23" stroke="currentColor" strokeWidth="1.5" /></svg>
         <section><h2>{copy.detailsTitle}</h2><p className="contact-owner">{profile?.name || sitePresentation.identity.fallbackName}</p>
-          {links.length ? <ul className="contact-channels">{links.map(link => <li key={link.id || link.url}><a href={link.url} rel="noopener noreferrer">{link.label}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="1.5" /></svg></a></li>)}</ul> : <p className="contact-channel-empty">{copy.noChannels}</p>}
+          {links.length ? <ul className="contact-channels">{links.map(link => <li key={link.id || link.url}><a href={link.url} rel="noopener noreferrer" data-studio-hover><span data-studio-content>{link.label}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="1.5" /></svg></a></li>)}</ul> : <p className="contact-channel-empty">{copy.noChannels}</p>}
         </section>
         <section><h2>{copy.servicesTitle}</h2><ul className="contact-services">{copy.services.map(service => <li key={service}>{service}</li>)}</ul></section>
         <section className="contact-aside-note"><h2>{copy.noteTitle}</h2><p>{copy.note}</p></section>

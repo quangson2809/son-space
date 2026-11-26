@@ -28,4 +28,5 @@
 @media(prefers-reduced-motion:reduce){.studio-button-surface,.studio-button-content,.studio-button-arrow{transform:none!important}.studio-button-fill{transition:none}}
 
 .studio-button[data-fill-managed] .studio-button-fill{transition:none}
+.studio-button[data-pointer-managed] :is(.studio-button-surface,.studio-button-content){transition:color var(--motion-fast)}
 @media(prefers-reduced-motion:no-preference){.studio-button:focus-visible .studio-button-arrow{transform:rotate(45deg)}}

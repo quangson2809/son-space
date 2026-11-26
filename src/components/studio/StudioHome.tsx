@@ -75,7 +75,7 @@ export function StudioHome({ profile, posts, projects, spaces }: Props) {
       <section className="studio-journal" aria-labelledby="studio-journal-heading">
         <header className="studio-section-head" data-studio-reveal>
           <div><p className="studio-margin-note">{copy.journal.eyebrow}</p><h2 id="studio-journal-heading">{copy.journal.title}<br /><em>{copy.journal.accent}</em></h2></div>
-          <a className="studio-text-link" href="/bai-viet">{copy.journal.all}</a>
+          <a className="studio-text-link" href="/bai-viet" data-studio-hover><span data-studio-content>{copy.journal.all}</span></a>
         </header>
         {posts.length ? <div className="studio-posts">{posts.map(post => <article key={post.id} className="studio-post" data-studio-reveal>
           <div className="studio-post-date"><PublicationDate value={post.publishedAt} /></div>
@@ -88,7 +88,7 @@ export function StudioHome({ profile, posts, projects, spaces }: Props) {
         <div className="studio-landscape" data-studio-reveal data-studio-image-reveal><div className="studio-landscape-drift" data-studio-parallax><SiteImage image={siteMedia.landscape} sizes="(max-width: 768px) 100vw, 60vw" /></div></div>
         <div className="studio-personal-copy" data-studio-reveal><p className="studio-margin-note">{copy.personal.eyebrow}</p>
           <h2 id="studio-personal-heading">{copy.personal.title}<br /><em>{copy.personal.accent}</em></h2>
-          <a className="studio-text-link" href="/ve-son">{copy.personal.link}</a>
+          <a className="studio-text-link" href="/ve-son" data-studio-hover><span data-studio-content>{copy.personal.link}</span></a>
         </div>
       </section>
 

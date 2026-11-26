@@ -6,6 +6,7 @@ import { motionSettings as motion, getIntroTimeline } from '../../config/motion'
 import { sitePresentation } from '../../config/site-presentation';
 import { clamp, connectPointerMotion, connectScrollMotion } from './motion-effects';
 import { connectSmoothScroll } from './scroll-smoothing';
+import './pointer-motion.css';
 
 export function StudioMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -81,7 +82,7 @@ export function StudioMotion({ children }: { children: ReactNode }) {
     // Các danh sách trong Suspense có thể đến sau effect đầu tiên.
     let refreshFrame = 0;
     const observer = new MutationObserver(records => {
-      const selector = '[data-studio-reveal], [data-studio-card], [data-studio-enter], [data-studio-magnetic]';
+      const selector = '[data-studio-reveal], [data-studio-card], [data-studio-enter], [data-studio-magnetic], [data-studio-hover]';
       const added = records.some(record => Array.from(record.addedNodes).some(node =>
         node instanceof Element && (node.matches(selector) || node.querySelector(selector))));
       if (added && !refreshFrame) refreshFrame = requestAnimationFrame(() => { refreshFrame = 0; setup(); });

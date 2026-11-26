@@ -1,5 +1,5 @@
 .theme-control{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);transition:background-color var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast)}
 .theme-control svg{display:block;transition:transform var(--motion-fast) var(--motion-ease)}
 body:has(.studio-hero) .site-header .theme-control{color:var(--hero-ink);border-color:var(--hero-control-line);background:rgb(var(--overlay-rgb) / .2)}
-@media(hover:hover) and (pointer:fine){.theme-control:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}.theme-control:hover svg{transform:rotate(-12deg)}body:has(.studio-hero) .site-header .theme-control:hover{background:var(--hero-ink);border-color:var(--hero-ink);color:var(--hero-paper)}}
+@media(hover:hover) and (pointer:fine){.theme-control:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}body:has(.studio-hero) .site-header .theme-control:hover{background:var(--hero-ink);border-color:var(--hero-ink);color:var(--hero-paper)}}
 @media(prefers-reduced-motion:reduce){.theme-control,.theme-control svg{transition:none}.theme-control:hover svg{transform:none}}

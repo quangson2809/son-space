@@ -53,3 +53,9 @@ Contact/sidebar/khối kết nối dùng charcoal với chữ sáng và vàng #d
 ### Vàng thay xanh nước biển — cập nhật26/11
 
 Sơn yêu cầu bỏ xanh nước biển khỏi giao diện. Vàng mù tạt #c59b28 dùng cho nền nút/hover/selection với chữ xám than; sắc #886300 dùng cho chữ/link/focus trên nền sáng để giữ tương phản. Dark/Contact dùng #d8b453. Tách accent và accent-fill vì một màu vàng trung bình không phù hợp đồng thời cho chữ nhỏ trên nền trắng và nền nút có chữ trắng. Finance/people giữ cặp chữ/nền riêng theo theme; không tự chuyển sang chữ tối trên nền teal/cam đất. Bản cobalt trong E-PALETTE-21 là lịch sử.
+
+### Tetradic tiết chế — cập nhật26/11
+
+Theo yêu cầu Sơn, mở bảng nhấn thành hai cặp trên vòng màu truyền thống RYB: vàng–tím và cam đỏ–xanh ngọc. Đây là các biến thể giảm độ bão hòa của bốn họ màu; không tuyên bố bốn hex cách nhau180° theo HSL/RGB. [Adobe về vòng màu](https://www.adobe.com/uk/creativecloud/design/discover/color-wheel.html) mô tả màu bù và tetradic; [tài liệu Color Harmony của University of Washington](https://depts.washington.edu/deshelp/toolkit/ColorGuide.pdf) nêu hai cặp màu bù. Đây là căn cứ phối màu, không là bằng chứng UI đã được nghiệm thu.
+
+Vàng vẫn chiếm vai trò nhấn chính ở CTA, focus, intro và phần mềm. Tài chính teal, con người cam đất giữ nhận diện cũ; bổ sung tím #73509a sáng/#bca0dc tối tại một nét quỹ đạo và nhãn/gạch dưới của section Ghi chép. Nền trung tính và chữ than giữ khoảng thở. Không tái đưa cobalt/xanh nước biển vào palette, không dùng bốn màu ngang nhau hoặc gradient cầu vồng. Giá trị mới chỉ đặt tại tokens.css qua accent-complement; sáng/tối/theo hệ thống dùng cùng alias.

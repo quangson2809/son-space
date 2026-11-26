@@ -20,7 +20,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
     <form className="search-form" action="/bai-viet" method="get" role="search"><label htmlFor="post-query">Tìm bài viết</label>
       {space && <input type="hidden" name="khong-gian" value={space.slug} />}
       <div><input id="post-query" name="q" type="search" defaultValue={query} maxLength={200} placeholder="Nhập từ khóa, có hoặc không dấu…" />
-        <button type="submit">Tìm kiếm ↗</button></div></form>
+        <button type="submit" data-studio-hover><span data-studio-content>Tìm kiếm ↗</span></button></div></form>
     <Suspense key={query + ':' + page + ':' + space?.slug} fallback={<ContentLoading />}><Results query={query} page={page} space={space} /></Suspense>
   </main>;
 }

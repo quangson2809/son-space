@@ -3,6 +3,7 @@
 .studio-orbit-disc{fill:var(--paper)}
 .studio-orbit-line,.studio-orbit-cross{stroke:currentColor;stroke-width:.8}
 .studio-orbit-line{opacity:.55}.studio-orbit-dot{fill:currentColor}
+.studio-orbit-line:first-of-type{stroke:var(--accent-complement)}
 .studio-orbit-rotor{transform-origin:90px 90px;animation:studio-orbit var(--orbit-duration) linear infinite;animation-play-state:paused}
 .studio-decor[data-visible=true]:not([data-hidden=true]) .studio-orbit-rotor{animation-play-state:running}
 @keyframes studio-orbit{to{transform:rotate(360deg)}}

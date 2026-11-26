@@ -14,18 +14,18 @@ export function SpaceGateway({ spaces, headingLevel: Heading = 'h2' }: { spaces:
 
 export function SpaceSwitcher({ spaces, active }: { spaces: Summary[]; active?: string }) {
   return <nav className="space-switcher" aria-label={spacePresentation.navigation.switch}>{spaces.map(space =>
-    <a key={space.id} href={spacePath(space.slug)} aria-current={active === space.slug ? 'page' : undefined}>{space.title}</a>)}</nav>;
+    <a key={space.id} href={spacePath(space.slug)} aria-current={active === space.slug ? 'page' : undefined} data-studio-hover><span data-studio-content>{space.title}</span></a>)}</nav>;
 }
 
 export function SpaceFilter({ spaces, active, kind, query = '' }: { spaces: Summary[]; active?: string; kind: 'bai-viet' | 'du-an'; query?: string }) {
   const href = (slug?: string) => contentListHref(kind, slug) + (query ? (slug ? '&' : '?') + new URLSearchParams({ q: query }) : '');
-  return <nav className="space-filter" aria-label={spacePresentation.navigation.filter}><a href={href()} aria-current={!active ? 'page' : undefined}>{spacePresentation.navigation.all}</a>
-    {spaces.map(space => <a key={space.id} href={href(space.slug)} aria-current={active === space.slug ? 'page' : undefined}>{space.title}</a>)}
+  return <nav className="space-filter" aria-label={spacePresentation.navigation.filter}><a href={href()} aria-current={!active ? 'page' : undefined} data-studio-hover><span data-studio-content>{spacePresentation.navigation.all}</span></a>
+    {spaces.map(space => <a key={space.id} href={href(space.slug)} aria-current={active === space.slug ? 'page' : undefined} data-studio-hover><span data-studio-content>{space.title}</span></a>)}
   </nav>;
 }
 
 export function ContentSpaceLinks({ spaces }: { spaces: Summary[] }) {
   if (!spaces.length) return null;
   return <nav className="content-space-links" aria-label={spacePresentation.navigation.related}>{spaces.map(space =>
-    <a key={space.id} href={spacePath(space.slug)}>{space.title}<span aria-hidden="true"> ↗</span></a>)}</nav>;
+    <a key={space.id} href={spacePath(space.slug)} data-studio-hover><span data-studio-content>{space.title}</span><span aria-hidden="true"> ↗</span></a>)}</nav>;
 }

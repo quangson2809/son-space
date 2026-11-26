@@ -9,8 +9,8 @@
 .site-header nav a:hover::after,.site-header nav a:focus-visible::after{transform:scaleX(1)}
 
 .site-header{min-height:104px}.site-header nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.875rem;position:relative}
-.site-header nav a>span{width:5px;height:5px;background:currentColor;border-radius:50%;opacity:0;transform:translate(-4px,4px);transition:transform var(--motion-fast) var(--motion-ease),opacity var(--motion-fast)}
-.site-header nav a:hover>span,.site-header nav a:focus-visible>span{opacity:1;transform:none}
+.site-header nav a>.navigation-marker{width:5px;height:5px;background:currentColor;border-radius:50%;opacity:0;transform:translate(-4px,4px);transition:transform var(--motion-fast) var(--motion-ease),opacity var(--motion-fast)}
+.site-header nav a:hover>.navigation-marker,.site-header nav a:focus-visible>.navigation-marker{opacity:1;transform:none}
 .page-heading h1{font-family:var(--sans);font-weight:450;letter-spacing:-.06em;line-height:1.2}
 .page-heading h1 em{font-family:var(--display);font-weight:400}
 .about-photo{margin:0 0 28px;overflow:hidden;aspect-ratio:.85;border-radius:45% 45% 0 0}
@@ -18,7 +18,7 @@
 .contact-intro{display:grid;grid-template-columns:1fr 190px;gap:50px;align-items:center}
 .contact-portrait{aspect-ratio:1;overflow:hidden;border-radius:50%;background:var(--surface)}
 .contact-portrait img{display:block;width:100%;height:100%;object-fit:cover}
-@media(max-width:768px){.site-header{padding-block:20px;min-height:100px;gap:12px;flex-wrap:wrap}.site-header .brand{font-size:2rem}.site-header nav{order:3;flex-basis:100%;justify-content:space-between;gap:8px}.site-header nav a{font-size:.875rem;gap:4px}.site-header .theme-control{margin-left:auto}.site-header nav a>span{display:none}.contact-intro{grid-template-columns:1fr;gap:14px}.contact-portrait{width:130px;grid-row:1}.about-photo{max-width:350px}}
+@media(max-width:768px){.site-header{padding-block:20px;min-height:100px;gap:12px;flex-wrap:wrap}.site-header .brand{font-size:2rem}.site-header nav{order:3;flex-basis:100%;justify-content:space-between;gap:8px}.site-header nav a{font-size:.875rem;gap:4px}.site-header .theme-control{margin-left:auto}.site-header nav a>.navigation-marker{display:none}.contact-intro{grid-template-columns:1fr;gap:14px}.contact-portrait{width:130px;grid-row:1}.about-photo{max-width:350px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .site-header nav a[aria-current]{color:var(--accent)}

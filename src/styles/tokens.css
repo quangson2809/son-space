@@ -12,6 +12,8 @@
   --light-software-fill: #c59b28;
   --light-finance: #00737c;
   --light-people: #a94b2a;
+  /* Tetradic RYB: vàng–tím, cam đỏ–xanh ngọc; vàng là nhấn chính. */
+  --light-violet: #73509a;
   --dark-paper: #171b22;
   --dark-ink: #f0f2f6;
   --dark-muted: #b0b8c6;
@@ -21,6 +23,7 @@
   --dark-software: #d8b453;
   --dark-finance: #72cec9;
   --dark-people: #edac87;
+  --dark-violet: #bca0dc;
 
   --paper: var(--light-paper);
   --ink: var(--light-ink);
@@ -32,6 +35,7 @@
   --accent-fill-software: var(--light-software-fill);
   --accent-finance: var(--light-finance);
   --accent-people: var(--light-people);
+  --accent-complement: var(--light-violet);
   --accent: var(--accent-software);
   --accent-fill: var(--accent-fill-software);
   --on-accent: var(--dark-paper);
@@ -69,6 +73,7 @@
     --accent-fill-software: var(--dark-software);
     --accent-finance: var(--dark-finance);
     --accent-people: var(--dark-people);
+    --accent-complement: var(--dark-violet);
     --on-accent: var(--dark-paper);
     --on-space-accent: var(--dark-paper);
     --contact-paper: var(--contact-paper-dark);
@@ -85,6 +90,7 @@
     --accent-fill-software: var(--dark-software);
     --accent-finance: var(--dark-finance);
     --accent-people: var(--dark-people);
+    --accent-complement: var(--dark-violet);
     --on-accent: var(--dark-paper);
     --on-space-accent: var(--dark-paper);
     --contact-paper: var(--contact-paper-dark);

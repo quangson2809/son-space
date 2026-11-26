@@ -113,3 +113,7 @@ body:has(.studio-hero) .site-header a:focus-visible,body:has(.studio-hero) .site
 
 @media(prefers-reduced-motion:reduce){.studio-hero .studio-marquee-track{width:100%}.studio-hero .studio-marquee-group{min-width:100%;justify-content:center}.studio-hero .studio-marquee-group+ .studio-marquee-group,.studio-hero .studio-marquee-group>span+span,.studio-hero .studio-marquee-separator{display:none}.studio-hero .studio-marquee-group>span{font-size:clamp(3.8rem,14vw,16rem)}}
 @media(max-height:600px) and (min-width:769px){.studio-hero-summary{top:28%}.studio-hero-direction{margin-bottom:12px}.studio-hero .studio-marquee{bottom:1%}}
+
+/* Tím bổ sung cho vàng ở các chi tiết nhỏ; nền và CTA giữ nhấn chính. */
+.studio-journal .studio-section-head .studio-margin-note{color:var(--accent-complement)}
+.studio-journal .studio-text-link::after{background:var(--accent-complement)}
