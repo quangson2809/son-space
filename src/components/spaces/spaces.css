@@ -3,6 +3,7 @@
 [data-space-tone=people]{--space-accent:#90685d}
 :root[data-theme=dark] [data-space-tone=finance]{--space-accent:#d9ba8d}
 :root[data-theme=dark] [data-space-tone=people]{--space-accent:#d5aaa0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) [data-space-tone=finance]{--space-accent:#d9ba8d}:root:not([data-theme=light]) [data-space-tone=people]{--space-accent:#d5aaa0}}
 .studio-spaces{padding:clamp(64px,9vw,144px) var(--site-gutter);background:var(--paper);color:var(--ink)}
 .studio-spaces>header{max-width:780px;margin-bottom:56px}
 .studio-spaces h2{font-size:clamp(2.5rem,5vw,5rem);font-weight:400;letter-spacing:-.045em;line-height:1.12;margin:20px 0}

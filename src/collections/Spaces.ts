@@ -1,8 +1,9 @@
 import type { CollectionConfig, Field } from 'payload';
-import { spaceDefinition } from '../config/spaces';
+import { spaceDefinition, spaceDefinitions } from '../config/spaces';
 
 export const contentSpacesField: Field = {
   name: 'spaces', label: 'Không gian', type: 'relationship', relationTo: 'spaces', hasMany: true,
+  filterOptions: { slug: { in: spaceDefinitions.map(space => space.slug) } },
   admin: { position: 'sidebar', description: 'Chọn một hoặc nhiều không gian phù hợp. Để trống để chỉ xuất hiện trong danh sách chung.' },
 };
 
