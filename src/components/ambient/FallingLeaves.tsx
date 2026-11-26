@@ -8,7 +8,7 @@ import './falling-leaves.css';
 type Leaf = { x: number; y: number; depth: number; phase: number; rate: number; size: number; shape: number; color: number };
 
 export function FallingLeaves() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, '') || '/';
   const enabled = pathname === '/' || pathname === '/bai-viet' || pathname.startsWith('/khong-gian');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {

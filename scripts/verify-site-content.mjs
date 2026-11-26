@@ -47,6 +47,14 @@ try {
   assert.ok(!home.text.includes('studio-hello') && !home.text.includes('Vẫy tay chào'), 'Home no longer renders the wave greeting');
   assert.ok(about.text.includes('<h2>Mình có thể giúp những gì</h2>'), 'About uses the requested help heading');
   assert.ok(!about.text.includes('<h2>Những điều mình quan tâm</h2>'), 'About no longer renders the old heading');
+  const resources = await get('/bai-viet');
+  assert.ok(resources.text.includes('resource-page') && resources.text.includes('resource-grid'), 'Published articles use the resource layout');
+  assert.ok(resources.text.includes('resource-jump') && resources.text.includes('id="video"'), 'Resource navigation and video section render');
+  assert.match(home.text, /<canvas[^>]*class="falling-leaves"[^>]*aria-hidden="true"/, 'Home renders decorative leaves');
+  assert.match(resources.text, /<canvas[^>]*class="falling-leaves"[^>]*aria-hidden="true"/, 'Resources render decorative leaves');
+  assert.ok(!/<iframe\b/.test(resources.text), 'Third-party video iframe is absent until a viewer opens it');
+  const reading = await get('/bai-viet/Sinh%20vi%C3%AAn%20');
+  assert.ok(!/<canvas[^>]*class="falling-leaves"/.test(reading.text), 'Article body stays free of ambient motion');
   const contact = await get('/lien-he');
   assert.ok(contact.text.includes('studio-contact-page') && contact.text.includes('contact-form'), 'Contact renders the real inbox form');
   for (const field of ['name', 'email', 'organization', 'topic', 'message', 'submissionID']) assert.ok(contact.text.includes('name="' + field + '"'), 'Contact field: ' + field);
