@@ -47,3 +47,11 @@ Theo yêu cầu mới, route curtain1400ms và sidebar mở720/đóng560/stagger
 Theo yêu cầu Sơn, nâng cơ chế pointer hiện có thành lò xo tắt dần trên lớp nền/chữ con. Nền CTA dịch6×4px/nghiêng1,2°, chữ3×2px/nghiêng ngược0,4°; liên kết điều hướng/chủ đề/kênh liên hệ và icon dùng2,5×1,5px/nghiêng0,6°. Có xung nhỏ một lần khi vào, không lặp rung; frequency21 và damping0,72 là lựa chọn Studio, không phải số đo Dennis. Hồi về từ vị trí hiện tại khi rời, đổi hướng liên tục, dừng RAF khi nghỉ. CSS transition transform tắt trên lớp đã có controller để tránh hai nhịp nội suy.
 
 Anchor/button bên ngoài giữ geometry; native href/form/aria-current/focus giữ nguyên. Bàn phím, nhấn, pointercancel, cuộn và blur dọn transform ngay; touch/reduced-motion không gắn pointer controller. Reveal/marquee/parallax/menu tiếp tục sở hữu lớp riêng; MutationObserver nhận các link đến sau Suspense. Body rich text/editor không gắn hiệu ứng này. CSS fallback chỉ dịch nhẹ khi chuột fine/no-preference. check:motion có thêm kiểm pointer controller, gồm interruption, cleanup, disabled, giới hạn biên và60/120Hz; kiểm này không thay browser feel/mobile.
+
+## Nền lá không phủ nội dung —27/11/2026
+
+Theo yêu cầu Sơn, body frontend tạo ngữ cảnh xếp lớp riêng: canvas lá ở0, wrapper nội dung ở1; curtain và native dialog giữ cơ chế hiện có. Các lớp âm của ảnh hero vẫn nằm trong ngữ cảnh riêng của hero, cao hơn canvas. Không thêm transform vào wrapper hoặc thay hình học vùng bấm.
+
+Mặt nạ canvas loại hoàn toàn vùng giữa theo site-width/site-gutter hiện hành, thay gradient cũ chỉ làm mờ. Mép che chuyển tiếp8px nằm trọn trong phần lề. Mobile dùng lề20px khớp bố cục và8 lá thay12; desktop giữ24, màu lá/gió/tốc độ không đổi. Giữ pointer-events:none, reduced-motion và dừng khi tab ẩn.
+
+Thay đổi chỉ ở lớp trình bày và cấu hình số lá; không thay CMS, dữ liệu, schema hoặc dependency. Kiểm build/CI và giới hạn browser được ghi tại delivery register; kiểm source không thay nghiệm thu trực tiếp cuộn/hover/menu/theme trên thiết bị.
