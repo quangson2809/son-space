@@ -6,7 +6,10 @@ export const maximumImageBytes = 4 * 1024 * 1024;
 
 export const Media: CollectionConfig = {
   slug: 'media', labels: { singular: 'Ảnh', plural: 'Thư viện ảnh' },
-  admin: { group: 'Nội dung', useAsTitle: 'alt', defaultColumns: ['filename', 'alt', 'isPublic', 'updatedAt'] },
+  admin: { group: 'Nội dung', useAsTitle: 'alt', defaultColumns: ['filename', 'alt', 'isPublic', 'updatedAt'],
+    description: process.env.SUPABASE_S3_ACCESS_KEY_ID && process.env.SUPABASE_S3_SECRET_ACCESS_KEY
+      ? 'Tải ảnh không quá 4 MB, nhập mô tả rồi lưu. Trong bài viết, dùng nút + trên thanh công cụ để chèn ảnh đã lưu.'
+      : 'Kho ảnh chưa sẵn sàng. Cần hoàn tất kết nối kho ảnh trước khi tải và lưu ảnh mới.' },
   upload: { mimeTypes: imageTypes, disableLocalStorage: true, bulkUpload: true },
   access: {
     create: ({ req }) => Boolean(req.user), update: ({ req }) => Boolean(req.user), delete: () => false,

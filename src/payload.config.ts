@@ -1,6 +1,6 @@
 import { buildConfig } from 'payload';
 import { postgresAdapter } from '@payloadcms/db-postgres';
-import { lexicalEditor } from '@payloadcms/richtext-lexical';
+import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { Users } from './collections/Users';
@@ -52,7 +52,7 @@ export default buildConfig({
   })],
   upload: { limits: { fileSize: 4 * 1024 * 1024 }, abortOnLimit: true },
   globals: [SiteProfile],
-  editor: lexicalEditor(),
+  editor: lexicalEditor({ features: ({ defaultFeatures }) => [...defaultFeatures, FixedToolbarFeature()] }),
   typescript: { outputFile: path.resolve(directory, 'payload-types.ts') },
   db: postgresAdapter({
     disableCreateDatabase: true,
