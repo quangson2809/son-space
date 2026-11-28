@@ -3,9 +3,9 @@ import { cache } from 'react';
 import config from '../payload.config';
 import type { Where } from 'payload';
 
-export const readSiteProfile = cache(async () => {
+export const readSiteProfile = cache(async (depth: 0 | 1 = 1) => {
   const payload = await getPayload({ config });
-  const doc = await payload.findGlobal({ slug: 'site-profile', overrideAccess: false, draft: false, depth: 1 });
+  const doc = await payload.findGlobal({ slug: 'site-profile', overrideAccess: false, draft: false, depth });
   return doc._status === 'published' ? doc : null;
 });
 

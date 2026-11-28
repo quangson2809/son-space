@@ -7,8 +7,13 @@ export const dynamic = 'force-dynamic';
 export const metadata = publicMetadata({ title: 'Quang Sơn', description: 'Phát triển phần mềm, quản trị rủi ro tài chính và những trải nghiệm của Quang Sơn.', path: '/' });
 
 export default async function HomePage() {
-  const [posts, profile, spaces] = await Promise.all([listPublishedPosts('', 1, 3), readSiteProfile(), listPublishedSpaces()]);
-  const selected = profile?.selectedProjects?.map(project => typeof project === 'number' ? project : project.id);
-  const projects = await listPublishedProjects(1, 3, selected);
+  const profileRequest = readSiteProfile(0);
+  const projectsRequest = profileRequest.then(profile => {
+    const selected = profile?.selectedProjects?.map(project => typeof project === 'number' ? project : project.id);
+    return listPublishedProjects(1, 3, selected);
+  });
+  const [posts, profile, spaces, projects] = await Promise.all([
+    listPublishedPosts('', 1, 3), profileRequest, listPublishedSpaces(), projectsRequest,
+  ]);
   return <StudioHome profile={profile} posts={posts.docs} projects={projects.docs} spaces={spaces} />;
 }

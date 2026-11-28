@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --no-audit --no-fund",
+  "buildCommand": "npm run typecheck && node scripts/require-preview.ts && npm exec -- payload run scripts/check-schema-snapshot.ts && npm run build && HOME_PERFORMANCE_JOB=1 node scripts/measure-home.mjs",
+  "outputDirectory": ".next/home-performance-receipt"
+}
