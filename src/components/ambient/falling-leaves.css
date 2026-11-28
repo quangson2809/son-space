@@ -9,30 +9,19 @@
 }
 
 .falling-leaves {
-  --leaf-gutter: max(var(--site-gutter, 48px), calc((100% - var(--site-width, 1240px)) / 2));
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: .58;
-  /* Vùng nội dung trong suốt hoàn toàn trên mặt nạ; lá chỉ hiện ở hai lề. */
-  mask-image: linear-gradient(
-    90deg,
-    #000 0,
-    #000 calc(var(--leaf-gutter) - 8px),
-    transparent var(--leaf-gutter),
-    transparent calc(100% - var(--leaf-gutter)),
-    #000 calc(100% - var(--leaf-gutter) + 8px),
-    #000 100%
-  );
+  /* Lá đi khắp nền, đủ nhẹ để chữ phía trước vẫn dễ đọc. */
+  opacity: .28;
 }
 
 @media (max-width: 768px) {
   .falling-leaves {
-    --leaf-gutter: 20px;
-    opacity: .42;
+    opacity: .2;
   }
 }
 

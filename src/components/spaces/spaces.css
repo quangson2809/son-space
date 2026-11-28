@@ -1,7 +1,7 @@
 [data-space-tone=software]{--space-accent:var(--accent-software);--accent:var(--space-accent);--accent-fill:var(--accent-fill-software);--on-accent:var(--dark-paper)}
 [data-space-tone=finance]{--space-accent:var(--accent-finance);--accent:var(--space-accent);--accent-fill:var(--space-accent);--on-accent:var(--on-space-accent)}
 [data-space-tone=people]{--space-accent:var(--accent-people);--accent:var(--space-accent);--accent-fill:var(--space-accent);--on-accent:var(--on-space-accent)}
-.studio-spaces{padding:clamp(64px,9vw,144px) var(--site-gutter);background:var(--paper);color:var(--ink)}
+.studio-spaces{padding:clamp(64px,9vw,144px) var(--site-gutter);color:var(--ink)}
 .studio-spaces>header{max-width:780px;margin-bottom:56px}
 .studio-spaces h2{font-size:clamp(2.5rem,5vw,5rem);font-weight:400;letter-spacing:-.045em;line-height:1.12;margin:20px 0}
 .studio-spaces>header>p:last-child{color:var(--muted);max-width:54ch;line-height:1.7}

@@ -55,3 +55,11 @@ Theo yêu cầu Sơn, body frontend tạo ngữ cảnh xếp lớp riêng: canva
 Mặt nạ canvas loại hoàn toàn vùng giữa theo site-width/site-gutter hiện hành, thay gradient cũ chỉ làm mờ. Mép che chuyển tiếp8px nằm trọn trong phần lề. Mobile dùng lề20px khớp bố cục và8 lá thay12; desktop giữ24, màu lá/gió/tốc độ không đổi. Giữ pointer-events:none, reduced-motion và dừng khi tab ẩn.
 
 Thay đổi chỉ ở lớp trình bày và cấu hình số lá; không thay CMS, dữ liệu, schema hoặc dependency. Kiểm build/CI và giới hạn browser được ghi tại delivery register; kiểm source không thay nghiệm thu trực tiếp cuộn/hover/menu/theme trên thiết bị.
+
+## Nền lá xuyên suốt trang công khai — 28/11/2026
+
+Sơn làm rõ lá cần rơi khắp nền phía sau chữ và các phần tử. Mục này thay phạm vi hai lề của bản 27/11: bỏ mask giữa, giữ canvas ở lớp 0 và nội dung ở lớp 1. Opacity toàn canvas là .28 desktop/.2 mobile để nền đi qua cả khu vực có chữ mà vẫn nhẹ. Giữ số lá 24/8, màu, gió, tốc độ và reduced-motion/visibility/cleanup.
+
+FallingLeaves hiện thuộc layout frontend và bật trên mọi trang công khai, gồm Về Sơn, Dự án, Liên hệ, danh sách và chi tiết bài. Tắt trong /xem-truoc và các đường con; Payload Admin dùng layout riêng nên không có canvas. Section Không gian bỏ nền đặc không cần thiết để nhìn thấy lá phía sau. Ảnh, thẻ tài nguyên, form control, hero ảnh và khối kết nối tối vẫn giữ bề mặt riêng, che lớp nền theo đúng thứ tự hiển thị. Không tăng khoảng cách bố cục chỉ để lộ hiệu ứng.
+
+verify:http kiểm canvas trang công khai thay điều kiện cũ không có lá ở bài chi tiết. Build/HTTP không chứng minh cảm nhận motion; kết quả trực tiếp và giới hạn ghi tại delivery register.

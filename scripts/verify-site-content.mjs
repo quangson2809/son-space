@@ -40,6 +40,7 @@ try {
     assert.equal(response.status, 200, path); clean(text);
     assert.match(response.headers.get('x-robots-tag') || '', /noindex/);
     assert.ok(text.includes('Quang Sơn') || path === '/du-an/fido');
+    assert.match(text, /<canvas[^>]*class="falling-leaves"[^>]*aria-hidden="true"/, 'Public page renders background leaves: ' + path);
     checks.push({ path, status: response.status });
   }
   const home = await get('/');
@@ -50,11 +51,7 @@ try {
   const resources = await get('/bai-viet');
   assert.ok(resources.text.includes('resource-page') && resources.text.includes('resource-grid'), 'Published articles use the resource layout');
   assert.ok(resources.text.includes('resource-jump') && resources.text.includes('id="video"'), 'Resource navigation and video section render');
-  assert.match(home.text, /<canvas[^>]*class="falling-leaves"[^>]*aria-hidden="true"/, 'Home renders decorative leaves');
-  assert.match(resources.text, /<canvas[^>]*class="falling-leaves"[^>]*aria-hidden="true"/, 'Resources render decorative leaves');
   assert.ok(!/<iframe\b/.test(resources.text), 'Third-party video iframe is absent until a viewer opens it');
-  const reading = await get('/bai-viet/Sinh%20vi%C3%AAn%20');
-  assert.ok(!/<canvas[^>]*class="falling-leaves"/.test(reading.text), 'Article body stays free of ambient motion');
   const contact = await get('/lien-he');
   assert.ok(contact.text.includes('studio-contact-page') && contact.text.includes('contact-form'), 'Contact renders the real inbox form');
   for (const field of ['name', 'email', 'organization', 'topic', 'message', 'submissionID']) assert.ok(contact.text.includes('name="' + field + '"'), 'Contact field: ' + field);
@@ -123,12 +120,14 @@ try {
   assert.equal(spaces.length, 3, 'Three published CMS spaces');
   assert.ok(home.text.includes('class="studio-spaces"'), 'Home exposes the three space entrances');
   const index = await get('/khong-gian'); assert.equal(index.response.status, 200); clean(index.text);
+  assert.match(index.text, /<canvas[^>]*class="falling-leaves"[^>]*aria-hidden="true"/, 'Spaces index renders background leaves');
   checks.push({ path: '/khong-gian', status: 200 });
   for (const definition of spaceDefinitions) {
     const space = spaces.find(item => item.slug === definition.slug); assert.ok(space);
     const path = spacePath(space.slug);
     assert.ok(home.text.includes('href="' + path + '"') && index.text.includes('href="' + path + '"'));
     const landing = await get(path); assert.equal(landing.response.status, 200); clean(landing.text);
+    assert.match(landing.text, /<canvas[^>]*class="falling-leaves"[^>]*aria-hidden="true"/, 'Space landing renders background leaves: ' + path);
     assert.ok(landing.text.includes('class="page space-page"'), 'Dedicated space template');
     checks.push({ path, status: 200 });
     for (const [kind, records, attribute] of [['bai-viet', posts.docs, 'data-post-id'], ['du-an', projects.docs, 'data-project-id']]) {
@@ -151,6 +150,7 @@ try {
     }
     const guestPreview = await get('/xem-truoc/khong-gian/' + space.id);
     assert.equal(guestPreview.response.status, 404, 'Space preview remains private');
+    assert.ok(!/<canvas[^>]*class="falling-leaves"/.test(guestPreview.text), 'Private preview has no ambient canvas');
     const guestVersions = await fetch(base + '/api/spaces/versions?where[parent][equals]=' + space.id);
     assert.ok([401,403,404].includes(guestVersions.status));
   }
