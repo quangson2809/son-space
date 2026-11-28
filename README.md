@@ -1,5 +1,7 @@
 # Son’s Space
 
+28/11 — [chẩn đoán ảnh CMS](docs/04-architecture/cms-images-20261128.md): có toolbar chèn ảnh, Preview cùng vùng Singapore với DB; upload thật vẫn chờ hai khóa S3. Không nhận source/editor/HTTP đã thay kiểm upload và thao tác ảnh thật.
+
 Đợt 28/11: [đo và tối ưu trang chủ](docs/04-architecture/home-performance-20261128.md), kèm [audit hiện hành](docs/04-architecture/evidence/dependency-audit-20261128.json). Đã có số SSR trước/sau; Web Vitals/browser performance còn chưa đo được.
 
 Đợt26/11 hiện hành: [upload ảnh và trang đọc](docs/02-research/media-reading-20261126.md). Collection Thư viện ảnh, ảnh bìa Posts, renderer có alt/chú thích/mục lục; dùng Supabase Storage và adapter chính thức đã được Sơn chọn. Thêm hai khóa S3 ở Preview để kiểm upload thật. Phần YouTube API/collection video đã hoãn theo yêu cầu mới.
@@ -50,7 +52,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-9r6lpbc8s-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-9r6lpbc8s-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-9r6lpbc8s-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **0b211c631e7872dc58480be5a28e57e47f013550**; commit tài liệu/harness có thể mới hơn mà không đổi mã ứng dụng. [Đo trang chủ](docs/04-architecture/home-performance-20261128.md), [chuẩn bị V1](docs/05-agile/v1-launch-readiness.md) và E-HOME-PERF-28 trong [delivery register](docs/05-agile/delivery-register.md) giữ số đo/giới hạn. Đây là Preview chưa ra mắt; URL job benchmark là receipt riêng, không phải website.
+[Website Preview](https://son-personal-jc8v44kf2-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-jc8v44kf2-quangson2809s-projects.vercel.app/admin). Runtime **c9b3e3b1c9b82951ce43ecb809254b03cb802833**, region sin1. E-CMS-IMAGES-28 trong [delivery register](docs/05-agile/delivery-register.md) giữ build/HTTP và giới hạn; [hiệu năng Home](docs/04-architecture/home-performance-20261128.md) là số máy build ở lượt trước, không là số đo browser sau chuyển vùng. Các job receipt không phải website.
 
 ## Quản trị nội dung
 

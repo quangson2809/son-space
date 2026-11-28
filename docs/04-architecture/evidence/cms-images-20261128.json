@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-28",
+  "sourceBefore": "56db6da3322d259a34d93b4ad2e69bd96b2606f6",
+  "editorRuntime": "e6551fb4b2fdc1174680a490daf9bb3045056d9b",
+  "regionalRuntime": "c9b3e3b1c9b82951ce43ecb809254b03cb802833",
+  "blockers": {
+    "previewAccessKey": false,
+    "previewSecretKey": false,
+    "buckets": 0,
+    "objects": 0,
+    "cmsImages": 0,
+    "nativeMultipartStatus": 503
+  },
+  "diagnostic": {
+    "deployment": "dpl_3smbWe1Jeuy3cLJXjwPV5bYkw4BH",
+    "source": "7ea5613c3a2c9128ab0ba89ead810c43bbc1ab17",
+    "result": {
+      "result": "PASS diagnostics; upload may remain BLOCKED",
+      "source": "7ea5613c3a2c9128ab0ba89ead810c43bbc1ab17",
+      "upload": "BLOCKED: reproduced native multipart upload 503 for missing storage; no image saved",
+      "scope": "Next production loopback, native existing owner login/session and CMS routes; no password reset, content edits, migration, fixture publish, browser interaction or WAN timing"
+    },
+    "timings": [
+      {
+        "path": "/admin/login",
+        "method": "GET",
+        "status": 200,
+        "completeMs": 2406.2,
+        "bytes": 48488
+      },
+      {
+        "path": "/api/users/login",
+        "method": "POST",
+        "status": 200,
+        "completeMs": 2002.2,
+        "bytes": 903
+      },
+      {
+        "path": "/admin/collections/media",
+        "method": "GET",
+        "status": 200,
+        "completeMs": 1923.3,
+        "bytes": 109137
+      },
+      {
+        "path": "/admin/collections/media",
+        "method": "GET",
+        "status": 200,
+        "completeMs": 1645.5,
+        "bytes": 109137
+      },
+      {
+        "path": "/admin/collections/media",
+        "method": "GET",
+        "status": 200,
+        "completeMs": 1654.6,
+        "bytes": 109137
+      },
+      {
+        "path": "/admin/collections/posts/create",
+        "method": "GET",
+        "status": 200,
+        "completeMs": 1073.7,
+        "bytes": 109304
+      },
+      {
+        "path": "/admin/collections/posts/create",
+        "method": "GET",
+        "status": 200,
+        "completeMs": 980.3,
+        "bytes": 109304
+      },
+      {
+        "path": "/admin/collections/posts/create",
+        "method": "GET",
+        "status": 200,
+        "completeMs": 977.6,
+        "bytes": 109304
+      },
+      {
+        "path": "/api/media?depth=0&limit=1",
+        "method": "GET",
+        "status": 200,
+        "completeMs": 703.6,
+        "bytes": 149
+      },
+      {
+        "path": "/api/media",
+        "method": "POST",
+        "status": 503,
+        "completeMs": 721.9,
+        "bytes": 119
+      }
+    ]
+  },
+  "changes": [
+    "Official FixedToolbarFeature and generated import map; default upload feature retained",
+    "Human-readable storage readiness description",
+    "Preview function region sin1 near existing ap-southeast-1 database"
+  ],
+  "verification": {
+    "local": [
+      "generate:importmap with local non-connecting dummy configuration",
+      "typecheck",
+      "check",
+      "check:resources",
+      "node --check",
+      "git diff --check"
+    ],
+    "editorCI": 46141227495,
+    "regionCI": 46141355267,
+    "realUpload": "BLOCKED: missing S3 credentials and private bucket",
+    "imageInsertion": "Native feature configured; real-file editor/browser round trip NOT_RUN",
+    "browser": "NOT_RUN; existing protected Preview sign-in requirement"
+  },
+  "privacy": "No secret, password, cookie, JWT, image bytes, private post body or owner email in this receipt. Diagnostic used existing owner credentials only in the Preview process, called logout for that session and did not reset the account or publish/edit content.",
+  "speed": "CMS loopback timings were measured on the build machine before region deployment. Region placement is configuration evidence, not a measured WAN/browser speedup. No post-move percentage claimed.",
+  "preview": {
+    "id": "dpl_EYerNeD7SbX8TB245MF5nm3oiTyW",
+    "url": "https://son-personal-jc8v44kf2-quangson2809s-projects.vercel.app",
+    "source": "c9b3e3b1c9b82951ce43ecb809254b03cb802833",
+    "state": "READY",
+    "regions": [
+      "sin1"
+    ]
+  }
+}
