@@ -75,7 +75,11 @@ try {
   await mkdir('.next/home-performance-receipt', { recursive: true });
   await writeFile('.next/home-performance-receipt/receipt.json', JSON.stringify(receipt, null, 2) + '\n');
   await writeFile('.next/home-performance-receipt/index.html', '<!doctype html><html lang="vi"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Read-only performance job</title><p>Server benchmark receipt, not the website or browser performance.</p></html>');
-  console.log('HOME_PERFORMANCE_RECEIPT ' + JSON.stringify(receipt));
+  // Vercel giới hạn độ dài từng dòng log; ghi từng phần để giữ đủ mẫu đo.
+  console.log('HOME_PERFORMANCE_META ' + JSON.stringify({ result: receipt.result, source: receipt.source, environment: receipt.environment, limitations: receipt.limitations }));
+  for (const [path, measurement] of Object.entries(routes)) console.log('HOME_PERFORMANCE_ROUTE ' + JSON.stringify({ path, ...measurement }));
+  for (const asset of assets) console.log('HOME_PERFORMANCE_ASSET ' + JSON.stringify(asset));
+  console.log('HOME_PERFORMANCE_TOTALS ' + JSON.stringify({ ...receipt.totals, images }));
 } finally {
   server.kill('SIGTERM');
   if (!exited) await Promise.race([once(server, 'exit'), pause(3000)]);

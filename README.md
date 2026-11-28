@@ -1,5 +1,7 @@
 # Son’s Space
 
+Đợt 28/11: [đo và tối ưu trang chủ](docs/04-architecture/home-performance-20261128.md), kèm [audit hiện hành](docs/04-architecture/evidence/dependency-audit-20261128.json). Đã có số SSR trước/sau; Web Vitals/browser performance còn chưa đo được.
+
 Đợt26/11 hiện hành: [upload ảnh và trang đọc](docs/02-research/media-reading-20261126.md). Collection Thư viện ảnh, ảnh bìa Posts, renderer có alt/chú thích/mục lục; dùng Supabase Storage và adapter chính thức đã được Sơn chọn. Thêm hai khóa S3 ở Preview để kiểm upload thật. Phần YouTube API/collection video đã hoãn theo yêu cầu mới.
 
 Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase PostgreSQL. Source chuẩn là quangson2809/son-space. Runtime hiện ở root; prototype tĩnh được giữ tại prototype để tham khảo. Không coi source tích hợp hoặc Preview là bản đã ra mắt.
@@ -48,7 +50,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **ccaa8ad3bf5d04995d62589df8dd17472e3a6418**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-TETRADIC-HOVER-23 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-9r6lpbc8s-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-9r6lpbc8s-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-9r6lpbc8s-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **0b211c631e7872dc58480be5a28e57e47f013550**; commit tài liệu/harness có thể mới hơn mà không đổi mã ứng dụng. [Đo trang chủ](docs/04-architecture/home-performance-20261128.md), [chuẩn bị V1](docs/05-agile/v1-launch-readiness.md) và E-HOME-PERF-28 trong [delivery register](docs/05-agile/delivery-register.md) giữ số đo/giới hạn. Đây là Preview chưa ra mắt; URL job benchmark là receipt riêng, không phải website.
 
 ## Quản trị nội dung
 

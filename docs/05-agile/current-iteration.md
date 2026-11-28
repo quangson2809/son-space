@@ -1,4 +1,7 @@
-# Ưu tiên hiện hành — review giao diện và chuẩn bị V1, 26/11/2026
+# Ưu tiên hiện hành — tốc độ trang chủ và chuẩn bị V1, 28/11/2026
+
+Sơn giao bước3: đo hiệu năng, kiểm phụ thuộc và xử lý có căn cứ, ưu tiên Home. [Báo cáo 28/11](../04-architecture/home-performance-20261128.md) giữ SSR trước/sau, hai lượt tối ưu, audit và giới hạn browser. Chỉ sửa depth profile Home và khởi chạy truy vấn dự án sớm; giữ CMS/quyền/nháp, intro/motion và nội dung. E-HOME-PERF-28 trong delivery register nối runtime/CI/Preview; không tự đóng các cổng nội dung/browser/ra mắt hoặc kích hoạt Sprint.
+
 
 Sơn muốn phân luồng phần mềm, quản trị rủi ro tài chính và phát triển con người; đã xác nhận một bài thuộc nhiều không gian và giao triển khai. REQ-09/FR-15, UC-11/UI-08, PW-40/T-17 giữ scope/truy vết. Trạng thái story chỉ ở [backlog](product-backlog.md), không tự kích hoạt Sprint.
 
