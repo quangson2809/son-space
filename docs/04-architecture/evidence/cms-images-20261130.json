@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-30",
+  "result": "BLOCKED_S3_AUTHENTICATION",
+  "environment": {
+    "project": "son-personal-web",
+    "database": "son-space-dev",
+    "databaseRef": "uozuwvafdlpdupuzgtnb",
+    "target": "preview",
+    "runtimeRegion": "sin1",
+    "buildRegion": "iad1"
+  },
+  "credentials": {
+    "keys": [
+      "SUPABASE_S3_ACCESS_KEY_ID",
+      "SUPABASE_S3_SECRET_ACCESS_KEY"
+    ],
+    "present": true,
+    "target": [
+      "preview"
+    ],
+    "type": "sensitive",
+    "valuesExposedToAgentOrLogs": false
+  },
+  "web": {
+    "source": "400e2cb6d733b0698a5e0f239a3b95e4f105fa3f",
+    "deployment": "dpl_B4P5E9Mb61igV1E2LFpK3S8pTZqF",
+    "url": "https://son-personal-dkpusfnqk-quangson2809s-projects.vercel.app",
+    "state": "READY",
+    "checks": [
+      "typecheck",
+      "Preview database guard",
+      "native schema snapshot",
+      "Next production build",
+      "read-only HTTP: 11 public URLs 200, 8 sample/private URLs 404"
+    ]
+  },
+  "verification": {
+    "source": "461af37d8be27e42bd245b2e02bdf9a3e46aa1f9",
+    "deployment": "dpl_7SnHSLB8jUFMFV3CbPxx19JKFAwh",
+    "state": "ERROR",
+    "passed": [
+      "typecheck",
+      "Preview database guard",
+      "native schema snapshot",
+      "Media RLS enabled; no direct anon/authenticated SELECT grants"
+    ],
+    "failed": {
+      "operation": "S3 HeadBucket",
+      "httpStatus": 403,
+      "clientError": "Unknown",
+      "storageLogErrorCode": "SignatureDoesNotMatch",
+      "storageLogPath": "/s3/son-space-media-preview/",
+      "logWindowUTC": [
+        "2026-11-30T09:45:00Z",
+        "2026-11-30T09:51:00Z"
+      ]
+    },
+    "notReached": [
+      "bucket creation",
+      "native PNG upload",
+      "draft image persistence",
+      "publication image access",
+      "rollback fixture assertions"
+    ],
+    "writes": "None: failure occurred before bucket creation, owner lookup and transaction",
+    "retryAfterUserReportedReplacement": {
+      "deployment": "dpl_4QvMuSYvn7nDKcQJAadJBVu5kjzn",
+      "source": "461af37d8be27e42bd245b2e02bdf9a3e46aa1f9",
+      "result": "HeadBucket403",
+      "metadata": "Both Preview updatedAt values unchanged; user confirmed both values saved in Vercel Preview and provided metadata screenshot. Investigating credential-format booleans and read-only ListBuckets via both documented hostnames; no values logged."
+    }
+  },
+  "independentSQL": {
+    "buckets": [],
+    "storageObjects": 0,
+    "mediaRows": 0,
+    "fixturePosts": 0
+  },
+  "harness": "Native Payload uploads and post operations in one transaction that is rolled back; delete only unique run-owned temporary S3 files. Never run by normal web build.",
+  "nextAction": "Reconcile the matching original S3 access key pair for project son-space-dev with the saved Vercel Preview values. User confirmed Save; whitespace/quotes/assignment/common application-key patterns and changing the documented hostname did not resolve authentication. Do not request raw secrets in chat or rerun unchanged failing jobs.",
+  "limits": {
+    "browserEditor": "NOT_RUN: protected Preview sign-in; no share/protection change",
+    "publicArticleWithUploadedImage": "NOT_RUN: upload blocked before fixture",
+    "browserPerformance": "NOT_RUN; earlier server SSR measurements remain historical",
+    "production": "unchanged; PR remains draft"
+  },
+  "healthAdvisors": {
+    "lints": []
+  },
+  "readOnlyDiagnosis": {
+    "source": "0836155e152bf8ecb98f670c49f0eb3a1ed907be",
+    "deployment": "dpl_72iyWiqHmVjvR34nqY74pL5tknM8",
+    "deploymentScope": "Static protected diagnosis receipt, not the website or proof of valid credentials",
+    "format": {
+      "bothPresent": true,
+      "surroundingWhitespace": false,
+      "quoteWrapped": false,
+      "assignmentPasted": false,
+      "supabaseApplicationKeyPattern": false,
+      "nonASCII": false,
+      "identicalValues": false
+    },
+    "ListBuckets": [
+      {
+        "hostname": "uozuwvafdlpdupuzgtnb.storage.supabase.co",
+        "status": 403,
+        "error": "SignatureDoesNotMatch"
+      },
+      {
+        "hostname": "uozuwvafdlpdupuzgtnb.supabase.co",
+        "status": 403,
+        "error": "SignatureDoesNotMatch"
+      }
+    ],
+    "writes": "None: only ListBuckets; no database initialization, bucket or file mutations"
+  }
+}

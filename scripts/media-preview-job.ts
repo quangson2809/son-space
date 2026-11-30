@@ -47,12 +47,14 @@ async function cleanup() {
 }
 const before = await fingerprint();
 try {
-  stage = 'bucket';
+  stage = 'media RLS';
   const security = (await payload.db.pool.query("select relrowsecurity,has_table_privilege('anon',oid,'SELECT') as anon_read,has_table_privilege('authenticated',oid,'SELECT') as authenticated_read from pg_class where relnamespace='public'::regnamespace and relname='media'")).rows[0];
   assert.ok(security.relrowsecurity && !security.anon_read && !security.authenticated_read);
+  stage = 'S3 HeadBucket';
   try { await client.send(new HeadBucketCommand({ Bucket })); }
   catch (error) {
-    if ((error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode !== 404) throw new Error('S3 bucket authentication failed');
+    if ((error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode !== 404) throw error;
+    stage = 'S3 CreateBucket';
     await client.send(new CreateBucketCommand({ Bucket }));
   }
   bucketReady = true;

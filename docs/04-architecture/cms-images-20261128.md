@@ -24,3 +24,8 @@ Không thêm adapter/provider/dependency, mở bucket public, bỏ auth, đổi 
 4. Kiểm chèn ảnh body/cover → lưu nháp → mở lại → publish → ảnh website, cùng quyền guest/private. Browser/editor thực tế vẫn cần kiểm riêng; native metadata hoặc source không thay thao tác đó.
 
 [S3 authentication](https://supabase.com/docs/guides/storage/s3/authentication), [Payload toolbar](https://payloadcms.com/docs/rich-text/official-features), [storage adapter](https://payloadcms.com/docs/upload/storage-adapters). Changelog Supabase đã kiểm; không có thay đổi liên quan bắt buộc đổi endpoint/adapter hiện tại. Khóa S3 chỉ ở server và bucket private; quyền đọc ảnh do Payload quyết định.
+
+
+## Cập nhật30/11
+
+Hai khóa Preview đã được thêm và web đã redeploy. Phép kiểm thật vẫn bị chặn ở S3 HeadBucket403; log Supabase ghi SignatureDoesNotMatch. [Kết quả30/11](cms-images-20261130.md) là trạng thái hiện hành; giữ chẩn đoán thiếu khóa28/11 bên trên làm lịch sử.

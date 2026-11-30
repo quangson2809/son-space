@@ -21,8 +21,11 @@ Readers chi tiết/preview dùng depth1 để nhận metadata upload theo quyề
 ## Cấu hình và kiểm tra
 
 1. Thêm SUPABASE_S3_ACCESS_KEY_ID và SUPABASE_S3_SECRET_ACCESS_KEY vào Vercel Preview bằng giao diện bảo mật.
-2. Job MEDIA_PREVIEW_JOB chỉ chạy với guard DB son-space-dev. Áp migration native, kiểm quyền/draft/publish bằng metadata fixture trong transaction rồi rollback.
-3. Có khóa thì job kiểm/tạo bucket qua S3 API, tải một PNG fixture bằng native Payload, đọc lại so sánh bytes và xóa đúng fixture. Không gọi schema Storage để tự tạo metadata object.
+2. Schema đã được áp/kiểm ở đợt trước; job MEDIA_PREVIEW_JOB hiện chỉ chạy với guard DB son-space-dev và schema snapshot riêng, không tự migrate. Native ảnh/bài thử nằm trong một transaction rồi rollback.
+3. Có khóa thì job kiểm/tạo bucket qua S3 API, tải PNG thật bằng native Payload trong transaction, đọc lại so sánh bytes, rollback DB và xóa đúng file của lần chạy. Không gọi schema Storage để tự tạo metadata object.
 4. Build web mặc định tiếp tục chỉ đọc. Không đặt khóa vào Git/client/log, không thay Production hoặc protection.
 
 Khi chưa có khóa, job ghi live upload BLOCKED, không nhận upload đã hoạt động. Native/logic checks không thay browser/editor/mobile/UAT. Bằng chứng thực tế được bổ sung vào delivery register khi có.
+
+
+30/11: hai khóa đã có và web redeploy, nhưng S3 HeadBucket403, log SignatureDoesNotMatch. [Báo cáo hiện hành](../04-architecture/cms-images-20261130.md) giữ bằng chứng; chưa có upload thật PASS.
