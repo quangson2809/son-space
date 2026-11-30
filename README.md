@@ -1,5 +1,11 @@
 # Son’s Space
 
+30/11 — [kiểm lại kho ảnh CMS](docs/04-architecture/cms-images-20261130.md): đã nhận hai khóa Preview và redeploy, nhưng Supabase trả SignatureDoesNotMatch403. Upload/chèn ảnh thật vẫn bị chặn; cần đối chiếu cặp S3 gốc. Toolbar có sẵn, không nhận source/HTTP là kiểm thao tác ảnh thật.
+
+Đợt 28/11: [đo và tối ưu trang chủ](docs/04-architecture/home-performance-20261128.md), kèm [audit hiện hành](docs/04-architecture/evidence/dependency-audit-20261128.json). Đã có số SSR trước/sau; Web Vitals/browser performance còn chưa đo được.
+
+Đợt26/11 hiện hành: [upload ảnh và trang đọc](docs/02-research/media-reading-20261126.md). Collection Thư viện ảnh, ảnh bìa Posts, renderer có alt/chú thích/mục lục; dùng Supabase Storage và adapter chính thức đã được Sơn chọn. Trạng thái kết nối và bước thay cặp S3 ở báo cáo30/11; upload thật chưa qua. Phần YouTube API/collection video đã hoãn theo yêu cầu mới.
+
 Website cá nhân của Sơn, dùng Next.js/React, Payload CMS và Supabase PostgreSQL. Source chuẩn là quangson2809/son-space. Runtime hiện ở root; prototype tĩnh được giữ tại prototype để tham khảo. Không coi source tích hợp hoặc Preview là bản đã ra mắt.
 
 ## Phạm vi hiện hành
@@ -46,7 +52,7 @@ Root vercel.json hiện dành cho Preview có các cổng trên; chưa là cấu
 
 ## Candidate chuẩn bị ra mắt V1
 
-[Website Preview](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/admin), [bài viết hiện có](https://son-personal-7w8avcnai-quangson2809s-projects.vercel.app/bai-viet/Sinh%20vi%C3%AAn%20). Runtime source **ccaa8ad3bf5d04995d62589df8dd17472e3a6418**; head tài liệu có thể mới hơn runtime. [Chuẩn bị bước 6](docs/05-agile/v1-launch-readiness.md) và E-TETRADIC-HOVER-23 trong [delivery register](docs/05-agile/delivery-register.md) giữ kết quả/giới hạn. Đây là Preview chưa ra mắt; các Preview chẩn đoán/job receipt cũ chỉ là bằng chứng lịch sử.
+[Website Preview](https://son-personal-dkpusfnqk-quangson2809s-projects.vercel.app/), [CMS](https://son-personal-dkpusfnqk-quangson2809s-projects.vercel.app/admin). Runtime **400e2cb6d733b0698a5e0f239a3b95e4f105fa3f**, region sin1. E-CMS-IMAGES-30 trong [delivery register](docs/05-agile/delivery-register.md) giữ build/HTTP và giới hạn; [hiệu năng Home](docs/04-architecture/home-performance-20261128.md) là số máy build ở lượt trước, không là số đo browser sau chuyển vùng. Các job receipt không phải website.
 
 ## Quản trị nội dung
 

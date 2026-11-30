@@ -11,6 +11,6 @@ export const metadata = { title: { default: 'Quang Sơn — Son’s Space', temp
   description: 'Bài viết, dự án và những chia sẻ của Quang Sơn.', robots: { index: false, follow: false } };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="vi" suppressHydrationWarning><head><MotionHead /></head><body><FallingLeaves /><MotionChrome /><a className="skip-link" href="#main-content">Đến nội dung chính</a>
+  return <html lang="vi" suppressHydrationWarning><head><MotionHead /></head><body className="site-frontend"><FallingLeaves /><MotionChrome /><a className="skip-link" href="#main-content">Đến nội dung chính</a>
     <StudioMotion><SiteHeader />{children}<SiteFooter /></StudioMotion></body></html>;
 }

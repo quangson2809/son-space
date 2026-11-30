@@ -1,0 +1,494 @@
+{
+  "date": "2026-11-28",
+  "scope": "Homepage server performance and locked dependency review; no Production changes or application fixture writes",
+  "application": {
+    "baseline": "237f41f06298cba304af448caf82fb4899f9e306",
+    "optimized": "0b211c631e7872dc58480be5a28e57e47f013550"
+  },
+  "baseline": {
+    "deployment": "dpl_F6bYDPWEnSpkVp6ynR5N7t5o7LXx",
+    "jobSource": "9d24f8f65e9c93402bedc83573f6de9406c20cb5",
+    "routes": {
+      "/": {
+        "first": {
+          "headersMs": 4318.3,
+          "completeMs": 4319.1,
+          "htmlBytes": 65256,
+          "gzipHTMLBytes": 13461
+        },
+        "warm": {
+          "samples": [
+            {
+              "headersMs": 1154.7,
+              "completeMs": 1155.4,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13461
+            },
+            {
+              "headersMs": 1153.5,
+              "completeMs": 1154.2,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13461
+            },
+            {
+              "headersMs": 1147.6,
+              "completeMs": 1148.4,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13461
+            },
+            {
+              "headersMs": 1141.2,
+              "completeMs": 1141.7,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13461
+            },
+            {
+              "headersMs": 1140.8,
+              "completeMs": 1141.4,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13461
+            }
+          ],
+          "medianCompleteMs": 1148.4,
+          "minCompleteMs": 1141.4,
+          "maxCompleteMs": 1155.4
+        }
+      },
+      "/bai-viet": {
+        "first": {
+          "headersMs": 477.7,
+          "completeMs": 926.9,
+          "htmlBytes": 42253,
+          "gzipHTMLBytes": 9677
+        },
+        "warm": {
+          "samples": [
+            {
+              "headersMs": 465.5,
+              "completeMs": 914.7,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9677
+            },
+            {
+              "headersMs": 465.3,
+              "completeMs": 915.1,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9677
+            },
+            {
+              "headersMs": 459,
+              "completeMs": 908,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9677
+            },
+            {
+              "headersMs": 460.1,
+              "completeMs": 907.8,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9677
+            },
+            {
+              "headersMs": 457.4,
+              "completeMs": 906.5,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9677
+            }
+          ],
+          "medianCompleteMs": 908,
+          "minCompleteMs": 906.5,
+          "maxCompleteMs": 915.1
+        }
+      }
+    },
+    "captureLimit": "Vercel truncated the single-line JSON. Only the two fully balanced, complete route objects above were recovered; other baseline fields are not reconstructed."
+  },
+  "optimizedFirst": {
+    "deployment": "dpl_A87qWEsqwCDCQmkpN8Y95wJFahdq",
+    "jobSource": "48a8215d20fbb0c04149dca2c95ec19804abea67",
+    "routes": {
+      "/": {
+        "first": {
+          "headersMs": 3557.6,
+          "completeMs": 3558.2,
+          "htmlBytes": 65256,
+          "gzipHTMLBytes": 13463
+        },
+        "warm": {
+          "samples": [
+            {
+              "headersMs": 904.7,
+              "completeMs": 905.1,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13463
+            },
+            {
+              "headersMs": 906.1,
+              "completeMs": 906.8,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13463
+            },
+            {
+              "headersMs": 898.9,
+              "completeMs": 899.6,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13463
+            },
+            {
+              "headersMs": 901.2,
+              "completeMs": 902.6,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13463
+            },
+            {
+              "headersMs": 904.1,
+              "completeMs": 904.7,
+              "htmlBytes": 65256,
+              "gzipHTMLBytes": 13463
+            }
+          ],
+          "medianCompleteMs": 904.7,
+          "minCompleteMs": 899.6,
+          "maxCompleteMs": 906.8
+        }
+      },
+      "/bai-viet": {
+        "first": {
+          "headersMs": 467.7,
+          "completeMs": 910,
+          "htmlBytes": 42253,
+          "gzipHTMLBytes": 9678
+        },
+        "warm": {
+          "samples": [
+            {
+              "headersMs": 455,
+              "completeMs": 897.1,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9678
+            },
+            {
+              "headersMs": 454.4,
+              "completeMs": 896.4,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9678
+            },
+            {
+              "headersMs": 453.4,
+              "completeMs": 894.4,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9678
+            },
+            {
+              "headersMs": 452,
+              "completeMs": 895.4,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9678
+            },
+            {
+              "headersMs": 452.9,
+              "completeMs": 893.2,
+              "htmlBytes": 42253,
+              "gzipHTMLBytes": 9678
+            }
+          ],
+          "medianCompleteMs": 895.4,
+          "minCompleteMs": 893.2,
+          "maxCompleteMs": 897.1
+        }
+      }
+    },
+    "captureLimit": "Same single-line truncation; complete home/posts route objects recovered."
+  },
+  "optimizedRepeat": {
+    "deployment": "dpl_Bytj9Trse5BH9Bp9eCfKKabhxmXr",
+    "jobSource": "dce7efc09d0df29ba27597ce32104fc55d4ab8fb",
+    "receipt": {
+      "result": "PASS",
+      "source": "dce7efc09d0df29ba27597ce32104fc55d4ab8fb",
+      "environment": {
+        "node": "v24.22.3",
+        "runtime": "Next production server on Vercel build machine, loopback HTTP, approved Supabase Preview DB, no application fixture writes"
+      },
+      "limitations": "Not browser LCP/INP/CLS/Lighthouse, WAN/CDN timings, field data or a Production release. First response is cold application initialization in this process; five subsequent requests are warm. HTML timing includes streamed body completion. Gzip sizes are computed, not observed browser transfer sizes.",
+      "routes": {
+        "/ve-son": {
+          "first": {
+            "headersMs": 447.2,
+            "completeMs": 447.4,
+            "htmlBytes": 37170,
+            "gzipHTMLBytes": 8550
+          },
+          "warm": {
+            "samples": [
+              {
+                "headersMs": 441.7,
+                "completeMs": 442,
+                "htmlBytes": 37170,
+                "gzipHTMLBytes": 8550
+              },
+              {
+                "headersMs": 438.5,
+                "completeMs": 438.7,
+                "htmlBytes": 37170,
+                "gzipHTMLBytes": 8550
+              },
+              {
+                "headersMs": 440.2,
+                "completeMs": 440.5,
+                "htmlBytes": 37170,
+                "gzipHTMLBytes": 8550
+              },
+              {
+                "headersMs": 442.3,
+                "completeMs": 442.7,
+                "htmlBytes": 37170,
+                "gzipHTMLBytes": 8550
+              },
+              {
+                "headersMs": 440.1,
+                "completeMs": 440.3,
+                "htmlBytes": 37170,
+                "gzipHTMLBytes": 8550
+              }
+            ],
+            "medianCompleteMs": 440.5,
+            "minCompleteMs": 438.7,
+            "maxCompleteMs": 442.7
+          }
+        },
+        "/bai-viet": {
+          "first": {
+            "headersMs": 457.5,
+            "completeMs": 885.5,
+            "htmlBytes": 42253,
+            "gzipHTMLBytes": 9677
+          },
+          "warm": {
+            "samples": [
+              {
+                "headersMs": 444.2,
+                "completeMs": 871.1,
+                "htmlBytes": 42253,
+                "gzipHTMLBytes": 9677
+              },
+              {
+                "headersMs": 440.4,
+                "completeMs": 867.6,
+                "htmlBytes": 42253,
+                "gzipHTMLBytes": 9677
+              },
+              {
+                "headersMs": 437,
+                "completeMs": 864.5,
+                "htmlBytes": 42253,
+                "gzipHTMLBytes": 9677
+              },
+              {
+                "headersMs": 436.4,
+                "completeMs": 863.6,
+                "htmlBytes": 42253,
+                "gzipHTMLBytes": 9677
+              },
+              {
+                "headersMs": 436.1,
+                "completeMs": 864.4,
+                "htmlBytes": 42253,
+                "gzipHTMLBytes": 9677
+              }
+            ],
+            "medianCompleteMs": 864.5,
+            "minCompleteMs": 863.6,
+            "maxCompleteMs": 871.1
+          }
+        },
+        "/": {
+          "first": {
+            "headersMs": 3499.6,
+            "completeMs": 3500.4,
+            "htmlBytes": 65256,
+            "gzipHTMLBytes": 13462
+          },
+          "warm": {
+            "samples": [
+              {
+                "headersMs": 879.8,
+                "completeMs": 880.5,
+                "htmlBytes": 65256,
+                "gzipHTMLBytes": 13462
+              },
+              {
+                "headersMs": 895.6,
+                "completeMs": 896,
+                "htmlBytes": 65256,
+                "gzipHTMLBytes": 13462
+              },
+              {
+                "headersMs": 877.4,
+                "completeMs": 877.9,
+                "htmlBytes": 65256,
+                "gzipHTMLBytes": 13462
+              },
+              {
+                "headersMs": 869.7,
+                "completeMs": 870.3,
+                "htmlBytes": 65256,
+                "gzipHTMLBytes": 13462
+              },
+              {
+                "headersMs": 873.1,
+                "completeMs": 874.5,
+                "htmlBytes": 65256,
+                "gzipHTMLBytes": 13462
+              }
+            ],
+            "medianCompleteMs": 877.9,
+            "minCompleteMs": 870.3,
+            "maxCompleteMs": 896
+          }
+        }
+      },
+      "assets": [
+        {
+          "path": "/fonts/NewsreaderItalic.ttf",
+          "bytes": 118568,
+          "gzipBytes": 64775
+        },
+        {
+          "path": "/fonts/Manrope.ttf",
+          "bytes": 121256,
+          "gzipBytes": 45763
+        },
+        {
+          "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+          "bytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "path": "/_next/static/chunks/37eua_1xd22dh.js",
+          "bytes": 19173,
+          "gzipBytes": 6976
+        },
+        {
+          "path": "/_next/static/chunks/3-5-n5tk-z_q3.js",
+          "bytes": 656,
+          "gzipBytes": 439
+        },
+        {
+          "path": "/_next/static/chunks/21-42y_gim1jh.js",
+          "bytes": 24272,
+          "gzipBytes": 8912
+        },
+        {
+          "path": "/_next/static/chunks/3f_oyf66r-4oe.js",
+          "bytes": 14049,
+          "gzipBytes": 3537
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+          "bytes": 11199,
+          "gzipBytes": 4354
+        },
+        {
+          "path": "/_next/static/chunks/3k_pspqzykca1.js",
+          "bytes": 159923,
+          "gzipBytes": 44293
+        },
+        {
+          "path": "/_next/static/chunks/1hg_klxm7_8oh.js",
+          "bytes": 229167,
+          "gzipBytes": 71745
+        },
+        {
+          "path": "/_next/static/chunks/1w4sink4bmq-0.js",
+          "bytes": 31016,
+          "gzipBytes": 8361
+        },
+        {
+          "path": "/_next/static/chunks/2iq31f9lxlxu8.js",
+          "bytes": 13686,
+          "gzipBytes": 3762
+        },
+        {
+          "path": "/_next/static/chunks/2xc6csm2wqbdg.css",
+          "bytes": 11792,
+          "gzipBytes": 2978
+        },
+        {
+          "path": "/_next/static/chunks/0nlv75rwa6aup.css",
+          "bytes": 4174,
+          "gzipBytes": 1236
+        },
+        {
+          "path": "/_next/static/chunks/1etm8p0376y1s.css",
+          "bytes": 3192,
+          "gzipBytes": 923
+        },
+        {
+          "path": "/_next/static/chunks/2nfxk09d8rd_h.css",
+          "bytes": 1762,
+          "gzipBytes": 711
+        },
+        {
+          "path": "/_next/static/chunks/2jmm9ozi27eye.css",
+          "bytes": 2960,
+          "gzipBytes": 1024
+        },
+        {
+          "path": "/_next/static/chunks/3ygcbo67-s-14.css",
+          "bytes": 160,
+          "gzipBytes": 150
+        },
+        {
+          "path": "/_next/static/chunks/3czg0gqw_9kd2.css",
+          "bytes": 7455,
+          "gzipBytes": 1967
+        },
+        {
+          "path": "/_next/static/chunks/2p2085n1daq7-.css",
+          "bytes": 26434,
+          "gzipBytes": 5884
+        }
+      ],
+      "totals": {
+        "jsGzipBytes": 192006,
+        "cssGzipBytes": 14873,
+        "images": [
+          {
+            "width": 640,
+            "bytes": 32138,
+            "completeMs": 159.5,
+            "contentType": "image/webp"
+          },
+          {
+            "width": 1920,
+            "bytes": 125174,
+            "completeMs": 347.5,
+            "contentType": "image/webp"
+          }
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "warmMedianHomeBeforeMs": 1148.4,
+    "warmMedianHomeAfterMs": [
+      904.7,
+      877.9
+    ],
+    "reductionPercent": [
+      21.2,
+      23.6
+    ]
+  },
+  "browser": {
+    "status": "BLOCKED/NOT_RUN",
+    "reason": "Local Chromium binary missing; official Playwright browser download returned 403. Latest Cloud Preview already requires Vercel sign-in. No protection bypass/share link, no Lighthouse/LCP/INP/CLS/WAN or FPS claim."
+  },
+  "audit": "dependency-audit-20261128.json",
+  "intro": {
+    "durationMs": 1900,
+    "contentDelayMs": 1380,
+    "changed": false
+  },
+  "limits": "Not browser LCP/INP/CLS/Lighthouse, WAN/CDN timings, field data or a Production release. First response is cold application initialization in this process; five subsequent requests are warm. HTML timing includes streamed body completion. Gzip sizes are computed, not observed browser transfer sizes."
+}

@@ -9,7 +9,7 @@ type Leaf = { x: number; y: number; depth: number; phase: number; rate: number; 
 
 export function FallingLeaves() {
   const pathname = usePathname().replace(/\/$/, '') || '/';
-  const enabled = pathname === '/' || pathname === '/bai-viet' || pathname.startsWith('/khong-gian');
+  const enabled = pathname !== '/xem-truoc' && !pathname.startsWith('/xem-truoc/');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = canvasRef.current;

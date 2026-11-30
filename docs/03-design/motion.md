@@ -47,3 +47,19 @@ Theo yêu cầu mới, route curtain1400ms và sidebar mở720/đóng560/stagger
 Theo yêu cầu Sơn, nâng cơ chế pointer hiện có thành lò xo tắt dần trên lớp nền/chữ con. Nền CTA dịch6×4px/nghiêng1,2°, chữ3×2px/nghiêng ngược0,4°; liên kết điều hướng/chủ đề/kênh liên hệ và icon dùng2,5×1,5px/nghiêng0,6°. Có xung nhỏ một lần khi vào, không lặp rung; frequency21 và damping0,72 là lựa chọn Studio, không phải số đo Dennis. Hồi về từ vị trí hiện tại khi rời, đổi hướng liên tục, dừng RAF khi nghỉ. CSS transition transform tắt trên lớp đã có controller để tránh hai nhịp nội suy.
 
 Anchor/button bên ngoài giữ geometry; native href/form/aria-current/focus giữ nguyên. Bàn phím, nhấn, pointercancel, cuộn và blur dọn transform ngay; touch/reduced-motion không gắn pointer controller. Reveal/marquee/parallax/menu tiếp tục sở hữu lớp riêng; MutationObserver nhận các link đến sau Suspense. Body rich text/editor không gắn hiệu ứng này. CSS fallback chỉ dịch nhẹ khi chuột fine/no-preference. check:motion có thêm kiểm pointer controller, gồm interruption, cleanup, disabled, giới hạn biên và60/120Hz; kiểm này không thay browser feel/mobile.
+
+## Nền lá không phủ nội dung —27/11/2026
+
+Theo yêu cầu Sơn, body frontend tạo ngữ cảnh xếp lớp riêng: canvas lá ở0, wrapper nội dung ở1; curtain và native dialog giữ cơ chế hiện có. Các lớp âm của ảnh hero vẫn nằm trong ngữ cảnh riêng của hero, cao hơn canvas. Không thêm transform vào wrapper hoặc thay hình học vùng bấm.
+
+Mặt nạ canvas loại hoàn toàn vùng giữa theo site-width/site-gutter hiện hành, thay gradient cũ chỉ làm mờ. Mép che chuyển tiếp8px nằm trọn trong phần lề. Mobile dùng lề20px khớp bố cục và8 lá thay12; desktop giữ24, màu lá/gió/tốc độ không đổi. Giữ pointer-events:none, reduced-motion và dừng khi tab ẩn.
+
+Thay đổi chỉ ở lớp trình bày và cấu hình số lá; không thay CMS, dữ liệu, schema hoặc dependency. Kiểm build/CI và giới hạn browser được ghi tại delivery register; kiểm source không thay nghiệm thu trực tiếp cuộn/hover/menu/theme trên thiết bị.
+
+## Nền lá xuyên suốt trang công khai — 28/11/2026
+
+Sơn làm rõ lá cần rơi khắp nền phía sau chữ và các phần tử. Mục này thay phạm vi hai lề của bản 27/11: bỏ mask giữa, giữ canvas ở lớp 0 và nội dung ở lớp 1. Opacity toàn canvas là .28 desktop/.2 mobile để nền đi qua cả khu vực có chữ mà vẫn nhẹ. Giữ số lá 24/8, màu, gió, tốc độ và reduced-motion/visibility/cleanup.
+
+FallingLeaves hiện thuộc layout frontend và bật trên mọi trang công khai, gồm Về Sơn, Dự án, Liên hệ, danh sách và chi tiết bài. Tắt trong /xem-truoc và các đường con; Payload Admin dùng layout riêng nên không có canvas. Section Không gian bỏ nền đặc không cần thiết để nhìn thấy lá phía sau. Ảnh, thẻ tài nguyên, form control, hero ảnh và khối kết nối tối vẫn giữ bề mặt riêng, che lớp nền theo đúng thứ tự hiển thị. Không tăng khoảng cách bố cục chỉ để lộ hiệu ứng.
+
+verify:http kiểm canvas trang công khai thay điều kiện cũ không có lá ở bài chi tiết. Build/HTTP không chứng minh cảm nhận motion; kết quả trực tiếp và giới hạn ghi tại delivery register.

@@ -15,7 +15,7 @@ export const listPublishedSpaces = cache(async () => {
 export const readPublishedSpace = cache(async (slug: string) => {
   if (!spaceDefinition(slug)) return null;
   const payload = await getPayload({ config });
-  const result = await payload.find({ collection: 'spaces', overrideAccess: false, draft: false, depth: 0, limit: 1,
+  const result = await payload.find({ collection: 'spaces', overrideAccess: false, draft: false, depth: 1, limit: 1,
     where: { slug: { equals: slug } }, select: { title: true, slug: true, introduction: true, body: true },
   });
   return result.docs[0] ?? null;
@@ -31,7 +31,7 @@ export async function readPrivateSpace(id: number, requestHeaders: Headers) {
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: requestHeaders });
   if (!user) return null;
-  try { return await payload.findByID({ collection: 'spaces', id, user, overrideAccess: false, draft: true, depth: 0 }); }
+  try { return await payload.findByID({ collection: 'spaces', id, user, overrideAccess: false, draft: true, depth: 1 }); }
   catch (error) { if ((error as { status?: number }).status === 404) return null; throw error; }
 }
 

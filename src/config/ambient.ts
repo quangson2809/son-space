@@ -1,6 +1,6 @@
 // Cấu hình chuyển động và hình lá tập trung, không phụ thuộc nội dung CMS.
 export const leafSettings = {
-  desktopCount: 24, mobileCount: 12, mobileWidth: 768,
+  desktopCount: 24, mobileCount: 8, mobileWidth: 768,
   maximumPixelRatio: 1.5, frameInterval: 1000 / 30,
   fallSpeed: 23, windSpeed: 22, gustStrength: 19,
   shapes: [
