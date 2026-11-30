@@ -30,6 +30,12 @@ jobs:
           package-manager-cache: false
       - name: Install the locked application dependencies
         run: npm ci --no-audit --no-fund
+      - name: Validate refactor measurement and snapshot harness syntax
+        run: |
+          node --check scripts/measure-refactor-loc.mjs
+          python3 -m py_compile scripts/visual-regression.py
+          node scripts/measure-refactor-loc.mjs HEAD > "$RUNNER_TEMP/refactor-loc.json"
+          node -e 'const r = require(process.env.RUNNER_TEMP + "/refactor-loc.json"); console.log(JSON.stringify({commit:r.commit, trackedFiles:r.trackedFiles, groups:r.groups,total:r.total}))'
       - name: Check application source and document links
         run: npm run check
       - name: Check intro lifecycle regressions
