@@ -1,5 +1,6 @@
 import { SiteNavigation } from './SiteNavigation';
 import { ThemeControl } from './ThemeControl';
+import { ArrowUpRightIcon } from './studio/MagneticLink';
 import { sitePresentation as site } from '../config/site-presentation';
 import './site-brand.css';
 
@@ -7,7 +8,7 @@ export function SiteHeader() {
   return <header className="site-header"><a className="brand brand-motion" href="/" aria-label={site.identity.homeLabel} data-studio-hover>
     <span className="brand-mask" data-studio-content aria-hidden="true">
       <span className="brand-line brand-rest">{site.identity.brand}<span className="brand-dot">.</span></span>
-      <span className="brand-line brand-reveal">{site.identity.fallbackName}<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="1.5" /></svg></span>
+      <span className="brand-line brand-reveal">{site.identity.fallbackName}<ArrowUpRightIcon hidden={false} /></span>
     </span>
   </a>
     <SiteNavigation />

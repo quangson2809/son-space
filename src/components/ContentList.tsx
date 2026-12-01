@@ -1,11 +1,22 @@
 import { ResourceCards, type ResourcePost } from './resources/ResourceCards';
 import { ProjectCard } from './studio/ProjectCard';
-import { contentHref } from '../config/spaces';
 type ProjectSummary = { id: number; slug: string; title: string; summary: string; projectState: string; contribution: string };
 
-export function PublicationDate({ value }: { value?: string | null }) {
-  if (!value || Number.isNaN(Date.parse(value))) return null;
-  return <time dateTime={value}>{new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value))}</time>;
+export function PreviewBanner({
+  collection,
+  id,
+  banner = 'Xem trước riêng tư · Bản lưu gần nhất',
+  backLabel = 'Tiếp tục biên tập',
+}: {
+  collection: 'posts' | 'projects' | 'spaces';
+  id: number;
+  banner?: string;
+  backLabel?: string;
+}) {
+  return <>
+    <aside className="preview-banner">{banner}</aside>
+    <a className="back" href={`/admin/collections/${collection}/${id}`}>← {backLabel}</a>
+  </>;
 }
 
 export function PostList({ posts, spaceSlug }: { posts: ResourcePost[]; spaceSlug?: string }) {

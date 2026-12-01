@@ -2,15 +2,11 @@ import type { Post } from '../../payload-types';
 import { contentHref } from '../../config/spaces';
 import { resourcePresentation as copy } from '../../config/resources';
 import { postVideos, type VideoSource } from '../../content/post-media';
+import { PublicationDate } from '../PublicationDate';
 import { VideoPlayer } from './VideoPlayer';
 import './resources.css';
 
 export type ResourcePost = Pick<Post, 'id' | 'title' | 'slug' | 'excerpt' | 'publishedAt'> & { coverImage?: Post['coverImage']; body?: unknown; videos?: VideoSource[] };
-const date = (value: string) => new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value));
-
-function PostDate({ value }: { value?: string | null }) {
-  return value && !Number.isNaN(Date.parse(value)) ? <time dateTime={value}>{date(value)}</time> : null;
-}
 
 // Ảnh bìa đồ họa nguyên gốc; nội dung bài vẫn lấy hoàn toàn từ CMS.
 function JournalCover({ index }: { index: number }) {
@@ -26,7 +22,7 @@ export function ResourceCards({ posts, spaceSlug, headingLevel: Heading = 'h2' }
     <a className="resource-cover-link" href={contentHref('bai-viet', post.slug, spaceSlug)} tabIndex={-1} aria-hidden="true">
       {post.coverImage && typeof post.coverImage === 'object' && post.coverImage.url ? <img className="resource-cover-image" src={post.coverImage.url} alt="" width={post.coverImage.width || 640} height={post.coverImage.height || 400} loading="lazy" /> : <JournalCover index={index} />}
     </a>
-    <div className="resource-card-copy"><div className="resource-meta">{index === 0 && <span>{copy.latest}</span>}<PostDate value={post.publishedAt} /></div>
+    <div className="resource-card-copy"><div className="resource-meta">{index === 0 && <span>{copy.latest}</span>}<PublicationDate value={post.publishedAt} /></div>
       <Heading><a href={contentHref('bai-viet', post.slug, spaceSlug)}>{post.title}</a></Heading>
       <p>{post.excerpt}</p><a className="resource-read" href={contentHref('bai-viet', post.slug, spaceSlug)}>{copy.read}<span className="sr-only">: {post.title}</span></a>
     </div>
@@ -43,7 +39,7 @@ export function VideoShelf({ videos, spaceSlug }: { videos: ResourceVideo[]; spa
   return <section className="resource-videos" id="video" aria-labelledby="resource-video-heading"><header className="resource-section-head">
     <div><p className="eyebrow">VIDEO & GÓC NHÌN</p><h2 id="resource-video-heading">{copy.videos}</h2></div>
   </header>{videos.length ? <div className="resource-video-grid">{videos.map(({ post, source }) => <article className="resource-video-card" key={source.id}>
-    <VideoPlayer url={source.url} title={post.title} /><div className="resource-video-copy"><div className="resource-meta"><span>{copy.video}</span><PostDate value={post.publishedAt} /></div>
+    <VideoPlayer url={source.url} title={post.title} /><div className="resource-video-copy"><div className="resource-meta"><span>{copy.video}</span><PublicationDate value={post.publishedAt} /></div>
       <h3>{post.title}</h3><div className="resource-video-links"><a href={source.url} target="_blank" rel="noreferrer">{copy.source}</a><a href={contentHref('bai-viet', post.slug, spaceSlug)}>{copy.article}</a></div></div>
   </article>)}</div> : <div className="resource-video-empty"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" /><path d="m10 8 6 4-6 4Z" fill="currentColor" /></svg><div><h3>{copy.emptyVideos}</h3><p>{copy.emptyVideosNote}</p></div></div>}</section>;
 }

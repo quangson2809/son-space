@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { contactSettings as settings } from '../../config/contact';
 import { initialContactResult, type ContactResult } from '../../contact/contact-input';
+import { StudioButtonBody } from '../studio/MagneticLink';
 import '../studio/studio-button.css';
 
 type Props = { submissionID: string; action: (previous: ContactResult, form: FormData) => Promise<ContactResult> };
@@ -45,10 +46,7 @@ export function ContactForm({ submissionID, action }: Props) {
       })}
       <div className="contact-submit-row"><span className="contact-submit-line" aria-hidden="true" />
         <button type="submit" className="studio-button contact-submit" data-shape="circle" data-tone="contact" data-studio-magnetic disabled={pending}>
-          <span className="studio-button-surface" data-studio-surface aria-hidden="true"><span className="studio-button-fill" data-studio-fill /></span>
-          <span className="studio-button-content" data-studio-content><span>{pending ? settings.form.pending : settings.form.submit}</span>
-            <svg className="studio-button-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="1.5" /></svg>
-          </span>
+          <StudioButtonBody label={pending ? settings.form.pending : settings.form.submit} />
         </button>
       </div>
     </fieldset>
