@@ -1,6 +1,7 @@
 import type { CollectionConfig, Field } from 'payload';
 import { spaceDefinition, spaceDefinitions } from '../config/spaces';
 import { publishCollectionImages } from '../content/publish-media';
+import { neverAllow, versionedContentAccess } from './content-hooks';
 
 export const contentSpacesField: Field = {
   name: 'spaces', label: 'Không gian', type: 'relationship', relationTo: 'spaces', hasMany: true,
@@ -14,11 +15,7 @@ export const Spaces: CollectionConfig = {
     preview: doc => doc.id ? '/xem-truoc/khong-gian/' + doc.id : null },
   versions: { drafts: true },
   hooks: { afterChange: [publishCollectionImages] },
-  access: {
-    create: () => false, delete: () => false,
-    read: ({ req }) => req.user ? true : { _status: { equals: 'published' } },
-    update: ({ req }) => Boolean(req.user), readVersions: ({ req }) => Boolean(req.user),
-  },
+  access: { ...versionedContentAccess, create: neverAllow },
   fields: [
     { name: 'title', label: 'Tên không gian', type: 'text', required: true },
     { name: 'slug', label: 'Đường dẫn', type: 'text', required: true, unique: true,
