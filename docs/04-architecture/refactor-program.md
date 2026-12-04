@@ -1,6 +1,6 @@
 # Chương trình tái cấu trúc kiến trúc toàn dự án
 
-> **Trạng thái:** Đang thực hiện — Phase 1: baseline và khóa hành vi  
+> **Trạng thái:** Phase 1 baseline đã khóa một phần; Phase 2 data access/CMS đã bắt đầu. Runtime acceptance chưa đạt.  
 > **Cập nhật:** 04/12/2026  
 > **Repository:** `quangson2809/son-space`  
 > **Branch:** `refactor/project-architecture`  
@@ -94,8 +94,8 @@ Không có `src/lib`, `src/services` hoặc `src/hooks` hiện hữu. Không t�
 
 | Phase | Phạm vi | Trạng thái | Điều kiện chuyển phase |
 |---|---|---|---|
-| 1 | Baseline, build/type-check/test hiện trạng và khóa UI/API behavior | **Đang thực hiện** | Đo baseline có thể tái lập; xác nhận read-only API; có browser snapshot và fixture integration baseline hoặc ghi rõ blocker |
-| 2 | Data access và CMS layer | Chưa bắt đầu | Private/public reader, projection, auth và error behavior có test trước/sau |
+| 1 | Baseline, build/type-check/test hiện trạng và khóa UI/API behavior | **Một phần hoàn tất; browser/fixture baseline còn mở** | Đo baseline có thể tái lập; xác nhận read-only API; có browser snapshot và fixture integration baseline hoặc ghi rõ blocker |
+| 2 | Data access và CMS layer | **Đang thực hiện — private reader đầu tiên đã commit** | Private/public reader, projection, auth và error behavior có test trước/sau |
 | 3 | Routing và page composition | Chưa bắt đầu | URL, params, metadata, canonical, status và page output giữ nguyên |
 | 4 | UI components và CSS | Chưa bắt đầu — phụ thuộc browser baseline | Screenshot/DOM/accessibility comparison trên viewport/theme/state cố định |
 | 5 | Motion và interaction engine | Chưa bắt đầu — phụ thuộc browser baseline | Lifecycle, timing, hover, scroll, keyboard và reduced-motion được kiểm trực tiếp |
