@@ -8,7 +8,7 @@
 - Kế hoạch và phase gates: [Refactor program](../04-architecture/refactor-program.md)
 - Bằng chứng hiện tại: [E-REF-01](delivery-register.md)
 
-Baseline và các giới hạn khóa hành vi được ghi trong [refactor program](../04-architecture/refactor-program.md). Phase 2 đã bắt đầu: commit [93455a2](https://github.com/quangson2809/son-space/commit/93455a29d04a95990bdd12930e179bce2bcde341) tách logic xác thực/đọc nháp dùng chung cho posts, projects và spaces. CI mới nhất trên HEAD là [#47291814969](https://github.com/quangson2809/son-space/actions/runs/47291814969), cả hai job PASS; Next runtime build, Preview integration và browser visual regression của HEAD chưa được xác minh. [Báo cáo tiến độ 04/12](../04-architecture/refactor-progress-20261204.md) là bản ghi chi tiết. Không tự kích hoạt Sprint, merge PR, thay Production hoặc thay deployment protection.
+Baseline và các giới hạn khóa hành vi được ghi trong [refactor program](../04-architecture/refactor-program.md). Phase 2 đã bắt đầu: commit [873e0bb](https://github.com/quangson2809/son-space/commit/873e0bb053be9025e11195446814691aea332f8c) tách logic xác thực/đọc nháp dùng chung cho posts, projects và spaces; commit `93455a2` chuyển config sang static import. CI mới nhất trên HEAD là [#47291814969](https://github.com/quangson2809/son-space/actions/runs/47291814969), cả hai job PASS; Next runtime build, Preview integration và browser visual regression của HEAD chưa được xác minh. [Báo cáo tiến độ 04/12](../04-architecture/refactor-progress-20261204.md) là bản ghi chi tiết. Không tự kích hoạt Sprint, merge PR, thay Production hoặc thay deployment protection.
 
 ---
 
