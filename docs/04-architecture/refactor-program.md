@@ -60,21 +60,21 @@ Mốc giảm LOC là mục tiêu đo lường, không phải lý do để xóa t
 - Target sau refactor: **không quá 4.986 LOC** (giảm ròng ít nhất 2.138 LOC so với baseline).
 - Báo cáo nguồn: [Baseline 30/11/2026](refactor-baseline-20261130.md).
 
-### Candidate hiện tại trước runtime refactor
+### Candidate mới nhất đã kiểm chứng
 
-GitHub Actions [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) đo merge tree của PR:
+GitHub Actions [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) đo merge tree `171218d9b277d0af9cb7cf616bbd490cfecbdb67`, là merge của baseline `c456b6f` và candidate `97ab7b4`:
 
-| Nhóm | File | LOC |
-|---|---:|---:|
-| Runtime `src` | 93 | 3.092 |
-| Scripts / test / operations | 30 | 2.271 |
-| Application config và CI | 11 | 272 |
-| Prototype | 18 | 257 |
-| TypeScript migrations | 6 | 759 |
-| Generated | 3 | 713 |
-| **Tổng** | **161** | **7.364** |
+| Nhóm | File baseline | LOC baseline | File candidate | LOC candidate | Delta |
+|---|---:|---:|---:|---:|---:|
+| Runtime `src` | 93 | 3.092 | 94 | 3.104 | +12 |
+| Scripts / test / operations | 28 | 2.056 | 30 | 2.271 | +215 |
+| Application config và CI | 11 | 247 | 11 | 272 | +25 |
+| Prototype | 18 | 257 | 18 | 257 | 0 |
+| TypeScript migrations | 6 | 759 | 6 | 759 | 0 |
+| Generated | 3 | 713 | 3 | 713 | 0 |
+| **Tổng** | **159** | **7.124** | **162** | **7.376** | **+252** |
 
-Candidate merge tree tăng **240 LOC** so với baseline: 215 LOC ở hai script đo/visual-regression và 25 LOC ở application config/CI/Preview fixture command. Đây là chi phí tooling/kiểm soát được tính vào tổng, không phải cải tiến runtime. CI [#47289232203](https://github.com/quangson2809/son-space/actions/runs/47289232203) đã đo baseline SHA và candidate trong cùng một run.
+Candidate tăng **252 LOC (+3,54%)** so với baseline; chưa có LOC reduction. Mục tiêu 4.986 LOC còn cách 2.390 LOC. Phần tăng scripts/config chủ yếu là tooling và gate kiểm chứng; runtime tăng 12 LOC. Giữ nguyên phạm vi đo, không chuyển code sang nhóm loại trừ. Báo cáo chi tiết: [progress 04/12/2026](refactor-progress-20261204.md).
 
 ## 4. Năm hotspot cần xử lý theo bằng chứng
 
