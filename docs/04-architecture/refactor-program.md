@@ -68,13 +68,13 @@ GitHub Actions [#46461951808](https://github.com/quangson2809/son-space/actions/
 |---|---:|---:|
 | Runtime \`src\` | 93 | 3.092 |
 | Scripts / test / operations | 30 | 2.259 |
-| Application config và CI | 11 | 253 |
+| Application config và CI | 11 | 270 |
 | Prototype | 18 | 257 |
 | TypeScript migrations | 6 | 759 |
 | Generated | 3 | 713 |
-| **Tổng** | **161** | **7.333** |
+| **Tổng** | **161** | **7.350** |
 
-Candidate tăng **209 LOC** so với baseline: 203 LOC ở hai script đo/visual-regression và 6 LOC CI. Đây là chi phí tooling được tính vào tổng, không phải cải tiến runtime. Workflow đang được cập nhật để đo baseline SHA và candidate trong cùng một CI run; kết quả mới sẽ được ghi bổ sung sau khi CI chạy.
+Candidate tăng **226 LOC** so với baseline: 203 LOC ở hai script đo/visual-regression và 23 LOC ở application config/CI. Đây là chi phí tooling/kiểm soát được tính vào tổng, không phải cải tiến runtime. CI [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) đã đo baseline SHA và candidate trong cùng một run.
 
 ## 4. Năm hotspot cần xử lý theo bằng chứng
 
@@ -107,7 +107,7 @@ Không có \`src/lib\`, \`src/services\` hoặc \`src/hooks\` hiện hữu. Khô
 **Đã có bằng chứng:**
 
 - Baseline Git tree: 304 tracked files, 159 code/config files.
-- CI [#46461951808](https://github.com/quangson2809/son-space/actions/runs/46461951808): hai jobs thành công; source, motion, resources, contact, plan, prototype, typecheck và dependency audit đã chạy.
+- CI [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371): hai jobs thành công; source, motion, resources, contact, plan, prototype, typecheck và dependency audit đã chạy. Phép đo baseline/candidate tái lập thành công: 7.124 → 7.350 LOC; runtime không đổi.
 - Preview build exact baseline SHA đã qua Next production compile, schema snapshot và read-only HTTP verification theo [baseline report](refactor-baseline-20261130.md).
 - Đã kiểm tra \`package.json\`: không có lint script riêng.
 
@@ -140,7 +140,7 @@ Không thay đổi deployment protection, không dùng Payload owner session đ�
 
 ## 8. Bước tiếp theo
 
-1. Hoàn tất CI đo baseline SHA và candidate song song.
+1. Baseline SHA và candidate đã được đo song song trong CI #472885; tiếp tục khóa API/browser behavior.
 2. Kiểm lại API/read-only baseline và xác định cách chạy fixture integration có guard/cleanup trên Preview.
 3. Khóa các private-reader và route-preview behaviors trước khi refactor Phase 2.
 4. Chỉ sau khi contract tests có baseline mới sửa data access; UI/CSS/motion chờ browser snapshot.

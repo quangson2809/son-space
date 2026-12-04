@@ -21,7 +21,7 @@
 | Generated (types/import map/next-env) | 3 | 713 |
 | Tổng | 159 | 7124 |
 
-JSON snapshot schema: 5 tệp, 14768 dòng, không tính vào LOC code/config. Tài liệu, asset, lockfile ngoài chỉ số code. Target tổng <= 4986 (giảm ròng >= 2138); runtime theo dõi riêng <= 2164. Test và guard mới cũng tính vào tổng sau refactor. Không xóa migration/generated/prototype để làm đẹp KPI. Theo dõi thêm nonblank và bytes; CSS/JSX hiện viết nhiều khai báo một dòng. Dùng `node scripts/measure-refactor-loc.mjs c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2` và chạy lại với HEAD từ Git clone thật. Số liệu tại đây lấy qua GitHub connector; script đo Git độc lập chưa được chạy trên clone đầy đủ.
+JSON snapshot schema: 5 tệp, 14768 dòng, không tính vào LOC code/config. Tài liệu, asset, lockfile ngoài chỉ số code. Target tổng <= 4986 (giảm ròng >= 2138); runtime theo dõi riêng <= 2164. Test và guard mới cũng tính vào tổng sau refactor. Không xóa migration/generated/prototype để làm đẹp KPI. Theo dõi thêm nonblank và bytes; CSS/JSX hiện viết nhiều khai báo một dòng. Đã tái lập phép đo bằng GitHub Actions [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371), checkout toàn bộ Git history và chạy cùng script trên baseline SHA cùng candidate merge tree. Baseline `c456b6f`: 304 tracked files, 159 code/config files, 7.124 LOC và 6.786 nonblank LOC. Candidate merge tree `9def391`: 308 tracked files, 161 code/config files, 7.350 LOC và 6.995 nonblank LOC. Kết quả xác nhận số baseline đã ghi; candidate tăng do tooling/CI, chưa có runtime refactor.
 
 ## 5 khu vực ưu tiên từ source review
 

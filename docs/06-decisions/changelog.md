@@ -115,3 +115,11 @@ Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có
 - Tạo refactor program làm nguồn chiến lược/phase gates; backlog giữ trạng thái story, delivery register giữ bằng chứng.
 - Bổ sung test intent T-18 cho UI/API before-after comparison.
 - Cập nhật CI để đo baseline và candidate cùng một run; không thay runtime, schema, dependency hoặc Production trong bước khởi động.
+
+
+## 04/12/2026 — Tái lập baseline và xử lý DOMPurify High advisory
+
+- CI #47288527371 đo cùng script trên baseline/candidate: 7.124 → 7.350 LOC; runtime không đổi; candidate tăng 226 LOC do tooling/config/CI.
+- Phát hiện DOMPurify 3.4.17 High advisory transitive từ Monaco Editor; pin override và lockfile ở 3.5.0 theo bản vá chính thức.
+- Clean \`npm ci\`, typecheck và npm audit high/critical PASS; còn 5 moderate, 0 high, 0 critical.
+- Browser snapshot và write-fixture integration vẫn là gate mở; không thay đổi Production.

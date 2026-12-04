@@ -832,7 +832,7 @@ Sơn giao tái cấu trúc toàn dự án với mục tiêu giảm ròng tối t
 
 Baseline source \`c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2\`: Git tree có 304 tracked files; phép đo code/config ghi nhận 159 files, 7.124 LOC. Nhóm runtime 3.092; scripts/test/ops 2.056; config/CI 247; prototype 257; migrations 759; generated 713. Target cuối không quá 4.986 LOC. Năm hotspot và quy ước đếm nằm trong baseline report/refactor program.
 
-Branch head khi bắt đầu \`7634f1527817d4fcd5528cfcb4850328577805c9\`; compare với \`main\`: ahead 2, behind 0. Diff lúc này chỉ gồm baseline report, LOC/visual-regression tooling và CI; chưa có thay đổi runtime. Candidate tree trong CI [#46461951808](https://github.com/quangson2809/son-space/actions/runs/46461951808) có 307 tracked files, 161 code/config files và 7.333 LOC; tăng 209 LOC do hai script tooling (+203) và CI (+6), không phải runtime refactor.
+Branch head khi bắt đầu \`7634f1527817d4fcd5528cfcb4850328577805c9\`; compare với \`main\`: ahead 2, behind 0. Diff lúc này chỉ gồm baseline report, LOC/visual-regression tooling và CI; chưa có thay đổi runtime. Candidate tree trong CI [#46461951808](https://github.com/quangson2809/son-space/actions/runs/46461951808) có 308 tracked files, 161 code/config files và 7.350 LOC; tăng 226 LOC do hai script tooling (+203) và application config/CI (+23), không phải runtime refactor.
 
 CI run #46461951808 completed/success, hai jobs đều PASS: clean install, source/document checks, motion, resources, contact, plan, prototype checks/build, TypeScript typecheck và dependency audit ngưỡng high/critical. Log hiện có npm \`install-scripts\` warning cho esbuild 0.18.20/0.25.12/0.28.2 và Node \`ExperimentalWarning: stripTypeScriptTypes\`; không có lint script riêng trong package.json.
 
@@ -841,3 +841,12 @@ Preview baseline exact SHA đã qua Next production compile, schema snapshot và
 Browser snapshot/desktop/mobile/keyboard/reduced-motion: BLOCKED/NOT_RUN do Preview protection và không có browser session được cấp quyền. Fixture write suites chưa chạy lại trên exact baseline SHA; cần xác minh guard, transaction rollback và cleanup trước khi chạy. Không đổi protection hoặc dùng dữ liệu CMS thật để tạo fixture.
 
 Trong commit ghi nhận này: không thay runtime, schema, dữ liệu, dependency, Vercel configuration hoặc Production. Workflow đo LOC sẽ được cập nhật để báo baseline và candidate trong cùng CI run; ghi nhận kết quả mới sau khi run hoàn tất.
+
+
+CI đối chiếu baseline/candidate [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) completed/success, cả hai jobs PASS. Run dùng full Git history và cùng \`measure-refactor-loc.mjs\` trên baseline \`c456b6f\` và candidate merge tree \`9def391\`: baseline 304 tracked/159 counted/7.124 LOC/6.786 nonblank; candidate 308 tracked/161 counted/7.350 LOC/6.995 nonblank. Delta: runtime 0; scripts +203; config/CI +23; prototype/migrations/generated 0. Target vẫn <=4.986 LOC.
+
+### Dependency audit finding — DOMPurify
+
+CI run [#47287875073](https://github.com/quangson2809/son-space/actions/runs/47287875073) phát hiện High advisory mới trong \`dompurify@3.4.17\`, được kéo theo từ \`monaco-editor@0.58.0\` qua Payload UI. GitHub Advisory Database xác nhận phiên bản bị ảnh hưởng là <3.5.0, patched version 3.5.0: [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j). Advisory moderate trước đó có patched version 3.4.18: [GHSA-qm7q-q8h9-jg8q](https://github.com/advisories/GHSA-qm7q-q8h9-jg8q).
+
+Đã thêm override \`dompurify: 3.5.0\` và cập nhật lockfile trong commit \`b9e7a74199214d1e879d4456c8c7943fb2809328\`; không thêm package. CI [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) xác nhận clean \`npm ci\`, TypeScript typecheck và \`npm audit --audit-level=high\` PASS; còn 5 moderate, 0 high, 0 critical. Override/lockfile là security patch riêng, không phải runtime refactor.

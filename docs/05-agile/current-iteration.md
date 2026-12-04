@@ -8,7 +8,7 @@
 - Kế hoạch và phase gates: [Refactor program](../04-architecture/refactor-program.md)
 - Bằng chứng hiện tại: [E-REF-01](delivery-register.md)
 
-Phase 1 đã có số liệu baseline và CI source/type checks; browser snapshot và write-fixture baseline vẫn chưa được nghiệm thu. Chưa có runtime refactor trong branch. Tiếp tục theo thứ tự phase; không tự kích hoạt Sprint, merge PR, thay Production hoặc thay deployment protection.
+Phase 1 đã có số liệu baseline tái lập và CI source/type checks PASS tại [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371); npm audit còn 5 moderate/0 high/0 critical sau khi vá DOMPurify 3.5.0. Browser snapshot và write-fixture baseline vẫn chưa được nghiệm thu. Chưa có runtime refactor trong branch. Tiếp tục theo thứ tự phase; không tự kích hoạt Sprint, merge PR, thay Production hoặc thay deployment protection.
 
 ---
 
