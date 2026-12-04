@@ -19,7 +19,7 @@
 
 ## 2. Lát runtime đã thực hiện
 
-Commit [93455a2](https://github.com/quangson2809/son-space/commit/93455a29d04a95990bdd12930e179bce2bcde341) đưa phần xác thực/đọc dữ liệu riêng tư dùng chung vào `src/content/private-reader.ts`.
+Commit [873e0bb](https://github.com/quangson2809/son-space/commit/873e0bb053be9025e11195446814691aea332f8c) đưa phần xác thực/đọc dữ liệu riêng tư dùng chung vào `src/content/private-reader.ts`. Commit [93455a2](https://github.com/quangson2809/son-space/commit/93455a29d04a95990bdd12930e179bce2bcde341) tiếp tục thay dynamic import cấu hình Payload bằng static import.
 
 Ba reader sử dụng:
 
