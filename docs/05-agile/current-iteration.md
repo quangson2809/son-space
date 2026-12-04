@@ -8,7 +8,7 @@
 - Kế hoạch và phase gates: [Refactor program](../04-architecture/refactor-program.md)
 - Bằng chứng hiện tại: [E-REF-01](delivery-register.md)
 
-Phase 1 đã có số liệu baseline tái lập và CI source/type checks PASS tại [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371); npm audit còn 5 moderate/0 high/0 critical sau khi vá DOMPurify 3.5.0. Browser snapshot và write-fixture baseline vẫn chưa được nghiệm thu. Chưa có runtime refactor trong branch. Tiếp tục theo thứ tự phase; không tự kích hoạt Sprint, merge PR, thay Production hoặc thay deployment protection.
+Phase 1 đã có paired LOC baseline và CI PASS tại [#47289232203](https://github.com/quangson2809/son-space/actions/runs/47289232203). Preview native Payload integration và HTTP fixture suite PASS tại [dpl_8FdcUWYYogWzvSAeWpLFhn8XSMFE](https://vercel.com/quangson2809s-projects/son-personal-web/8FdcUWYYogWzvSAeWpLFhn8XSMFE); browser snapshot/UI comparison vẫn BLOCKED/NOT_RUN. npm audit còn 5 moderate/0 high/0 critical sau khi vá DOMPurify 3.5.0. Chưa có runtime refactor trong branch. Tiếp tục theo thứ tự phase; không tự kích hoạt Sprint, merge PR, thay Production hoặc thay deployment protection.
 
 ---
 

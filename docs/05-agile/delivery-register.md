@@ -850,3 +850,14 @@ CI đối chiếu baseline/candidate [#47288527371](https://github.com/quangson2
 CI run [#47287875073](https://github.com/quangson2809/son-space/actions/runs/47287875073) phát hiện High advisory mới trong `dompurify@3.4.17`, được kéo theo từ `monaco-editor@0.58.0` qua Payload UI. GitHub Advisory Database xác nhận phiên bản bị ảnh hưởng là <3.5.0, patched version 3.5.0: [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j). Advisory moderate trước đó có patched version 3.4.18: [GHSA-qm7q-q8h9-jg8q](https://github.com/advisories/GHSA-qm7q-q8h9-jg8q).
 
 Đã thêm override `dompurify: 3.5.0` và cập nhật lockfile trong commit `b9e7a74199214d1e879d4456c8c7943fb2809328`; không thêm package. CI [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) xác nhận clean `npm ci`, TypeScript typecheck và `npm audit --audit-level=high` PASS; còn 5 moderate, 0 high, 0 critical. Override/lockfile là security patch riêng, không phải runtime refactor.
+
+
+### E-REF-02 — Khóa API/Preview integration behavior, 04/12/2026
+
+- Candidate commit \`24268f2d9b78cdce85836b35669517e8de38ee05\` bổ sung assertion cho private space preview và ID route không hợp lệ trong \`scripts/http-smoke.ts\`; root Preview build chỉ chạy sau \`require-preview.ts\` guard, schema snapshot và typecheck.
+- [GitHub Actions #47289232203](https://github.com/quangson2809/son-space/actions/runs/47289232203): cả hai jobs PASS, gồm clean \`npm ci\`, typecheck, audit high/critical, source, motion, resources, contact, plan, prototype checks/build và phép đo LOC paired.
+- [Vercel Preview dpl_8FdcUWYYogWzvSAeWpLFhn8XSMFE](https://vercel.com/quangson2809s-projects/son-personal-web/8FdcUWYYogWzvSAeWpLFhn8XSMFE), SHA khớp candidate, READY/target null. Build: typecheck, Preview guard, schema snapshot no-diff, Next production compile và read-only HTTP PASS.
+- Native Payload integration PASS: application-role/TLS, private bootstrap, login, draft save/reopen, published revision isolation, republish, article JSON export/restore và privacy. \`existing-articles-and-versions-unchanged\`, \`fixturesRemoved: true\`.
+- HTTP fixture suite PASS: registration denied, login cookie, create draft, owner-only article/project/space previews, published page/share metadata/canonical, guest versions/write denied, invalid session, duplicate slug, incomplete publish, search/projection/context forgery, malformed URL/invalid preview IDs. \`fixturesRemoved: true\`.
+- Existing content/data fingerprint unchanged. Không chạy browser/editor UAT, full database/media backup/restore hoặc Production release.
+- Paired LOC CI: baseline 7.124; candidate merge tree 7.364; delta +240 (runtime 0, scripts +215, config/CI +25). Đây là test/tooling overhead, không phải runtime refactor.
