@@ -123,3 +123,10 @@ Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có
 - Phát hiện DOMPurify 3.4.17 High advisory transitive từ Monaco Editor; pin override và lockfile ở 3.5.0 theo bản vá chính thức.
 - Clean `npm ci`, typecheck và npm audit high/critical PASS; còn 5 moderate, 0 high, 0 critical.
 - Browser snapshot và write-fixture integration vẫn là gate mở; không thay đổi Production.
+
+## 04/12/2026 Bắt đầu refactor runtime
+
+- Bắt đầu Phase 2 bằng cách tách phần xác thực owner và xử lý 404 dùng chung cho ba private draft readers; giữ query/projection riêng của posts, projects và spaces.
+- CI trên exact HEAD `93455a2` PASS cho source/plan/prototype checks, type-check và high/critical dependency audit.
+- Ghi rõ Preview runtime integration, Next production build và browser visual regression của HEAD vẫn chưa xác minh; PR #6 giữ Draft.
+- Bổ sung [báo cáo tiến độ refactor](../04-architecture/refactor-progress-20261204.md) và evidence E-REF-02.
