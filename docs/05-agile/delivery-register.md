@@ -3,7 +3,7 @@
 ## E-REF-02 — Lát private content reader, 04/12/2026
 
 - Repository/branch: `quangson2809/son-space`, `refactor/project-architecture`; HEAD tại thời điểm ghi nhận: `93455a29d04a95990bdd12930e179bce2bcde341`.
-- Commit [93455a2](https://github.com/quangson2809/son-space/commit/93455a29d04a95990bdd12930e179bce2bcde341) thêm `src/content/private-reader.ts` để chia sẻ xác thực owner, Payload Local API access và chuyển 404 thành `null` cho ba reader draft posts/projects/spaces. Query, collection, projection và options riêng vẫn nằm ở caller.
+- Commit [873e0bb](https://github.com/quangson2809/son-space/commit/873e0bb053be9025e11195446814691aea332f8c) thêm `src/content/private-reader.ts`; commit `93455a2` chuyển cấu hình Payload sang static import để chia sẻ xác thực owner, Payload Local API access và chuyển 404 thành `null` cho ba reader draft posts/projects/spaces. Query, collection, projection và options riêng vẫn nằm ở caller.
 - CI [#47291814969](https://github.com/quangson2809/son-space/actions/runs/47291814969) chạy trên đúng HEAD; cả hai jobs PASS: source/plan/prototype checks, TypeScript type-check và high/critical dependency audit.
 - Giới hạn: run này không chứng minh Next production build, Preview runtime integration hoặc browser visual regression trên HEAD. Các gate đó chưa xác minh; không gán kết quả Preview cũ cho commit này.
 - LOC sau refactor chưa được công bố; cần lấy số paired candidate từ output CI mới nhất. Baseline 7.124 LOC, target tối đa 4.986 LOC.
