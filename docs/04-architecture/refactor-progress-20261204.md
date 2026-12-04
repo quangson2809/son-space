@@ -14,7 +14,7 @@
 - Runtime snapshot là `93455a2`; sau đó branch chỉ nhận các commit tài liệu. PR #6 vẫn mở, Draft, target `main`.
 - CI cho runtime snapshot: [Run #47291814969](https://github.com/quangson2809/son-space/actions/runs/47291814969), kết luận **success**.
 - Hai job đều PASS: source/plan/prototype checks và application type-check/dependency audit.
-- Không có mismatch SHA giữa branch HEAD và run mới nhất. Các SHA khác trong lịch sử Actions là những lần chạy trước hoặc bị cancel.
+- Run #47291814969 khớp với runtime snapshot `93455a2`. Các commit tài liệu phát sinh sau đó có CI riêng; xem run branch mới nhất trước khi kết luận trạng thái HEAD hiện hành.
 - CI trên đây không chứng minh browser visual regression, full Preview integration hoặc Next production build trên HEAD.
 
 ## 2. Lát runtime đã thực hiện
