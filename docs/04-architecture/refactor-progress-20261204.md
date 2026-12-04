@@ -11,7 +11,7 @@
 
 Đã đối chiếu branch ref, PR và GitHub Actions trực tiếp:
 
-- Branch HEAD là `93455a2`; PR #6 vẫn mở, Draft, target `main`.
+- Runtime snapshot là `93455a2`; sau đó branch chỉ nhận các commit tài liệu. PR #6 vẫn mở, Draft, target `main`.
 - CI mới nhất gắn đúng HEAD: [Run #47291814969](https://github.com/quangson2809/son-space/actions/runs/47291814969), kết luận **success**.
 - Hai job đều PASS: source/plan/prototype checks và application type-check/dependency audit.
 - Không có mismatch SHA giữa branch HEAD và run mới nhất. Các SHA khác trong lịch sử Actions là những lần chạy trước hoặc bị cancel.
