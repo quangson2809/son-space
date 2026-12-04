@@ -96,7 +96,7 @@ Không có `src/lib`, `src/services` hoặc `src/hooks` hiện hữu. Không t�
 |---|---|---|---|
 | 1 | Baseline, build/type-check/test hiện trạng và khóa UI/API behavior | **Một phần hoàn tất; browser/fixture baseline còn mở** | Đo baseline có thể tái lập; xác nhận read-only API; có browser snapshot và fixture integration baseline hoặc ghi rõ blocker |
 | 2 | Data access và CMS layer | **PASS cho private-reader slice** | Next build, schema snapshot, HTTP/Payload integration trên đúng Preview candidate |
-| 3 | Routing và page composition | Chưa bắt đầu | URL, params, metadata, canonical, status và page output giữ nguyên |
+| 3 | Routing và page composition | **Review đang thực hiện; chưa sửa code** | Chỉ trừu tượng hóa khi có ít nhất 3 caller cùng semantics; giữ URL, params, metadata, canonical, status và page output |
 | 4 | UI components và CSS | Chưa bắt đầu — phụ thuộc browser baseline | Screenshot/DOM/accessibility comparison trên viewport/theme/state cố định |
 | 5 | Motion và interaction engine | Chưa bắt đầu — phụ thuộc browser baseline | Lifecycle, timing, hover, scroll, keyboard và reduced-motion được kiểm trực tiếp |
 | 6 | Clean dead code và scripts | Chưa bắt đầu | Có chứng cứ không còn caller/reference; test/fixture cần thiết vẫn được giữ |
