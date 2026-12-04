@@ -1,4 +1,5 @@
 import { postVideos } from './post-media';
+import { withPrivateReader } from './private-reader';
 import { getPayload } from 'payload';
 import config from '../payload.config';
 import { cache } from 'react';
@@ -30,17 +31,9 @@ export async function listPublishedPosts(query = '', page = 1, limit = 12, space
   return { ...result, docs: result.docs.map(({ body, ...post }) => ({ ...post, videos: postVideos(body) })) };
 }
 
-export async function readPrivateDraft(id: number, requestHeaders: Headers) {
-  const payload = await getPayload({ config });
-  const { user } = await payload.auth({ headers: requestHeaders });
-  if (!user) return null;
-  try {
-    return await payload.findByID({
-      collection: 'posts', id, user, overrideAccess: false, draft: true, depth: 1,
-      select: { title: true, excerpt: true, body: true, coverImage: true, spaces: true },
-    });
-  } catch (error) {
-    if ((error as { status?: number }).status === 404) return null;
-    throw error;
-  }
+export function readPrivateDraft(id: number, requestHeaders: Headers) {
+  return withPrivateReader(requestHeaders, (payload, user) => payload.findByID({
+    collection: 'posts', id, user, overrideAccess: false, draft: true, depth: 1,
+    select: { title: true, excerpt: true, body: true, coverImage: true, spaces: true },
+  }));
 }
