@@ -143,6 +143,6 @@ Không thay đổi deployment protection, không dùng Payload owner session đ�
 
 1. Baseline SHA và candidate đã được đo song song trong CI #472885; tiếp tục khóa API/browser behavior.
 2. Kiểm lại API/read-only baseline và xác định cách chạy fixture integration có guard/cleanup trên Preview.
-3. Đã bắt đầu Phase 2 bằng private-reader dùng chung tại `873e0bb`; tiếp tục khóa auth/404/projection và chạy Preview build/integration trên commit hiện hành.
-4. Chưa mở rộng refactor routing/UI/CSS/motion khi runtime slice hiện tại chưa có đủ bằng chứng; UI/CSS/motion tiếp tục chờ browser snapshot.
+3. Phase 2 private-reader slice đã PASS trên Preview candidate `97ab7b4`: Next build, schema snapshot, 17 HTTP assertions và 14 native Payload assertions; xem [E-REF-03](../05-agile/delivery-register.md) và [progress report](refactor-progress-20261204.md).
+4. Phase 3 đang review route/page composition, chưa sửa code vì các mẫu tương tự có khác biệt về metadata, projection và trạng thái private/public. UI/CSS/motion tiếp tục chờ browser snapshot.
 
