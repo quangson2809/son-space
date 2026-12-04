@@ -130,3 +130,11 @@ Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có
 - CI trên exact HEAD `93455a2` PASS cho source/plan/prototype checks, type-check và high/critical dependency audit.
 - Ghi rõ Preview runtime integration, Next production build và browser visual regression của HEAD vẫn chưa xác minh; PR #6 giữ Draft.
 - Bổ sung [báo cáo tiến độ refactor](../04-architecture/refactor-progress-20261204.md) và evidence E-REF-02.
+
+## 04/12/2026 — Xác minh private reader và Preview candidate
+
+- Preview candidate `97ab7b4` đạt Next production build, schema snapshot, 17 HTTP assertions và 14 native Payload assertions; fixture cleanup PASS.
+- GitHub Actions #47295478616 PASS cả hai jobs; Vercel Preview READY trên đúng commit.
+- Paired LOC: 7.124 → 7.376 (+252); runtime +12, scripts +215, config +25. Chưa có LOC reduction; target còn cách 2.390 LOC.
+- Phase 2 private-reader slice PASS; Phase 3 route composition đang review, chưa sửa code. Browser visual baseline vẫn BLOCKED.
+- Xem [E-REF-03](../05-agile/delivery-register.md) và [progress report](../04-architecture/refactor-progress-20261204.md).
