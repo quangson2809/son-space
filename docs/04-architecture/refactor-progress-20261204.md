@@ -3,15 +3,15 @@
 > **Trạng thái:** Phase 1 baseline đã khóa; Phase 2 data access/CMS đã kiểm chứng trên Preview. Phase 3 đang review route composition; chưa sửa route. Browser visual baseline vẫn BLOCKED.
 > **Repository:** `quangson2809/son-space`
 > **Branch:** `refactor/project-architecture`
-> **Runtime candidate:** `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
+> **Runtime candidate:** `97ab7b492122434e46979d5ae0b6b3a651bfc3f5` (code changes); latest docs/CI HEAD: `06212b708b1387d28cb3635352da3a2c83bc565e`
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
 > **PR:** [#6 — Draft](https://github.com/quangson2809/son-space/pull/6)
 
 ## 1. Trạng thái Git và CI
 
-- Branch HEAD khi kiểm tra: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`.
+- Branch HEAD khi kiểm tra: `06212b708b1387d28cb3635352da3a2c83bc565e` (docs-only commit sau runtime candidate `97ab7b4`).
 - PR #6 vẫn **Open / Draft**, target `main`; không merge.
-- Sau khi cập nhật hồ sơ, CI tài liệu [#47298207093](https://github.com/quangson2809/son-space/actions/runs/47298207093) cũng PASS cả hai job trên HEAD `7b48874`. Preview redeployment tương ứng là docs-only và đang QUEUED; runtime candidate `97ab7b4` đã có Preview READY và toàn bộ server integration PASS.
+- Sau lần cập nhật hồ sơ tiếp theo, CI [#47298471882](https://github.com/quangson2809/son-space/actions/runs/47298471882) PASS cả hai job trên đúng HEAD `06212b7`. Docs-only Preview deployment `dpl_BKdtNRyASDpbqo1r4kedMmWevsBA` cũng **READY** trên cùng commit; build, read-only HTTP, PW-15 integration và HTTP fixture smoke đều PASS. URL: [Preview docs HEAD](https://son-personal-6tuqgqd52-quangson2809s-projects.vercel.app).
 - GitHub Actions [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) chạy trên đúng HEAD; cả hai job PASS:
   - Application, prototype and plan.
   - Application types and dependency audit.
@@ -103,9 +103,9 @@ Browser visual baseline vẫn **BLOCKED** do Preview authentication/browser sess
 - Ba private preview route có chung numeric ID validation, owner-only read và preview navigation; nội dung render khác nhau.
 - Hai public detail route post/project có decode slug và filter theo space tương tự, nhưng metadata, data projection và nội dung khác nhau.
 - Space detail và space preview chia sẻ phần tải danh sách post/project/space nhưng trạng thái private/public và banner khác nhau.
-- Chưa thấy abstraction nào đủ lợi ích để thêm wrapper mới mà không làm mờ semantics. Không refactor chỉ vì code nhìn giống nhau; tiếp tục rà soát call sites và output assertions trước khi quyết định.
+- Đã đọc trực tiếp cả sáu route liên quan và các content reader (`read-post`, `read-site`, `read-spaces`, `private-reader`). Các điểm lặp còn lại là validation ID/slug và hình thức query; selector, projection, metadata, access context, trạng thái public/private và renderer khác nhau. Không đủ lợi ích để trừu tượng hóa mà không làm mờ semantics hoặc tăng LOC. Không thay đổi runtime code trong lượt rà soát này.
 
-## 7. Guardrails
+### Kết luận rà soát route/content reader (04/12, lượt tiếp theo)\n\n- Public post/project detail cùng giải mã slug, đọc public record và kiểm tra bộ lọc space; nhưng metadata bài viết có publication timestamps, project có evidence/contribution/image và RichText renderer riêng.\n- Private post/project/space preview dùng cùng owner-only reader đã tách ở Phase 2; phần ID parsing và banner/back-link ngắn, không tạo thêm service/wrapper.\n- `readPublishedPost`, `readPublishedProject`, `readPublishedSpace` có cùng khung Payload query nhưng khác collection, projection, depth và semantics. Không gộp thành generic repository vì sẽ chuyển khác biệt vào tham số cấu hình, tăng gián tiếp thay vì giảm độ phức tạp.\n- Các script kiểm thử motion chạy trên controller thật với mock environment riêng theo từng loại tương tác; không gom thành harness chung khi lifecycle và event model khác nhau.\n- Kết luận: **không có lát refactor route/content-reader an toàn, có lợi ích LOC đủ rõ trong phạm vi hiện tại**. Tiếp tục chuyển trọng tâm sang dead-code/reference audit, không tạo commit runtime giả để có tiến độ.\n\n## 7. Guardrails
 
 - Không sửa `main`, không merge PR #6, không force-push.
 - Không deploy/promote Production, không đổi deployment protection, schema/migration, CMS data hoặc secrets.
