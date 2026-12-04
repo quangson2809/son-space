@@ -111,7 +111,7 @@ Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có
 ## 04/12/2026 — Khởi động refactor kiến trúc toàn dự án
 
 - Giao PW-41 với North Star giảm ròng ít nhất 30% LOC và giữ nguyên UI/UX, routing, API request/response contracts.
-- Khóa baseline tại \`c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2\`: 304 tracked files, 159 code/config files, 7.124 LOC; target tối đa 4.986 LOC.
+- Khóa baseline tại `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`: 304 tracked files, 159 code/config files, 7.124 LOC; target tối đa 4.986 LOC.
 - Tạo refactor program làm nguồn chiến lược/phase gates; backlog giữ trạng thái story, delivery register giữ bằng chứng.
 - Bổ sung test intent T-18 cho UI/API before-after comparison.
 - Cập nhật CI để đo baseline và candidate cùng một run; không thay runtime, schema, dependency hoặc Production trong bước khởi động.
@@ -121,5 +121,5 @@ Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có
 
 - CI #47288527371 đo cùng script trên baseline/candidate: 7.124 → 7.350 LOC; runtime không đổi; candidate tăng 226 LOC do tooling/config/CI.
 - Phát hiện DOMPurify 3.4.17 High advisory transitive từ Monaco Editor; pin override và lockfile ở 3.5.0 theo bản vá chính thức.
-- Clean \`npm ci\`, typecheck và npm audit high/critical PASS; còn 5 moderate, 0 high, 0 critical.
+- Clean `npm ci`, typecheck và npm audit high/critical PASS; còn 5 moderate, 0 high, 0 critical.
 - Browser snapshot và write-fixture integration vẫn là gate mở; không thay đổi Production.

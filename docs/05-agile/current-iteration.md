@@ -2,9 +2,9 @@
 
 **Story đang thực hiện:** [PW-41](product-backlog.md) — refactor kiến trúc, mục tiêu giảm tối thiểu 30% LOC và bảo toàn tuyệt đối UI/API contracts.
 
-- Repository: \`quangson2809/son-space\`
-- Branch: \`refactor/project-architecture\`
-- Baseline: \`c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2\`
+- Repository: `quangson2809/son-space`
+- Branch: `refactor/project-architecture`
+- Baseline: `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
 - Kế hoạch và phase gates: [Refactor program](../04-architecture/refactor-program.md)
 - Bằng chứng hiện tại: [E-REF-01](delivery-register.md)
 

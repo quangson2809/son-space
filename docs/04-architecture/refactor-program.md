@@ -2,9 +2,9 @@
 
 > **Trạng thái:** Đang thực hiện — Phase 1: baseline và khóa hành vi  
 > **Cập nhật:** 04/12/2026  
-> **Repository:** \`quangson2809/son-space\`  
-> **Branch:** \`refactor/project-architecture\`  
-> **Baseline:** \`c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2\`  
+> **Repository:** `quangson2809/son-space`  
+> **Branch:** `refactor/project-architecture`  
+> **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`  
 > **PR:** [#6 — Refactor architecture](https://github.com/quangson2809/son-space/pull/6) (Draft)
 
 ## 1. Mục tiêu
@@ -47,7 +47,7 @@ Mốc giảm LOC là mục tiêu đo lường, không phải lý do để xóa t
 
 | Nhóm | File | LOC |
 |---|---:|---:|
-| Runtime \`src\` | 93 | 3.092 |
+| Runtime `src` | 93 | 3.092 |
 | Scripts / test / operations | 28 | 2.056 |
 | Application config và CI | 11 | 247 |
 | Prototype | 18 | 257 |
@@ -62,11 +62,11 @@ Mốc giảm LOC là mục tiêu đo lường, không phải lý do để xóa t
 
 ### Candidate hiện tại trước runtime refactor
 
-GitHub Actions [#46461951808](https://github.com/quangson2809/son-space/actions/runs/46461951808) đo merge tree của PR:
+GitHub Actions [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) đo merge tree của PR:
 
 | Nhóm | File | LOC |
 |---|---:|---:|
-| Runtime \`src\` | 93 | 3.092 |
+| Runtime `src` | 93 | 3.092 |
 | Scripts / test / operations | 30 | 2.259 |
 | Application config và CI | 11 | 270 |
 | Prototype | 18 | 257 |
@@ -82,13 +82,13 @@ Các con số dưới đây là LOC vật lý của những file tiêu biểu. �
 
 | Khu vực | Source evidence | Rủi ro cần kiểm tra |
 |---|---|---|
-| Test / operations | \`http-smoke.ts\` 277; \`verify-site-content.mjs\` 186; \`integration-smoke.ts\` 176; \`media-preview-job.ts\` 137; \`content-spaces-job.ts\` 120 — **896 LOC** | Setup, guard, fixture cleanup và HTTP assertions có thể lặp; không bỏ assertion hoặc gộp các job có side effect khác nhau |
-| Motion / interaction | \`motion-effects.ts\` 205; \`StudioMotion.tsx\` 104; \`FallingLeaves.tsx\` 83; \`SiteNavigation.tsx\` 77; \`scroll-smoothing.ts\` 69 — **538 LOC** | Event/observer/RAF lifecycle, cleanup, reduced motion, timing và pointer behavior |
-| UI / CSS | \`studio.css\` 119; \`StudioHome.tsx\` 104; \`tokens.css\` 101; \`ResourceCards.tsx\` 49; \`SpaceContent.tsx\` 39 — **412 LOC** | JSX/CSS trùng ngữ nghĩa, selector không dùng, token/cascade; phải khóa DOM và screenshot trước khi sửa |
+| Test / operations | `http-smoke.ts` 277; `verify-site-content.mjs` 186; `integration-smoke.ts` 176; `media-preview-job.ts` 137; `content-spaces-job.ts` 120 — **896 LOC** | Setup, guard, fixture cleanup và HTTP assertions có thể lặp; không bỏ assertion hoặc gộp các job có side effect khác nhau |
+| Motion / interaction | `motion-effects.ts` 205; `StudioMotion.tsx` 104; `FallingLeaves.tsx` 83; `SiteNavigation.tsx` 77; `scroll-smoothing.ts` 69 — **538 LOC** | Event/observer/RAF lifecycle, cleanup, reduced motion, timing và pointer behavior |
+| UI / CSS | `studio.css` 119; `StudioHome.tsx` 104; `tokens.css` 101; `ResourceCards.tsx` 49; `SpaceContent.tsx` 39 — **412 LOC** | JSX/CSS trùng ngữ nghĩa, selector không dùng, token/cascade; phải khóa DOM và screenshot trước khi sửa |
 | Routing / page composition | 9 route page tiêu biểu — **245 LOC** | Ba preview route lặp parse ID; hai detail route lặp decode slug; cần giữ metadata, canonical, 404 và access behavior |
-| Content / CMS readers | \`read-post.ts\` 47; \`read-site.ts\` 42; \`read-spaces.ts\` 41 — **130 LOC** | Ba private readers lặp auth + 404 handling; ba published detail readers có mẫu query slug nhưng projection khác nhau |
+| Content / CMS readers | `read-post.ts` 47; `read-site.ts` 42; `read-spaces.ts` 41 — **130 LOC** | Ba private readers lặp auth + 404 handling; ba published detail readers có mẫu query slug nhưng projection khác nhau |
 
-Không có \`src/lib\`, \`src/services\` hoặc \`src/hooks\` hiện hữu. Không tạo các thư mục/tầng đó chỉ để khớp một sơ đồ kiến trúc.
+Không có `src/lib`, `src/services` hoặc `src/hooks` hiện hữu. Không tạo các thư mục/tầng đó chỉ để khớp một sơ đồ kiến trúc.
 
 ## 5. Lộ trình và trạng thái phase
 
@@ -109,14 +109,15 @@ Không có \`src/lib\`, \`src/services\` hoặc \`src/hooks\` hiện hữu. Khô
 - Baseline Git tree: 304 tracked files, 159 code/config files.
 - CI [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371): hai jobs thành công; source, motion, resources, contact, plan, prototype, typecheck và dependency audit đã chạy. Phép đo baseline/candidate tái lập thành công: 7.124 → 7.350 LOC; runtime không đổi.
 - Preview build exact baseline SHA đã qua Next production compile, schema snapshot và read-only HTTP verification theo [baseline report](refactor-baseline-20261130.md).
-- Đã kiểm tra \`package.json\`: không có lint script riêng.
+- Đã kiểm tra `package.json`: không có lint script riêng.
 
 **Chưa được nghiệm thu:**
 
 - Browser screenshot baseline: **BLOCKED** do Preview yêu cầu Vercel authentication và môi trường browser hiện tại không có session được cấp quyền.
 - Browser desktop/mobile, keyboard, reduced-motion và visual comparison: **NOT_RUN**.
-- Write integration fixtures (\`verify:preview\`, \`verify:v1\`, \`verify:http:fixtures\` và các fixture jobs): chưa chạy lại trên exact baseline SHA.
-- Build warnings hiện có gồm npm \`install-scripts\` với ba bản esbuild và Node \`ExperimentalWarning: stripTypeScriptTypes\`; audit trước đó ghi nhận 5 moderate advisories. Đây là baseline cần so sánh, không tự nhận đã hết.
+- Write integration fixtures (`verify:preview`, `verify:v1`, `verify:http:fixtures` và các fixture jobs): chưa chạy lại trên exact baseline SHA.
+- Dependency audit: High advisory mới ở DOMPurify 3.4.17 (transitive từ Monaco Editor) đã được xử lý bằng override 3.5.0 và lockfile commit `b9e7a74`; CI #472885 xác nhận `npm ci`, typecheck và `npm audit --audit-level=high` PASS, còn 5 moderate/0 high/0 critical. Advisory: [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j), fixed in 3.5.0.
+- npm `install-scripts` warnings cho ba bản esbuild và Node `ExperimentalWarning: stripTypeScriptTypes` vẫn là warning hiện hữu; không được coi là đã xử lý.
 
 Không thay đổi deployment protection, không dùng Payload owner session để kiểm public UI và không chạy fixture ghi dữ liệu trên kho nội dung thật khi chưa xác nhận guard/rollback/cleanup.
 
@@ -133,10 +134,10 @@ Không thay đổi deployment protection, không dùng Payload owner session đ�
 
 ## 7. Kỷ luật thực hiện
 
-- Backlog giữ trạng thái story \`PW-41\`; tài liệu này giữ chiến lược/phase gates; delivery register giữ bằng chứng chạy; ADR giữ quyết định kiến trúc.
+- Backlog giữ trạng thái story `PW-41`; tài liệu này giữ chiến lược/phase gates; delivery register giữ bằng chứng chạy; ADR giữ quyết định kiến trúc.
 - Làm từng lát nhỏ. Sau mỗi lát, review diff và chạy checks phù hợp trước khi tiếp tục.
 - Nếu UI baseline hoặc fixture baseline chưa thể khóa, chỉ tiếp tục phần độc lập không ảnh hưởng contract; không đánh dấu gate đã đạt.
-- Không force-push, không rewrite history, không sửa \`main\`, không chạy Production migration/deployment.
+- Không force-push, không rewrite history, không sửa `main`, không chạy Production migration/deployment.
 
 ## 8. Bước tiếp theo
 
