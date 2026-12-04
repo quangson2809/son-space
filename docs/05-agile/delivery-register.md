@@ -1,5 +1,17 @@
 # Bằng chứng giao hàng
 
+## E-REF-03 — Preview runtime acceptance và paired LOC, 04/12/2026
+
+- Candidate branch commit: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`; branch `refactor/project-architecture`.
+- GitHub Actions [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616): cả hai job PASS trên đúng HEAD; source/plan/prototype checks, motion controller checks, typecheck và high/critical dependency audit đều thành công.
+- Vercel Preview `dpl_3BiRVBZ7Gc68XHTR1zL3VEaraUkZ` READY trên đúng commit. [Build logs](https://vercel.com/quangson2809s-projects/son-personal-web/3BiRVBZ7Gc68XHTR1zL3VEaraUkZ).
+- Build pipeline có guard `require-preview.ts`; Next production build PASS, schema snapshot PASS, HTTP integration PASS (17 assertions), native Payload integration PASS (14 assertions), HTTP fixture/read-only verification PASS. Fixture được dọn. Scope là server/HTTP/SSR, không phải browser UAT hoặc full database/media restore.
+- Paired LOC run #47295478616 đo merge tree `171218d9b277d0af9cb7cf616bbd490cfecbdb67` (baseline `c456b6f` + candidate `97ab7b4`): baseline 7.124 LOC / 159 code-config files; candidate 7.376 LOC / 162 files; delta +252. Runtime +12, scripts +215, config +25, các nhóm prototype/migration/generated không đổi. Target tối đa 4.986 LOC; còn phải giảm ròng ít nhất 2.390 LOC.
+- Build logs ghi nhận 5 moderate advisories và warning về Node project setting, npm `cache-dir`, esbuild install-scripts và `stripTypeScriptTypes`. High/critical audit gate PASS. Chưa phân loại được mọi warning là mới hay cũ; không tuyên bố không có warning mới.
+- Browser screenshot/visual regression vẫn BLOCKED do chưa có browser session được cấp quyền. Không sửa UI/CSS/motion hoặc Production.
+
+Chi tiết và kế hoạch: [Refactor progress 04/12/2026](../04-architecture/refactor-progress-20261204.md).
+
 ## E-REF-02 — Lát private content reader, 04/12/2026
 
 - Repository/branch: `quangson2809/son-space`, `refactor/project-architecture`; HEAD tại thời điểm ghi nhận: `93455a29d04a95990bdd12930e179bce2bcde341`.
