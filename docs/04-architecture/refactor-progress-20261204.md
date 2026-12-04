@@ -11,6 +11,7 @@
 
 - Branch HEAD khi kiểm tra: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`.
 - PR #6 vẫn **Open / Draft**, target `main`; không merge.
+- Sau khi cập nhật hồ sơ, CI tài liệu [#47298207093](https://github.com/quangson2809/son-space/actions/runs/47298207093) cũng PASS cả hai job trên HEAD `7b48874`. Preview redeployment tương ứng là docs-only và đang QUEUED; runtime candidate `97ab7b4` đã có Preview READY và toàn bộ server integration PASS.
 - GitHub Actions [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) chạy trên đúng HEAD; cả hai job PASS:
   - Application, prototype and plan.
   - Application types and dependency audit.
