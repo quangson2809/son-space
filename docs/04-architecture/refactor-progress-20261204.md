@@ -3,7 +3,7 @@
 > **Trạng thái:** Phase 2 đã bắt đầu; lát private content reader đã được commit. Chưa nghiệm thu runtime.
 > **Repository:** `quangson2809/son-space`
 > **Branch:** `refactor/project-architecture`
-> **HEAD:** `93455a29d04a95990bdd12930e179bce2bcde341`
+> **Runtime snapshot:** `93455a29d04a95990bdd12930e179bce2bcde341` (trước các commit chỉ cập nhật tài liệu trong chuỗi báo cáo này)
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
 > **PR:** [#6 — Draft](https://github.com/quangson2809/son-space/pull/6)
 
