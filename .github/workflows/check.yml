@@ -29,8 +29,6 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - name: Refresh lockfile for the patched DOMPurify transitive dependency
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Install the locked application dependencies
         run: npm ci --no-audit --no-fund
       - name: Measure baseline and candidate; validate regression harness
@@ -54,12 +52,6 @@ jobs:
               delta,
             }, null, 2));
           '
-      - name: Upload regenerated lockfile for the reviewed dependency fix
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: refactor-dompurify-lockfile
-          path: package-lock.json
-          if-no-files-found: error
       - name: Check application source and document links
         run: npm run check
       - name: Check intro lifecycle regressions
@@ -87,8 +79,6 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - name: Refresh lockfile for the patched DOMPurify transitive dependency
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Install the locked application dependencies
         run: npm ci --no-audit --no-fund
       - name: Check application types
