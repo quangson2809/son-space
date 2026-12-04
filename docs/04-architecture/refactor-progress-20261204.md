@@ -1,89 +1,113 @@
 # Tiến độ refactor kiến trúc — 04/12/2026
 
-> **Trạng thái:** Phase 2 đã bắt đầu; lát private content reader đã được commit. Chưa nghiệm thu runtime.
+> **Trạng thái:** Phase 1 baseline đã khóa; Phase 2 data access/CMS đã kiểm chứng trên Preview. Phase 3 đang review route composition; chưa sửa route. Browser visual baseline vẫn BLOCKED.
 > **Repository:** `quangson2809/son-space`
 > **Branch:** `refactor/project-architecture`
-> **Runtime snapshot:** `93455a29d04a95990bdd12930e179bce2bcde341` (trước các commit chỉ cập nhật tài liệu trong chuỗi báo cáo này)
+> **Runtime candidate:** `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
 > **PR:** [#6 — Draft](https://github.com/quangson2809/son-space/pull/6)
 
-## 1. Xác nhận trạng thái hiện tại
+## 1. Trạng thái Git và CI
 
-Đã đối chiếu branch ref, PR và GitHub Actions trực tiếp:
+- Branch HEAD khi kiểm tra: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`.
+- PR #6 vẫn **Open / Draft**, target `main`; không merge.
+- GitHub Actions [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) chạy trên đúng HEAD; cả hai job PASS:
+  - Application, prototype and plan.
+  - Application types and dependency audit.
+- Job logs xác nhận các kiểm tra source, motion controller, resource/media, contact, plan, prototype, type-check và high/critical dependency audit đều PASS.
+- Các lần chạy bị cancel thuộc các commit tài liệu trung gian; không phải lỗi build. Run #47295478616 là run hoàn tất trên HEAD runtime candidate.
 
-- Runtime snapshot là `93455a2`; sau đó branch chỉ nhận các commit tài liệu. PR #6 vẫn mở, Draft, target `main`.
-- CI cho runtime snapshot: [Run #47291814969](https://github.com/quangson2809/son-space/actions/runs/47291814969), kết luận **success**.
-- Hai job đều PASS: source/plan/prototype checks và application type-check/dependency audit.
-- Run #47291814969 khớp với runtime snapshot `93455a2`. Các commit tài liệu phát sinh sau đó có CI riêng; xem run branch mới nhất trước khi kết luận trạng thái HEAD hiện hành.
-- CI trên đây không chứng minh browser visual regression, full Preview integration hoặc Next production build trên HEAD.
+## 2. LOC — số đo mới nhất có thể đối chiếu
 
-## 2. Lát runtime đã thực hiện
+CI paired measurement [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) đo merge tree `171218d9b277d0af9cb7cf616bbd490cfecbdb67`, là merge của baseline `c456b6f` và candidate `97ab7b4`.
 
-Commit [873e0bb](https://github.com/quangson2809/son-space/commit/873e0bb053be9025e11195446814691aea332f8c) đưa phần xác thực/đọc dữ liệu riêng tư dùng chung vào `src/content/private-reader.ts`. Commit [93455a2](https://github.com/quangson2809/son-space/commit/93455a29d04a95990bdd12930e179bce2bcde341) tiếp tục thay dynamic import cấu hình Payload bằng static import.
+| Nhóm | Baseline files | Baseline LOC | Candidate files | Candidate LOC | Delta |
+|---|---:|---:|---:|---:|---:|
+| Runtime | 93 | 3.092 | 94 | 3.104 | +12 |
+| Scripts / test / operations | 28 | 2.056 | 30 | 2.271 | +215 |
+| Config / CI | 11 | 247 | 11 | 272 | +25 |
+| Prototype | 18 | 257 | 18 | 257 | 0 |
+| TypeScript migrations | 6 | 759 | 6 | 759 | 0 |
+| Generated | 3 | 713 | 3 | 713 | 0 |
+| **Tổng code/config** | **159** | **7.124** | **162** | **7.376** | **+252** |
 
-Ba reader sử dụng:
+- Candidate hiện tăng **252 LOC (+3,54%)** so với baseline; chưa có LOC reduction.
+- Phần tăng tập trung ở tooling kiểm chứng: scripts +215, config/CI +25; runtime +12.
+- Mục tiêu vẫn là tối đa **4.986 LOC**, tức candidate hiện còn phải giảm ròng ít nhất **2.390 LOC**.
+- 5 JSON schema snapshots (14.768 LOC) tiếp tục nằm ngoài phép đo, nhất quán với baseline. Không đổi phạm vi đếm.
+- Đây là paired measurement hợp lệ của PR candidate; không nhầm merge SHA với branch HEAD.
 
-- `readPrivateDraft` — collection `posts`.
-- `readPrivateProject` — collection `projects`.
-- `readPrivateSpace` — collection `spaces`.
+## 3. Runtime refactor đã thực hiện
 
-Phần dùng chung chỉ bao gồm khởi tạo Payload Local API, xác thực owner từ request headers và chuyển lỗi 404 thành `null`. Từng reader vẫn giữ nguyên collection, ID, user, `overrideAccess`, `draft`, `depth` và projection riêng.
+Hai commit:
+- [873e0bb](https://github.com/quangson2809/son-space/commit/873e0bb053be9025e11195446814691aea332f8c): thêm `src/content/private-reader.ts`.
+- [93455a2](https://github.com/quangson2809/son-space/commit/93455a29d04a95990bdd12930e179bce2bcde341): chuyển Payload config sang static import.
 
-**Contract guard khi review:**
+Ba caller dùng chung phần xác thực owner, Payload Local API access và chuyển 404 thành `null`:
+- `readPrivateDraft` — posts.
+- `readPrivateProject` — projects.
+- `readPrivateSpace` — spaces.
 
-- Không đổi request/response hoặc dữ liệu trả về của các route.
-- Không đổi quyền owner/guest, draft/public hoặc cách route xử lý `null` bằng 404.
-- Không đổi schema, migration, CMS content hay Production.
-- Không thêm dependency.
+Query, collection, ID, projection và options riêng vẫn ở caller. Diff runtime của lát này thêm 36 dòng, xóa 25 dòng, net **+11 LOC**. Có giảm trùng lặp auth/404 nhưng chưa giảm LOC; giữ lại chỉ vì nó tạo ranh giới trách nhiệm có ích, không dùng nó làm bằng chứng đạt KPI.
 
-Đây là một bước tách trách nhiệm nhỏ theo Rule of Three, không phải hoàn tất data-access layer. Diff runtime của lát này (hai commit `873e0bb` và `93455a2`) thêm 36 dòng, xóa 25 dòng, net **+11 LOC** trong bốn file reader. Vì vậy lát này loại bỏ phần logic trùng lặp nhưng chưa giảm tổng LOC; chi phí type/helper cần được đánh giá bằng lợi ích bảo trì và kiểm chứng runtime. Không lấy lát này làm bằng chứng đạt KPI 30%. Cần tiếp tục kiểm tra test/runtime trước khi mở rộng abstraction.
+## 4. Preview runtime — PASS trên đúng candidate
 
-## 3. Bằng chứng kiểm chứng
+Vercel Preview deployment:
+- ID: `dpl_3BiRVBZ7Gc68XHTR1zL3VEaraUkZ`
+- Commit: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
+- State: **READY**
+- URL: [Preview](https://son-personal-c57w9qoom-quangson2809s-projects.vercel.app)
+- [Build logs](https://vercel.com/quangson2809s-projects/son-personal-web/3BiRVBZ7Gc68XHTR1zL3VEaraUkZ)
 
-| Gate | Trạng thái | Bằng chứng / giới hạn |
+Build command chạy trên Preview có guard:
+`npm run typecheck && node scripts/require-preview.ts && npm exec -- payload run scripts/check-schema-snapshot.ts && npm run build && npm run verify:http && npm exec -- payload run scripts/integration-smoke.ts && npm run verify:http:fixtures`
+
+Kết quả:
+- Next production build: **PASS**.
+- Schema snapshot: **PASS**, không có pending schema difference.
+- HTTP integration: **PASS**, 17 assertions; gồm guest/owner private access, draft/public revision, publish/republish, slug validation, metadata/search/pagination, project và space preview.
+- Native Payload integration: **PASS**, 14 assertions; gồm owner login, draft save/reopen, private versions, publish/republish, export/restore và bảo toàn nội dung.
+- HTTP fixture/read-only site verification: **PASS**; fixture được dọn sau test.
+- Không thay đổi schema/migration, CMS content hoặc Production.
+
+Phạm vi không được suy rộng: đây là server/HTTP/SSR integration, không phải browser pixel comparison, editor UAT, keyboard/mobile UAT hay full DB/media backup-restore.
+
+## 5. Cảnh báo và giới hạn
+
+Build log có các cảnh báo được quan sát:
+- Vercel Project Settings đang đặt Node 26.x nhưng `package.json` engines yêu cầu Node 24.x; Vercel đã dùng Node 24.x. Chưa sửa Project Settings.
+- npm báo cấu hình `cache-dir` không được hỗ trợ trong phiên bản tương lai.
+- npm báo install scripts của ba phiên bản esbuild chưa nằm trong allowScripts.
+- npm audit vẫn báo 5 moderate advisories; high/critical gate PASS.
+- CI có Node `ExperimentalWarning: stripTypeScriptTypes`.
+
+Không đủ bằng chứng để phân loại tất cả là cảnh báo mới hay cũ; do đó không tuyên bố “không có warning mới”. Không tự động approve install scripts hoặc đổi cấu hình Vercel chỉ để làm sạch log.
+
+Browser visual baseline vẫn **BLOCKED** do Preview authentication/browser session chưa được cấp. Không có screenshot desktop/mobile đủ điều kiện so sánh; không sửa UI/CSS/motion.
+
+## 6. Phase status và bước tiếp theo
+
+| Phase | Trạng thái | Bằng chứng / điều kiện |
 |---|---|---|
-| Branch và commit identity | PASS | HEAD `93455a2` |
-| Source/document checks | PASS | [Actions #47291814969](https://github.com/quangson2809/son-space/actions/runs/47291814969) |
-| Type-check | PASS | Job `Application types and dependency audit` |
-| High/critical dependency audit | PASS | Cùng job; không có advisory high/critical làm fail gate |
-| Prototype checks/build | PASS | Job `Application, prototype and plan` |
-| Next production build cho runtime HEAD | NOT_VERIFIED | Không nằm trong hai job CI nêu trên |
-| Payload/HTTP integration trên runtime HEAD | NOT_VERIFIED | Kết quả Preview cũ không được gán cho commit này |
-| Browser visual regression | BLOCKED / NOT_RUN | Chưa có browser session được cấp quyền và screenshot baseline |
-| Full lint | NOT_RUN | Repository hiện chưa khai báo lint script riêng |
-| LOC sau lát refactor | AWAITING_MEASUREMENT | CI chạy paired LOC measurement; cần đọc số candidate từ output/log trước khi công bố |
+| 1. Baseline và khóa hành vi | **Baseline/code + server tests PASS; browser baseline BLOCKED** | Paired LOC; Preview server integration |
+| 2. Data access và CMS | **PASS cho private-reader slice** | Next build, schema, 17 HTTP + 14 Payload assertions trên đúng Preview candidate |
+| 3. Routing/page composition | **Review đang thực hiện, chưa sửa code** | Đang phân biệt trùng lặp thực sự với query/projection/route semantics khác nhau |
+| 4. UI components/CSS | BLOCKED | Cần browser baseline |
+| 5. Motion/interaction | BLOCKED | Cần browser visual/timing/accessibility comparison |
+| 6. Dead code/scripts | Chưa bắt đầu | Cần import/reference/entrypoint proof |
+| 7. Full acceptance | Chưa bắt đầu | Cần LOC cuối, build/typecheck/test/audit và UI/API regression |
 
-Không dùng CI xanh để suy ra các gate NOT_VERIFIED đã PASS.
+### Route review hiện tại
 
-## 4. Kế hoạch thực thi tiếp theo
+- Ba private preview route có chung numeric ID validation, owner-only read và preview navigation; nội dung render khác nhau.
+- Hai public detail route post/project có decode slug và filter theo space tương tự, nhưng metadata, data projection và nội dung khác nhau.
+- Space detail và space preview chia sẻ phần tải danh sách post/project/space nhưng trạng thái private/public và banner khác nhau.
+- Chưa thấy abstraction nào đủ lợi ích để thêm wrapper mới mà không làm mờ semantics. Không refactor chỉ vì code nhìn giống nhau; tiếp tục rà soát call sites và output assertions trước khi quyết định.
 
-### Phase 2 — Data access và CMS
-
-1. Kiểm tra toàn bộ reader và call sites, phân biệt logic thực sự cùng ngữ nghĩa với những query chỉ giống cú pháp.
-2. Kiểm tra `private-reader` về lỗi auth, lỗi Payload ngoài 404, headers, owner scope và lifecycle.
-3. Chạy Preview build và integration phù hợp trên đúng commit sau mỗi lát.
-4. Chỉ tiếp tục abstraction nếu có ít nhất ba caller cùng semantics; giữ projection/query riêng của từng collection.
-5. Không thay đổi schema, migration, public output, CMS data hoặc API contracts.
-
-### Phase 3 — Routing và page composition
-
-Sau khi Phase 2 có bằng chứng phù hợp, rà soát route preview/detail. Ưu tiên helper nhỏ cho mẫu lặp đủ ba caller; giữ nguyên URL, params, metadata, canonical, status và 404.
-
-### Các phase sau
-
-UI/CSS và motion chỉ được sửa khi có baseline browser đủ dùng. Dead-code cleanup chỉ thực hiện sau khi kiểm tra import tĩnh/động, route, registry, hook, script entrypoint và test references.
-
-## 5. LOC và mục tiêu 30%
-
-- Baseline khóa: **7.124 LOC**.
-- Mục tiêu tối đa: **4.986 LOC** (giảm ròng tối thiểu 2.138 LOC).
-- Candidate trước runtime refactor được ghi nhận là **7.364 LOC** trong báo cáo chương trình; con số này không đại diện cho HEAD hiện tại.
-- Chưa công bố LOC sau commit `93455a2` cho đến khi lấy được số đo paired baseline/candidate của CI mới nhất.
-- Không xóa test, fixture, migration, generated code hoặc prototype cần thiết để đạt KPI. Không nén nhiều câu lệnh trên một dòng hay đổi phạm vi đếm.
-
-## 6. Giới hạn vận hành
+## 7. Guardrails
 
 - Không sửa `main`, không merge PR #6, không force-push.
-- Không thay đổi Production, deployment protection, schema/migration hoặc CMS content.
-- PR tiếp tục ở Draft cho tới khi tất cả acceptance gates có bằng chứng.
-- Báo cáo này là bản ghi tiến độ tại HEAD nêu trên; mọi kết quả sau đó phải gắn commit/run/deployment cụ thể.
+- Không deploy/promote Production, không đổi deployment protection, schema/migration, CMS data hoặc secrets.
+- Không sửa UI/CSS/routing behavior trước khi có baseline và test phù hợp.
+- Mỗi lát runtime phải có commit riêng, diff nhỏ, kiểm tra đúng Preview candidate.
+- PR #6 tiếp tục Draft cho tới khi Phase 7 có đầy đủ bằng chứng.
