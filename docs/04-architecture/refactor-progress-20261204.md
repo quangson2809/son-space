@@ -36,7 +36,7 @@ Phần dùng chung chỉ bao gồm khởi tạo Payload Local API, xác thực o
 - Không đổi schema, migration, CMS content hay Production.
 - Không thêm dependency.
 
-Đây là một bước tách trách nhiệm nhỏ theo Rule of Three, không phải hoàn tất data-access layer. Cần tiếp tục kiểm tra test/runtime trước khi mở rộng abstraction.
+Đây là một bước tách trách nhiệm nhỏ theo Rule of Three, không phải hoàn tất data-access layer. Diff runtime của lát này (hai commit `873e0bb` và `93455a2`) thêm 36 dòng, xóa 25 dòng, net **+11 LOC** trong bốn file reader. Vì vậy lát này loại bỏ phần logic trùng lặp nhưng chưa giảm tổng LOC; chi phí type/helper cần được đánh giá bằng lợi ích bảo trì và kiểm chứng runtime. Không lấy lát này làm bằng chứng đạt KPI 30%. Cần tiếp tục kiểm tra test/runtime trước khi mở rộng abstraction.
 
 ## 3. Bằng chứng kiểm chứng
 
