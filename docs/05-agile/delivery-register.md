@@ -824,3 +824,20 @@ Chuẩn bị harness native ảnh/bài trong transaction rollback, chỉ dọn S
 Truy vấn độc lập:0 bucket/object/Media/post fixture. Job dừng trước tạo bucket và transaction nên chưa ghi ảnh/bài; quyền bảng Media không đổi. Health advisor0 lint. Upload bytes, body/cover lưu/mở lại, publish và quyền ảnh thật còn BLOCKED; browser/editor/mobile/file delivery/ảnh website và tốc độ browser còn NOT_RUN. Đã yêu cầu Sơn thay cả cặp S3 cùng dự án qua Vercel Preview, không dùng anon/service_role, không gửi key trong chat; khi có mới redeploy và kiểm tiếp. Root web build vẫn chỉ đọc; không đổi protection/share link/Production hoặc đóng cổng ra mắt. PR5 giữ Draft.
 
 Sơn tiếp tục xác nhận đã Save cả hai tại Vercel Preview và gửi ảnh đúng tên/phạm vi. Retry dpl_4QvMuSYvn7nDKcQJAadJBVu5kjzn vẫn HeadBucket403; metadata updatedAt chưa đổi nhưng không suy điều đó thành kết luận Sơn chưa lưu. Chẩn đoán chỉ đọc **0836155e152bf8ecb98f670c49f0eb3a1ed907be / dpl_72iyWiqHmVjvR34nqY74pL5tknM8** xác nhận boolean định dạng không có whitespace/quote/assignment/non-ASCII/app-key pattern phổ biến, hai giá trị khác nhau; ListBuckets qua cả hai hostname chính thức đều403 SignatureDoesNotMatch. Không có secret/độ dài/hash/header trong log, không ghi DB/bucket/file, không tự thay SDK hoặc provider. Kết nối vẫn BLOCKED; cần đối chiếu cặp S3 gốc đúng dự án.
+
+
+## E-REF-01 — Khởi động refactor kiến trúc toàn dự án, 04/12/2026
+
+Sơn giao tái cấu trúc toàn dự án với mục tiêu giảm ròng tối thiểu 30% LOC, loại bỏ trùng lặp và giữ nguyên UI/UX cùng API contracts. Công việc được theo dõi tại [PW-41](product-backlog.md), chiến lược/phase gates tại [refactor program](../04-architecture/refactor-program.md). Thực hiện trên \`refactor/project-architecture\`, không sửa \`main\` hoặc Production.
+
+Baseline source \`c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2\`: Git tree có 304 tracked files; phép đo code/config ghi nhận 159 files, 7.124 LOC. Nhóm runtime 3.092; scripts/test/ops 2.056; config/CI 247; prototype 257; migrations 759; generated 713. Target cuối không quá 4.986 LOC. Năm hotspot và quy ước đếm nằm trong baseline report/refactor program.
+
+Branch head khi bắt đầu \`7634f1527817d4fcd5528cfcb4850328577805c9\`; compare với \`main\`: ahead 2, behind 0. Diff lúc này chỉ gồm baseline report, LOC/visual-regression tooling và CI; chưa có thay đổi runtime. Candidate tree trong CI [#46461951808](https://github.com/quangson2809/son-space/actions/runs/46461951808) có 307 tracked files, 161 code/config files và 7.333 LOC; tăng 209 LOC do hai script tooling (+203) và CI (+6), không phải runtime refactor.
+
+CI run #46461951808 completed/success, hai jobs đều PASS: clean install, source/document checks, motion, resources, contact, plan, prototype checks/build, TypeScript typecheck và dependency audit ngưỡng high/critical. Log hiện có npm \`install-scripts\` warning cho esbuild 0.18.20/0.25.12/0.28.2 và Node \`ExperimentalWarning: stripTypeScriptTypes\`; không có lint script riêng trong package.json.
+
+Preview baseline exact SHA đã qua Next production compile, schema snapshot và read-only HTTP verification theo [baseline report](../04-architecture/refactor-baseline-20261130.md). Không promote Production.
+
+Browser snapshot/desktop/mobile/keyboard/reduced-motion: BLOCKED/NOT_RUN do Preview protection và không có browser session được cấp quyền. Fixture write suites chưa chạy lại trên exact baseline SHA; cần xác minh guard, transaction rollback và cleanup trước khi chạy. Không đổi protection hoặc dùng dữ liệu CMS thật để tạo fixture.
+
+Trong commit ghi nhận này: không thay runtime, schema, dữ liệu, dependency, Vercel configuration hoặc Production. Workflow đo LOC sẽ được cập nhật để báo baseline và candidate trong cùng CI run; ghi nhận kết quả mới sau khi run hoàn tất.

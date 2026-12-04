@@ -106,3 +106,12 @@ Ghi nhận lựa chọn trực tiếp Next.js/Payload/PostgreSQL, Neon Free và 
 ## 25/11/2026 Hồ sơ Quang Sơn và gỡ mẫu
 
 Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có mô tả ngắn và ảnh thực, không hiển thị giai đoạn hoặc link chạy 404. Gỡ hai bài/ba dự án mẫu, banner/trang so sánh/seeder; bảo toàn bài thật 9/hai versions/tài khoản. Default web deploy chỉ đọc, fixture giữ làm lệnh riêng. Hai ảnh chân dung còn chờ môi trường tệp; chưa nhận browser/UAT hoặc ra mắt. [E-REAL-CONTENT-10](../05-agile/delivery-register.md) và [receipt](../04-architecture/evidence/real-content-verification.json) giữ bằng chứng.
+
+
+## 04/12/2026 — Khởi động refactor kiến trúc toàn dự án
+
+- Giao PW-41 với North Star giảm ròng ít nhất 30% LOC và giữ nguyên UI/UX, routing, API request/response contracts.
+- Khóa baseline tại \`c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2\`: 304 tracked files, 159 code/config files, 7.124 LOC; target tối đa 4.986 LOC.
+- Tạo refactor program làm nguồn chiến lược/phase gates; backlog giữ trạng thái story, delivery register giữ bằng chứng.
+- Bổ sung test intent T-18 cho UI/API before-after comparison.
+- Cập nhật CI để đo baseline và candidate cùng một run; không thay runtime, schema, dependency hoặc Production trong bước khởi động.

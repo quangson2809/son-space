@@ -28,6 +28,7 @@ Product Goal tại [Agile plan](agile-plan.md). Now/Next/Later là thứ tự đ
 | PW-13 | Hồ sơ/giới thiệu đúng vai trò và thông tin cho phép | Story | Next | Review | D-04; template dùng fixture |
 | PW-04 | Dự án đã làm/đang làm có đóng góp và bằng chứng | Story | Next | Review | D-04; dữ liệu/credit thật |
 | PW-40 | Ba không gian dùng chung CMS; phân loại nhiều không gian, giới thiệu riêng, lọc và điều hướng đúng ngữ cảnh | Story | Now theo chỉ dẫn26/11 | Review | PW-07, PW-11, PW-13, PW-04; REQ-09/FR-15 |
+| PW-41 | Tái cấu trúc kiến trúc toàn dự án, giảm ròng tối thiểu 30% LOC và bảo toàn UI/API contracts | Enabler | Now | In Progress | PW-35, PW-36, PW-02B |
 | PW-03 | Trang chủ/điều hướng dẫn đến nội dung và năng lực | Story | Next | Review | PW-07, PW-13, PW-04 |
 | PW-31 | Video có nguồn, ngữ cảnh và fallback dùng được | Story | Next | Refinement | D-19/D-21 khi cần media |
 | PW-05 | Kênh kết nối được chọn hoạt động đúng mô tả | Story | Next | Review | D-05/D-04 |
@@ -148,3 +149,15 @@ VIS-01 đề xuất các lát PW-03/04/13/34 và PW-07/11/18/19/20; PW-05 polish
 ## AC PW-40 — Không gian nội dung
 
 Sơn yêu cầu và giao thực hiện26/11. Home có ba lối vào; từng không gian lấy giới thiệu và nội dung published từ CMS. Bài/dự án chọn nhiều không gian; chưa phân loại vẫn ở danh sách chung. Lọc/tìm/phân trang ở server, count và link giữ context; chi tiết dùng một canonical. Save/reopen/preview/publish theo native CMS, nháp không chuyển nội dung public trước publish, guest không đọc/ghi riêng tư. Giữ ID/slug/body/versions/owner/inbox cũ qua native migration additive và cleanup fixture. T-17/T-03/T-06 giữ kiểm kỹ thuật/UI; chưa có UAT thì không Done hoặc kích hoạt Sprint.
+
+
+### PW-41 — Tái cấu trúc kiến trúc toàn dự án
+
+- Baseline LOC được khóa tại commit \`c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2\`; phép đo trước/sau dùng cùng script, phạm vi và phân loại file.
+- Giảm ròng ít nhất 30% LOC mà không xóa test, migration, generated code hoặc prototype cần thiết để làm đẹp KPI.
+- UI/UX không đổi về bố cục, màu, CSS/computed styles, route, responsive, nội dung, state, timing, motion, keyboard/focus.
+- API request/response, status/error, query, pagination, projection, auth, draft/publish và metadata giữ nguyên.
+- Chỉ abstract mẫu có ít nhất ba caller cùng ngữ nghĩa; ưu tiên xóa code chết/lớp thừa; không thêm generic wrapper hoặc dependency không cần thiết.
+- Build, typecheck, checks và test suite liên quan phải PASS; không có warning mới. UI phải có browser comparison; API phải có integration/contract evidence.
+- Từng lát có commit riêng và có báo cáo trước/sau về LOC, duplication, test và giới hạn.
+- Công việc được Sơn giao trực tiếp; không tự kích hoạt Sprint, merge PR hoặc thay đổi Production.
