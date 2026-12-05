@@ -1,9 +1,9 @@
-# Tiến độ refactor kiến trúc — 04/12/2026
+# Tiến độ refactor kiến trúc — 05/12/2026
 
-> **Trạng thái:** Phase 1 baseline đã khóa; Phase 2 data access/CMS đã kiểm chứng trên Preview. Phase 3 đang review route composition; chưa sửa route. Browser visual baseline vẫn BLOCKED.
+> **Trạng thái:** CI và Preview docs HEAD PASS; private-reader slice PASS; route/content-reader review không tìm thấy abstraction có lợi; dead-code/reference audit ứng viên PASS (chưa có file đủ bằng chứng để xóa). Browser visual baseline vẫn BLOCKED.
 > **Repository:** `quangson2809/son-space`
 > **Branch:** `refactor/project-architecture`
-> **Runtime candidate:** `97ab7b492122434e46979d5ae0b6b3a651bfc3f5` (code changes); latest docs/CI HEAD: `06212b708b1387d28cb3635352da3a2c83bc565e`
+> **Runtime candidate:** `97ab7b492122434e46979d5ae0b6b3a651bfc3f5` (code changes); latest docs HEAD at audit start: `96aa67256050904e4b6b6a0a5f08fbc5c15c0fbc`; audit report commit: `86b8c491c043fd0723e9c0916d35d072af0485e6`
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
 > **PR:** [#6 — Draft](https://github.com/quangson2809/son-space/pull/6)
 
@@ -112,3 +112,14 @@ Browser visual baseline vẫn **BLOCKED** do Preview authentication/browser sess
 - Không sửa UI/CSS/routing behavior trước khi có baseline và test phù hợp.
 - Mỗi lát runtime phải có commit riêng, diff nhỏ, kiểm tra đúng Preview candidate.
 - PR #6 tiếp tục Draft cho tới khi Phase 7 có đầy đủ bằng chứng.
+
+
+## 8. Cập nhật 05/12/2026 — CI, Preview và reference audit
+
+- GitHub Actions [#47299166894](https://github.com/quangson2809/son-space/actions/runs/47299166894) **SUCCESS** trên docs HEAD `96aa672`; hai job hoàn tất. Source/plan, motion checks, resources/media, contact, prototype, typecheck và high/critical dependency gate đều PASS.
+- Vercel Preview deployment `dpl_GNNEzEiBAa3iznhzEkqJqJP3WMcS` **READY** trên đúng SHA `96aa672`; URL: [Preview](https://son-personal-5opek8qae-quangson2809s-projects.vercel.app). Đây là docs-only build, không phải browser visual/UAT.
+- Paired LOC từ run #47299166894 dùng merge tree `b666834dac61c8a59347827d7561ff6688778f94`: baseline 7.124 LOC; candidate 7.376 LOC (+252); nonblank 6.786 -> 7.017; bytes 600.200 -> 614.510. Target <= 4.986, còn cần giảm ròng 2.390 LOC.
+- Reference audit cho 10 module/symbol ứng viên không tìm thấy dead runtime module; toàn bộ đều có caller cụ thể. Scripts kiểm thử/diagnostic/performance có entrypoint hoặc mục đích vận hành. Không xóa code chỉ dựa trên ít reference.
+- Báo cáo chi tiết và bảng ưu tiên: [Dead-code và cơ hội giảm LOC — 05/12/2026](dead-code-and-loc-opportunity-audit-20261205.md).
+- **Không có runtime slice mới trong checkpoint này**: route/content reader khác semantics; các module nghi dead đều đang dùng; CSS/motion chưa được phép sửa khi browser baseline BLOCKED. Không tạo abstraction chỉ để tăng số commit.
+- Lát tiếp theo: chọn một cụm CSS/UI hoặc scripts có cùng semantics, đo baseline riêng theo file, chứng minh output equivalence trước khi sửa; nếu không có baseline cần thiết thì giữ nguyên. Mỗi lát ghi LOC/nonblank/bytes và test/Preview SHA trước khi nhận.
