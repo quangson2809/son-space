@@ -223,6 +223,14 @@ try {
   assert.equal((await request('/api/projects/versions')).status, 403);
   checks.push('http-project-admin-preview-publish-and-private-working-copy');
 
+  const existingSpace = (await payload.find({ collection: 'spaces', where: { _status: { equals: 'published' } },
+    limit: 1, overrideAccess: true })).docs[0];
+  assert.ok(existingSpace, 'A published space is available for preview access verification');
+  assert.equal((await request('/xem-truoc/khong-gian/' + existingSpace.id)).status, 404);
+  const ownerSpacePreview = await request('/xem-truoc/khong-gian/' + existingSpace.id, { owner: true });
+  assert.equal(ownerSpacePreview.status, 200);
+  checks.push('http-space-preview-owner-only');
+
   if (profileEmpty) {
     const draftGlobal = await request('/api/globals/site-profile?draft=true', { method: 'POST', owner: true,
       data: { name: profileMarker + ' PRIVATE', introduction: profileMarker + ' PRIVATE', _status: 'draft' } });
@@ -245,6 +253,10 @@ try {
     checks.push('http-global-profile-contact-published-only-rest-and-ssr');
   }
 
+  for (const path of ['/xem-truoc/not-a-number', '/xem-truoc/du-an/0', '/xem-truoc/khong-gian/1.5']) {
+    assert.equal((await request(path)).status, 404, 'Invalid preview ID is rejected: ' + path);
+  }
+  checks.push('http-preview-invalid-id-rejected');
 } finally {
   if (server.exitCode === null) {
     const stopped = once(server, 'exit');

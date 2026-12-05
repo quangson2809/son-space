@@ -106,3 +106,35 @@ Ghi nhận lựa chọn trực tiếp Next.js/Payload/PostgreSQL, Neon Free và 
 ## 25/11/2026 Hồ sơ Quang Sơn và gỡ mẫu
 
 Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có mô tả ngắn và ảnh thực, không hiển thị giai đoạn hoặc link chạy 404. Gỡ hai bài/ba dự án mẫu, banner/trang so sánh/seeder; bảo toàn bài thật 9/hai versions/tài khoản. Default web deploy chỉ đọc, fixture giữ làm lệnh riêng. Hai ảnh chân dung còn chờ môi trường tệp; chưa nhận browser/UAT hoặc ra mắt. [E-REAL-CONTENT-10](../05-agile/delivery-register.md) và [receipt](../04-architecture/evidence/real-content-verification.json) giữ bằng chứng.
+
+
+## 04/12/2026 — Khởi động refactor kiến trúc toàn dự án
+
+- Giao PW-41 với North Star giảm ròng ít nhất 30% LOC và giữ nguyên UI/UX, routing, API request/response contracts.
+- Khóa baseline tại `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`: 304 tracked files, 159 code/config files, 7.124 LOC; target tối đa 4.986 LOC.
+- Tạo refactor program làm nguồn chiến lược/phase gates; backlog giữ trạng thái story, delivery register giữ bằng chứng.
+- Bổ sung test intent T-18 cho UI/API before-after comparison.
+- Cập nhật CI để đo baseline và candidate cùng một run; không thay runtime, schema, dependency hoặc Production trong bước khởi động.
+
+
+## 04/12/2026 — Tái lập baseline và xử lý DOMPurify High advisory
+
+- CI #47288527371 đo cùng script trên baseline/candidate: 7.124 → 7.350 LOC; runtime không đổi; candidate tăng 226 LOC do tooling/config/CI.
+- Phát hiện DOMPurify 3.4.17 High advisory transitive từ Monaco Editor; pin override và lockfile ở 3.5.0 theo bản vá chính thức.
+- Clean `npm ci`, typecheck và npm audit high/critical PASS; còn 5 moderate, 0 high, 0 critical.
+- Browser snapshot và write-fixture integration vẫn là gate mở; không thay đổi Production.
+
+## 04/12/2026 Bắt đầu refactor runtime
+
+- Bắt đầu Phase 2 bằng cách tách phần xác thực owner và xử lý 404 dùng chung cho ba private draft readers; giữ query/projection riêng của posts, projects và spaces.
+- CI trên exact HEAD `93455a2` PASS cho source/plan/prototype checks, type-check và high/critical dependency audit.
+- Ghi rõ Preview runtime integration, Next production build và browser visual regression của HEAD vẫn chưa xác minh; PR #6 giữ Draft.
+- Bổ sung [báo cáo tiến độ refactor](../04-architecture/refactor-progress-20261204.md) và evidence E-REF-02.
+
+## 04/12/2026 — Xác minh private reader và Preview candidate
+
+- Preview candidate `97ab7b4` đạt Next production build, schema snapshot, 17 HTTP assertions và 14 native Payload assertions; fixture cleanup PASS.
+- GitHub Actions #47295478616 PASS cả hai jobs; Vercel Preview READY trên đúng commit.
+- Paired LOC: 7.124 → 7.376 (+252); runtime +12, scripts +215, config +25. Chưa có LOC reduction; target còn cách 2.390 LOC.
+- Phase 2 private-reader slice PASS; Phase 3 route composition đang review, chưa sửa code. Browser visual baseline vẫn BLOCKED.
+- Xem [E-REF-03](../05-agile/delivery-register.md) và [progress report](../04-architecture/refactor-progress-20261204.md).

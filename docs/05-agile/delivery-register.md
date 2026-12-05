@@ -1,5 +1,29 @@
 # Bằng chứng giao hàng
 
+## E-REF-03 — Preview runtime acceptance và paired LOC, 04/12/2026
+
+- Candidate branch commit: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`; branch `refactor/project-architecture`.
+- GitHub Actions [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616): cả hai job PASS trên đúng HEAD; source/plan/prototype checks, motion controller checks, typecheck và high/critical dependency audit đều thành công.
+- Vercel Preview `dpl_3BiRVBZ7Gc68XHTR1zL3VEaraUkZ` READY trên đúng commit. [Build logs](https://vercel.com/quangson2809s-projects/son-personal-web/3BiRVBZ7Gc68XHTR1zL3VEaraUkZ).
+- Build pipeline có guard `require-preview.ts`; Next production build PASS, schema snapshot PASS, HTTP integration PASS (17 assertions), native Payload integration PASS (14 assertions), HTTP fixture/read-only verification PASS. Fixture được dọn. Scope là server/HTTP/SSR, không phải browser UAT hoặc full database/media restore.
+- Paired LOC run #47295478616 đo merge tree `171218d9b277d0af9cb7cf616bbd490cfecbdb67` (baseline `c456b6f` + candidate `97ab7b4`): baseline 7.124 LOC / 159 code-config files; candidate 7.376 LOC / 162 files; delta +252. Runtime +12, scripts +215, config +25, các nhóm prototype/migration/generated không đổi. Target tối đa 4.986 LOC; còn phải giảm ròng ít nhất 2.390 LOC.
+- Build logs ghi nhận 5 moderate advisories và warning về Node project setting, npm `cache-dir`, esbuild install-scripts và `stripTypeScriptTypes`. High/critical audit gate PASS. Chưa phân loại được mọi warning là mới hay cũ; không tuyên bố không có warning mới.
+- Browser screenshot/visual regression vẫn BLOCKED do chưa có browser session được cấp quyền. Không sửa UI/CSS/motion hoặc Production.
+
+Chi tiết và kế hoạch: [Refactor progress 04/12/2026](../04-architecture/refactor-progress-20261204.md).
+
+## E-REF-02 — Lát private content reader, 04/12/2026
+
+- Repository/branch: `quangson2809/son-space`, `refactor/project-architecture`; HEAD tại thời điểm ghi nhận: `93455a29d04a95990bdd12930e179bce2bcde341`.
+- Commit [873e0bb](https://github.com/quangson2809/son-space/commit/873e0bb053be9025e11195446814691aea332f8c) thêm `src/content/private-reader.ts`; commit `93455a2` chuyển cấu hình Payload sang static import để chia sẻ xác thực owner, Payload Local API access và chuyển 404 thành `null` cho ba reader draft posts/projects/spaces. Query, collection, projection và options riêng vẫn nằm ở caller.
+- CI [#47291814969](https://github.com/quangson2809/son-space/actions/runs/47291814969) chạy trên đúng HEAD; cả hai jobs PASS: source/plan/prototype checks, TypeScript type-check và high/critical dependency audit.
+- Diff runtime của lát `873e0bb` + `93455a2`: 36 additions, 25 deletions, net +11 LOC trong bốn file reader. Ba caller không còn lặp khối auth/404; helper mới thêm type/wrapper code. Đây là consolidation, không phải LOC reduction.
+- Giới hạn: run này không chứng minh Next production build, Preview runtime integration hoặc browser visual regression trên HEAD. Các gate đó chưa xác minh; không gán kết quả Preview cũ cho commit này.
+- LOC sau refactor chưa được công bố; cần lấy số paired candidate từ output CI mới nhất. Baseline 7.124 LOC, target tối đa 4.986 LOC.
+- Không thay schema/migration, CMS content, Production hoặc PR state. PR #6 tiếp tục Draft.
+
+Báo cáo chi tiết: [Refactor progress 04/12/2026](../04-architecture/refactor-progress-20261204.md).
+
 ## E-DELIVERY-PREP-01 — Nền preview và hồ sơ chọn công nghệ, 23/11/2026
 
 Đầu vào main b19491009e91a6074495291bec37a2404344ae40. Đối chiếu 86/86 SHA blob và tree; phục hồi checkout shallow đúng commit bằng Git object được kiểm SHA, bảo toàn các snapshot cũ. Thay đổi áp dụng cho nhánh chore/delivery-foundation và các commit của bộ bàn giao này.
@@ -824,3 +848,40 @@ Chuẩn bị harness native ảnh/bài trong transaction rollback, chỉ dọn S
 Truy vấn độc lập:0 bucket/object/Media/post fixture. Job dừng trước tạo bucket và transaction nên chưa ghi ảnh/bài; quyền bảng Media không đổi. Health advisor0 lint. Upload bytes, body/cover lưu/mở lại, publish và quyền ảnh thật còn BLOCKED; browser/editor/mobile/file delivery/ảnh website và tốc độ browser còn NOT_RUN. Đã yêu cầu Sơn thay cả cặp S3 cùng dự án qua Vercel Preview, không dùng anon/service_role, không gửi key trong chat; khi có mới redeploy và kiểm tiếp. Root web build vẫn chỉ đọc; không đổi protection/share link/Production hoặc đóng cổng ra mắt. PR5 giữ Draft.
 
 Sơn tiếp tục xác nhận đã Save cả hai tại Vercel Preview và gửi ảnh đúng tên/phạm vi. Retry dpl_4QvMuSYvn7nDKcQJAadJBVu5kjzn vẫn HeadBucket403; metadata updatedAt chưa đổi nhưng không suy điều đó thành kết luận Sơn chưa lưu. Chẩn đoán chỉ đọc **0836155e152bf8ecb98f670c49f0eb3a1ed907be / dpl_72iyWiqHmVjvR34nqY74pL5tknM8** xác nhận boolean định dạng không có whitespace/quote/assignment/non-ASCII/app-key pattern phổ biến, hai giá trị khác nhau; ListBuckets qua cả hai hostname chính thức đều403 SignatureDoesNotMatch. Không có secret/độ dài/hash/header trong log, không ghi DB/bucket/file, không tự thay SDK hoặc provider. Kết nối vẫn BLOCKED; cần đối chiếu cặp S3 gốc đúng dự án.
+
+
+## E-REF-01 — Khởi động refactor kiến trúc toàn dự án, 04/12/2026
+
+Sơn giao tái cấu trúc toàn dự án với mục tiêu giảm ròng tối thiểu 30% LOC, loại bỏ trùng lặp và giữ nguyên UI/UX cùng API contracts. Công việc được theo dõi tại [PW-41](product-backlog.md), chiến lược/phase gates tại [refactor program](../04-architecture/refactor-program.md). Thực hiện trên `refactor/project-architecture`, không sửa `main` hoặc Production.
+
+Baseline source `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`: Git tree có 304 tracked files; phép đo code/config ghi nhận 159 files, 7.124 LOC. Nhóm runtime 3.092; scripts/test/ops 2.056; config/CI 247; prototype 257; migrations 759; generated 713. Target cuối không quá 4.986 LOC. Năm hotspot và quy ước đếm nằm trong baseline report/refactor program.
+
+Branch head khi bắt đầu `7634f1527817d4fcd5528cfcb4850328577805c9`; compare với `main`: ahead 2, behind 0. Diff lúc này chỉ gồm baseline report, LOC/visual-regression tooling và CI; chưa có thay đổi runtime. Candidate tree trong CI [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) có 308 tracked files, 161 code/config files và 7.350 LOC; tăng 226 LOC do hai script tooling (+203) và application config/CI (+23), không phải runtime refactor.
+
+CI run #47288527371 completed/success, hai jobs đều PASS: clean install, source/document checks, motion, resources, contact, plan, prototype checks/build, TypeScript typecheck và dependency audit ngưỡng high/critical. Log hiện có npm `install-scripts` warning cho esbuild 0.18.20/0.25.12/0.28.2 và Node `ExperimentalWarning: stripTypeScriptTypes`; không có lint script riêng trong package.json.
+
+Preview baseline exact SHA đã qua Next production compile, schema snapshot và read-only HTTP verification theo [baseline report](../04-architecture/refactor-baseline-20261130.md). Không promote Production.
+
+Browser snapshot/desktop/mobile/keyboard/reduced-motion: BLOCKED/NOT_RUN do Preview protection và không có browser session được cấp quyền. Fixture write suites chưa chạy lại trên exact baseline SHA; cần xác minh guard, transaction rollback và cleanup trước khi chạy. Không đổi protection hoặc dùng dữ liệu CMS thật để tạo fixture.
+
+Trong đợt ghi nhận này không thay runtime, schema, dữ liệu, Vercel configuration hoặc Production. Dependency security patch chỉ pin DOMPurify 3.5.0 và cập nhật lockfile; không thêm package. Workflow đã đo baseline/candidate trong cùng CI run.
+
+
+CI đối chiếu baseline/candidate [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) completed/success, cả hai jobs PASS. Run dùng full Git history và cùng `measure-refactor-loc.mjs` trên baseline `c456b6f` và candidate merge tree `9def391`: baseline 304 tracked/159 counted/7.124 LOC/6.786 nonblank; candidate 308 tracked/161 counted/7.350 LOC/6.995 nonblank. Delta: runtime 0; scripts +203; config/CI +23; prototype/migrations/generated 0. Target vẫn <=4.986 LOC.
+
+### Dependency audit finding — DOMPurify
+
+CI run [#47287875073](https://github.com/quangson2809/son-space/actions/runs/47287875073) phát hiện High advisory mới trong `dompurify@3.4.17`, được kéo theo từ `monaco-editor@0.58.0` qua Payload UI. GitHub Advisory Database xác nhận phiên bản bị ảnh hưởng là <3.5.0, patched version 3.5.0: [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j). Advisory moderate trước đó có patched version 3.4.18: [GHSA-qm7q-q8h9-jg8q](https://github.com/advisories/GHSA-qm7q-q8h9-jg8q).
+
+Đã thêm override `dompurify: 3.5.0` và cập nhật lockfile trong commit `b9e7a74199214d1e879d4456c8c7943fb2809328`; không thêm package. CI [#47288527371](https://github.com/quangson2809/son-space/actions/runs/47288527371) xác nhận clean `npm ci`, TypeScript typecheck và `npm audit --audit-level=high` PASS; còn 5 moderate, 0 high, 0 critical. Override/lockfile là security patch riêng, không phải runtime refactor.
+
+
+### E-REF-02 — Khóa API/Preview integration behavior, 04/12/2026
+
+- Candidate commit \`24268f2d9b78cdce85836b35669517e8de38ee05\` bổ sung assertion cho private space preview và ID route không hợp lệ trong \`scripts/http-smoke.ts\`; root Preview build chỉ chạy sau \`require-preview.ts\` guard, schema snapshot và typecheck.
+- [GitHub Actions #47289232203](https://github.com/quangson2809/son-space/actions/runs/47289232203): cả hai jobs PASS, gồm clean \`npm ci\`, typecheck, audit high/critical, source, motion, resources, contact, plan, prototype checks/build và phép đo LOC paired.
+- [Vercel Preview dpl_8FdcUWYYogWzvSAeWpLFhn8XSMFE](https://vercel.com/quangson2809s-projects/son-personal-web/8FdcUWYYogWzvSAeWpLFhn8XSMFE), SHA khớp candidate, READY/target null. Build: typecheck, Preview guard, schema snapshot no-diff, Next production compile và read-only HTTP PASS.
+- Native Payload integration PASS: application-role/TLS, private bootstrap, login, draft save/reopen, published revision isolation, republish, article JSON export/restore và privacy. \`existing-articles-and-versions-unchanged\`, \`fixturesRemoved: true\`.
+- HTTP fixture suite PASS: registration denied, login cookie, create draft, owner-only article/project/space previews, published page/share metadata/canonical, guest versions/write denied, invalid session, duplicate slug, incomplete publish, search/projection/context forgery, malformed URL/invalid preview IDs. \`fixturesRemoved: true\`.
+- Existing content/data fingerprint unchanged. Không chạy browser/editor UAT, full database/media backup/restore hoặc Production release.
+- Paired LOC CI: baseline 7.124; candidate merge tree 7.364; delta +240 (runtime 0, scripts +215, config/CI +25). Đây là test/tooling overhead, không phải runtime refactor.

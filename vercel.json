@@ -1,8 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
   "installCommand": "npm ci",
-  "buildCommand": "npm run typecheck && node scripts/require-preview.ts && npm exec -- payload run scripts/check-schema-snapshot.ts && npm run build && npm run verify:http",
+  "buildCommand": "npm run typecheck && node scripts/require-preview.ts && npm exec -- payload run scripts/check-schema-snapshot.ts && npm run build && npm run verify:http && npm exec -- payload run scripts/integration-smoke.ts && npm run verify:http:fixtures",
   "outputDirectory": ".next"
 }

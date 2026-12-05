@@ -1,0 +1,155 @@
+# Tiến độ refactor kiến trúc — 05/12/2026
+
+> **Trạng thái:** CI và Preview docs HEAD PASS; private-reader slice PASS; route/content-reader review không tìm thấy abstraction có lợi; dead-code/reference audit ứng viên PASS (chưa có file đủ bằng chứng để xóa). Browser visual baseline vẫn BLOCKED.
+> **Repository:** `quangson2809/son-space`
+> **Branch:** `refactor/project-architecture`
+> **Runtime candidate:** `97ab7b492122434e46979d5ae0b6b3a651bfc3f5` (code changes); latest docs HEAD at audit start: `96aa67256050904e4b6b6a0a5f08fbc5c15c0fbc`; audit report commit: `86b8c491c043fd0723e9c0916d35d072af0485e6`
+> **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
+> **PR:** [#6 — Draft](https://github.com/quangson2809/son-space/pull/6)
+
+## 1. Trạng thái Git và CI
+
+- Branch HEAD khi kiểm tra: `06212b708b1387d28cb3635352da3a2c83bc565e` (docs-only commit sau runtime candidate `97ab7b4`).
+- PR #6 vẫn **Open / Draft**, target `main`; không merge.
+- Sau lần cập nhật hồ sơ tiếp theo, CI [#47298471882](https://github.com/quangson2809/son-space/actions/runs/47298471882) PASS cả hai job trên đúng HEAD `06212b7`. Docs-only Preview deployment `dpl_BKdtNRyASDpbqo1r4kedMmWevsBA` cũng **READY** trên cùng commit; build, read-only HTTP, PW-15 integration và HTTP fixture smoke đều PASS. URL: [Preview docs HEAD](https://son-personal-6tuqgqd52-quangson2809s-projects.vercel.app).
+- GitHub Actions [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) chạy trên đúng HEAD; cả hai job PASS:
+  - Application, prototype and plan.
+  - Application types and dependency audit.
+- Job logs xác nhận các kiểm tra source, motion controller, resource/media, contact, plan, prototype, type-check và high/critical dependency audit đều PASS.
+- Các lần chạy bị cancel thuộc các commit tài liệu trung gian; không phải lỗi build. Run #47295478616 là run hoàn tất trên HEAD runtime candidate.
+
+## 2. LOC — số đo mới nhất có thể đối chiếu
+
+CI paired measurement [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) đo merge tree `171218d9b277d0af9cb7cf616bbd490cfecbdb67`, là merge của baseline `c456b6f` và candidate `97ab7b4`.
+
+| Nhóm | Baseline files | Baseline LOC | Candidate files | Candidate LOC | Delta |
+|---|---:|---:|---:|---:|---:|
+| Runtime | 93 | 3.092 | 94 | 3.104 | +12 |
+| Scripts / test / operations | 28 | 2.056 | 30 | 2.271 | +215 |
+| Config / CI | 11 | 247 | 11 | 272 | +25 |
+| Prototype | 18 | 257 | 18 | 257 | 0 |
+| TypeScript migrations | 6 | 759 | 6 | 759 | 0 |
+| Generated | 3 | 713 | 3 | 713 | 0 |
+| **Tổng code/config** | **159** | **7.124** | **162** | **7.376** | **+252** |
+
+- Candidate hiện tăng **252 LOC (+3,54%)** so với baseline; chưa có LOC reduction.
+- Phần tăng tập trung ở tooling kiểm chứng: scripts +215, config/CI +25; runtime +12.
+- Mục tiêu vẫn là tối đa **4.986 LOC**, tức candidate hiện còn phải giảm ròng ít nhất **2.390 LOC**.
+- 5 JSON schema snapshots (14.768 LOC) tiếp tục nằm ngoài phép đo, nhất quán với baseline. Không đổi phạm vi đếm.
+- Đây là paired measurement hợp lệ của PR candidate; không nhầm merge SHA với branch HEAD.
+
+## 3. Runtime refactor đã thực hiện
+
+Hai commit:
+- [873e0bb](https://github.com/quangson2809/son-space/commit/873e0bb053be9025e11195446814691aea332f8c): thêm `src/content/private-reader.ts`.
+- [93455a2](https://github.com/quangson2809/son-space/commit/93455a29d04a95990bdd12930e179bce2bcde341): chuyển Payload config sang static import.
+
+Ba caller dùng chung phần xác thực owner, Payload Local API access và chuyển 404 thành `null`:
+- `readPrivateDraft` — posts.
+- `readPrivateProject` — projects.
+- `readPrivateSpace` — spaces.
+
+Query, collection, ID, projection và options riêng vẫn ở caller. Diff runtime của lát này thêm 36 dòng, xóa 25 dòng, net **+11 LOC**. Có giảm trùng lặp auth/404 nhưng chưa giảm LOC; giữ lại chỉ vì nó tạo ranh giới trách nhiệm có ích, không dùng nó làm bằng chứng đạt KPI.
+
+## 4. Preview runtime — PASS trên đúng candidate
+
+Vercel Preview deployment:
+- ID: `dpl_3BiRVBZ7Gc68XHTR1zL3VEaraUkZ`
+- Commit: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
+- State: **READY**
+- URL: [Preview](https://son-personal-c57w9qoom-quangson2809s-projects.vercel.app)
+- [Build logs](https://vercel.com/quangson2809s-projects/son-personal-web/3BiRVBZ7Gc68XHTR1zL3VEaraUkZ)
+
+Build command chạy trên Preview có guard:
+`npm run typecheck && node scripts/require-preview.ts && npm exec -- payload run scripts/check-schema-snapshot.ts && npm run build && npm run verify:http && npm exec -- payload run scripts/integration-smoke.ts && npm run verify:http:fixtures`
+
+Kết quả:
+- Next production build: **PASS**.
+- Schema snapshot: **PASS**, không có pending schema difference.
+- HTTP integration: **PASS**, 17 assertions; gồm guest/owner private access, draft/public revision, publish/republish, slug validation, metadata/search/pagination, project và space preview.
+- Native Payload integration: **PASS**, 14 assertions; gồm owner login, draft save/reopen, private versions, publish/republish, export/restore và bảo toàn nội dung.
+- HTTP fixture/read-only site verification: **PASS**; fixture được dọn sau test.
+- Không thay đổi schema/migration, CMS content hoặc Production.
+
+Phạm vi không được suy rộng: đây là server/HTTP/SSR integration, không phải browser pixel comparison, editor UAT, keyboard/mobile UAT hay full DB/media backup-restore.
+
+## 5. Cảnh báo và giới hạn
+
+Build log có các cảnh báo được quan sát:
+- Vercel Project Settings đang đặt Node 26.x nhưng `package.json` engines yêu cầu Node 24.x; Vercel đã dùng Node 24.x. Chưa sửa Project Settings.
+- npm báo cấu hình `cache-dir` không được hỗ trợ trong phiên bản tương lai.
+- npm báo install scripts của ba phiên bản esbuild chưa nằm trong allowScripts.
+- npm audit vẫn báo 5 moderate advisories; high/critical gate PASS.
+- CI có Node `ExperimentalWarning: stripTypeScriptTypes`.
+
+Không đủ bằng chứng để phân loại tất cả là cảnh báo mới hay cũ; do đó không tuyên bố “không có warning mới”. Không tự động approve install scripts hoặc đổi cấu hình Vercel chỉ để làm sạch log.
+
+Browser visual baseline vẫn **BLOCKED** do Preview authentication/browser session chưa được cấp. Không có screenshot desktop/mobile đủ điều kiện so sánh; không sửa UI/CSS/motion.
+
+## 6. Phase status và bước tiếp theo
+
+| Phase | Trạng thái | Bằng chứng / điều kiện |
+|---|---|---|
+| 1. Baseline và khóa hành vi | **Baseline/code + server tests PASS; browser baseline BLOCKED** | Paired LOC; Preview server integration |
+| 2. Data access và CMS | **PASS cho private-reader slice** | Next build, schema, 17 HTTP + 14 Payload assertions trên đúng Preview candidate |
+| 3. Routing/page composition | **Review đang thực hiện, chưa sửa code** | Đang phân biệt trùng lặp thực sự với query/projection/route semantics khác nhau |
+| 4. UI components/CSS | BLOCKED | Cần browser baseline |
+| 5. Motion/interaction | BLOCKED | Cần browser visual/timing/accessibility comparison |
+| 6. Dead code/scripts | Chưa bắt đầu | Cần import/reference/entrypoint proof |
+| 7. Full acceptance | Chưa bắt đầu | Cần LOC cuối, build/typecheck/test/audit và UI/API regression |
+
+### Route review hiện tại
+
+- Ba private preview route có chung numeric ID validation, owner-only read và preview navigation; nội dung render khác nhau.
+- Hai public detail route post/project có decode slug và filter theo space tương tự, nhưng metadata, data projection và nội dung khác nhau.
+- Space detail và space preview chia sẻ phần tải danh sách post/project/space nhưng trạng thái private/public và banner khác nhau.
+- Đã đọc trực tiếp cả sáu route liên quan và các content reader (`read-post`, `read-site`, `read-spaces`, `private-reader`). Các điểm lặp còn lại là validation ID/slug và hình thức query; selector, projection, metadata, access context, trạng thái public/private và renderer khác nhau. Không đủ lợi ích để trừu tượng hóa mà không làm mờ semantics hoặc tăng LOC. Không thay đổi runtime code trong lượt rà soát này.
+
+### Kết luận rà soát route/content reader (04/12, lượt tiếp theo)\n\n- Public post/project detail cùng giải mã slug, đọc public record và kiểm tra bộ lọc space; nhưng metadata bài viết có publication timestamps, project có evidence/contribution/image và RichText renderer riêng.\n- Private post/project/space preview dùng cùng owner-only reader đã tách ở Phase 2; phần ID parsing và banner/back-link ngắn, không tạo thêm service/wrapper.\n- `readPublishedPost`, `readPublishedProject`, `readPublishedSpace` có cùng khung Payload query nhưng khác collection, projection, depth và semantics. Không gộp thành generic repository vì sẽ chuyển khác biệt vào tham số cấu hình, tăng gián tiếp thay vì giảm độ phức tạp.\n- Các script kiểm thử motion chạy trên controller thật với mock environment riêng theo từng loại tương tác; không gom thành harness chung khi lifecycle và event model khác nhau.\n- Kết luận: **không có lát refactor route/content-reader an toàn, có lợi ích LOC đủ rõ trong phạm vi hiện tại**. Tiếp tục chuyển trọng tâm sang dead-code/reference audit, không tạo commit runtime giả để có tiến độ.\n\n## 7. Guardrails
+
+- Không sửa `main`, không merge PR #6, không force-push.
+- Không deploy/promote Production, không đổi deployment protection, schema/migration, CMS data hoặc secrets.
+- Không sửa UI/CSS/routing behavior trước khi có baseline và test phù hợp.
+- Mỗi lát runtime phải có commit riêng, diff nhỏ, kiểm tra đúng Preview candidate.
+- PR #6 tiếp tục Draft cho tới khi Phase 7 có đầy đủ bằng chứng.
+
+
+## 8. Cập nhật 05/12/2026 — CI, Preview và reference audit
+
+- GitHub Actions [#47299166894](https://github.com/quangson2809/son-space/actions/runs/47299166894) **SUCCESS** trên docs HEAD `96aa672`; hai job hoàn tất. Source/plan, motion checks, resources/media, contact, prototype, typecheck và high/critical dependency gate đều PASS.
+- Vercel Preview deployment `dpl_GNNEzEiBAa3iznhzEkqJqJP3WMcS` **READY** trên đúng SHA `96aa672`; URL: [Preview](https://son-personal-5opek8qae-quangson2809s-projects.vercel.app). Đây là docs-only build, không phải browser visual/UAT.
+- Paired LOC từ run #47299166894 dùng merge tree `b666834dac61c8a59347827d7561ff6688778f94`: baseline 7.124 LOC; candidate 7.376 LOC (+252); nonblank 6.786 -> 7.017; bytes 600.200 -> 614.510. Target <= 4.986, còn cần giảm ròng 2.390 LOC.
+- Reference audit cho 10 module/symbol ứng viên không tìm thấy dead runtime module; toàn bộ đều có caller cụ thể. Scripts kiểm thử/diagnostic/performance có entrypoint hoặc mục đích vận hành. Không xóa code chỉ dựa trên ít reference.
+- Báo cáo chi tiết và bảng ưu tiên: [Dead-code và cơ hội giảm LOC — 05/12/2026](dead-code-and-loc-opportunity-audit-20261205.md).
+- **Không có runtime slice mới trong checkpoint này**: route/content reader khác semantics; các module nghi dead đều đang dùng; CSS/motion chưa được phép sửa khi browser baseline BLOCKED. Không tạo abstraction chỉ để tăng số commit.
+- Lát tiếp theo: chọn một cụm CSS/UI hoặc scripts có cùng semantics, đo baseline riêng theo file, chứng minh output equivalence trước khi sửa; nếu không có baseline cần thiết thì giữ nguyên. Mỗi lát ghi LOC/nonblank/bytes và test/Preview SHA trước khi nhận.
+
+
+## 9. Cập nhật 05/12/2026 — reference audit và lát access policy
+
+### Reference audit trên branch HEAD 392c51c
+
+- CSS: kiểm kê 19 stylesheet frontend/component; phân biệt selector theo class, pseudo-state, media query, data-state và motion. Không xóa selector ở lát này vì một số selector được kích hoạt bởi state/attribute/runtime motion; chưa có browser computed-style baseline để chứng minh selector nghi trùng là dư thừa.
+- Payload registration: src/payload.config.ts đăng ký đủ 6 collections (Users, Posts, Projects, Spaces, ContactMessages, Media), global SiteProfile và S3 storage plugin. Admin import map được cấu hình qua src/app/(payload)/admin/importMap.ts. Không phát hiện collection/global mồ côi.
+- Import map: 26 bindings được Payload generate cho Lexical RSC/client features, CollectionCards và S3 upload handler. Admin route truyền import map vào RootPage; Payload config trỏ đúng file. Không chỉnh sửa file generated.
+- Dynamic imports: rà soát 107 file TypeScript/JavaScript ngoài migrations, generated types và prototype. Có một runtime dynamic import hợp lệ: await import('./bootstrap-owner') trong scripts/bootstrap-job.ts, thuộc bootstrap job riêng. import('payload') trong import map là type annotation, không phải runtime loader. Không phát hiện dynamic import nào khác trong phạm vi quét.
+- Kết luận: không có CSS selector, Payload registration, import-map binding hoặc dynamic-import module đủ bằng chứng để xóa. Không thay đổi CSS, collection registration, import map, migration hoặc CMS schema.
+
+### Lát refactor đã triển khai
+
+- Commit: https://github.com/quangson2809/son-space/commit/392c51c126bce4cd608005fc2b46af3a501bfb2a
+- Tách access policy giống hệt của Posts và Projects thành authenticatedContentAccess() trong src/collections/content-hooks.ts; mỗi collection nhận một object mới.
+- Bảo toàn nguyên trạng create/read/update/delete/readVersions, điều kiện owner, public published-only và thao tác xóa bị từ chối. Không áp dụng policy này cho Spaces, Users, Media hay ContactMessages vì semantics khác.
+- Diff ba file: 107 -> 104 LOC (-3); bytes giảm 31. Không thay đổi request/response, route, schema, migration hoặc UI.
+
+### CI và paired LOC
+
+- GitHub Actions #47539651639: SUCCESS, cả hai jobs PASS; typecheck, source/plan checks, motion/resource/contact/prototype checks và high/critical dependency gate đều PASS.
+- Paired measurement của CI dùng baseline c456b6f và candidate merge tree 6045bcb08a98fb21c1b388f0cb390b21f58588f3:
+  - Baseline: 7.124 LOC / 6.786 nonblank / 600.200 bytes.
+  - Candidate: 7.373 LOC / 7.013 nonblank / 614.479 bytes.
+  - So với checkpoint candidate trước đó: -3 LOC / -4 nonblank / -31 bytes.
+  - So với baseline: vẫn +249 LOC / +227 nonblank / +14.279 bytes. Target <= 4.986 LOC, còn cần giảm ròng 2.387 LOC.
+- CI không chạy native Payload integration smoke trên commit này; không ghi nhận test đó là PASS. Typecheck và source-level checks PASS; cần giữ riêng xác minh access behavior ở Preview.
+- Vercel Preview deployment của commit 392c51c: dpl_BomRu6bzfxesGjbQDSXN8yJyd11g, URL https://son-personal-7xtf1mepy-quangson2809s-projects.vercel.app. Trạng thái tại thời điểm ghi hồ sơ: BUILDING; chỉ chuyển thành READY sau khi Vercel xác nhận.
+- PR #6 tiếp tục Draft, không merge. Browser visual baseline vẫn BLOCKED.
