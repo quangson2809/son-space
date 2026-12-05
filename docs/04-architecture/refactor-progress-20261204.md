@@ -153,3 +153,34 @@ Browser visual baseline vẫn **BLOCKED** do Preview authentication/browser sess
 - CI không chạy native Payload integration smoke trên commit này; không ghi nhận test đó là PASS. Typecheck và source-level checks PASS; cần giữ riêng xác minh access behavior ở Preview.
 - Vercel Preview deployment của commit 392c51c: dpl_BomRu6bzfxesGjbQDSXN8yJyd11g, URL https://son-personal-7xtf1mepy-quangson2809s-projects.vercel.app. Trạng thái tại thời điểm ghi hồ sơ: BUILDING; chỉ chuyển thành READY sau khi Vercel xác nhận.
 - PR #6 tiếp tục Draft, không merge. Browser visual baseline vẫn BLOCKED.
+
+
+## 10. Cập nhật 06/12/2026 — tìm cụm runtime trùng lặp lớn hơn
+
+### Phạm vi đã rà soát
+
+- Frontend route handlers: danh sách và chi tiết bài viết, dự án, không gian; preview routes.
+- Content readers: published/private readers, search, metadata, post media và image publication.
+- Payload collections: Posts, Projects, Spaces, Media, ContactMessages, Users và content hooks.
+- UI/runtime: Article, ContentList, SiteNavigation, SiteShell, ContactForm, StudioHome, ResourceCards, SpaceNavigation, StudioMotion, MotionChrome, pointer/scroll/intro controllers.
+- Scripts kiểm thử được xem xét riêng, không coi boilerplate test là runtime duplication để xóa.
+
+### Các cụm tương đồng và quyết định
+
+| Cụm | Trùng lặp quan sát được | Quyết định |
+|---|---|---|
+| postForPage / projectForPage | Cùng decode URI slug, bắt URIError và gọi notFound; khối nhỏ | Không tạo generic route repository; lợi ích LOC thấp, tăng indirection |
+| PublicationDate / PostDate | Cùng validate date và format vi-VN theo Asia/Ho_Chi_Minh | Nhỏ; tách component riêng có nguy cơ tăng import/abstraction nhiều hơn LOC tiết kiệm |
+| Posts / Projects | Access policy đã dùng chung; publication fields, hooks và slug field đã chia sẻ | Giữ phần field riêng vì collection schema khác nhau |
+| Content readers | Cùng dùng Payload Local API nhưng khác collection, projection, depth, sort, search context và access semantics | Không gộp thành generic reader |
+| Studio motion controllers | Có RAF scheduling/cleanup pattern nhưng khác thuật toán, event lifecycle, media gates, reduced-motion behavior và route exclusions | Không hợp nhất controller |
+| Contact flow | Form UI, parser, server action và DB submission là các layer khác nhau, không phải bản sao logic | Giữ tách bạch |
+
+### Kết luận checkpoint
+
+- Chưa tìm thấy cụm runtime có semantics tương đương và quy mô đủ lớn để dự kiến giảm hàng chục LOC một cách an toàn.
+- Không có runtime code thay đổi ở checkpoint này; không tạo commit code chỉ để tăng số lượng refactor.
+- Không sửa CSS/motion vì chưa có browser visual baseline; không xóa selector dựa trên static text scan.
+- Quyết định: tiếp tục tìm theo các cụm runtime lớn và cấu trúc dữ liệu lặp; chỉ sửa khi đo trước/sau cho thấy LOC và độ phức tạp thực sự giảm. Nếu không đạt, revert.
+- North Star vẫn chưa đạt: checkpoint paired gần nhất là 7.373 LOC / 7.013 nonblank / 614.479 bytes so với baseline 7.124 / 6.786 / 600.200; còn cần giảm tối thiểu 2.387 LOC từ candidate paired đó.
+- PR #6 giữ Draft; không merge, không thay đổi Production.
