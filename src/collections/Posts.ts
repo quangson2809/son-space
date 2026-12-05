@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload';
-import { maintainPublication, publicationFields, stableSlug } from './content-hooks';
+import { authenticatedContentAccess, maintainPublication, publicationFields, stableSlug } from './content-hooks';
 import { contentSpacesField } from './Spaces';
 import { publishCollectionImages } from '../content/publish-media';
 
@@ -12,13 +12,7 @@ export const Posts: CollectionConfig = {
   },
   versions: { drafts: true },
   hooks: { beforeChange: [maintainPublication], afterChange: [publishCollectionImages] },
-  access: {
-    create: ({ req }) => Boolean(req.user),
-    read: ({ req }) => req.user ? true : { _status: { equals: 'published' } },
-    update: ({ req }) => Boolean(req.user),
-    delete: () => false,
-    readVersions: ({ req }) => Boolean(req.user),
-  },
+  access: authenticatedContentAccess(),
   fields: [
     { name: 'title', type: 'text', required: true },
     stableSlug,
