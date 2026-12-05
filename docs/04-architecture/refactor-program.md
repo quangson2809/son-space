@@ -1,7 +1,7 @@
 # Chương trình tái cấu trúc kiến trúc toàn dự án
 
-> **Trạng thái:** Phase 1 baseline đã khóa một phần; Phase 2 data access/CMS đã bắt đầu. Runtime acceptance chưa đạt.  
-> **Cập nhật:** 04/12/2026  
+> **Trạng thái:** Phase 3 routing/page composition đã hoàn tất review; không có abstraction runtime đủ lợi ích LOC để triển khai. Phase 1 browser baseline còn BLOCKED; Phase 4–5 chưa được mở. North Star chưa đạt.  
+> **Cập nhật:** 06/12/2026  
 > **Repository:** `quangson2809/son-space`  
 > **Branch:** `refactor/project-architecture`  
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`  
@@ -96,7 +96,7 @@ Không có `src/lib`, `src/services` hoặc `src/hooks` hiện hữu. Không t�
 |---|---|---|---|
 | 1 | Baseline, build/type-check/test hiện trạng và khóa UI/API behavior | **Một phần hoàn tất; browser/fixture baseline còn mở** | Đo baseline có thể tái lập; xác nhận read-only API; có browser snapshot và fixture integration baseline hoặc ghi rõ blocker |
 | 2 | Data access và CMS layer | **PASS cho private-reader slice** | Next build, schema snapshot, HTTP/Payload integration trên đúng Preview candidate |
-| 3 | Routing và page composition | **Review đang thực hiện; chưa sửa code** | Chỉ trừu tượng hóa khi có ít nhất 3 caller cùng semantics; giữ URL, params, metadata, canonical, status và page output |
+| 3 | Routing và page composition | **COMPLETE — review toàn bộ frontend routes; không có lát runtime đạt ngưỡng lợi ích** | Đã kiểm tra 13 route pages; URL, params, metadata, canonical, 404, access và page composition được giữ nguyên. Các điểm giống cú pháp không đạt Rule of Three hoặc không giảm LOC/độ phức tạp nên không trừu tượng hóa |
 | 4 | UI components và CSS | Chưa bắt đầu — phụ thuộc browser baseline | Screenshot/DOM/accessibility comparison trên viewport/theme/state cố định |
 | 5 | Motion và interaction engine | Chưa bắt đầu — phụ thuộc browser baseline | Lifecycle, timing, hover, scroll, keyboard và reduced-motion được kiểm trực tiếp |
 | 6 | Clean dead code và scripts | Chưa bắt đầu | Có chứng cứ không còn caller/reference; test/fixture cần thiết vẫn được giữ |
@@ -144,5 +144,5 @@ Không thay đổi deployment protection, không dùng Payload owner session đ�
 1. Baseline SHA và candidate đã được đo song song trong CI #472885; tiếp tục khóa API/browser behavior.
 2. Kiểm lại API/read-only baseline và xác định cách chạy fixture integration có guard/cleanup trên Preview.
 3. Phase 2 private-reader slice đã PASS trên Preview candidate `97ab7b4`: Next build, schema snapshot, 17 HTTP assertions và 14 native Payload assertions; xem [E-REF-03](../05-agile/delivery-register.md) và [progress report](refactor-progress-20261204.md).
-4. Phase 3 đang review route/page composition, chưa sửa code vì các mẫu tương tự có khác biệt về metadata, projection và trạng thái private/public. UI/CSS/motion tiếp tục chờ browser snapshot.
+4. Phase 3 đã COMPLETE sau khi rà soát đủ 13 frontend route pages (list/detail/space/home/about/contact/private preview/catch-all). Không có abstraction an toàn vừa đạt Rule of Three vừa giảm LOC hoặc complexity; không tạo helper/component mới chỉ để có diff. Kết quả chi tiết ở [progress report](refactor-progress-20261204.md), mục 11. Phase 4–5 tiếp tục BLOCKED cho đến khi có browser baseline.
 

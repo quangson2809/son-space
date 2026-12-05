@@ -184,3 +184,61 @@ Browser visual baseline vẫn **BLOCKED** do Preview authentication/browser sess
 - Quyết định: tiếp tục tìm theo các cụm runtime lớn và cấu trúc dữ liệu lặp; chỉ sửa khi đo trước/sau cho thấy LOC và độ phức tạp thực sự giảm. Nếu không đạt, revert.
 - North Star vẫn chưa đạt: checkpoint paired gần nhất là 7.373 LOC / 7.013 nonblank / 614.479 bytes so với baseline 7.124 / 6.786 / 600.200; còn cần giảm tối thiểu 2.387 LOC từ candidate paired đó.
 - PR #6 giữ Draft; không merge, không thay đổi Production.
+
+
+## 11. Phase 3 complete — routing và page composition (06/12/2026)
+
+### Phạm vi đã kiểm tra
+
+Đã đọc trực tiếp toàn bộ 13 frontend route pages tại branch HEAD `39adfb768c45d8d5d042802e3a0e88a2fa44e277`:
+
+- Home.
+- Posts list/detail.
+- Projects list/detail.
+- Spaces index/detail.
+- Contact.
+- About.
+- Ba private preview routes: post, project, space.
+- Catch-all 404 route.
+
+Đối chiếu composition với `StudioHome`, `ContentList`, `ResourceCards`, `ProjectCard`, `SpaceContent`, `SpaceNavigation`, content readers, route metadata helper và config URL/space.
+
+### Kết quả architecture review
+
+| Khu vực | Tổ chức hiện tại | Quyết định |
+|---|---|---|
+| Home composition | Route chỉ đọc profile/posts/spaces/projects và truyền dữ liệu cho `StudioHome`; selection project phụ thuộc profile | Giữ route làm composition boundary; không chuyển query vào component |
+| Posts/projects list | Tái sử dụng `ContentList` (`PostList`, `ProjectList`, `EmptyState`, `Pagination`); page riêng giữ query/filter/empty-state và result semantics | Đã có shared composition phù hợp; không tạo generic list-page factory |
+| Content detail | Post dùng `Article`; project dùng project-specific metadata, image, contribution, evidence và RichText; cả hai đã dùng chung `ContentSpaceLinks` và URL helpers | Giữ renderer và projection riêng; không ép về một detail template |
+| Space detail/private preview | Cùng dùng `SpaceContent`; private preview chỉ truyền banner/back-link qua children | Composition reuse đã tồn tại; không thêm wrapper |
+| Private previews | Ba route cùng parse positive safe integer, gọi owner-only reader và 404 khi invalid/missing; phần render/admin target khác nhau | Đã xác nhận mẫu ba caller. Helper route-level sẽ thêm module/import boundary nhưng không giảm tổng LOC có ý nghĩa; không tạo abstraction |
+| Post/project detail slug | Hai route cùng decode URI slug và chuyển URIError thành 404 | Chỉ có hai caller, dưới Rule of Three; không trừu tượng hóa |
+| Metadata | Các route gọi `publicMetadata`, nhưng title/description/path/article fields và nguồn record khác nhau | Giữ metadata declaration theo route; không generic metadata config |
+| Space filtering | Post/project list/detail cùng gọi `readSpaceFilter`, nhưng filter validity và content-space membership được xử lý tại route riêng | Giữ rõ semantics; không chuyển 404/authorization thành một generic wrapper |
+
+### Quyết định về code
+
+- **Không có runtime source change trong Phase 3.** Đây là kết quả review có chủ đích, không phải thiếu triển khai.
+- Các điểm giống nhau đã có abstraction phù hợp (`ContentList`, `SpaceContent`, `SpaceNavigation`, `contentHref/contentListHref`, `publicMetadata`, private content readers).
+- Phần trùng lặp còn lại hoặc chỉ có hai callers, hoặc không giảm LOC sau khi tính helper/import, hoặc chứa khác biệt về renderer, query projection, metadata, access và private/public behavior.
+- Không thay route path, query parameter, URL encoding, canonical metadata, 404 behavior, Payload access, page output, DOM, CSS hay interaction.
+- Do không có source diff, không tạo commit runtime hoặc tuyên bố LOC reduction từ Phase 3.
+
+### Verification và paired LOC
+
+- CI [#47546958450](https://github.com/quangson2809/son-space/actions/runs/47546958450): **SUCCESS**, cả hai jobs PASS trên PR merge candidate.
+- Job application/prototype/plan: paired LOC measurement, source/document links, intro/scroll/pointer controller checks, resource/media, contact validation, plan traceability và prototype check/build đều PASS.
+- Job application types/dependency audit: typecheck và high/critical dependency gate PASS.
+- CI paired merge tree: `03861d0c47b99775e973d9a32d92511e0bd4bd62`.
+  - Baseline: **7,124 LOC / 6,786 nonblank / 600,200 bytes**.
+  - Candidate: **7,373 LOC / 7,013 nonblank / 614,479 bytes**.
+  - Delta: **+249 LOC / +227 nonblank / +14,279 bytes**.
+  - Runtime candidate: 3,101 LOC (+9); scripts/test/operations: 2,271 (+215); config/CI: 272 (+25); prototype, migrations và generated giữ nguyên.
+  - Target <= 4,986 LOC; còn cần giảm ròng **2,387 LOC**.
+- Đây là paired merge-tree measurement của CI, không phải số đo riêng branch HEAD. Phase 3 không đổi source nên không có LOC reduction mới để ghi nhận.
+- Vercel Preview docs HEAD: deployment `dpl_2v6TaXCjiLo6uzdU9jGwxAJip5a7`, **READY**, commit chính xác `39adfb7`; [Preview](https://son-personal-efp2jvdvr-quangson2809s-projects.vercel.app).
+- Browser screenshot/DOM comparison, editor UAT, keyboard/mobile UAT và visual regression vẫn **BLOCKED / NOT_RUN**; CI source checks không thay thế các kiểm tra này.
+
+### Phase decision
+
+**Phase 3: COMPLETE.** Routing/page composition đã được review trên toàn bộ route pages; không còn lát refactor nào đáp ứng đồng thời Rule of Three, semantics equivalence và lợi ích LOC/complexity trong phạm vi đã khảo sát. Phase 4 UI/CSS và Phase 5 motion/interaction vẫn BLOCKED cho đến khi browser baseline được cấp. Phase 1 browser gate chưa được nghiệm thu; North Star 30% LOC chưa đạt. PR #6 tiếp tục Draft/Open; không merge và không thay đổi Production.

@@ -173,3 +173,39 @@ Reviewed route list/detail/preview pages, content readers, Payload collections a
 ### 7.4 Measurement status
 
 No source files changed in this checkpoint. Therefore source LOC/nonblank/bytes are unchanged from the preceding code checkpoint; no new paired CI measurement is claimed. Last paired merge-tree measurement remains 7.373 LOC / 7.013 nonblank / 614.479 bytes, versus baseline 7.124 / 6.786 / 600.200; candidate remains +249 LOC. North Star target remains <= 4.986 LOC.
+
+
+## 8. Routing/page-composition audit — 06/12/2026
+
+### Scope
+
+Đã rà soát đủ 13 frontend route pages trên branch HEAD `39adfb7`: home; posts list/detail; projects list/detail; spaces index/detail; contact; about; ba private preview routes; catch-all. Đọc kèm các component composition và URL/content helpers được route sử dụng.
+
+### Shared composition đã tồn tại
+
+- `ContentList`: PostList, ProjectList, EmptyState, Pagination.
+- `ResourceCards` và `ProjectCard`: renderer riêng cho hai content types.
+- `SpaceContent`: dùng lại cho public space detail và private space preview.
+- `SpaceNavigation`: gateway, switcher, filter và related-space links.
+- `contentHref/contentListHref/spacePath`: URL generation dùng chung.
+- `publicMetadata`: metadata base dùng chung.
+- `private-reader`: owner auth, Payload Local API read và 404-to-null đã dùng chung cho post/project/space.
+
+### Similarities deliberately not extracted
+
+| Pattern | Evidence | Decision |
+|---|---|---|
+| Positive safe-integer ID parsing | Có ở cả ba private preview routes | Ba caller cùng semantics nhưng helper riêng không tạo LOC reduction có ý nghĩa sau khi tính module/import; giữ inline để tránh abstraction không có lợi |
+| URI slug decoding + URIError to 404 | Có ở post/project detail | Chỉ hai callers; không đạt Rule of Three |
+| List-page shell | Posts/projects có filter và Pagination chung | Shared primitives đã được tách; query, search, empty state và result contracts khác nhau |
+| Detail-page shell | Post/project cùng có back link và related spaces | Hai renderer có fields, media, evidence, RichText và metadata khác nhau; không tạo generic detail renderer |
+| Public/private space composition | Public detail và preview dùng cùng SpaceContent | Đã reuse qua children slot; không thêm wrapper |
+| Route metadata | Dùng chung publicMetadata helper | Route-specific content/path/article metadata khác nhau; giữ khai báo tại route |
+
+### Outcome
+
+- Không có runtime code thay đổi ở Phase 3.
+- Không đổi route, URL/query, canonical/metadata, status/404, access policy, payload query/projection, DOM hay page output.
+- Không sửa UI/CSS/motion; browser baseline vẫn BLOCKED.
+- Phase 3 được đánh dấu **COMPLETE — review complete, no safe LOC-positive extraction**. Đây không phải tuyên bố toàn bộ refactor hoặc North Star đã hoàn thành.
+- Paired LOC gần nhất CI #47546958450: 7,373 LOC / 7,013 nonblank / 614,479 bytes so với baseline 7,124 / 6,786 / 600,200; delta +249 LOC. Không claim Phase 3 LOC reduction.
