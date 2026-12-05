@@ -90,3 +90,57 @@ Target <= 4.986 LOC. Candidate cần giảm ròng ít nhất 2.390 LOC. Không �
 - Ưu tiên một lát giảm trùng lặp có thể kiểm chứng ở cụm scripts/test hoặc component/style, nhưng chỉ chọn sau khi xác nhận cùng semantics và đo trước thay đổi.
 - Nếu một abstraction làm tăng LOC hoặc không giảm độ phức tạp có thể chứng minh, revert lát đó thay vì giữ chỉ để có thêm commit.
 - PR vẫn Draft; không merge, không thay đổi Production, schema/migration, CMS content hoặc deployment protection.
+
+
+## 6. Reference audit mở rộng và lát refactor — 05/12/2026
+
+### 6.1 CSS selector inventory
+
+- Kiểm kê 19 stylesheet frontend/component: global reading, article, contact, resources, navigation, spaces, studio, motion, theme, tokens, typography và media module.
+- Nhóm selector có class, pseudo-state, :has, :is, data attributes, keyframes, media query và reduced-motion. Selector motion/data-state có thể được thiết lập từ JS/observer sau hydration; không thể kết luận dead chỉ từ việc không thấy literal class trong JSX.
+- Không xóa selector. Browser computed-style/screenshot baseline chưa được cấp nên mọi thay đổi CSS cascade vẫn bị chặn. Prototype stylesheet được giữ độc lập và không bị trộn vào frontend audit.
+
+### 6.2 Payload registration
+
+- src/payload.config.ts đăng ký Users, Posts, Projects, Spaces, ContactMessages, Media; global SiteProfile; plugin s3Storage.
+- Các collection được import trực tiếp và có registration trong config; hooks/fields dùng chung được khai báo tại src/collections/content-hooks.ts và src/collections/Spaces.ts.
+- Không xóa registration hoặc collection. Policy của Spaces, Users, Media và ContactMessages khác policy của hai collection nội dung public, không được gộp chung.
+
+### 6.3 Payload import map
+
+- File: src/app/(payload)/admin/importMap.ts; 26 bindings generated.
+- Gồm Lexical RSC/client features, CollectionCards và S3ClientUploadHandler.
+- Admin catch-all route import map và truyền vào RootPage; payload.config.ts trỏ importMapFile đúng đường dẫn.
+- Giữ nguyên generated file; không xóa binding chỉ dựa trên việc không thấy import thủ công khác.
+
+### 6.4 Dynamic imports
+
+Static scan trên 107 file TypeScript/JavaScript (không gồm migrations, generated Payload types và prototype):
+- Runtime dynamic import duy nhất: await import('./bootstrap-owner') trong scripts/bootstrap-job.ts; đây là bootstrap job được gọi qua package script bootstrap:job, không phải dead code.
+- import('payload') trong src/app/(payload)/admin/importMap.ts là JSDoc type annotation, không thực thi dynamic loading.
+- Không phát hiện runtime dynamic import khác trong phạm vi scan.
+
+### 6.5 Lát trùng lặp access policy
+
+Posts và Projects có cùng access semantics: create/update/readVersions cần user; guest chỉ đọc published; delete luôn false. Đã tách factory dùng chung:
+- src/collections/content-hooks.ts: thêm authenticatedContentAccess().
+- src/collections/Posts.ts, src/collections/Projects.ts: thay hai block access bằng factory.
+- Spaces, Users, Media, ContactMessages không dùng factory vì access semantics khác.
+- Không thay đổi quyền hoặc public/private contract.
+
+| File | LOC trước | LOC sau | Delta |
+|---|---:|---:|---:|
+| content-hooks.ts | 43 | 51 | +8 |
+| Posts.ts | 32 | 26 | -6 |
+| Projects.ts | 32 | 27 | -5 |
+| **Tổng** | **107** | **104** | **-3** |
+
+Bytes: -31. CI paired merge-tree measurement sau lát này: 7.373 LOC, 7.013 nonblank, 614.479 bytes; so với checkpoint candidate trước đó giảm 3 LOC, 4 nonblank, 31 bytes. So với baseline 7.124 LOC vẫn tăng 249 LOC; chưa đạt North Star.
+
+### 6.6 Verification / limitations
+
+- CI #47539651639: SUCCESS; hai jobs PASS, gồm typecheck, source/plan checks, motion/resource/contact/prototype checks và high/critical dependency gate.
+- Native Payload integration smoke không chạy trong CI này; không tuyên bố access behavior đã được integration-tested trên đúng commit.
+- Preview dpl_BomRu6bzfxesGjbQDSXN8yJyd11g được tạo trên commit 392c51c; trạng thái lúc ghi nhận là BUILDING. Chưa gọi là READY.
+- CSS selector inventory không thay thế browser computed-style proof; chưa xóa selector hoặc thay đổi UI.
+- Không merge PR, không chạm Production, không thay schema/migration/CMS content.
