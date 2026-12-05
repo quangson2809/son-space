@@ -123,3 +123,33 @@ Browser visual baseline vẫn **BLOCKED** do Preview authentication/browser sess
 - Báo cáo chi tiết và bảng ưu tiên: [Dead-code và cơ hội giảm LOC — 05/12/2026](dead-code-and-loc-opportunity-audit-20261205.md).
 - **Không có runtime slice mới trong checkpoint này**: route/content reader khác semantics; các module nghi dead đều đang dùng; CSS/motion chưa được phép sửa khi browser baseline BLOCKED. Không tạo abstraction chỉ để tăng số commit.
 - Lát tiếp theo: chọn một cụm CSS/UI hoặc scripts có cùng semantics, đo baseline riêng theo file, chứng minh output equivalence trước khi sửa; nếu không có baseline cần thiết thì giữ nguyên. Mỗi lát ghi LOC/nonblank/bytes và test/Preview SHA trước khi nhận.
+
+
+## 9. Cập nhật 05/12/2026 — reference audit và lát access policy
+
+### Reference audit trên branch HEAD 392c51c
+
+- CSS: kiểm kê 19 stylesheet frontend/component; phân biệt selector theo class, pseudo-state, media query, data-state và motion. Không xóa selector ở lát này vì một số selector được kích hoạt bởi state/attribute/runtime motion; chưa có browser computed-style baseline để chứng minh selector nghi trùng là dư thừa.
+- Payload registration: src/payload.config.ts đăng ký đủ 6 collections (Users, Posts, Projects, Spaces, ContactMessages, Media), global SiteProfile và S3 storage plugin. Admin import map được cấu hình qua src/app/(payload)/admin/importMap.ts. Không phát hiện collection/global mồ côi.
+- Import map: 26 bindings được Payload generate cho Lexical RSC/client features, CollectionCards và S3 upload handler. Admin route truyền import map vào RootPage; Payload config trỏ đúng file. Không chỉnh sửa file generated.
+- Dynamic imports: rà soát 107 file TypeScript/JavaScript ngoài migrations, generated types và prototype. Có một runtime dynamic import hợp lệ: await import('./bootstrap-owner') trong scripts/bootstrap-job.ts, thuộc bootstrap job riêng. import('payload') trong import map là type annotation, không phải runtime loader. Không phát hiện dynamic import nào khác trong phạm vi quét.
+- Kết luận: không có CSS selector, Payload registration, import-map binding hoặc dynamic-import module đủ bằng chứng để xóa. Không thay đổi CSS, collection registration, import map, migration hoặc CMS schema.
+
+### Lát refactor đã triển khai
+
+- Commit: https://github.com/quangson2809/son-space/commit/392c51c126bce4cd608005fc2b46af3a501bfb2a
+- Tách access policy giống hệt của Posts và Projects thành authenticatedContentAccess() trong src/collections/content-hooks.ts; mỗi collection nhận một object mới.
+- Bảo toàn nguyên trạng create/read/update/delete/readVersions, điều kiện owner, public published-only và thao tác xóa bị từ chối. Không áp dụng policy này cho Spaces, Users, Media hay ContactMessages vì semantics khác.
+- Diff ba file: 107 -> 104 LOC (-3); bytes giảm 31. Không thay đổi request/response, route, schema, migration hoặc UI.
+
+### CI và paired LOC
+
+- GitHub Actions #47539651639: SUCCESS, cả hai jobs PASS; typecheck, source/plan checks, motion/resource/contact/prototype checks và high/critical dependency gate đều PASS.
+- Paired measurement của CI dùng baseline c456b6f và candidate merge tree 6045bcb08a98fb21c1b388f0cb390b21f58588f3:
+  - Baseline: 7.124 LOC / 6.786 nonblank / 600.200 bytes.
+  - Candidate: 7.373 LOC / 7.013 nonblank / 614.479 bytes.
+  - So với checkpoint candidate trước đó: -3 LOC / -4 nonblank / -31 bytes.
+  - So với baseline: vẫn +249 LOC / +227 nonblank / +14.279 bytes. Target <= 4.986 LOC, còn cần giảm ròng 2.387 LOC.
+- CI không chạy native Payload integration smoke trên commit này; không ghi nhận test đó là PASS. Typecheck và source-level checks PASS; cần giữ riêng xác minh access behavior ở Preview.
+- Vercel Preview deployment của commit 392c51c: dpl_BomRu6bzfxesGjbQDSXN8yJyd11g, URL https://son-personal-7xtf1mepy-quangson2809s-projects.vercel.app. Trạng thái tại thời điểm ghi hồ sơ: BUILDING; chỉ chuyển thành READY sau khi Vercel xác nhận.
+- PR #6 tiếp tục Draft, không merge. Browser visual baseline vẫn BLOCKED.
