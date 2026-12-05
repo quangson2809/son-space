@@ -144,3 +144,32 @@ Bytes: -31. CI paired merge-tree measurement sau lát này: 7.373 LOC, 7.013 non
 - Preview dpl_BomRu6bzfxesGjbQDSXN8yJyd11g được tạo trên commit 392c51c; trạng thái lúc ghi nhận là BUILDING. Chưa gọi là READY.
 - CSS selector inventory không thay thế browser computed-style proof; chưa xóa selector hoặc thay đổi UI.
 - Không merge PR, không chạm Production, không thay schema/migration/CMS content.
+
+
+## 7. Runtime duplication review — 06/12/2026
+
+### 7.1 Scope
+
+Reviewed route list/detail/preview pages, content readers, Payload collections and hooks, contact submission layers, media helpers, Studio components and motion controllers. Test scripts were considered separately so test assertions and fixtures are not mistaken for dead runtime code.
+
+### 7.2 Similar blocks reviewed
+
+| Candidate | Why it looks similar | Why it was not abstracted |
+|---|---|---|
+| postForPage / projectForPage | Same URI decoding, URIError handling and notFound behavior | Small block; a generic route reader adds indirection for only a few lines saved |
+| PublicationDate / PostDate | Same date validation and vi-VN / Asia-Ho_Chi_Minh formatting | Small block; extracting a shared component adds a module/import boundary and does not produce meaningful LOC reduction |
+| Posts / Projects | Shared access policy, publication fields, hooks and slug field | Shared pieces already extracted; remaining field definitions and admin preview routes have different semantics |
+| Published content readers | Similar Payload find calls | Collection, query, projection, depth, sort, search context and access semantics differ; generic repository would obscure contracts |
+| Studio motion controllers | RAF, event listeners and cleanup patterns | Pointer spring, scroll smoothing, reveal, parallax and route transitions have different algorithms/lifecycles/media gates |
+| Contact flow | Form state, validation, action and persistence appear in same feature | They are distinct UI/domain/server/data layers, not duplicate implementations |
+
+### 7.3 Decision
+
+- No safe, semantics-identical runtime cluster of sufficient size (tens of LOC) was found in this review.
+- No runtime code was changed in this checkpoint. This is intentional; no speculative factory/repository/wrapper was introduced.
+- CSS and motion changes remain blocked until browser visual baseline is available. Static selector similarity alone is not proof of equivalence.
+- Continue the audit with measured before/after checkpoints; any slice that fails to reduce LOC or complexity must be reverted.
+
+### 7.4 Measurement status
+
+No source files changed in this checkpoint. Therefore source LOC/nonblank/bytes are unchanged from the preceding code checkpoint; no new paired CI measurement is claimed. Last paired merge-tree measurement remains 7.373 LOC / 7.013 nonblank / 614.479 bytes, versus baseline 7.124 / 6.786 / 600.200; candidate remains +249 LOC. North Star target remains <= 4.986 LOC.
