@@ -9,6 +9,7 @@ import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import './require-preview';
 import { createRichTextFixture } from './richtext-fixture';
+import { fingerprintTables } from './preview-fingerprint';
 
 const payload = await getPayload({ config });
 const pg = payload.db.pg;
@@ -20,10 +21,7 @@ const createdPosts: (string | number)[] = [];
 let ownerID: string | number | undefined;
 const checks: string[] = [];
 let exportDirectory: string | undefined;
-const fingerprintSQL = `select
-  (select coalesce(jsonb_agg(jsonb_build_array(id, md5(row_to_json(p)::text)) order by id), '[]') from public.posts p) as posts,
-  (select coalesce(jsonb_agg(jsonb_build_array(id, md5(row_to_json(v)::text)) order by id), '[]') from public._posts_v v) as versions`;
-const baseline = (await payload.db.pool.query(fingerprintSQL)).rows[0];
+const baseline = await fingerprintTables(payload, ['posts', '_posts_v']);
 const contentOf = (post: Post) => ({ title: post.title, slug: post.slug,
   excerpt: post.excerpt, body: post.body, _status: post._status });
 const forbidden = (error: unknown) => (error as { status?: number }).status === 403;
@@ -160,7 +158,7 @@ try {
   } finally {
     try {
       if (ownerID !== undefined) await payload.delete({ collection: 'users', id: ownerID, overrideAccess: true });
-      assert.deepEqual((await payload.db.pool.query(fingerprintSQL)).rows[0], baseline,
+      assert.deepEqual(await fingerprintTables(payload, ['posts', '_posts_v']), baseline,
         'Existing articles and versions must remain unchanged');
       checks.push('existing-articles-and-versions-unchanged');
     } finally {
