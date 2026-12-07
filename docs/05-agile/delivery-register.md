@@ -897,3 +897,14 @@ CI run [#47287875073](https://github.com/quangson2809/son-space/actions/runs/472
 - Paired LOC merge tree `a88afdb`: baseline 7.124; candidate 7.365; delta +241. Scripts 2.056 → 2.263 (+207), runtime +9, config/CI +25. Target <=4.986, còn cần giảm ròng 2.379 LOC.
 - Vercel Preview deployment exact SHA: `dpl_7fjQVQUgUabj2FpcyGZSAS8uK5nT` **READY**; [Preview](https://son-personal-63l08uibb-quangson2809s-projects.vercel.app). Next production build, schema snapshot, read-only HTTP/SSR (18 route checks), native PW-15 integration (14 assertions) và HTTP fixture suite (17 assertions) đều PASS; `fixturesRemoved: true`. Preview không phải Production.
 - Browser visual comparison/editor UAT chưa chạy. Không merge PR, không sửa main/Production, không thay migration hoặc CMS content.
+
+## E-REF-05 — Xóa CSS duplicate đã chứng minh tương đương, 07/12/2026
+
+- Branch: `refactor/project-architecture`; commit [6681501](https://github.com/quangson2809/son-space/commit/66815015b2fb3ebe4c0cf02884384033d4f8c925).
+- File: `src/app/(frontend)/reading.css`.
+- Xóa hai dòng media reduced-motion trùng và một declaration mobile trùng base. Rule tương đương còn lại giữ nguyên computed result; không thay đổi UI/DOM/breakpoint.
+- Net: **-2 LOC**, -171 bytes.
+- CI [#47851288326](https://github.com/quangson2809/son-space/actions/runs/47851288326): SUCCESS, hai jobs PASS.
+- Paired merge-tree: 7.363 LOC, baseline 7.124, delta +239; mục tiêu 4.986, còn 2.377 LOC.
+- Vercel Preview exact commit `6681501` đang BUILDING tại thời điểm ghi nhận; chưa tuyên bố READY. Preview exact code commit trước đó `5836251` đã READY với Next build, schema snapshot, 18 HTTP/SSR route checks, 14 native Payload assertions và 17 HTTP fixture assertions PASS.
+- Không sửa Production, không merge PR, không xóa test/fixture/migration/generated code.
