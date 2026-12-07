@@ -1,6 +1,6 @@
 # Chương trình tái cấu trúc kiến trúc toàn dự án
 
-> **Trạng thái:** Phase 3 COMPLETE; Phase 6 đang audit/refactor scripts/test harness. Lát Preview fingerprint mới giảm ròng 8 LOC; paired candidate 7.365 LOC (+241 so baseline), North Star chưa đạt. Phase 1 browser baseline BLOCKED; Phase 4–5 chưa được mở.  
+> **Trạng thái:** Phase 3 COMPLETE; Phase 6 đã giảm ròng 10 LOC qua Preview fingerprint và exact CSS duplicate cleanup. Paired candidate 7.363 LOC (+239 so baseline), North Star chưa đạt. Browser baseline BLOCKED cho các thay đổi UI/CSS tiếp theo.  
 > **Cập nhật:** 07/12/2026  
 > **Repository:** `quangson2809/son-space`  
 > **Branch:** `refactor/project-architecture`  
@@ -62,19 +62,19 @@ Mốc giảm LOC là mục tiêu đo lường, không phải lý do để xóa t
 
 ### Candidate mới nhất đã kiểm chứng
 
-GitHub Actions [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040) đo merge tree `a88afdbcc35c80a5e19f16f936be093f8172f658`, là merge của baseline `c456b6f` và candidate `5836251`:
+GitHub Actions [#47851288326](https://github.com/quangson2809/son-space/actions/runs/47851288326) đo merge tree `9afa38f670e4a69d4204c1beb493b68ddde73a6e`, là merge của baseline `c456b6f` và candidate `6681501`:
 
 | Nhóm | File baseline | LOC baseline | File candidate | LOC candidate | Delta |
 |---|---:|---:|---:|---:|---:|
-| Runtime `src` | 93 | 3.092 | 94 | 3.101 | +9 |
+| Runtime `src` | 93 | 3.092 | 94 | 3.099 | +7 |
 | Scripts / test / operations | 28 | 2.056 | 31 | 2.263 | +207 |
 | Application config và CI | 11 | 247 | 11 | 272 | +25 |
 | Prototype | 18 | 257 | 18 | 257 | 0 |
 | TypeScript migrations | 6 | 759 | 6 | 759 | 0 |
 | Generated | 3 | 713 | 3 | 713 | 0 |
-| **Tổng** | **159** | **7.124** | **163** | **7.365** | **+241** |
+| **Tổng** | **159** | **7.124** | **163** | **7.363** | **+239** |
 
-Candidate tăng **241 LOC (+3,38%)** so với baseline; chưa đạt LOC reduction. Mục tiêu 4.986 LOC còn cách 2.379 LOC. Lát mới nhất hợp nhất fingerprint SQL của năm Preview test/job scripts và giảm ròng 8 LOC; tổng candidate giảm từ 7.373 xuống 7.365 LOC. Phần tăng scripts/config chủ yếu là tooling và gate kiểm chứng; runtime tăng 9 LOC. Giữ nguyên phạm vi đo, không chuyển code sang nhóm loại trừ. Báo cáo chi tiết: [progress 07/12/2026](refactor-progress-20261204.md), mục 12.
+Candidate tăng **239 LOC (+3,36%)** so với baseline; chưa đạt LOC reduction. Mục tiêu 4.986 LOC còn cách 2.377 LOC. Hai lát mới nhất hợp nhất fingerprint SQL của năm Preview test/job scripts (-8 LOC) và xóa CSS declaration trùng đã chứng minh tương đương (-2 LOC), tổng giảm ròng 10 LOC so với candidate 7.373 LOC. Phần tăng scripts/config chủ yếu là tooling và gate kiểm chứng; runtime tăng 7 LOC. Giữ nguyên phạm vi đo, không chuyển code sang nhóm loại trừ. Báo cáo chi tiết: [progress 07/12/2026](refactor-progress-20261204.md), mục 13.
 
 ## 4. Năm hotspot cần xử lý theo bằng chứng
 
