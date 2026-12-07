@@ -3,7 +3,7 @@
 > **Trạng thái:** Phase 3 COMPLETE; Phase 6 đang tiếp tục audit/refactor test harness. Lát hợp nhất Preview fingerprint giảm ròng 8 LOC; CI #47849565040 PASS. Candidate paired gần nhất 7.365 LOC (+241 so baseline); North Star chưa đạt. Browser visual baseline BLOCKED; Phase 4–5 chưa được mở.
 > **Repository:** `quangson2809/son-space`
 > **Branch:** `refactor/project-architecture`
-> **Latest code HEAD:** `58362511a8d5281b64230498ec8f22aca8f4e477` (`refactor(test): share Preview data fingerprints`); previous runtime candidate: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
+> **Latest code HEAD:** `58362511a8d5281b64230498ec8f22aca8f4e477` (`refactor(test): share Preview data fingerprints`); **latest docs HEAD:** `e0f9a66599659da6c7cb12776476b1a42b0f012a`; previous runtime candidate: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
 > **PR:** [#6 — Draft](https://github.com/quangson2809/son-space/pull/6)
 
@@ -266,11 +266,11 @@ Diff của lát này: 6 file liên quan; **net -8 LOC** theo Git diff (helper m�
 
 ### Verification
 
-- GitHub Actions [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040): **SUCCESS**, cả hai jobs PASS.
+- GitHub Actions [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040) trên code commit và [#47850405067](https://github.com/quangson2809/son-space/actions/runs/47850405067) trên docs HEAD: **SUCCESS**, cả hai jobs PASS.
 - TypeScript typecheck PASS trên tất cả scripts đã đổi.
 - Source/document links, motion controller, resource/media, contact validation, plan traceability, prototype checks/build PASS.
 - Dependency gate `npm audit --audit-level=high` PASS; vẫn còn **5 moderate advisories** và cảnh báo install scripts của ba bản esbuild. Node `stripTypeScriptTypes` vẫn phát ra ExperimentalWarning.
-- Vercel Preview exact commit: deployment `dpl_7fjQVQUgUabj2FpcyGZSAS8uK5nT`, source SHA `58362511a8d5281b64230498ec8f22aca8f4e477`. Next build, schema snapshot, read-only HTTP/SSR và native PW-15 integration đều PASS trong log. HTTP fixture suite còn đang chạy tại thời điểm ghi nhận; chỉ đánh dấu READY/PASS sau khi Vercel xác nhận hoàn tất.
+- Vercel Preview exact code commit `5836251`: deployment `dpl_7fjQVQUgUabj2FpcyGZSAS8uK5nT` **READY**; [Preview URL](https://son-personal-63l08uibb-quangson2809s-projects.vercel.app). Next production build, schema snapshot, read-only HTTP/SSR (18 route checks), native PW-15 integration (14 assertions) và HTTP fixture suite (17 assertions) đều **PASS**; `fixturesRemoved: true`. Đây là Preview, không phải Production.
 
 ### Paired LOC checkpoint
 

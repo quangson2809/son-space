@@ -146,5 +146,5 @@ Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có
 - Tạo `scripts/preview-fingerprint.ts` với allowlist bảng tĩnh; thay SQL fingerprint lặp trong integration-smoke, v1-integration, contact-inbox-job, content-spaces-job và media-preview-job.
 - Lát refactor giảm ròng 8 LOC; không thay test scenario, fixture lifecycle, rollback, cleanup hoặc runtime application.
 - CI [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040) PASS cả hai jobs. Paired LOC candidate 7.365 so baseline 7.124 (+241); North Star chưa đạt.
-- Preview exact code commit đang xác minh HTTP fixture suite; không đánh dấu deployment READY trước khi Vercel xác nhận. Browser visual baseline vẫn BLOCKED.
+- Preview exact code commit `5836251` đạt READY; Next build/schema snapshot/read-only HTTP, native Payload integration và HTTP fixture suite 17 assertions đều PASS; fixturesRemoved true. Preview không phải Production. Browser visual baseline vẫn BLOCKED.
 - Chi tiết tại [refactor progress mục 12](../04-architecture/refactor-progress-20261204.md#12-cập-nhật-07122026--hợp-nhất-preview-data-fingerprint).
