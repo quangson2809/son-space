@@ -1,9 +1,9 @@
 # Tiến độ refactor kiến trúc — cập nhật 07/12/2026
 
-> **Trạng thái:** Phase 3 COMPLETE; Phase 6 đang tiếp tục audit/refactor test harness. Lát hợp nhất Preview fingerprint giảm ròng 8 LOC; CI #47849565040 PASS. Candidate paired gần nhất 7.365 LOC (+241 so baseline); North Star chưa đạt. Browser visual baseline BLOCKED; Phase 4–5 chưa được mở.
+> **Trạng thái:** Phase 3 COMPLETE; Phase 6 đã xử lý hai lát trùng lặp an toàn: Preview fingerprint (-8 LOC) và exact CSS duplicates (-2 LOC). CI #47851288326 PASS. Candidate paired gần nhất 7.363 LOC (+239 so baseline); North Star chưa đạt. Browser baseline vẫn BLOCKED cho các thay đổi UI/CSS tiếp theo.
 > **Repository:** `quangson2809/son-space`
 > **Branch:** `refactor/project-architecture`
-> **Latest code HEAD:** `58362511a8d5281b64230498ec8f22aca8f4e477` (`refactor(test): share Preview data fingerprints`); **latest docs HEAD:** `e0f9a66599659da6c7cb12776476b1a42b0f012a`; previous runtime candidate: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
+> **Latest code HEAD:** `66815015b2fb3ebe4c0cf02884384033d4f8c925` (`refactor(styles): remove exact duplicate responsive rules`); **latest docs HEAD before this update:** `546a7b0705c754938d434fccd63333818512725b`; previous code slice: `58362511a8d5281b64230498ec8f22aca8f4e477`; previous runtime candidate: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
 > **PR:** [#6 — Draft](https://github.com/quangson2809/son-space/pull/6)
 
@@ -303,3 +303,53 @@ Quét tĩnh 19 stylesheet frontend/component. Những selector xuất hiện nhi
 - Lát test fingerprint là abstraction hợp lệ theo Rule of Three và giảm ròng 8 LOC.
 - Không có bằng chứng để xóa test, fixture, migrations, generated code hoặc các selector CSS đang phục vụ responsive/state.
 - Phase 4–5 vẫn BLOCKED; Phase 6 tiếp tục audit các cụm scripts/runtime còn lại. PR #6 giữ Draft; không merge, không thay đổi Production.
+
+## 13. Cập nhật 07/12/2026 — Xóa CSS duplicate đã chứng minh tương đương
+
+### Phát hiện và sửa
+
+Static scan trên 19 stylesheet tìm được ba rule occurrences dư thừa trong `src/app/(frontend)/reading.css`:
+
+1. Hai dòng `@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}` lặp lại. Rule đầu tiên đã nằm trong media block reduced-motion lớn hơn và khai báo cùng `html{scroll-behavior:auto}`; hai dòng lặp không bổ sung selector, property hay condition.
+2. `.content-row h2 a{text-decoration:none}` trong mobile breakpoint lặp nguyên declaration ở base stylesheet; không có mobile override khác phụ thuộc vào rule lặp.
+
+Đã xóa hai dòng media query trùng và declaration mobile trùng:
+- 2 nonblank LOC giảm trong file.
+- 171 bytes giảm.
+- Không đổi markup, class, media condition, breakpoint, selector còn hiệu lực, token hoặc property value. Computed result giữ nguyên theo cascade: declaration base/giữ lại vẫn áp dụng ở đúng điều kiện.
+
+Đây là cleanup các declaration duplicate có thể chứng minh tĩnh; **không** mở rộng thành refactor CSS nói chung. Browser screenshot/computed-style baseline vẫn bắt buộc cho mọi thay đổi CSS khác.
+
+### Verification
+
+- GitHub Actions [#47851288326](https://github.com/quangson2809/son-space/actions/runs/47851288326): **SUCCESS**, cả hai jobs PASS; paired LOC measurement, source/document checks, motion, resource/media, contact, plan, prototype, typecheck và high/critical dependency gate PASS.
+- Vercel deployment exact CSS commit `6681501`: `dpl_qU3CKteVKUY3VHeUtQ6drt7Fv9e4`; trạng thái **BUILDING** tại thời điểm ghi nhận. Chưa tuyên bố Next build/Preview PASS cho commit này.
+- Code commit trước đó `5836251` có Preview **READY** và Next production build, schema snapshot, 18 read-only route checks, 14 native Payload assertions, 17 HTTP fixture assertions đều **PASS**; fixtures được cleanup. Đây là bằng chứng cho test fingerprint helper, không phải deployment exact CSS commit.
+
+### Paired LOC checkpoint
+
+CI #47851288326 đo merge tree `9afa38f670e4a69d4204c1beb493b68ddde73a6e` (baseline + candidate):
+
+| Chỉ số | Baseline | Candidate | Delta |
+|---|---:|---:|---:|
+| Code/config files | 159 | 163 | +4 |
+| LOC | 7.124 | 7.363 | **+239** |
+| Nonblank LOC | 6.786 | 7.001 | +215 |
+| Bytes | 600.200 | 612.896 | +12.696 |
+
+| Nhóm | Baseline LOC | Candidate LOC | Delta |
+|---|---:|---:|---:|
+| Runtime | 3.092 | 3.099 | +7 |
+| Scripts/test/operations | 2.056 | 2.263 | +207 |
+| Config/CI | 247 | 272 | +25 |
+| Prototype | 257 | 257 | 0 |
+| Migrations | 759 | 759 | 0 |
+| Generated | 713 | 713 | 0 |
+
+Target vẫn **<= 4.986 LOC**; candidate còn phải giảm ròng **2.377 LOC**. Candidate cao hơn baseline 239 LOC; North Star chưa đạt. Đây là paired merge-tree measurement, không phải số đo riêng branch HEAD.
+
+### Kết luận
+
+- Hai lát gần nhất giảm tổng cộng **10 LOC ròng** (fingerprint -8, CSS duplicates -2) và loại bỏ lặp thuật toán/khai báo có cùng semantics.
+- Không có căn cứ để xóa các test/fixture, migrations, generated code, Payload registrations, import-map bindings, CSS selectors hoặc motion controllers khác.
+- Phase 6 chưa thể đánh dấu hoàn tất toàn dự án; Phase 4–5 và full acceptance còn blocked. PR #6 vẫn Draft, không merge, không sửa Production.
