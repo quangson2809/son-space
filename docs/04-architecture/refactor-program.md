@@ -1,7 +1,7 @@
 # Chương trình tái cấu trúc kiến trúc toàn dự án
 
-> **Trạng thái:** Phase 3 routing/page composition đã hoàn tất review; không có abstraction runtime đủ lợi ích LOC để triển khai. Phase 1 browser baseline còn BLOCKED; Phase 4–5 chưa được mở. North Star chưa đạt.  
-> **Cập nhật:** 06/12/2026  
+> **Trạng thái:** Phase 3 COMPLETE; Phase 6 đang audit/refactor scripts/test harness. Lát Preview fingerprint mới giảm ròng 8 LOC; paired candidate 7.365 LOC (+241 so baseline), North Star chưa đạt. Phase 1 browser baseline BLOCKED; Phase 4–5 chưa được mở.  
+> **Cập nhật:** 07/12/2026  
 > **Repository:** `quangson2809/son-space`  
 > **Branch:** `refactor/project-architecture`  
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`  
@@ -62,19 +62,19 @@ Mốc giảm LOC là mục tiêu đo lường, không phải lý do để xóa t
 
 ### Candidate mới nhất đã kiểm chứng
 
-GitHub Actions [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) đo merge tree `171218d9b277d0af9cb7cf616bbd490cfecbdb67`, là merge của baseline `c456b6f` và candidate `97ab7b4`:
+GitHub Actions [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040) đo merge tree `a88afdbcc35c80a5e19f16f936be093f8172f658`, là merge của baseline `c456b6f` và candidate `5836251`:
 
 | Nhóm | File baseline | LOC baseline | File candidate | LOC candidate | Delta |
 |---|---:|---:|---:|---:|---:|
-| Runtime `src` | 93 | 3.092 | 94 | 3.104 | +12 |
-| Scripts / test / operations | 28 | 2.056 | 30 | 2.271 | +215 |
+| Runtime `src` | 93 | 3.092 | 94 | 3.101 | +9 |
+| Scripts / test / operations | 28 | 2.056 | 31 | 2.263 | +207 |
 | Application config và CI | 11 | 247 | 11 | 272 | +25 |
 | Prototype | 18 | 257 | 18 | 257 | 0 |
 | TypeScript migrations | 6 | 759 | 6 | 759 | 0 |
 | Generated | 3 | 713 | 3 | 713 | 0 |
-| **Tổng** | **159** | **7.124** | **162** | **7.376** | **+252** |
+| **Tổng** | **159** | **7.124** | **163** | **7.365** | **+241** |
 
-Candidate tăng **252 LOC (+3,54%)** so với baseline; chưa có LOC reduction. Mục tiêu 4.986 LOC còn cách 2.390 LOC. Phần tăng scripts/config chủ yếu là tooling và gate kiểm chứng; runtime tăng 12 LOC. Giữ nguyên phạm vi đo, không chuyển code sang nhóm loại trừ. Báo cáo chi tiết: [progress 04/12/2026](refactor-progress-20261204.md).
+Candidate tăng **241 LOC (+3,38%)** so với baseline; chưa đạt LOC reduction. Mục tiêu 4.986 LOC còn cách 2.379 LOC. Lát mới nhất hợp nhất fingerprint SQL của năm Preview test/job scripts và giảm ròng 8 LOC; tổng candidate giảm từ 7.373 xuống 7.365 LOC. Phần tăng scripts/config chủ yếu là tooling và gate kiểm chứng; runtime tăng 9 LOC. Giữ nguyên phạm vi đo, không chuyển code sang nhóm loại trừ. Báo cáo chi tiết: [progress 07/12/2026](refactor-progress-20261204.md), mục 12.
 
 ## 4. Năm hotspot cần xử lý theo bằng chứng
 
@@ -99,7 +99,7 @@ Không có `src/lib`, `src/services` hoặc `src/hooks` hiện hữu. Không t�
 | 3 | Routing và page composition | **COMPLETE — review toàn bộ frontend routes; không có lát runtime đạt ngưỡng lợi ích** | Đã kiểm tra 13 route pages; URL, params, metadata, canonical, 404, access và page composition được giữ nguyên. Các điểm giống cú pháp không đạt Rule of Three hoặc không giảm LOC/độ phức tạp nên không trừu tượng hóa |
 | 4 | UI components và CSS | Chưa bắt đầu — phụ thuộc browser baseline | Screenshot/DOM/accessibility comparison trên viewport/theme/state cố định |
 | 5 | Motion và interaction engine | Chưa bắt đầu — phụ thuộc browser baseline | Lifecycle, timing, hover, scroll, keyboard và reduced-motion được kiểm trực tiếp |
-| 6 | Clean dead code và scripts | Chưa bắt đầu | Có chứng cứ không còn caller/reference; test/fixture cần thiết vẫn được giữ |
+| 6 | Clean dead code và scripts | Đang audit; đã hợp nhất fingerprint helper dùng chung cho 5 Preview jobs | Chỉ xóa khi có chứng cứ không còn caller/reference; giữ nguyên test/fixture cần thiết |
 | 7 | Full acceptance checks | Chưa bắt đầu | Build, typecheck, checks, test suite, audit, UI/API regression và LOC report đều có kết quả |
 
 ### Phase 1 — Kết quả và phần còn mở

@@ -885,3 +885,15 @@ CI run [#47287875073](https://github.com/quangson2809/son-space/actions/runs/472
 - HTTP fixture suite PASS: registration denied, login cookie, create draft, owner-only article/project/space previews, published page/share metadata/canonical, guest versions/write denied, invalid session, duplicate slug, incomplete publish, search/projection/context forgery, malformed URL/invalid preview IDs. \`fixturesRemoved: true\`.
 - Existing content/data fingerprint unchanged. Không chạy browser/editor UAT, full database/media backup/restore hoặc Production release.
 - Paired LOC CI: baseline 7.124; candidate merge tree 7.364; delta +240 (runtime 0, scripts +215, config/CI +25). Đây là test/tooling overhead, không phải runtime refactor.
+
+
+## E-REF-04 — Hợp nhất Preview data fingerprint, 07/12/2026
+
+- Branch: `refactor/project-architecture`; code commit [5836251](https://github.com/quangson2809/son-space/commit/58362511a8d5281b64230498ec8f22aca8f4e477).
+- Xác định năm Preview integration/job scripts lặp thuật toán fingerprint bảng dữ liệu để kiểm chứng fixture không làm thay đổi dữ liệu có sẵn.
+- Tạo `scripts/preview-fingerprint.ts` với allowlist tên bảng tĩnh và dùng chung ở `integration-smoke.ts`, `v1-integration.ts`, `contact-inbox-job.ts`, `content-spaces-job.ts`, `media-preview-job.ts`.
+- Net diff: **-8 LOC**. Giữ nguyên phạm vi bảng theo từng job, thời điểm baseline/after, cleanup/rollback và assertion bảo toàn dữ liệu. Không thay đổi runtime/API/CMS schema.
+- GitHub Actions [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040): SUCCESS, cả hai jobs PASS; typecheck, source, motion, resource/media, contact, plan, prototype và high/critical dependency gate PASS.
+- Paired LOC merge tree `a88afdb`: baseline 7.124; candidate 7.365; delta +241. Scripts 2.056 → 2.263 (+207), runtime +9, config/CI +25. Target <=4.986, còn cần giảm ròng 2.379 LOC.
+- Vercel Preview deployment exact SHA: `dpl_7fjQVQUgUabj2FpcyGZSAS8uK5nT`; Next production build, schema snapshot, read-only HTTP/SSR và native PW-15 integration đã PASS. HTTP fixture suite đang chạy tại thời điểm ghi nhận; deployment chưa được ghi READY.
+- Browser visual comparison/editor UAT chưa chạy. Không merge PR, không sửa main/Production, không thay migration hoặc CMS content.

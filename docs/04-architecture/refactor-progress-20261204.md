@@ -1,9 +1,9 @@
-# Tiến độ refactor kiến trúc — 05/12/2026
+# Tiến độ refactor kiến trúc — cập nhật 07/12/2026
 
-> **Trạng thái:** CI và Preview docs HEAD PASS; private-reader slice PASS; route/content-reader review không tìm thấy abstraction có lợi; dead-code/reference audit ứng viên PASS (chưa có file đủ bằng chứng để xóa). Browser visual baseline vẫn BLOCKED.
+> **Trạng thái:** Phase 3 COMPLETE; Phase 6 đang tiếp tục audit/refactor test harness. Lát hợp nhất Preview fingerprint giảm ròng 8 LOC; CI #47849565040 PASS. Candidate paired gần nhất 7.365 LOC (+241 so baseline); North Star chưa đạt. Browser visual baseline BLOCKED; Phase 4–5 chưa được mở.
 > **Repository:** `quangson2809/son-space`
 > **Branch:** `refactor/project-architecture`
-> **Runtime candidate:** `97ab7b492122434e46979d5ae0b6b3a651bfc3f5` (code changes); latest docs HEAD at audit start: `96aa67256050904e4b6b6a0a5f08fbc5c15c0fbc`; audit report commit: `86b8c491c043fd0723e9c0916d35d072af0485e6`
+> **Latest code HEAD:** `58362511a8d5281b64230498ec8f22aca8f4e477` (`refactor(test): share Preview data fingerprints`); previous runtime candidate: `97ab7b492122434e46979d5ae0b6b3a651bfc3f5`
 > **Baseline:** `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
 > **PR:** [#6 — Draft](https://github.com/quangson2809/son-space/pull/6)
 
@@ -242,3 +242,64 @@ Browser visual baseline vẫn **BLOCKED** do Preview authentication/browser sess
 ### Phase decision
 
 **Phase 3: COMPLETE.** Routing/page composition đã được review trên toàn bộ route pages; không còn lát refactor nào đáp ứng đồng thời Rule of Three, semantics equivalence và lợi ích LOC/complexity trong phạm vi đã khảo sát. Phase 4 UI/CSS và Phase 5 motion/interaction vẫn BLOCKED cho đến khi browser baseline được cấp. Phase 1 browser gate chưa được nghiệm thu; North Star 30% LOC chưa đạt. PR #6 tiếp tục Draft/Open; không merge và không thay đổi Production.
+
+
+## 12. Cập nhật 07/12/2026 — Hợp nhất Preview data fingerprint
+
+### Lát refactor
+
+Đã xác nhận năm Preview integration/job scripts lặp lại cùng một thuật toán fingerprint bảng PostgreSQL để chứng minh dữ liệu gốc không bị thay đổi trước/sau fixture:
+
+- `scripts/integration-smoke.ts`
+- `scripts/v1-integration.ts`
+- `scripts/contact-inbox-job.ts`
+- `scripts/content-spaces-job.ts`
+- `scripts/media-preview-job.ts`
+
+Đã tạo `scripts/preview-fingerprint.ts` làm một implementation duy nhất:
+- Danh sách bảng được allowlist tĩnh; không nhận tên bảng tùy ý để ghép vào SQL.
+- Hash các row theo thứ tự ID, sau đó trả fingerprint có cấu trúc để caller so sánh trước/sau.
+- Năm caller dùng chung helper; mỗi job vẫn tự chọn đúng tập bảng thuộc phạm vi fixture của nó.
+- Giữ nguyên thời điểm chụp baseline, thời điểm so sánh, cleanup/rollback và assertion thông điệp. Không thay runtime, API, CMS schema hoặc dữ liệu.
+
+Diff của lát này: 6 file liên quan; **net -8 LOC** theo Git diff (helper mới được tính vào tổng). Đây là giảm trùng lặp test/operations, không phải giảm LOC toàn dự án.
+
+### Verification
+
+- GitHub Actions [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040): **SUCCESS**, cả hai jobs PASS.
+- TypeScript typecheck PASS trên tất cả scripts đã đổi.
+- Source/document links, motion controller, resource/media, contact validation, plan traceability, prototype checks/build PASS.
+- Dependency gate `npm audit --audit-level=high` PASS; vẫn còn **5 moderate advisories** và cảnh báo install scripts của ba bản esbuild. Node `stripTypeScriptTypes` vẫn phát ra ExperimentalWarning.
+- Vercel Preview exact commit: deployment `dpl_7fjQVQUgUabj2FpcyGZSAS8uK5nT`, source SHA `58362511a8d5281b64230498ec8f22aca8f4e477`. Next build, schema snapshot, read-only HTTP/SSR và native PW-15 integration đều PASS trong log. HTTP fixture suite còn đang chạy tại thời điểm ghi nhận; chỉ đánh dấu READY/PASS sau khi Vercel xác nhận hoàn tất.
+
+### Paired LOC checkpoint
+
+CI #47849565040 đo merge tree `a88afdbcc35c80a5e19f16f936be093f8172f658` (baseline + branch candidate):
+
+| Chỉ số | Baseline | Candidate | Delta |
+|---|---:|---:|---:|
+| Code/config files | 159 | 163 | +4 |
+| LOC | 7.124 | 7.365 | **+241** |
+| Nonblank LOC | 6.786 | 7.003 | +217 |
+| Bytes | 600.200 | 613.067 | +12.867 |
+
+| Nhóm | Baseline LOC | Candidate LOC | Delta |
+|---|---:|---:|---:|
+| Runtime | 3.092 | 3.101 | +9 |
+| Scripts/test/operations | 2.056 | 2.263 | +207 |
+| Config/CI | 247 | 272 | +25 |
+| Prototype | 257 | 257 | 0 |
+| Migrations | 759 | 759 | 0 |
+| Generated | 713 | 713 | 0 |
+
+Target vẫn **<= 4.986 LOC**; candidate còn phải giảm ròng **2.379 LOC**. Candidate hiện cao hơn baseline 241 LOC; North Star chưa đạt. Đây là paired merge-tree measurement, không phải phép đo riêng branch HEAD.
+
+### CSS duplicate-selector audit
+
+Quét tĩnh 19 stylesheet frontend/component. Những selector xuất hiện nhiều lần chủ yếu là breakpoint/mobile overrides, reduced-motion/state variants hoặc thay đổi có chủ đích theo cascade. Không phát hiện block duplicate đủ bằng chứng để xóa an toàn chỉ bằng text scan. Không xóa selector và không sửa CSS/motion vì browser screenshot/computed-style baseline vẫn BLOCKED.
+
+### Kết luận checkpoint
+
+- Lát test fingerprint là abstraction hợp lệ theo Rule of Three và giảm ròng 8 LOC.
+- Không có bằng chứng để xóa test, fixture, migrations, generated code hoặc các selector CSS đang phục vụ responsive/state.
+- Phase 4–5 vẫn BLOCKED; Phase 6 tiếp tục audit các cụm scripts/runtime còn lại. PR #6 giữ Draft; không merge, không thay đổi Production.

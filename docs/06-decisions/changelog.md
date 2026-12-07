@@ -138,3 +138,13 @@ Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có
 - Paired LOC: 7.124 → 7.376 (+252); runtime +12, scripts +215, config +25. Chưa có LOC reduction; target còn cách 2.390 LOC.
 - Phase 2 private-reader slice PASS; Phase 3 route composition đang review, chưa sửa code. Browser visual baseline vẫn BLOCKED.
 - Xem [E-REF-03](../05-agile/delivery-register.md) và [progress report](../04-architecture/refactor-progress-20261204.md).
+
+
+## 07/12/2026 — Hợp nhất Preview fingerprint test harness
+
+- Rà soát các Preview integration/job scripts và xác định năm caller dùng cùng thuật toán fingerprint PostgreSQL trước/sau fixture.
+- Tạo `scripts/preview-fingerprint.ts` với allowlist bảng tĩnh; thay SQL fingerprint lặp trong integration-smoke, v1-integration, contact-inbox-job, content-spaces-job và media-preview-job.
+- Lát refactor giảm ròng 8 LOC; không thay test scenario, fixture lifecycle, rollback, cleanup hoặc runtime application.
+- CI [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040) PASS cả hai jobs. Paired LOC candidate 7.365 so baseline 7.124 (+241); North Star chưa đạt.
+- Preview exact code commit đang xác minh HTTP fixture suite; không đánh dấu deployment READY trước khi Vercel xác nhận. Browser visual baseline vẫn BLOCKED.
+- Chi tiết tại [refactor progress mục 12](../04-architecture/refactor-progress-20261204.md#12-cập-nhật-07122026--hợp-nhất-preview-data-fingerprint).
