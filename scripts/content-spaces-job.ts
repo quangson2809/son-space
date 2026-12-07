@@ -9,6 +9,7 @@ import { listPublishedPosts, readPublishedPost } from '../src/content/read-post'
 import { listPublishedProjects, readPublishedProject } from '../src/content/read-site';
 import { relatedSpaceIDs } from '../src/content/read-spaces';
 import './require-preview';
+import { fingerprintTables } from './preview-fingerprint';
 
 if (process.env.CONTENT_SPACES_PREVIEW_JOB !== '1') throw new Error('Explicit Preview content spaces job required.');
 const payload = await getPayload({ config });
@@ -17,16 +18,8 @@ const suffix = randomUUID();
 const marker = 'CONTENT SPACE FIXTURE ' + suffix;
 const posts: number[] = [], projects: number[] = [];
 const checks: string[] = [];
-const fingerprintSQL = `select jsonb_build_object(
-  'posts',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from posts t),
-  'postVersions',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from _posts_v t),
-  'projects',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from projects t),
-  'projectVersions',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from _projects_v t),
-  'profile',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from site_profile t),
-  'profileVersions',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from _site_profile_v t),
-  'users',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from users t),
-  'inbox',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from contact_messages t)) as fingerprint`;
-const before = (await payload.db.pool.query(fingerprintSQL)).rows[0].fingerprint;
+const fingerprint = () => fingerprintTables(payload, ['posts', '_posts_v', 'projects', '_projects_v', 'site_profile', '_site_profile_v', 'users', 'contact_messages']);
+const before = await fingerprint();
 const denied = (error: unknown) => [400,403,404].includes((error as { status?: number }).status || 0);
 const body: Post['body'] = { root: { type: 'root', format: '', indent: 0, version: 1, direction: null,
   children: [{ type: 'paragraph', format: '', indent: 0, version: 1, children: [{ type: 'text', text: marker, format: 0, version: 1 }] }] } };
@@ -35,7 +28,7 @@ try {
   await payload.db.migrate();
   assert.ok((await payload.db.pool.query('select name from payload_migrations where name=$1', [migration])).rowCount);
   checks.push('native additive migration, initial spaces and relation backfill');
-  assert.deepEqual((await payload.db.pool.query(fingerprintSQL)).rows[0].fingerprint, before, 'Migration preserves all original content, versions, owner and inbox');
+  assert.deepEqual(await fingerprint(), before, 'Migration preserves all original content, versions, owner and inbox');
   const spaces = (await payload.find({ collection: 'spaces', overrideAccess: false, draft: false, depth: 0, limit: 10 })).docs;
   assert.equal(spaces.length, 3);
   const ids = spaceDefinitions.map(definition => { const space = spaces.find(item => item.slug === definition.slug); assert.ok(space); return space.id; });
@@ -111,7 +104,7 @@ try {
   try {
     for (const id of projects.reverse()) { await payload.delete({ collection: 'projects', id, overrideAccess: true }); cleaned++; }
     for (const id of posts.reverse()) { await payload.delete({ collection: 'posts', id, overrideAccess: true }); cleaned++; }
-    assert.deepEqual((await payload.db.pool.query(fingerprintSQL)).rows[0].fingerprint, before, 'Original content, versions, owner and inbox unchanged after fixtures');
+    assert.deepEqual(await fingerprint(), before, 'Original content, versions, owner and inbox unchanged after fixtures');
   } finally { await payload.destroy(); }
 }
 console.log(JSON.stringify({ result: 'PASS', scope: 'Approved Preview migration and native CMS integration; not browser/UAT or Production', migration, checks, cleaned, originalContentUnchanged: true }));

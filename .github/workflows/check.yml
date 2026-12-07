@@ -23,6 +23,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Set up the project Node runtime
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -30,6 +31,27 @@ jobs:
           package-manager-cache: false
       - name: Install the locked application dependencies
         run: npm ci --no-audit --no-fund
+      - name: Measure baseline and candidate; validate regression harness
+        run: |
+          node --check scripts/measure-refactor-loc.mjs
+          python3 -m py_compile scripts/visual-regression.py
+          node scripts/measure-refactor-loc.mjs c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2 > "$RUNNER_TEMP/refactor-baseline.json"
+          node scripts/measure-refactor-loc.mjs HEAD > "$RUNNER_TEMP/refactor-candidate.json"
+          node -e '
+            const fs = require("node:fs");
+            const baseline = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/refactor-baseline.json", "utf8"));
+            const candidate = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/refactor-candidate.json", "utf8"));
+            const groups = Object.keys(baseline.groups).filter(name => name !== "schemaSnapshots");
+            const delta = Object.fromEntries(groups.map(name => [name, {
+              files: candidate.groups[name].files - baseline.groups[name].files,
+              loc: candidate.groups[name].loc - baseline.groups[name].loc,
+            }]));
+            console.log(JSON.stringify({
+              baseline: { commit: baseline.commit, trackedFiles: baseline.trackedFiles, groups: baseline.groups, total: baseline.total },
+              candidate: { commit: candidate.commit, trackedFiles: candidate.trackedFiles, groups: candidate.groups, total: candidate.total },
+              delta,
+            }, null, 2));
+          '
       - name: Check application source and document links
         run: npm run check
       - name: Check intro lifecycle regressions

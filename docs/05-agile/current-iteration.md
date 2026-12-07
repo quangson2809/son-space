@@ -1,4 +1,18 @@
-# Ưu tiên hiện hành — kho ảnh CMS và chuẩn bị V1, 30/11/2026
+# Ưu tiên hiện hành — refactor kiến trúc toàn dự án, 04/12/2026
+
+**Story đang thực hiện:** [PW-41](product-backlog.md) — refactor kiến trúc, mục tiêu giảm tối thiểu 30% LOC và bảo toàn tuyệt đối UI/API contracts.
+
+- Repository: `quangson2809/son-space`
+- Branch: `refactor/project-architecture`
+- Baseline: `c456b6fdbe2c7de1efca4b1389407a1c6a58e6c2`
+- Kế hoạch và phase gates: [Refactor program](../04-architecture/refactor-program.md)
+- Bằng chứng hiện tại: [E-REF-01](delivery-register.md)
+
+Baseline và các giới hạn khóa hành vi được ghi trong [refactor program](../04-architecture/refactor-program.md). Phase 2 private-reader slice đã PASS trên Preview candidate `97ab7b4`: Next production build, schema snapshot, 17 HTTP assertions và 14 native Payload assertions; fixture được dọn sau test. CI [#47295478616](https://github.com/quangson2809/son-space/actions/runs/47295478616) trên đúng HEAD cũng PASS cả hai job. Paired LOC hiện là 7.376 so với baseline 7.124 (+252); chưa có giảm LOC. Phase 3 đang review route composition nhưng chưa sửa code; browser visual baseline vẫn BLOCKED. [Báo cáo tiến độ 04/12](../04-architecture/refactor-progress-20261204.md) giữ bằng chứng và giới hạn chi tiết. Không tự kích hoạt Sprint, merge PR, thay Production hoặc thay deployment protection.
+
+---
+
+## Bối cảnh V1 còn mở — ghi nhận đến 30/11/2026
 
 Sơn đã thêm hai khóa Preview và giao tiếp tục sửa ảnh. [Kiểm lại30/11](../04-architecture/cms-images-20261130.md) xác nhận web redeploy READY nhưng S3 HeadBucket403; log Storage ghi SignatureDoesNotMatch. Cần đối chiếu cặp S3 gốc; chưa có upload/chèn ảnh thật PASS. E-CMS-IMAGES-30 giữ bằng chứng; không đổi story status hoặc tự kích hoạt Sprint.
 

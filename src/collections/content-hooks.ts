@@ -1,4 +1,4 @@
-import type { CollectionBeforeChangeHook, Field } from 'payload';
+import type { CollectionBeforeChangeHook, CollectionConfig, Field } from 'payload';
 import { ValidationError } from 'payload';
 import { normalizeSearch, richTextPlainText } from '../content/search';
 
@@ -40,3 +40,11 @@ export function approvedURL(value: unknown): true | string {
   } catch { /* Trả lỗi nhập liệu bên dưới. */ }
   return 'Dùng liên kết https, http hoặc mailto hợp lệ.';
 }
+
+export const authenticatedContentAccess = (): NonNullable<CollectionConfig['access']> => ({
+  create: ({ req }) => Boolean(req.user),
+  read: ({ req }) => req.user ? true : { _status: { equals: 'published' } },
+  update: ({ req }) => Boolean(req.user),
+  delete: () => false,
+  readVersions: ({ req }) => Boolean(req.user),
+});

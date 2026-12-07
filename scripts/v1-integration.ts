@@ -4,6 +4,7 @@ import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import './require-preview';
 import { createRichTextFixture } from './richtext-fixture';
+import { fingerprintTables } from './preview-fingerprint';
 import { listPublishedPosts, readPublishedPost } from '../src/content/read-post';
 import { listPublishedProjects, readPublishedProject, readSiteProfile } from '../src/content/read-site';
 
@@ -13,7 +14,7 @@ const prefix = 'Fixture V1 ' + suffix;
 const posts: number[] = [], projects: number[] = [];
 let userID: number | undefined;
 const checks: string[] = [];
-const baseline = (await payload.db.pool.query('SELECT id, md5(row_to_json(p)::text) fingerprint FROM posts p ORDER BY id')).rows;
+const baseline = await fingerprintTables(payload, ['posts']);
 const profileWasEmpty = Number((await payload.db.pool.query('SELECT count(*) n FROM site_profile')).rows[0].n) === 0;
 const body = await createRichTextFixture();
 const denied = (e: unknown) => [400, 403, 404].includes((e as { status: number }).status);
@@ -111,7 +112,7 @@ try {
     for (const id of projects.reverse()) await payload.delete({ collection: 'projects', id, overrideAccess: true });
     for (const id of posts.reverse()) await payload.delete({ collection: 'posts', id, overrideAccess: true });
     if (userID !== undefined) await payload.delete({ collection: 'users', id: userID, overrideAccess: true });
-    assert.deepEqual((await payload.db.pool.query('SELECT id, md5(row_to_json(p)::text) fingerprint FROM posts p ORDER BY id')).rows, baseline);
+    assert.deepEqual(await fingerprintTables(payload, ['posts']), baseline);
     checks.push('existing-owner-posts-unchanged-and-fixtures-removed');
   } finally { await payload.destroy(); }
 }

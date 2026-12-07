@@ -1,4 +1,5 @@
 import { getPayload } from 'payload';
+import { withPrivateReader } from './private-reader';
 import { cache } from 'react';
 import config from '../payload.config';
 import { spaceDefinition, spaceDefinitions } from '../config/spaces';
@@ -27,12 +28,10 @@ export async function readSpaceFilter(value: string | string[] | undefined) {
   return typeof value === 'string' ? readPublishedSpace(value) : null;
 }
 
-export async function readPrivateSpace(id: number, requestHeaders: Headers) {
-  const payload = await getPayload({ config });
-  const { user } = await payload.auth({ headers: requestHeaders });
-  if (!user) return null;
-  try { return await payload.findByID({ collection: 'spaces', id, user, overrideAccess: false, draft: true, depth: 1 }); }
-  catch (error) { if ((error as { status?: number }).status === 404) return null; throw error; }
+export function readPrivateSpace(id: number, requestHeaders: Headers) {
+  return withPrivateReader(requestHeaders, (payload, user) => payload.findByID({
+    collection: 'spaces', id, user, overrideAccess: false, draft: true, depth: 1,
+  }));
 }
 
 export function relatedSpaceIDs(values?: (number | { id: number })[] | null) {

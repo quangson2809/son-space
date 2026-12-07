@@ -1,4 +1,5 @@
 import { getPayload } from 'payload';
+import { withPrivateReader } from './private-reader';
 import { cache } from 'react';
 import config from '../payload.config';
 import type { Where } from 'payload';
@@ -32,10 +33,8 @@ export const readPublishedProject = cache(async (slug: string) => {
   return result.docs[0] ?? null;
 });
 
-export async function readPrivateProject(id: number, requestHeaders: Headers) {
-  const payload = await getPayload({ config });
-  const { user } = await payload.auth({ headers: requestHeaders });
-  if (!user) return null;
-  try { return await payload.findByID({ collection: 'projects', id, user, overrideAccess: false, draft: true, depth: 1 }); }
-  catch (error) { if ((error as { status?: number }).status === 404) return null; throw error; }
+export function readPrivateProject(id: number, requestHeaders: Headers) {
+  return withPrivateReader(requestHeaders, (payload, user) => payload.findByID({
+    collection: 'projects', id, user, overrideAccess: false, draft: true, depth: 1,
+  }));
 }

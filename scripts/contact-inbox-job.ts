@@ -6,6 +6,7 @@ import config from '../src/payload.config';
 import { submitContact } from '../src/contact/submit-contact';
 import { contactSettings } from '../src/config/contact';
 import './require-preview';
+import { fingerprintTables } from './preview-fingerprint';
 
 // Job riêng được gọi có chủ đích; build web thường lệ không migrate hoặc ghi fixture.
 if (process.env.CONTACT_INBOX_PREVIEW_JOB !== '1') throw new Error('Explicit Preview contact job required.');
@@ -13,13 +14,8 @@ const payload = await getPayload({ config });
 const migrationName = '20261126_044140_contact_inbox';
 const email = 'contact-fixture-' + randomUUID() + '@fixture.invalid';
 const message = 'Lời nhắn kiểm thử.\nGiữ nguyên dòng thứ hai.';
-const fingerprintSQL = `select jsonb_build_object(
-  'posts',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from posts t),
-  'postVersions',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from _posts_v t),
-  'projects',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from projects t),
-  'profile',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from site_profile t),
-  'users',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from users t)) as fingerprint`;
-const before = (await payload.db.pool.query(fingerprintSQL)).rows[0].fingerprint;
+const fingerprint = () => fingerprintTables(payload, ['posts', '_posts_v', 'projects', 'site_profile', 'users']);
+const before = await fingerprint();
 const forbidden = (error: unknown) => [403, 404].includes((error as { status?: number }).status || 0);
 const form = (id: string = randomUUID()) => {
   const data = new FormData();
@@ -69,7 +65,7 @@ try {
     const fixtures = await payload.find({ collection: 'contact-messages', overrideAccess: true, where: { email: { equals: email } }, limit: 20 });
     for (const fixture of fixtures.docs) { await payload.delete({ collection: 'contact-messages', id: fixture.id, overrideAccess: true }); cleaned++; }
   }
-  const after = (await payload.db.pool.query(fingerprintSQL)).rows[0].fingerprint;
+  const after = await fingerprint();
   assert.deepEqual(after, before, 'Existing content/users remain unchanged');
   await payload.destroy();
 }

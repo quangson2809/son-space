@@ -14,6 +14,7 @@ Ngày lập lại: 21/11/2026. Hồ sơ này liên kết từ nhu cầu đến t
 | Chất liệu cũ nào được giữ? | [Audit](02-research/baseline-audit.md), [nghiên cứu](02-research/reference-study.md), [catalog](02-research/pattern-catalog.md) |
 | Bố cục, trạng thái và tương tác? | [Màn hình](03-design/screen-specifications.md), [wireframe](03-design/wireframes.svg), [UX](03-design/ux.md), [UI](03-design/ui-and-design-system.md), [motion](03-design/motion.md) |
 | Thành phần nào dùng công nghệ nào? | [Architecture](04-architecture/architecture.md), [technology stack](04-architecture/technology-stack.md) |
+| Kế hoạch refactor kiến trúc và tiến độ phase? | [Refactor program](04-architecture/refactor-program.md), [baseline](04-architecture/refactor-baseline-20261130.md) |
 | Dữ liệu và giao tiếp giữa các phần? | [Data/API](04-architecture/api-and-data.md), [ADR](04-architecture/adr/README.md) |
 | Phát triển theo quy trình gì? | [SDLC](05-agile/sdlc-plan.md), [Agile](05-agile/agile-plan.md), [working agreement](05-agile/working-agreement.md) |
 | Làm việc gì, trạng thái nào? | [Product Backlog](05-agile/product-backlog.md) — nguồn duy nhất của trạng thái story |

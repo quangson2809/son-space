@@ -28,6 +28,7 @@ Không chạy full suite một cách máy móc. Mở rộng khi đổi schema/au
 | T-14 | Dán mẫu từ các nguồn đã chọn, đối chiếu cấu trúc/định dạng thuộc scope; sửa/lưu/mở lại/preview; xử lý markup nguy hiểm và phần không hỗ trợ | Logic + editor/browser + persistence khi tích hợp; PW-37 |
 | T-15 | .docx hợp lệ/sai/hỏng; đối chiếu baseline ADR 0004, làm sạch HTML, cảnh báo bảng/ảnh phức tạp; lưu nháp mới/mở lại/preview; dọn file tạm, không ghi đè/public | Converter + integration + browser; PW-38 |
 | T-17 | Nhiều không gian lưu/mở lại, giao search/filter/count/pagination, public revision, URL/context/canonical, quyền và bảo toàn dữ liệu | Native CMS integration + HTTP + browser; PW-40 |
+| T-18 | Refactor trước/sau: giữ nguyên API request/response, status/error, auth/draft/public, route/metadata và UI screenshot/DOM/keyboard trên viewport/theme/state cố định | CI + Preview integration + browser comparison; PW-41 |
 | T-16 | Notion page ID có/không quyền; pagination/block con, 429/Retry-After, credential lỗi, block không hỗ trợ, ảnh URL tạm; rà soát/lưu nháp mới/mở lại/preview, nhập lại giữ bản public | Notion connector + integration + browser; PW-39; live API cần quyền thật |
 
 Oracle cụ thể chốt khi stack/schema được chọn: trường public bắt buộc, shape lỗi của CMS, cách phục hồi chưa lưu và media policy. Không bịa một endpoint đang chạy để điền test.

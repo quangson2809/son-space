@@ -6,6 +6,7 @@ import { CreateBucketCommand, HeadBucketCommand, HeadObjectCommand, GetObjectCom
 import { createLocalReq, getPayload } from 'payload';
 import config from '../src/payload.config';
 import './require-preview';
+import { fingerprintTables } from './preview-fingerprint';
 
 assert.equal(process.env.MEDIA_PREVIEW_JOB, '1', 'Explicit Preview media verification required');
 assert.ok(process.env.SUPABASE_S3_ACCESS_KEY_ID && process.env.SUPABASE_S3_SECRET_ACCESS_KEY, 'Preview storage credentials required');
@@ -25,15 +26,7 @@ let transactionID: string | number | null = null, bucketReady = false, stage = '
 const imageBody = (id: number) => ({ root: { type: 'root', version: 1, format: '' as const, indent: 0, direction: null,
   children: [{ type: 'paragraph', version: 1, children: [{ type: 'text', text: label, format: 0, version: 1 }] },
     { type: 'upload', version: 3, format: '', relationTo: 'media', value: id, fields: {} }] } });
-const fingerprint = async () => (await payload.db.pool.query(`select jsonb_build_object(
-  'posts',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from posts t),
-  'versions',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from _posts_v t),
-  'projects',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from projects t),
-  'spaces',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from spaces t),
-  'profile',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from site_profile t),
-  'users',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from users t),
-  'media',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from media t),
-  'inbox',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from contact_messages t)) as value`)).rows[0].value;
+const fingerprint = () => fingerprintTables(payload, ['posts', '_posts_v', 'projects', '_projects_v', 'spaces', 'site_profile', 'users', 'media', 'contact_messages']);
 async function cleanup() {
   if (transactionID) { await payload.db.rollbackTransaction(transactionID); transactionID = null; }
   if (!bucketReady) return;
