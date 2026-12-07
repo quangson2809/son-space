@@ -148,3 +148,12 @@ Thay hồ sơ/kênh mẫu bằng thông tin Sơn xác nhận; FIDO cá nhân có
 - CI [#47849565040](https://github.com/quangson2809/son-space/actions/runs/47849565040) PASS cả hai jobs. Paired LOC candidate 7.365 so baseline 7.124 (+241); North Star chưa đạt.
 - Preview exact code commit `5836251` đạt READY; Next build/schema snapshot/read-only HTTP, native Payload integration và HTTP fixture suite 17 assertions đều PASS; fixturesRemoved true. Preview không phải Production. Browser visual baseline vẫn BLOCKED.
 - Chi tiết tại [refactor progress mục 12](../04-architecture/refactor-progress-20261204.md#12-cập-nhật-07122026--hợp-nhất-preview-data-fingerprint).
+
+## 07/12/2026 — Xóa CSS duplicate đã chứng minh tương đương
+
+- Trong `src/app/(frontend)/reading.css`, xóa hai dòng reduced-motion `html{scroll-behavior:auto}` trùng với rule đã có và một declaration mobile `.content-row h2 a{text-decoration:none}` trùng base rule.
+- Cascade giữ nguyên vì rule base/giữ lại áp dụng cùng selector/property/value/condition; không thay breakpoint, DOM, class, media condition hoặc giá trị computed.
+- Net: **-2 nonblank LOC**, -171 bytes. Không xem đây là quyền mở rộng refactor CSS khi chưa có browser baseline.
+- GitHub Actions [#47851288326](https://github.com/quangson2809/son-space/actions/runs/47851288326): SUCCESS, cả hai jobs PASS.
+- Paired LOC candidate: 7.363 so baseline 7.124 (+239); target <=4.986, còn 2.377 LOC. Vercel exact CSS commit đang BUILDING tại thời điểm ghi nhận; không ghi nhận Preview PASS khi chưa READY.
+- Chi tiết tại [refactor progress mục 13](../04-architecture/refactor-progress-20261204.md#13-cập-nhật-07122026--xóa-css-duplicate-đã-chứng-minh-tương-đương).
