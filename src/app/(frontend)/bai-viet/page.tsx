@@ -1,11 +1,10 @@
 import { Suspense } from 'react';
-import { notFound } from 'next/navigation';
 import { publicMetadata } from '../../../content/metadata';
 import { listPublishedPosts } from '../../../content/read-post';
 import { pageNumber, searchQuery } from '../../../content/search';
 import { EmptyState, Pagination, PostList } from '../../../components/ContentList';
 import { ContentLoading } from '../../../components/ContentLoading';
-import { listPublishedSpaces, readSpaceFilter } from '../../../content/read-spaces';
+import { loadSpaceFilterContext } from '../../../content/route-helpers';
 import { SpaceFilter } from '../../../components/spaces/SpaceNavigation';
 import { contentListHref, spaceDefinition } from '../../../config/spaces';
 import { resourcePresentation as copy } from '../../../config/resources';
@@ -17,8 +16,7 @@ type Params = { q?: string | string[]; page?: string | string[]; 'khong-gian'?: 
 export default async function PostsPage({ searchParams }: { searchParams: Promise<Params> }) {
   const params = await searchParams;
   const query = searchQuery(params.q), page = pageNumber(params.page);
-  const [spaces, space] = await Promise.all([listPublishedSpaces(), readSpaceFilter(params['khong-gian'])]);
-  if (space === null) notFound();
+  const { spaces, space } = await loadSpaceFilterContext(params['khong-gian']);
   return <main id="main-content" className="page resource-page" data-space-tone={spaceDefinition(space?.slug)?.tone}>
     <header className="resource-heading"><p className="eyebrow">{copy.eyebrow}</p><h1>{copy.title}<br /><em>{copy.accent}</em></h1>
       <p>{space?.title || copy.introduction}</p></header>

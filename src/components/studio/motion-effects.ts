@@ -2,6 +2,16 @@ import { motionSettings as motion } from '../../config/motion';
 
 export const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
+function bindListeners(
+  target: EventTarget,
+  entries: [string, EventListenerOrEventListenerObject, AddEventListenerOptions?][],
+) {
+  for (const [type, handler, options] of entries) target.addEventListener(type, handler, options);
+  return () => {
+    for (const [type, handler] of entries) target.removeEventListener(type, handler);
+  };
+}
+
 // Chỉ gọi khi thiết bị có chuột và người xem cho phép chuyển động.
 export function connectPointerMotion(root: HTMLElement) {
   const cleanups: (() => void)[] = [];
@@ -116,20 +126,17 @@ export function connectPointerMotion(root: HTMLElement) {
       latest = event;
       schedule();
     };
-    target.addEventListener('pointerenter', enter);
-    target.addEventListener('pointermove', move);
-    target.addEventListener('pointerleave', leave);
-    target.addEventListener('pointercancel', reset);
-    target.addEventListener('focusin', reset);
-    target.addEventListener('pointerdown', reset);
+    const detach = bindListeners(target, [
+      ['pointerenter', enter as EventListener],
+      ['pointermove', move as EventListener],
+      ['pointerleave', leave],
+      ['pointercancel', reset],
+      ['focusin', reset],
+      ['pointerdown', reset],
+    ]);
     resets.push(reset);
     cleanups.push(() => {
-      target.removeEventListener('pointerenter', enter);
-      target.removeEventListener('pointermove', move);
-      target.removeEventListener('pointerleave', leave);
-      target.removeEventListener('pointercancel', reset);
-      target.removeEventListener('focusin', reset);
-      target.removeEventListener('pointerdown', reset);
+      detach();
       reset();
       fillAnimation?.cancel();
       fill?.style.removeProperty('transform');
@@ -138,9 +145,8 @@ export function connectPointerMotion(root: HTMLElement) {
     });
   });
   const resetAll = () => resets.forEach(reset => reset());
-  window.addEventListener('scroll', resetAll, { passive: true });
-  window.addEventListener('blur', resetAll);
-  return () => { window.removeEventListener('scroll', resetAll); window.removeEventListener('blur', resetAll); cleanups.forEach(cleanup => cleanup()); };
+  const detachWindow = bindListeners(window, [['scroll', resetAll, { passive: true }], ['blur', resetAll]]);
+  return () => { detachWindow(); cleanups.forEach(cleanup => cleanup()); };
 }
 
 export function connectScrollMotion(root: HTMLElement, ambient = true) {
@@ -190,12 +196,10 @@ export function connectScrollMotion(root: HTMLElement, ambient = true) {
   };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   schedule();
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
+  const detach = bindListeners(window, [['scroll', schedule, { passive: true }], ['resize', schedule]]);
   return () => {
     cancelAnimationFrame(frame);
-    window.removeEventListener('scroll', schedule);
-    window.removeEventListener('resize', schedule);
+    detach();
     [...portraits, ...curves].forEach(item => item.style.removeProperty('transform'));
     for (const item of [image, copy, name]) {
       item?.style.removeProperty('transform');

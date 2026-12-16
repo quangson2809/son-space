@@ -1,6 +1,18 @@
-import type { CollectionBeforeChangeHook, Field } from 'payload';
+import type { Access, CollectionBeforeChangeHook, Field } from 'payload';
 import { ValidationError } from 'payload';
 import { normalizeSearch, richTextPlainText } from '../content/search';
+
+export const isAuthenticated: Access = ({ req }) => Boolean(req.user);
+export const neverAllow: Access = () => false;
+const publishedOrAuthenticated: Access = ({ req }) => req.user ? true : { _status: { equals: 'published' } };
+
+export const versionedContentAccess = {
+  create: isAuthenticated,
+  read: publishedOrAuthenticated,
+  update: isAuthenticated,
+  delete: neverAllow,
+  readVersions: isAuthenticated,
+};
 
 export const maintainPublication: CollectionBeforeChangeHook = ({ data, originalDoc, collection }) => {
   if (originalDoc?.publishedAt && data.slug !== undefined && data.slug !== originalDoc.slug) {

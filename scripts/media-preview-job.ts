@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { CreateBucketCommand, HeadBucketCommand, HeadObjectCommand, GetObjectCommand, ListObjectsV2Command, DeleteObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { createLocalReq, getPayload } from 'payload';
 import config from '../src/payload.config';
+import { assertTableRLS, tableFingerprint } from './lib/fixture-db';
+import { writeReceipt } from './lib/next-server.mjs';
 import './require-preview';
 
 assert.equal(process.env.MEDIA_PREVIEW_JOB, '1', 'Explicit Preview media verification required');
@@ -25,15 +26,8 @@ let transactionID: string | number | null = null, bucketReady = false, stage = '
 const imageBody = (id: number) => ({ root: { type: 'root', version: 1, format: '' as const, indent: 0, direction: null,
   children: [{ type: 'paragraph', version: 1, children: [{ type: 'text', text: label, format: 0, version: 1 }] },
     { type: 'upload', version: 3, format: '', relationTo: 'media', value: id, fields: {} }] } });
-const fingerprint = async () => (await payload.db.pool.query(`select jsonb_build_object(
-  'posts',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from posts t),
-  'versions',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from _posts_v t),
-  'projects',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from projects t),
-  'spaces',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from spaces t),
-  'profile',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from site_profile t),
-  'users',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from users t),
-  'media',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from media t),
-  'inbox',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from contact_messages t)) as value`)).rows[0].value;
+const fingerprintTables = ['posts', '_posts_v', 'projects', 'spaces', 'site_profile', 'users', 'media', 'contact_messages'] as const;
+const fingerprint = () => tableFingerprint(payload, fingerprintTables);
 async function cleanup() {
   if (transactionID) { await payload.db.rollbackTransaction(transactionID); transactionID = null; }
   if (!bucketReady) return;
@@ -48,8 +42,7 @@ async function cleanup() {
 const before = await fingerprint();
 try {
   stage = 'media RLS';
-  const security = (await payload.db.pool.query("select relrowsecurity,has_table_privilege('anon',oid,'SELECT') as anon_read,has_table_privilege('authenticated',oid,'SELECT') as authenticated_read from pg_class where relnamespace='public'::regnamespace and relname='media'")).rows[0];
-  assert.ok(security.relrowsecurity && !security.anon_read && !security.authenticated_read);
+  await assertTableRLS(payload, ['media']);
   stage = 'S3 HeadBucket';
   try { await client.send(new HeadBucketCommand({ Bucket })); }
   catch (error) {
@@ -122,9 +115,7 @@ try {
   const receipt = { result: 'PASS', source: process.env.VERCEL_GIT_COMMIT_SHA, bucket: Bucket, checks, timings,
     browser: 'NOT_RUN; native Local API and real S3 bytes verified; no browser/editor-click, REST file delivery or device performance claim',
     writes: 'Private bucket retained; temporary native media/post changes rolled back in one database transaction, exact temporary S3 objects deleted; no password login or public committed post' };
-  await mkdir('.next/media-receipt', { recursive: true });
-  await writeFile('.next/media-receipt/receipt.json', JSON.stringify(receipt, null, 2));
-  await writeFile('.next/media-receipt/index.html', '<!doctype html><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><p>Transactional media verification receipt.</p>');
+  await writeReceipt('.next/media-receipt', 'Media receipt', 'Transactional media verification receipt.', receipt);
   for (const check of checks) console.log('MEDIA_TRANSACTION_CHECK ' + check);
   for (const timing of timings) console.log('MEDIA_TRANSACTION_TIMING ' + JSON.stringify(timing));
   console.log('MEDIA_TRANSACTION_RESULT ' + JSON.stringify({ ...receipt, checks: undefined, timings: undefined }));

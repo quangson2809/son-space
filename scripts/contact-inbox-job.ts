@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import { submitContact } from '../src/contact/submit-contact';
 import { contactSettings } from '../src/config/contact';
+import { assertTableRLS, tableFingerprint } from './lib/fixture-db';
+import { writeReceipt } from './lib/next-server.mjs';
 import './require-preview';
 
 // Job riêng được gọi có chủ đích; build web thường lệ không migrate hoặc ghi fixture.
@@ -13,13 +14,8 @@ const payload = await getPayload({ config });
 const migrationName = '20261126_044140_contact_inbox';
 const email = 'contact-fixture-' + randomUUID() + '@fixture.invalid';
 const message = 'Lời nhắn kiểm thử.\nGiữ nguyên dòng thứ hai.';
-const fingerprintSQL = `select jsonb_build_object(
-  'posts',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from posts t),
-  'postVersions',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from _posts_v t),
-  'projects',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from projects t),
-  'profile',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from site_profile t),
-  'users',(select md5(coalesce(jsonb_agg(to_jsonb(t) order by id)::text,'[]')) from users t)) as fingerprint`;
-const before = (await payload.db.pool.query(fingerprintSQL)).rows[0].fingerprint;
+const fingerprintTables = ['posts', '_posts_v', 'projects', 'site_profile', 'users'] as const;
+const before = await tableFingerprint(payload, fingerprintTables);
 const forbidden = (error: unknown) => [403, 404].includes((error as { status?: number }).status || 0);
 const form = (id: string = randomUUID()) => {
   const data = new FormData();
@@ -34,11 +30,7 @@ try {
   await payload.db.migrate();
   assert.ok((await payload.db.pool.query('select name from payload_migrations where name=$1', [migrationName])).rowCount);
   checks.push('native additive migration');
-  const security = (await payload.db.pool.query(`select relrowsecurity,
-    has_table_privilege('anon','public.contact_messages','SELECT') as anon_read,
-    has_table_privilege('authenticated','public.contact_messages','SELECT') as authenticated_read
-    from pg_class where oid='public.contact_messages'::regclass`)).rows[0];
-  assert.equal(security.relrowsecurity, true); assert.equal(security.anon_read, false); assert.equal(security.authenticated_read, false);
+  await assertTableRLS(payload, ['contact_messages']);
   checks.push('RLS and direct-client privileges');
   const invalid = form(); invalid.set('email', 'invalid'); assert.equal((await submitContact(invalid)).status, 'error');
   const trap = form(); trap.set('website', 'spam.invalid'); assert.equal((await submitContact(trap)).status, 'error');
@@ -69,11 +61,9 @@ try {
     const fixtures = await payload.find({ collection: 'contact-messages', overrideAccess: true, where: { email: { equals: email } }, limit: 20 });
     for (const fixture of fixtures.docs) { await payload.delete({ collection: 'contact-messages', id: fixture.id, overrideAccess: true }); cleaned++; }
   }
-  const after = (await payload.db.pool.query(fingerprintSQL)).rows[0].fingerprint;
+  const after = await tableFingerprint(payload, fingerprintTables);
   assert.deepEqual(after, before, 'Existing content/users remain unchanged');
   await payload.destroy();
 }
 console.log(JSON.stringify({ result: 'PASS', scope: 'Approved Preview contact migration and dedicated fixture integration; not browser or Production', migration: migrationName, checks, cleaned, existingContentUnchanged: true }));
-const directory = '.next/contact-inbox-receipt';
-mkdirSync(directory, { recursive: true });
-writeFileSync(directory + '/index.html', '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Kiểm hộp thư</title><p>Đã hoàn tất job hộp thư Preview.</p></html>');
+await writeReceipt('.next/contact-inbox-receipt', 'Kiểm hộp thư', 'Đã hoàn tất job hộp thư Preview.');

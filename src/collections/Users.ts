@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { Forbidden } from 'payload';
+import { isAuthenticated, neverAllow } from './content-hooks';
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -15,10 +16,10 @@ export const Users: CollectionConfig = {
   admin: { useAsTitle: 'email' },
   access: {
     // Bootstrap riêng bằng Local API; không nhận đăng ký từ API công khai.
-    create: () => false,
-    read: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: () => false,
+    create: neverAllow,
+    read: isAuthenticated,
+    update: isAuthenticated,
+    delete: neverAllow,
     admin: ({ req }) => Boolean(req.user),
   },
   fields: [],

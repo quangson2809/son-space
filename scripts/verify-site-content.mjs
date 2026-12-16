@@ -1,24 +1,10 @@
 import assert from 'node:assert/strict';
 import { siteMedia, projectMedia } from '../src/config/site-media.ts';
 import { spaceDefinitions, spacePath, contentHref } from '../src/config/spaces.ts';
-import { spawn } from 'node:child_process';
-import { once } from 'node:events';
-import { createServer } from 'node:net';
-import { setTimeout as pause } from 'node:timers/promises';
+import { startNextServer } from './lib/next-server.mjs';
 
 if (process.env.VERCEL_ENV !== 'preview') throw new Error('Verification is restricted to the approved Preview build.');
-const listener = createServer();
-listener.listen(0, '127.0.0.1');
-await once(listener, 'listening');
-const address = listener.address();
-assert.ok(address && typeof address !== 'string');
-await new Promise((resolve, reject) => listener.close(error => error ? reject(error) : resolve()));
-const base = 'http://127.0.0.1:' + address.port;
-const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(address.port)], {
-  stdio: 'ignore', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' },
-});
-let exited = false;
-server.once('exit', () => { exited = true; });
+const { base, stop } = await startNextServer({ readinessPath: '/__content-readiness-missing' });
 const checks = [];
 async function get(path) {
   const response = await fetch(base + path, { signal: AbortSignal.timeout(30000), redirect: 'manual' });
@@ -28,13 +14,6 @@ function clean(text) {
   assert.ok(!/Mẫu —|Hồ sơ mẫu|Mẫu giới thiệu|Bản xem thử có nội dung mẫu|\/thu-nghiem\//.test(text), 'No sample content or experimental links on public surfaces');
 }
 try {
-  let ready = false;
-  for (let attempt = 0; attempt < 60; attempt++) {
-    if (exited) throw new Error('Next server exited before readiness');
-    try { const result = await get('/__content-readiness-missing'); if (result.response.status === 404) { ready = true; break; } } catch {}
-    await pause(500);
-  }
-  assert.ok(ready);
   for (const path of ['/', '/ve-son', '/lien-he', '/du-an', '/du-an/fido', '/bai-viet', '/bai-viet/Sinh%20vi%C3%AAn%20']) {
     const { response, text } = await get(path);
     assert.equal(response.status, 200, path); clean(text);
@@ -178,9 +157,5 @@ try {
     checks, profile: 'Quang Sơn', selectedProjectID: fido.id, facebook: true, linkedInOmitted: true, fidoImage: true, personalMedia: true, localFonts: true, motionControlsRemoved: true, introReadinessGate: true,
     homeWaveRemoved: true, aboutHelpHeading: true, fullBleedHeroStructure: true, heroScrollLayers: true, themeIcon: true, approvedHeroSummary: true, contentSpaces: { published: 3, serverFilters: true, contextAndCanonical: true, privatePreview: true }, contactFormSSR: true, inboxGuestReadDenied: true, removedSeedPostIDs: [89,90], removedSeedProjectIDs: [15,16,17] }));
 } finally {
-  if (!exited) {
-    const closed = once(server, 'exit'); server.kill('SIGTERM');
-    await Promise.race([closed, pause(5000)]);
-    if (!exited) server.kill('SIGKILL');
-  }
+  await stop();
 }

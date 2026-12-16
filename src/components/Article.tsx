@@ -1,6 +1,6 @@
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical';
 import { RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
-import { PublicationDate } from './ContentList';
+import { PublicationDate } from './PublicationDate';
 import { articleOutline } from '../content/article-outline';
 import type { Media } from '../payload-types';
 import './article.css';

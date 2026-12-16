@@ -1,6 +1,6 @@
-import { notFound } from 'next/navigation';
 import { publicMetadata } from '../../../../content/metadata';
 import { readPublishedSpace, listPublishedSpaces } from '../../../../content/read-spaces';
+import { requireFound } from '../../../../content/route-helpers';
 import { listPublishedPosts } from '../../../../content/read-post';
 import { listPublishedProjects } from '../../../../content/read-site';
 import { spacePath } from '../../../../config/spaces';
@@ -9,14 +9,12 @@ export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const space = await readPublishedSpace((await params).slug);
-  if (!space) notFound();
+  const space = requireFound(await readPublishedSpace((await params).slug));
   return publicMetadata({ title: space.title, description: space.introduction, path: spacePath(space.slug) });
 }
 
 export default async function SpacePage({ params }: Props) {
-  const space = await readPublishedSpace((await params).slug);
-  if (!space) notFound();
+  const space = requireFound(await readPublishedSpace((await params).slug));
   const [spaces, posts, projects] = await Promise.all([
     listPublishedSpaces(), listPublishedPosts('', 1, 3, space.id), listPublishedProjects(1, 3, undefined, space.id),
   ]);

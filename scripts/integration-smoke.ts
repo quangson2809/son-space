@@ -9,6 +9,7 @@ import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import './require-preview';
 import { createRichTextFixture } from './richtext-fixture';
+import { createFixtureOwner, tableFingerprint } from './lib/fixture-db';
 
 const payload = await getPayload({ config });
 const pg = payload.db.pg;
@@ -20,10 +21,8 @@ const createdPosts: (string | number)[] = [];
 let ownerID: string | number | undefined;
 const checks: string[] = [];
 let exportDirectory: string | undefined;
-const fingerprintSQL = `select
-  (select coalesce(jsonb_agg(jsonb_build_array(id, md5(row_to_json(p)::text)) order by id), '[]') from public.posts p) as posts,
-  (select coalesce(jsonb_agg(jsonb_build_array(id, md5(row_to_json(v)::text)) order by id), '[]') from public._posts_v v) as versions`;
-const baseline = (await payload.db.pool.query(fingerprintSQL)).rows[0];
+const fingerprintTables = ['posts', '_posts_v'] as const;
+const baseline = await tableFingerprint(payload, fingerprintTables);
 const contentOf = (post: Post) => ({ title: post.title, slug: post.slug,
   excerpt: post.excerpt, body: post.body, _status: post._status });
 const forbidden = (error: unknown) => (error as { status?: number }).status === 403;
@@ -63,12 +62,9 @@ try {
   }), forbidden);
   checks.push('first-user-create-bypass-blocked');
 
-  const owner = await payload.create({
-    collection: 'users', data: { email, password }, overrideAccess: true,
-    context: { pw15PrivateBootstrap: true },
-  });
+  const { owner, email: fixtureEmail, password: fixturePassword } = await createFixtureOwner(payload, 'pw15');
   ownerID = owner.id;
-  const login = await payload.login({ collection: 'users', data: { email, password } });
+  const login = await payload.login({ collection: 'users', data: { email: fixtureEmail, password: fixturePassword } });
   assert.ok(login.user);
   assert.equal(login.user.id, owner.id);
   checks.push('private-bootstrap-and-native-login');
@@ -160,7 +156,7 @@ try {
   } finally {
     try {
       if (ownerID !== undefined) await payload.delete({ collection: 'users', id: ownerID, overrideAccess: true });
-      assert.deepEqual((await payload.db.pool.query(fingerprintSQL)).rows[0], baseline,
+      assert.deepEqual(await tableFingerprint(payload, fingerprintTables), baseline,
         'Existing articles and versions must remain unchanged');
       checks.push('existing-articles-and-versions-unchanged');
     } finally {

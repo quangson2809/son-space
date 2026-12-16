@@ -1,7 +1,7 @@
-import { getPayload } from 'payload';
+import { getPayload, type Where } from 'payload';
 import { cache } from 'react';
 import config from '../payload.config';
-import type { Where } from 'payload';
+import { readPrivateDoc, readPublishedBySlug } from './payload-read';
 
 export const readSiteProfile = cache(async (depth: 0 | 1 = 1) => {
   const payload = await getPayload({ config });
@@ -23,19 +23,11 @@ export async function listPublishedProjects(page = 1, limit = 12, ids?: number[]
   return result;
 }
 
-export const readPublishedProject = cache(async (slug: string) => {
-  const payload = await getPayload({ config });
-  const result = await payload.find({ collection: 'projects', overrideAccess: false, draft: false,
-    where: { slug: { equals: slug } }, limit: 1, depth: 1,
-    select: { title: true, slug: true, summary: true, projectState: true, contribution: true, body: true, evidence: true, spaces: true },
-  });
-  return result.docs[0] ?? null;
-});
+export const readPublishedProject = cache((slug: string) =>
+  readPublishedBySlug('projects', slug, {
+    title: true, slug: true, summary: true, projectState: true, contribution: true, body: true, evidence: true, spaces: true,
+  }),
+);
 
-export async function readPrivateProject(id: number, requestHeaders: Headers) {
-  const payload = await getPayload({ config });
-  const { user } = await payload.auth({ headers: requestHeaders });
-  if (!user) return null;
-  try { return await payload.findByID({ collection: 'projects', id, user, overrideAccess: false, draft: true, depth: 1 }); }
-  catch (error) { if ((error as { status?: number }).status === 404) return null; throw error; }
-}
+export const readPrivateProject = (id: number, requestHeaders: Headers) =>
+  readPrivateDoc('projects', id, requestHeaders);

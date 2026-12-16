@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import './require-preview';
 import { createRichTextFixture } from './richtext-fixture';
+import { createFixtureOwner } from './lib/fixture-db';
 import { listPublishedPosts, readPublishedPost } from '../src/content/read-post';
 import { listPublishedProjects, readPublishedProject, readSiteProfile } from '../src/content/read-site';
 
@@ -19,8 +20,7 @@ const body = await createRichTextFixture();
 const denied = (e: unknown) => [400, 403, 404].includes((e as { status: number }).status);
 
 try {
-  const owner = await payload.create({ collection: 'users', overrideAccess: true, context: { pw15PrivateBootstrap: true },
-    data: { email: 'v1-' + suffix + '@fixture.invalid', password: randomBytes(36).toString('base64url') } });
+  const { owner } = await createFixtureOwner(payload, 'v1');
   userID = owner.id;
   const draft = await payload.create({ collection: 'posts', draft: true, user: owner, overrideAccess: false,
     data: { title: '', slug: 'v1-incomplete-' + suffix, excerpt: '', body } });
