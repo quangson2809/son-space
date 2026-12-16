@@ -29,7 +29,7 @@ export function ResourceCards({ posts, spaceSlug, headingLevel: Heading = 'h2' }
   </article>)}</div>;
 }
 
-export type ResourceVideo = { post: ResourcePost; source: VideoSource };
+type ResourceVideo = { post: ResourcePost; source: VideoSource };
 export function videosFromPosts(posts: ResourcePost[]): ResourceVideo[] {
   const seen = new Set<string>();
   return posts.flatMap(post => (post.videos ?? postVideos(post.body)).filter(source => { if (seen.has(source.id)) return false; seen.add(source.id); return true; }).map(source => ({ post, source })));

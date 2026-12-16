@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { APIError, Forbidden, ValidationError, type CollectionConfig } from 'payload';
 
-export const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
+const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
 export const maximumImageBytes = 4 * 1024 * 1024;
 
 export const Media: CollectionConfig = {

@@ -1,34 +1,21 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { randomBytes, randomUUID } from 'node:crypto';
-import { once } from 'node:events';
-import { createServer } from 'node:net';
-import { setTimeout as pause } from 'node:timers/promises';
+import { randomUUID } from 'node:crypto';
 import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import { createRichTextFixture } from './richtext-fixture';
+import { createFixtureOwner } from './lib/fixture-db';
+import { startNextServer } from './lib/next-server.mjs';
 import './require-preview';
 
 const payload = await getPayload({ config });
-const listener = createServer();
-listener.listen(0, '127.0.0.1');
-await once(listener, 'listening');
-const address = listener.address();
-assert.ok(address && typeof address !== 'string');
-const port = address.port;
-await new Promise<void>((resolve, reject) => listener.close(error => error ? reject(error) : resolve()));
-const base = 'http://127.0.0.1:' + port;
-const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port), '-H', '127.0.0.1'], {
-  stdio: 'ignore', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' },
-});
-const email = 'pw15-http-' + randomUUID() + '@fixture.invalid';
-const password = randomBytes(36).toString('base64url');
+const { base, stop } = await startNextServer({ readinessPath: '/', expectedStatus: 200, maxAttempts: 100, intervalMs: 250 });
+const { email, password, owner } = await createFixtureOwner(payload, 'pw15-http');
 const slug = 'pw15-http-' + randomUUID() + '-Sinh viên %2F 100% ';
 const originalTitle = 'Fixture HTTP — Tổng quan thị trường IT';
 const changedTitle = 'Fixture HTTP — Bản sửa chưa công khai';
 const checks: string[] = [];
 const publicSSRObservations: { path: string; bodyReadyMs: number; htmlBytes: number }[] = [];
-let ownerID: string | number | undefined;
+const ownerID: string | number | undefined = owner.id;
 let postID: string | number | undefined;
 let cookie = '';
 const extraProjectIDs: number[] = [];
@@ -49,21 +36,10 @@ async function request(path: string, options: { method?: string; data?: unknown;
 }
 
 try {
-  let ready = false;
-  for (let i = 0; i < 100; i++) {
-    if (server.exitCode !== null) throw new Error('HTTP verification server exited before ready.');
-    try { ready = (await fetch(base, { signal: AbortSignal.timeout(1000) })).status === 200; } catch {}
-    if (ready) break;
-    await pause(250);
-  }
-  assert.ok(ready, 'Next production server must start');
   const firstRegister = await request('/api/users/first-register', { method: 'POST', data: { email, password } });
   assert.equal(firstRegister.status, 403, 'Public first-user registration must be blocked');
   checks.push('http-first-register-denied');
 
-  const owner = await payload.create({ collection: 'users', data: { email, password }, overrideAccess: true,
-    context: { pw15PrivateBootstrap: true } });
-  ownerID = owner.id;
   const login = await request('/api/users/login', { method: 'POST', data: { email, password } });
   assert.equal(login.status, 200, 'Native login');
   cookie = login.headers.getSetCookie().map(value => value.split(';')[0]).join('; ');
@@ -246,20 +222,11 @@ try {
   }
 
 } finally {
-  if (server.exitCode === null) {
-    const stopped = once(server, 'exit');
-    server.kill('SIGTERM');
-    await Promise.race([stopped, pause(5000)]);
-    if (server.exitCode === null) server.kill('SIGKILL');
-  }
+  await stop();
   try {
     if (postID === undefined) {
       const leftover = await payload.find({ collection: 'posts', where: { slug: { equals: slug } }, limit: 1, overrideAccess: true });
       postID = leftover.docs[0]?.id;
-    }
-    if (ownerID === undefined) {
-      const leftover = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1, overrideAccess: true });
-      ownerID = leftover.docs[0]?.id;
     }
     if (profileEmpty) {
       await payload.db.pool.query('DELETE FROM _site_profile_v WHERE version_name = ANY($1::text[])', [[profileMarker, profileMarker + ' PRIVATE']]);

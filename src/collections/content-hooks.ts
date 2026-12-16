@@ -4,7 +4,7 @@ import { normalizeSearch, richTextPlainText } from '../content/search';
 
 export const isAuthenticated: Access = ({ req }) => Boolean(req.user);
 export const neverAllow: Access = () => false;
-export const publishedOrAuthenticated: Access = ({ req }) => req.user ? true : { _status: { equals: 'published' } };
+const publishedOrAuthenticated: Access = ({ req }) => req.user ? true : { _status: { equals: 'published' } };
 
 export const versionedContentAccess = {
   create: isAuthenticated,

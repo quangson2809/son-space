@@ -1,7 +1,7 @@
 import { getPayload, type DataFromCollectionSlug, type SelectType } from 'payload';
 import config from '../payload.config';
 
-export type ContentCollection = 'posts' | 'projects' | 'spaces';
+type ContentCollection = 'posts' | 'projects' | 'spaces';
 
 /** Fetches a single published document by exact slug with public access enforced. */
 export async function readPublishedBySlug<K extends ContentCollection, S extends SelectType>(
