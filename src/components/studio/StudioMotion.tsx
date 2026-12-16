@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { motionSettings as motion, getIntroTimeline } from '../../config/motion';
 import { sitePresentation } from '../../config/site-presentation';
 import { clamp, connectPointerMotion, connectScrollMotion } from './motion-effects';
+import { watchMedia } from './motion-lifecycle';
 import { connectSmoothScroll } from './scroll-smoothing';
 import './pointer-motion.css';
 
@@ -20,8 +21,8 @@ export function StudioMotion({ children }: { children: ReactNode }) {
       dispose = !reduced.matches && pointer.matches && !pathname.startsWith('/xem-truoc') ? connectSmoothScroll() : () => {};
     }
     setup();
-    for (const media of [reduced, pointer]) media.addEventListener('change', setup);
-    return () => { dispose(); for (const media of [reduced, pointer]) media.removeEventListener('change', setup); };
+    const stopMedia = watchMedia([reduced, pointer], setup);
+    return () => { dispose(); stopMedia(); };
   }, [pathname]);
   useEffect(() => {
     const element = root.current;
@@ -88,14 +89,14 @@ export function StudioMotion({ children }: { children: ReactNode }) {
       if (added && !refreshFrame) refreshFrame = requestAnimationFrame(() => { refreshFrame = 0; setup(); });
     });
     observer.observe(element, { childList: true, subtree: true });
-    for (const media of [reduced,pointer,wide]) media.addEventListener('change', setup);
+    const stopMedia = watchMedia([reduced, pointer, wide], setup);
     document.addEventListener('studio:intro-ready', setup);
     return () => {
       cancelAnimationFrame(refreshFrame);
       observer.disconnect();
       dispose();
       cancelAnimations();
-      for (const media of [reduced,pointer,wide]) media.removeEventListener('change', setup);
+      stopMedia();
       document.removeEventListener('studio:intro-ready', setup);
     };
   }, [pathname]);

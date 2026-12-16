@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { leafSettings as settings } from '../../config/ambient';
+import { observeIntersection, watchMedia } from '../studio/motion-lifecycle';
 import './falling-leaves.css';
 
 type Leaf = { x: number; y: number; depth: number; phase: number; rate: number; size: number; shape: number; color: number };
@@ -71,13 +72,13 @@ export function FallingLeaves() {
       if (reduced.matches) context.clearRect(0, 0, width, height);
       if (running) frame = requestAnimationFrame(draw);
     };
-    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
-    observer.observe(canvas);
+    const stopObserver = observeIntersection(canvas, visible => { inView = visible; sync(); });
     resize(); sync();
     window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('visibilitychange', sync); reduced.addEventListener('change', sync);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('resize', resize);
-      document.removeEventListener('visibilitychange', sync); reduced.removeEventListener('change', sync); };
+    document.addEventListener('visibilitychange', sync);
+    const stopMedia = watchMedia([reduced], sync);
+    return () => { cancelAnimationFrame(frame); stopObserver(); window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', sync); stopMedia(); };
   }, [enabled]);
   return enabled ? <canvas ref={canvasRef} className="falling-leaves" aria-hidden="true" /> : null;
 }

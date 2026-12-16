@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { sitePresentation as site } from '../config/site-presentation';
 import { motionSettings as motion } from '../config/motion';
 import { spaceDefinitions, spacePath, spacePresentation } from '../config/spaces';
+import { observeIntersection, watchMedia } from './studio/motion-lifecycle';
 import './site-navigation.css';
 
 export function SiteNavigation() {
@@ -20,12 +21,11 @@ export function SiteNavigation() {
   const current = (href: string) => pathname === href ? 'page' : href !== '/' && pathname.startsWith(href + '/') ? 'location' : undefined;
   useEffect(() => {
     setReady(true);
-    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => setFloating(!entry.isIntersecting)) : null;
-    if (root.current) observer?.observe(root.current);
+    const stopObserver = root.current ? observeIntersection(root.current, visible => setFloating(!visible)) : () => {};
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const preference = () => { if (reduced.matches) { if (closing.current) dialog.current?.close(); resetMotion(); } };
-    reduced.addEventListener('change', preference);
-    return () => { observer?.disconnect(); reduced.removeEventListener('change', preference); resetMotion(); };
+    const stopMedia = watchMedia([reduced], preference);
+    return () => { stopObserver(); stopMedia(); resetMotion(); };
   }, []);
   function resetMotion() {
     movement.current?.cancel(); movement.current = null; closing.current = false;
