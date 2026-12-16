@@ -65,3 +65,32 @@ Harness tĩnh không thay motion test: giữ check:motion và cần browser E2E 
 - 7: full build/typecheck/check/linter nếu được bổ sung, audit, API/native integration, browser snapshots, report LOC/net bytes/clone/component/service trước-sau. Từng commit kiểm tra độc lập; không merge main hoặc release nếu gate chưa đạt.
 
 Quyết định thiết kế: modular monolith trên Next/Payload hiện tại. Giữ composition ở app; data/use cases tách khỏi presentational components; adapter cho provider chỉ khi có 3 điểm lặp hoặc boundary thực sự cần thay thế, không tạo generic wrapper. Giữ module hiện hữu trước khi đổi tên/di chuyển hàng loạt. Không thay dependency, schema, migration, UI trong commit baseline.
+
+## Kết quả triển khai Giai đoạn 2–7
+
+Các commit triển khai trên `refactor/project-architecture` (sau `7634f15`):
+
+- `26c3f22` (Giai đoạn 2 — Content & CMS): tách `src/content/payload-read.ts` dùng chung cho `readPublishedPost`/`readPublishedProject`/`readPublishedSpace` và `readPrivateDraft`/`readPrivateProject`/`readPrivateSpace`; gom `versionedContentAccess`, `isAuthenticated`, `neverAllow` trong `src/collections/content-hooks.ts` cho `Posts`, `Projects`, `Spaces`, `Users` (giữ `Media.ts` không thêm import nội bộ để `node scripts/check-media.mjs` chạy trực tiếp bằng Node ESM).
+- `e0bace0` (Giai đoạn 3 — Routing): tách `src/content/route-helpers.ts` (`requireFound`, `decodeRouteSlug`, `loadSpaceFilterContext`, `loadDetailSpaceContext`, `loadPrivatePreview`) cho các route công khai và 3 route xem trước riêng tư; giữ nguyên `generateMetadata` không decode slug lần hai.
+- `568da05` (Giai đoạn 4 — UI & CSS): tách `PublicationDate`, `ArrowUpRightIcon`, `StudioButtonBody`, `PreviewBanner`; gỡ các selector CSS chết (`.hero*`, `.home-section`, `.section-heading`, `.content-row`, `.row-*`, `.project-contribution`, `.connect-strip`, `.contact-links`, `.contact-intro`, `.contact-portrait`, `.studio-post*`) và gộp các khối `@media` trùng nhau trong `src/app/(frontend)/reading.css` và `src/components/studio/studio.css`.
+- `7e4b0b2` (Giai đoạn 5 — Motion): tách `src/components/studio/motion-lifecycle.ts` (`watchMedia`, `observeIntersection`) cho `StudioMotion`, `useAmbientMotion`, `SiteNavigation`, `FallingLeaves`; gom listener bind/cleanup trong `src/components/studio/motion-effects.ts` mà không phá `vm.runInContext` của `check:motion`.
+- `6c063b4` (Giai đoạn 6 — Scripts & exports): tách `scripts/lib/next-server.mjs` (`startNextServer`, `writeReceipt`) và `scripts/lib/fixture-db.ts` (`tableFingerprint`, `assertTableRLS`, `createFixtureOwner`) dùng chung cho `http-smoke.ts`, `verify-site-content.mjs`, `integration-smoke.ts`, `v1-integration.ts`, `media-preview-job.ts`, `content-spaces-job.ts`, `contact-inbox-job.ts`, `contact-http-job.ts`, `diagnose-cms.mjs`, `measure-home.mjs`; gỡ `export` ở 4 ký hiệu chỉ dùng nội bộ.
+
+### Số liệu định lượng (trước và sau tại `6c063b4`)
+
+Đo bằng `node scripts/measure-refactor-loc.mjs`:
+
+| Nhóm | Baseline `c456b6f` (LOC / bytes) | Trước refactor `7634f15` (LOC / bytes) | Sau Giai đoạn 6 `6c063b4` (LOC / bytes) | Chênh lệch vs Baseline |
+|---|---:|---:|---:|---|
+| Runtime tự viết `src` | 3092 / 217940 | 3092 / 217940 | 3142 / 214172 | +50 LOC / -3768 bytes |
+| Scripts / test / ops | 2056 / 146062 | 2259 / 157720 | 2216 / 152304 | +160 LOC vs `c456b6f` (-43 LOC / -5416 bytes vs `7634f15`) |
+| Config / Prototype / Migrations / Generated | 1976 / 236198 | 1982 / 236684 | 1982 / 236684 | +6 LOC (từ `check.yml` ở `ae660ee`) |
+| Tổng code/config | 7124 / 600200 | 7333 / 612344 | 7340 / 603160 | +216 LOC / +2960 bytes |
+
+Ghi chú trung thực về tiêu chí 30% LOC: mục tiêu `<= 4986` LOC (và runtime `<= 2164` LOC) **NOT_MET**. Nguyên nhân kỹ thuật: 1982 LOC là nhóm không sửa/không xóa (`migrations`, `generated`, `prototype`, `config`), toàn bộ `src/` không có tệp chết (`0` tệp unreferenced) và vốn đã viết rất cô đọng trên ít dòng (bytes của `src/` thực tế giảm 3768 bytes nhưng các module tách mới viết nhiều dòng chuẩn kèm docstring nên LOC vật lý tăng 50 dòng). Giữ nguyên quy tắc không nén dòng hoặc xóa test để đạt KPI.
+
+### Trạng thái kiểm chứng Giai đoạn 7
+
+- **PASS (local offline):** `npm run typecheck`, `npm run check` (514 docLinks), `npm run check:motion`, `npm run check:resources`, `npm run check:contact`, `npm run check:plan`, `npm run check:prototype`, `npm run build:prototype`, kiểm vòng phụ thuộc `src/` (`CYCLES: []`), `node --check` trên các `.mjs` đã sửa và `python3 -m py_compile scripts/visual-regression.py`.
+- **FAIL (dependency audit bên ngoài lockfile):** `npm audit --audit-level=high` báo 1 cảnh báo `high` mới trên transitive `dompurify <=3.4.18` (qua `monaco-editor` của `@payloadcms/ui`, ngoài 5 moderate advisories ở baseline; chưa nâng dependency vì phạm vi giữ nguyên lockfile).
+- **BLOCKED:** `scripts/visual-regression.py` (Preview trả `HTTP/2 302` tới `vercel.com/sso-api`, chưa cài `playwright`/`Pillow`), `npm run build` / `verify:preview` / `verify:v1` / `verify:http:fixtures` (thiếu `.env.local` kết nối `son-space-dev` / `PAYLOAD_SECRET`). Không merge `main` hoặc phát hành Production khi các cổng này chưa đạt.
